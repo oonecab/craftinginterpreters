@@ -1,0 +1,1859 @@
+{
+  "version": 1,
+  "page": "the-lox-language.html",
+  "source_revision": "4a840f70f69c6ddd17cfef4f6964f8e1bcd8c3d4",
+  "units": [
+    {
+      "source": "The Lox Language · Crafting Interpreters",
+      "translation": "Lox 语言 · 手写解释器",
+      "placeholders": []
+    },
+    {
+      "source": "§0§The Lox Language§1§§2§",
+      "translation": "§0§Lox 语言§1§§2§",
+      "placeholders": [
+        "<a href=\"#top\">",
+        "<small>3</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Hello, Lox§2§",
+      "translation": "§0§§1§你好，Lox§2§",
+      "placeholders": [
+        "<a href=\"#hello-lox\">",
+        "<small>3.1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ A High-Level Language§2§",
+      "translation": "§0§§1§高级语言§2§",
+      "placeholders": [
+        "<a href=\"#a-high-level-language\">",
+        "<small>3.2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Data Types§2§",
+      "translation": "§0§§1§数据类型§2§",
+      "placeholders": [
+        "<a href=\"#data-types\">",
+        "<small>3.3</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Expressions§2§",
+      "translation": "§0§§1§表达式§2§",
+      "placeholders": [
+        "<a href=\"#expressions\">",
+        "<small>3.4</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Statements§2§",
+      "translation": "§0§§1§语句§2§",
+      "placeholders": [
+        "<a href=\"#statements\">",
+        "<small>3.5</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Variables§2§",
+      "translation": "§0§§1§变量§2§",
+      "placeholders": [
+        "<a href=\"#variables\">",
+        "<small>3.6</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Control Flow§2§",
+      "translation": "§0§§1§控制流§2§",
+      "placeholders": [
+        "<a href=\"#control-flow\">",
+        "<small>3.7</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Functions§2§",
+      "translation": "§0§§1§函数§2§",
+      "placeholders": [
+        "<a href=\"#functions\">",
+        "<small>3.8</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Classes§2§",
+      "translation": "§0§§1§类§2§",
+      "placeholders": [
+        "<a href=\"#classes\">",
+        "<small>3.9</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ The Standard Library§2§",
+      "translation": "§0§§1§标准库§2§",
+      "placeholders": [
+        "<a href=\"#the-standard-library\">",
+        "<small>3.10</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§Challenges§1§",
+      "translation": "§0§练习§1§",
+      "placeholders": [
+        "<a href=\"#challenges\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§note§2§Expressions and Statements§3§",
+      "translation": "§0§§1§札记§2§表达式与语句§3§",
+      "placeholders": [
+        "<a href=\"#design-note\">",
+        "<small>",
+        "</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§← Previous§1§     §2§↑ Up§3§     §4§Next →§5§",
+      "translation": "§0§← 上一页§1§ §2§↑ 返回上级§3§ §4§下一页 →§5§",
+      "placeholders": [
+        "<a href=\"a-map-of-the-territory.html\" title=\"A Map of the Territory\" class=\"left\">",
+        "</a>",
+        "<a href=\"welcome.html\" title=\"Welcome\">",
+        "</a>",
+        "<a href=\"a-tree-walk-interpreter.html\" title=\"A Tree-Walk Interpreter\" class=\"right\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§The Lox Language§1§§2§",
+      "translation": "§0§Lox 语言§1§§2§",
+      "placeholders": [
+        "<a href=\"#top\">",
+        "<small>3</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Hello, Lox§2§",
+      "translation": "§0§§1§你好，Lox§2§",
+      "placeholders": [
+        "<a href=\"#hello-lox\">",
+        "<small>3.1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ A High-Level Language§2§",
+      "translation": "§0§§1§高级语言§2§",
+      "placeholders": [
+        "<a href=\"#a-high-level-language\">",
+        "<small>3.2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Data Types§2§",
+      "translation": "§0§§1§数据类型§2§",
+      "placeholders": [
+        "<a href=\"#data-types\">",
+        "<small>3.3</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Expressions§2§",
+      "translation": "§0§§1§表达式§2§",
+      "placeholders": [
+        "<a href=\"#expressions\">",
+        "<small>3.4</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Statements§2§",
+      "translation": "§0§§1§语句§2§",
+      "placeholders": [
+        "<a href=\"#statements\">",
+        "<small>3.5</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Variables§2§",
+      "translation": "§0§§1§变量§2§",
+      "placeholders": [
+        "<a href=\"#variables\">",
+        "<small>3.6</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Control Flow§2§",
+      "translation": "§0§§1§控制流§2§",
+      "placeholders": [
+        "<a href=\"#control-flow\">",
+        "<small>3.7</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Functions§2§",
+      "translation": "§0§§1§函数§2§",
+      "placeholders": [
+        "<a href=\"#functions\">",
+        "<small>3.8</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Classes§2§",
+      "translation": "§0§§1§类§2§",
+      "placeholders": [
+        "<a href=\"#classes\">",
+        "<small>3.9</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ The Standard Library§2§",
+      "translation": "§0§§1§标准库§2§",
+      "placeholders": [
+        "<a href=\"#the-standard-library\">",
+        "<small>3.10</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§Challenges§1§",
+      "translation": "§0§练习§1§",
+      "placeholders": [
+        "<a href=\"#challenges\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§note§2§Expressions and Statements§3§",
+      "translation": "§0§§1§札记§2§表达式与语句§3§",
+      "placeholders": [
+        "<a href=\"#design-note\">",
+        "<small>",
+        "</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§← Previous§1§     §2§↑ Up§3§     §4§Next →§5§",
+      "translation": "§0§← 上一页§1§ §2§↑ 返回上级§3§ §4§下一页 →§5§",
+      "placeholders": [
+        "<a href=\"a-map-of-the-territory.html\" title=\"A Map of the Territory\" class=\"left\">",
+        "</a>",
+        "<a href=\"welcome.html\" title=\"Welcome\">",
+        "</a>",
+        "<a href=\"a-tree-walk-interpreter.html\" title=\"A Tree-Walk Interpreter\" class=\"right\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "The Lox Language",
+      "translation": "Lox 语言",
+      "placeholders": []
+    },
+    {
+      "source": "What nicer thing can you do for somebody than make them breakfast?",
+      "translation": "你能为别人做的还有什么比为他们做早餐更好的事情呢？",
+      "placeholders": []
+    },
+    {
+      "source": "§0§Anthony Bourdain§1§",
+      "translation": "§0§安东尼·波登§1§",
+      "placeholders": [
+        "<cite>",
+        "</cite>"
+      ]
+    },
+    {
+      "source": "We’ll spend the rest of this book illuminating every dark and sundry corner of the Lox language, but it seems cruel to have you immediately start grinding out code for the interpreter without at least a glimpse of what we’re going to end up with.",
+      "translation": "本书的其余部分会逐一探明 Lox 语言的各个角落。但如果连最终要得到什么都不让你看一眼，就立刻开始埋头编写解释器代码，似乎太残酷了。",
+      "placeholders": []
+    },
+    {
+      "source": "At the same time, I don’t want to drag you through reams of language lawyering and specification-ese before you get to touch your text §0§editor§1§. So this will be a gentle, friendly introduction to Lox. It will leave out a lot of details and edge cases. We’ve got plenty of time for those later.",
+      "translation": "同时，在你接触文本§0§编辑器§1§之前，我不想让你经历大量的语言律师和规范术语。因此，这将是对 Lox 的温和、友好的介绍。它将遗漏很多细节和边缘情况。稍后我们还有充足的时间。",
+      "placeholders": [
+        "<span\nname=\"home\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "A tutorial isn’t very fun if you can’t try the code out yourself. Alas, you don’t have a Lox interpreter yet, since you haven’t built one!",
+      "translation": "如果你不能亲自尝试代码，那么教程就不是很有趣。唉，你还没有 Lox 解释器，因为你还没有构建一个！",
+      "placeholders": []
+    },
+    {
+      "source": "Fear not. You can use §0§mine§1§.",
+      "translation": "不要害怕。你可以使用§0§我的§1§。",
+      "placeholders": [
+        "<a href=\"https://github.com/munificent/craftinginterpreters\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Hello, Lox§2§",
+      "translation": "§0§§1§你好，Lox§2§",
+      "placeholders": [
+        "<a href=\"#hello-lox\" id=\"hello-lox\">",
+        "<small>3&#8202;.&#8202;1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Here’s your very first taste of §0§Lox§1§:",
+      "translation": "这是你对 §0§Lox§1§ 的第一次体验：",
+      "placeholders": [
+        "<span name=\"salmon\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Your first taste of Lox, the language, that is. I don’t know if you’ve ever had the cured, cold-smoked salmon before. If not, give it a try too.",
+      "translation": "你第一次体验 Lox 语言，就是这样。我不知道你以前是否吃过腌制的冷熏三文鱼。如果没有，也尝试一下。",
+      "placeholders": []
+    },
+    {
+      "source": "As that §0§ line comment and the trailing semicolon imply, Lox’s syntax is a member of the C family. (There are no parentheses around the string because §1§ is a built-in statement, and not a library function.)",
+      "translation": "正如 §0§ 行注释和尾随分号所暗示的那样，Lox 的语法是 C 系列的成员。 （字符串两边没有括号，因为 §1§ 是内置语句，而不是库函数。）",
+      "placeholders": [
+        "<code>//</code>",
+        "<code>print</code>"
+      ]
+    },
+    {
+      "source": "Now, I won’t claim that §0§C§1§ has a §2§great§3§ syntax. If we wanted something elegant, we’d probably mimic Pascal or Smalltalk. If we wanted to go full Scandinavian-furniture-minimalism, we’d do a Scheme. Those all have their virtues.",
+      "translation": "当然，我并不是说 §0§C§1§ 的语法有多么§2§出色§3§。如果想要优雅的语法，我们可能会模仿 Pascal 或 Smalltalk。如果想贯彻斯堪的纳维亚家具式的极简主义，我们就会采用 Scheme 那样的设计。这些选择各有优点。",
+      "placeholders": [
+        "<span name=\"c\">",
+        "</span>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "I’m surely biased, but I think Lox’s syntax is pretty clean. C’s most egregious grammar problems are around types. Dennis Ritchie had this idea called “§0§declaration reflects use§1§”, where variable declarations mirror the operations you would have to perform on the variable to get to a value of the base type. Clever idea, but I don’t think it worked out great in practice.",
+      "translation": "我当然有偏见，但我认为 Lox 的语法非常干净。 C 最严重的文法问题与类型有关。 Dennis Ritchie 有一个称为“§0§声明反映使用§1§”的想法，其中变量声明反映了你必须对变量执行以获得基本类型值的操作。聪明的想法，但我认为它在实践中效果不佳。",
+      "placeholders": [
+        "<a href=\"http://softwareengineering.stackexchange.com/questions/117024/why-was-the-c-syntax-for-arrays-pointers-and-functions-designed-this-way\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Lox doesn’t have static types, so we avoid that.",
+      "translation": "Lox 没有静态类型，因此我们避免这种情况。",
+      "placeholders": []
+    },
+    {
+      "source": "What C-like syntax has instead is something you’ll often find more valuable in a language: §0§familiarity§1§. I know you are already comfortable with that style because the two languages we’ll be using to §2§implement§3§ Lox§4§—§5§Java and C§6§—§7§also inherit it. Using a similar syntax for Lox gives you one less thing to learn.",
+      "translation": "C 风格语法的优势，是语言中往往更有价值的一点：§0§熟悉感§1§。我知道你已经熟悉这种风格，因为我们用来§2§实现§3§ Lox 的两种语言§4§——§5§Java 和 C§6§——§7§也继承了它。为 Lox 采用类似的语法，就能让你少学一样东西。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>",
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "§0§§1§A High-Level Language§2§",
+      "translation": "§0§§1§高级语言§2§",
+      "placeholders": [
+        "<a href=\"#a-high-level-language\" id=\"a-high-level-language\">",
+        "<small>3&#8202;.&#8202;2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "While this book ended up bigger than I was hoping, it’s still not big enough to fit a huge language like Java in it. In order to fit two complete implementations of Lox in these pages, Lox itself has to be pretty compact.",
+      "translation": "虽然这本书最终比我希望的要大，但它仍然不够大，无法容纳像 Java 这样的庞大语言。为了在这些页面中容纳 Lox 的两个完整实现，Lox 本身必须非常紧凑。",
+      "placeholders": []
+    },
+    {
+      "source": "When I think of languages that are small but useful, what comes to mind are high-level “scripting” languages like §0§JavaScript§1§, Scheme, and Lua. Of those three, Lox looks most like JavaScript, mainly because most C-syntax languages do. As we’ll learn later, Lox’s approach to scoping hews closely to Scheme. The C flavor of Lox we’ll build in §2§Part III§3§ is heavily indebted to Lua’s clean, efficient implementation.",
+      "translation": "当我想到小而有用的语言时，我想到的是高级“脚本”语言，例如 §0§JavaScript§1§、Scheme 和 Lua。在这三个中，Lox 看起来最像 JavaScript，主要是因为大多数 C-语法语言都是如此。正如我们稍后将了解到的，Lox 的范围界定方法与 Scheme 密切相关。我们将在 §2§III 部分§3§中构建的 Lox 的 C 风格很大程度上得益于 Lua 干净、高效的实现。",
+      "placeholders": [
+        "<span name=\"js\">",
+        "</span>",
+        "<a href=\"a-bytecode-virtual-machine.html\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Now that JavaScript has taken over the world and is used to build ginormous applications, it’s hard to think of it as a “little scripting language”. But Brendan Eich hacked the first JS interpreter into Netscape Navigator in §0§ten days§1§ to make buttons animate on web pages. JavaScript has grown up since then, but it was once a cute little language.",
+      "translation": "现在 JavaScript 已经占领了世界并被用来构建巨大的应用程序，很难将它视为一种“小脚本语言”。但 Brendan Eich 在§0§十天§1§内将第一个 JS 解释器侵入 Netscape Navigator，使网页上的按钮具有动画效果。 JavaScript 从那时起就已经长大了，但它曾经是一个可爱的小语言。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Because Eich slapped JS together with roughly the same raw materials and time as an episode of MacGyver, it has some weird semantic corners where the duct tape and paper clips show through. Things like variable hoisting, dynamically bound §0§, holes in arrays, and implicit conversions.",
+      "translation": "因为 Eich 将 JS 与 MacGyver 的一集大致相同的原材料和时间放在一起，所以它有一些奇怪的语义角落，管道胶带和回形针都显示出来。比如变量提升、动态绑定 §0§、数组中的漏洞以及隐式转换。",
+      "placeholders": [
+        "<code>this</code>"
+      ]
+    },
+    {
+      "source": "I had the luxury of taking my time on Lox, so it should be a little cleaner.",
+      "translation": "我有幸花时间在 Lox 上，所以它应该更干净一些。",
+      "placeholders": []
+    },
+    {
+      "source": "Lox shares two other aspects with those three languages:",
+      "translation": "Lox 与这三种语言还有两个共同点：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§Dynamic typing§2§",
+      "translation": "§0§§1§动态类型§2§",
+      "placeholders": [
+        "<a href=\"#dynamic-typing\" id=\"dynamic-typing\">",
+        "<small>3&#8202;.&#8202;2&#8202;.&#8202;1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Lox is dynamically typed. Variables can store values of any type, and a single variable can even store values of different types at different times. If you try to perform an operation on values of the wrong type§0§—§1§say, dividing a number by a string§2§—§3§then the error is detected and reported at runtime.",
+      "translation": "Lox 是动态类型语言。变量可以存储任意类型的值，同一个变量甚至可以在不同时间存储不同类型的值。如果你试图对类型不合适的值执行某个操作§0§——§1§比如用数字除以字符串§2§——§3§就会在运行时检测并报告错误。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "There are plenty of reasons to like §0§static§1§ types, but they don’t outweigh the pragmatic reasons to pick dynamic types for Lox. A static type system is a ton of work to learn and implement. Skipping it gives you a simpler language and a shorter book. We’ll get our interpreter up and executing bits of code sooner if we defer our type checking to runtime.",
+      "translation": "喜欢§0§静态§1§类型的理由有很多，但它们并没有超过为 Lox 选择动态类型的务实原因。静态类型系统需要大量的学习和实现工作。跳过它会给你一种更简单的语言和更短的书。如果我们将类型检查推迟到运行时，我们将更快地启动解释器并执行代码。",
+      "placeholders": [
+        "<span name=\"static\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "After all, the two languages we’ll be using to §0§implement§1§ Lox are both statically typed.",
+      "translation": "毕竟，我们用来§0§实现§1§ Lox 的两种语言都是静态类型的。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§§1§Automatic memory management§2§",
+      "translation": "§0§§1§自动内存管理§2§",
+      "placeholders": [
+        "<a href=\"#automatic-memory-management\" id=\"automatic-memory-management\">",
+        "<small>3&#8202;.&#8202;2&#8202;.&#8202;2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "High-level languages exist to eliminate error-prone, low-level drudgery, and what could be more tedious than manually managing the allocation and freeing of storage? No one rises and greets the morning sun with, “I can’t wait to figure out the correct place to call §0§ for every byte of memory I allocate today!”",
+      "translation": "高级语言的存在是为了消除容易出错的低级苦差事，还有什么比手动管理存储的分配和释放更乏味的呢？没有人起床迎接早晨的太阳，“我迫不及待地想找出为我今天分配的每个内存字节调用 §0§ 的正确位置！”",
+      "placeholders": [
+        "<code>free()</code>"
+      ]
+    },
+    {
+      "source": "There are two main §0§techniques§1§ for managing memory: §2§reference counting§3§ and §4§tracing garbage collection§5§ (usually just called §6§garbage collection§7§ or §8§GC§9§). Ref counters are much simpler to implement§10§—§11§I think that’s why Perl, PHP, and Python all started out using them. But, over time, the limitations of ref counting become too troublesome. All of those languages eventually ended up adding a full tracing GC, or at least enough of one to clean up object cycles.",
+      "translation": "内存管理主要有两种§0§技术§1§：§2§引用计数§3§和§4§跟踪式垃圾回收§5§（通常简称§6§垃圾回收§7§或 §8§GC§9§）。引用计数的实现简单得多§10§——§11§我想，这就是 Perl、PHP 和 Python 最初都使用它的原因。但随着时间推移，引用计数的局限性会带来越来越多的麻烦。这些语言最终都加入了完整的跟踪式垃圾回收器，或者至少加入了足以清理循环引用对象的机制。",
+      "placeholders": [
+        "<span name=\"gc\">",
+        "</span>",
+        "<strong>",
+        "</strong>",
+        "<strong>",
+        "</strong>",
+        "<strong>",
+        "</strong>",
+        "<strong>",
+        "</strong>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "In practice, ref counting and tracing are more ends of a continuum than opposing sides. Most ref counting systems end up doing some tracing to handle cycles, and the write barriers of a generational collector look a bit like retain calls if you squint.",
+      "translation": "在实践中，引用计数和追踪更像连续谱的两端，而不是互不相容的对立面。大多数引用计数系统最终都会加入一些追踪机制来处理循环引用；而分代回收器的写屏障，如果稍微眯眼看，也有点像 retain 调用。",
+      "placeholders": []
+    },
+    {
+      "source": "For lots more on this, see “§0§A Unified Theory of Garbage Collection§1§” (PDF).",
+      "translation": "有关更多信息，请参阅“§0§垃圾回收的统一理论§1§”(PDF)。",
+      "placeholders": [
+        "<a href=\"https://researcher.watson.ibm.com/researcher/files/us-bacon/Bacon04Unified.pdf\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Tracing garbage collection has a fearsome reputation. It §0§is§1§ a little harrowing working at the level of raw memory. Debugging a GC can sometimes leave you seeing hex dumps in your dreams. But, remember, this book is about dispelling magic and slaying those monsters, so we §2§are§3§ going to write our own garbage collector. I think you’ll find the algorithm is quite simple and a lot of fun to implement.",
+      "translation": "跟踪式垃圾回收让人望而生畏。在原始内存层面工作§0§确实§1§有些惊险。调试 GC 有时会让你连梦里都看到十六进制转储。但别忘了，本书就是要揭开魔法的面纱、打败这些怪兽，因此我们§2§确实会§3§编写自己的垃圾回收器。我想你会发现，算法其实相当简单，实现起来也很有趣。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§§1§Data Types§2§",
+      "translation": "§0§§1§数据类型§2§",
+      "placeholders": [
+        "<a href=\"#data-types\" id=\"data-types\">",
+        "<small>3&#8202;.&#8202;3</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "In Lox’s little universe, the atoms that make up all matter are the built-in data types. There are only a few:",
+      "translation": "在 Lox 的小宇宙中，构成所有物质的原子都是内置的数据类型。只有几个：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§Booleans§2§.§3§ You can’t code without logic and you can’t logic without Boolean values. “True” and “false”, the yin and yang of software. Unlike some ancient languages that repurpose an existing type to represent truth and falsehood, Lox has a dedicated Boolean type. We may be roughing it on this expedition, but we aren’t §4§savages§5§.",
+      "translation": "§0§§1§布尔值§2§。§3§没有逻辑就无法编码，没有布尔值就无法逻辑。 “真”与“假”，软件的阴与阳。与某些古代语言重新利用现有类型来表示真与假不同，Lox 有专用的布尔类型。我们在这次探险中可能会很艰难，但我们不是§4§野蛮人§5§。",
+      "placeholders": [
+        "<strong>",
+        "<span name=\"bool\">",
+        "</span>",
+        "</strong>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Boolean variables are the only data type in Lox named after a person, George Boole, which is why “Boolean” is capitalized. He died in 1864, nearly a century before digital computers turned his algebra into electricity. I wonder what he’d think to see his name all over billions of lines of Java code.",
+      "translation": "在 Lox 的数据类型中，布尔变量的类型是唯一以人名命名的：George Boole，这也是“Boolean”首字母大写的原因。他于 1864 年去世；近一个世纪后，数字计算机才将他的代数转化为电流。不知道他看到自己的名字遍布数十亿行 Java 代码，会作何感想。",
+      "placeholders": []
+    },
+    {
+      "source": "There are two Boolean values, obviously, and a literal for each one.",
+      "translation": "显然，有两个布尔值，每个值都有一个字面量。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§Numbers.§1§ Lox has only one kind of number: double-precision floating point. Since floating-point numbers can also represent a wide range of integers, that covers a lot of territory, while keeping things simple.",
+      "translation": "§0§数字。§1§ Lox 只有一种数字：双精度浮点数。由于浮点数还可以表示广泛的整数，这涵盖了很多领域，同时又保持简单。",
+      "placeholders": [
+        "<strong>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "Full-featured languages have lots of syntax for numbers§0§—§1§hexadecimal, scientific notation, octal, all sorts of fun stuff. We’ll settle for basic integer and decimal literals.",
+      "translation": "全功能语言有大量的语法数字§0§——§1§十六进制、科学记数法、八进制以及各种有趣的东西。我们将满足基本整数和小数字面量。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "§0§Strings.§1§ We’ve already seen one string literal in the first example. Like most languages, they are enclosed in double quotes.",
+      "translation": "§0§字符串。§1§我们已经在第一个示例中看到了一个字符串字面量。与大多数语言一样，它们用双引号引起来。",
+      "placeholders": [
+        "<strong>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "As we’ll see when we get to implementing them, there is quite a lot of complexity hiding in that innocuous sequence of §0§characters§1§.",
+      "translation": "正如我们在实现它们时会看到的那样，在无害的§0§字符序列§1§中隐藏着相当多的复杂性。",
+      "placeholders": [
+        "<span\nname=\"char\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Even that word “character” is a trickster. Is it ASCII? Unicode? A code point or a “grapheme cluster”? How are characters encoded? Is each character a fixed size, or can they vary?",
+      "translation": "就连“字符”这个词也会让人摸不着头脑。它指的是 ASCII？Unicode？码点，还是“字素簇”？字符如何编码？每个字符占用的空间是固定的，还是可以变化？",
+      "placeholders": []
+    },
+    {
+      "source": "§0§Nil.§1§ There’s one last built-in value who’s never invited to the party but always seems to show up. It represents “no value”. It’s called “null” in many other languages. In Lox we spell it §2§. (When we get to implementing it, that will help distinguish when we’re talking about Lox’s §3§ versus Java or C’s §4§.)",
+      "translation": "§0§空值。§1§最后还有一个内置值，像是从没受邀却总出现在聚会上的家伙。它表示“没有值”。许多其他语言称它为“null”。在 Lox 中，我们写作 §2§。（开始实现时，这样更容易区分谈论的是 Lox 的 §3§，还是 Java 或 C 的 §4§。）",
+      "placeholders": [
+        "<strong>",
+        "</strong>",
+        "<code>nil</code>",
+        "<code>nil</code>",
+        "<code>null</code>"
+      ]
+    },
+    {
+      "source": "There are good arguments for not having a null value in a language since null pointer errors are the scourge of our industry. If we were doing a statically typed language, it would be worth trying to ban it. In a dynamically typed one, though, eliminating it is often more annoying than having it.",
+      "translation": "不在语言中提供空值，有充分的理由：空指针错误是我们行业的一大祸害。如果设计的是静态类型语言，值得尝试禁止空值。但在动态类型语言中，消除空值往往比保留它更麻烦。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§Expressions§2§",
+      "translation": "§0§§1§表达式§2§",
+      "placeholders": [
+        "<a href=\"#expressions\" id=\"expressions\">",
+        "<small>3&#8202;.&#8202;4</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "If built-in data types and their literals are atoms, then §0§expressions§1§ must be the molecules. Most of these will be familiar.",
+      "translation": "如果内置数据类型及其字面量是原子，则 §0§表达式§1§ 必须是分子。其中大多数都是熟悉的。",
+      "placeholders": [
+        "<strong>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "§0§§1§Arithmetic§2§",
+      "translation": "§0§§1§算术§2§",
+      "placeholders": [
+        "<a href=\"#arithmetic\" id=\"arithmetic\">",
+        "<small>3&#8202;.&#8202;4&#8202;.&#8202;1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Lox features the basic arithmetic operators you know and love from C and other languages:",
+      "translation": "Lox 具有你熟悉并喜爱的 C 和其他语言的基本算术运算符：",
+      "placeholders": []
+    },
+    {
+      "source": "The subexpressions on either side of the operator are §0§operands§1§. Because there are §2§two§3§ of them, these are called §4§binary§5§ operators. (It has nothing to do with the ones-and-zeroes use of “binary”.) Because the operator is §6§fixed§7§ §8§in§9§ the middle of the operands, these are also called §10§infix§11§ operators (as opposed to §12§prefix§13§ operators where the operator comes before the operands, and §14§postfix§15§ where it comes after).",
+      "translation": "运算符两侧的子表达式是§0§操作数§1§。因为有§2§两个§3§操作数，这些运算符称为§4§二元§5§运算符。（这与表示零和一的“二进制”无关。）因为运算符§6§固定§7§§8§在§9§操作数中间，所以也叫§10§中缀§11§运算符（与运算符位于操作数之前的§12§前缀§13§运算符，以及位于操作数之后的§14§后缀§15§运算符相对）。",
+      "placeholders": [
+        "<strong>",
+        "</strong>",
+        "<em>",
+        "</em>",
+        "<strong>",
+        "</strong>",
+        "<span\nname=\"fixity\">",
+        "</span>",
+        "<em>",
+        "</em>",
+        "<strong>",
+        "</strong>",
+        "<strong>",
+        "</strong>",
+        "<strong>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "There are some operators that have more than two operands and the operators are interleaved between them. The only one in wide usage is the “conditional” or “ternary” operator of C and friends:",
+      "translation": "有一些运算符有两个以上的操作数，并且运算符在它们之间交错。唯一广泛使用的是 C 及其朋友的“条件”或“三元”运算符：",
+      "placeholders": []
+    },
+    {
+      "source": "Some call these §0§mixfix§1§ operators. A few languages let you define your own operators and control how they are positioned§2§—§3§their “fixity”.",
+      "translation": "有些人称这些为§0§mixfix§1§ 运算符。有几种语言允许你定义自己的运算符并控制它们的定位方式§2§——§3§它们的“固定性”。",
+      "placeholders": [
+        "<strong>",
+        "</strong>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "One arithmetic operator is actually §0§both§1§ an infix and a prefix one. The §2§ operator can also be used to negate a number.",
+      "translation": "有一个算术运算符§0§既是§1§中缀运算符，也是前缀运算符。§2§ 运算符还可以用于对数字取负。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<code>-</code>"
+      ]
+    },
+    {
+      "source": "All of these operators work on numbers, and it’s an error to pass any other types to them. The exception is the §0§ operator§1§—§2§you can also pass it two strings to concatenate them.",
+      "translation": "这些运算符都用于数字，传入其他类型都会产生错误。例外是 §0§ 运算符§1§——§2§你还可以传给它两个字符串，将它们拼接起来。",
+      "placeholders": [
+        "<code>+</code>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "§0§§1§Comparison and equality§2§",
+      "translation": "§0§§1§比较与相等性§2§",
+      "placeholders": [
+        "<a href=\"#comparison-and-equality\" id=\"comparison-and-equality\">",
+        "<small>3&#8202;.&#8202;4&#8202;.&#8202;2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Moving along, we have a few more operators that always return a Boolean result. We can compare numbers (and only numbers), using Ye Olde Comparison Operators.",
+      "translation": "接下来，我们还有一些总是返回布尔结果的运算符。我们可以使用 Ye Olde Comparison 运算符来比较数字（并且只能比较数字）。",
+      "placeholders": []
+    },
+    {
+      "source": "We can test two values of any kind for equality or inequality.",
+      "translation": "我们可以检查任意类型的两个值是否相等或不相等。",
+      "placeholders": []
+    },
+    {
+      "source": "Even different types.",
+      "translation": "甚至不同类型。",
+      "placeholders": []
+    },
+    {
+      "source": "Values of different types are §0§never§1§ equivalent.",
+      "translation": "不同类型的值§0§永远§1§不相同。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "I’m generally against implicit conversions.",
+      "translation": "我通常反对隐式转换。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§Logical operators§2§",
+      "translation": "§0§§1§逻辑运算符§2§",
+      "placeholders": [
+        "<a href=\"#logical-operators\" id=\"logical-operators\">",
+        "<small>3&#8202;.&#8202;4&#8202;.&#8202;3</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "The not operator, a prefix §0§, returns §1§ if its operand is true, and vice versa.",
+      "translation": "非运算符（前缀 §0§）如果其操作数为 true，则返回 §1§，反之亦然。",
+      "placeholders": [
+        "<code>!</code>",
+        "<code>false</code>"
+      ]
+    },
+    {
+      "source": "The other two logical operators really are control flow constructs in the guise of expressions. An §0§§1§§2§ expression determines if two values are §3§both§4§ true. It returns the left operand if it’s false, or the right operand otherwise.",
+      "translation": "另外两个逻辑运算符实际上是控制流以表达式为幌子的构造。 §0§§1§§2§ 表达式确定§3§两个§4§值是否都为 true。如果为 false，则返回左侧的操作数，否则返回右侧的操作数。",
+      "placeholders": [
+        "<span name=\"and\">",
+        "<code>and</code>",
+        "</span>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "And an §0§ expression determines if §1§either§2§ of two values (or both) are true. It returns the left operand if it is true and the right operand otherwise.",
+      "translation": "§0§ 表达式判断两个值中是否§1§至少有一个§2§（也可以两个都是）为真。如果左操作数为真，就返回左操作数；否则，返回右操作数。",
+      "placeholders": [
+        "<code>or</code>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "I used §0§ and §1§ for these instead of §2§ and §3§ because Lox doesn’t use §4§ and §5§ for bitwise operators. It felt weird to introduce the double-character forms without the single-character ones.",
+      "translation": "我使用 §0§ 和 §1§ 代替 §2§ 和 §3§，因为 Lox 不使用 §4§ 和 §5§ 作为位运算符。引入双字符形式而不引入单字符形式感觉很奇怪。",
+      "placeholders": [
+        "<code>and</code>",
+        "<code>or</code>",
+        "<code>&amp;&amp;</code>",
+        "<code>||</code>",
+        "<code>&amp;</code>",
+        "<code>|</code>"
+      ]
+    },
+    {
+      "source": "I also kind of like using words for these since they are really control flow structures and not simple operators.",
+      "translation": "我也有点喜欢用文字来表示这些，因为它们实际上是控制流结构，而不是简单的运算符。",
+      "placeholders": []
+    },
+    {
+      "source": "The reason §0§ and §1§ are like control flow structures is that they §2§short-circuit§3§. Not only does §4§ return the left operand if it is false, it doesn’t even §5§evaluate§6§ the right one in that case. Conversely (contrapositively?), if the left operand of an §7§ is true, the right is skipped.",
+      "translation": "§0§ 和 §1§ 像控制流结构，是因为它们会§2§短路§3§。左操作数为假时，§4§ 不仅会返回左操作数，甚至不会§5§求值§6§右操作数。反过来（或者说，逆否过来？），如果 §7§ 的左操作数为真，就会跳过右操作数。",
+      "placeholders": [
+        "<code>and</code>",
+        "<code>or</code>",
+        "<strong>",
+        "</strong>",
+        "<code>and</code>",
+        "<em>",
+        "</em>",
+        "<code>or</code>"
+      ]
+    },
+    {
+      "source": "§0§§1§Precedence and grouping§2§",
+      "translation": "§0§§1§优先级与分组§2§",
+      "placeholders": [
+        "<a href=\"#precedence-and-grouping\" id=\"precedence-and-grouping\">",
+        "<small>3&#8202;.&#8202;4&#8202;.&#8202;4</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "All of these operators have the same precedence and associativity that you’d expect coming from C. (When we get to parsing, we’ll get §0§way§1§ more precise about that.) In cases where the precedence isn’t what you want, you can use §2§ to group stuff.",
+      "translation": "这些运算符的优先级和结合性都与 C 程序员预期的一样。（讲到语法分析时，我们会说得§0§精确得多§1§。）如果优先级不符合你的意图，可以用 §2§ 分组。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<code>()</code>"
+      ]
+    },
+    {
+      "source": "Since they aren’t very technically interesting, I’ve cut the remainder of the typical operator menagerie out of our little language. No bitwise, shift, modulo, or conditional operators. I’m not grading you, but you will get bonus points in my heart if you augment your own implementation of Lox with them.",
+      "translation": "由于它们在技术上不是很有趣，所以我从我们的小语言中删除了典型的运算符动物园的其余部分。没有按位、移位、取模或条件运算符。我不会给你评分，但如果你用它们来增强你自己的 Lox 实现，你会在我心中获得奖励积分。",
+      "placeholders": []
+    },
+    {
+      "source": "Those are the expression forms (except for a couple related to specific features that we’ll get to later), so let’s move up a level.",
+      "translation": "这些就是表达式的各种形式（还有少数与特定功能相关的形式，稍后再讲），接下来我们上升一个层次。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§Statements§2§",
+      "translation": "§0§§1§语句§2§",
+      "placeholders": [
+        "<a href=\"#statements\" id=\"statements\">",
+        "<small>3&#8202;.&#8202;5</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Now we’re at statements. Where an expression’s main job is to produce a §0§value§1§, a statement’s job is to produce an §2§effect§3§. Since, by definition, statements don’t evaluate to a value, to be useful they have to otherwise change the world in some way§4§—§5§usually modifying some state, reading input, or producing output.",
+      "translation": "现在我们在语句。 表达式的主要工作是产生§0§值§1§，而语句的主要工作是产生§2§效果§3§。因为根据定义，语句不会计算出一个值，所以要想有用，它们必须以某种方式改变世界§4§——§5§通常是修改某些状态、读取输入或生成输出。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "You’ve seen a couple of kinds of statements already. The first one was:",
+      "translation": "你已经见过几种语句了。第一个是：",
+      "placeholders": []
+    },
+    {
+      "source": "A §0§§1§ statement§2§ evaluates a single expression and displays the result to the user. You’ve also seen some statements like:",
+      "translation": "§0§§1§ 语句§2§ 求值单个表达式并将结果显示给用户。你还见过一些语句，例如：",
+      "placeholders": [
+        "<span name=\"print\">",
+        "<code>print</code>",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Baking §0§ into the language instead of just making it a core library function is a hack. But it’s a §1§useful§2§ hack for us: it means our in-progress interpreter can start producing output before we’ve implemented all of the machinery required to define functions, look them up by name, and call them.",
+      "translation": "把 §0§ 直接做进语言，而不是将它作为核心库函数，是一种取巧的做法。但对我们而言，这种取巧很§1§有用§2§：这样，正在开发的解释器不用等到定义函数、按名称查找函数、调用函数的全部机制都实现，就能开始输出内容。",
+      "placeholders": [
+        "<code>print</code>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "An expression followed by a semicolon (§0§) promotes the expression to statement-hood. This is called (imaginatively enough), an §1§expression statement§2§.",
+      "translation": "在表达式后加上分号（§0§），就把表达式变成了语句。这种语句有个颇有“想象力”的名字：§1§表达式语句§2§。",
+      "placeholders": [
+        "<code>;</code>",
+        "<strong>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "If you want to pack a series of statements where a single one is expected, you can wrap them up in a §0§block§1§.",
+      "translation": "如果你想要打包一系列语句，而需要单个语句，你可以将它们包装在一个§0§块§1§中。",
+      "placeholders": [
+        "<strong>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "Blocks also affect scoping, which leads us to the next section§0§ . . . §1§",
+      "translation": "块也会影响范围，这将我们引向下一节§0§ …… §1§",
+      "placeholders": [
+        "<span class=\"ellipse\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "§0§§1§Variables§2§",
+      "translation": "§0§§1§变量§2§",
+      "placeholders": [
+        "<a href=\"#variables\" id=\"variables\">",
+        "<small>3&#8202;.&#8202;6</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "You declare variables using §0§ statements. If you §1§omit§2§ the initializer, the variable’s value defaults to §3§.",
+      "translation": "你可以使用 §0§ 语句声明变量。如果你§1§省略§2§ 初始化器，则变量的值默认为 §3§。",
+      "placeholders": [
+        "<code>var</code>",
+        "<span\nname=\"omit\">",
+        "</span>",
+        "<code>nil</code>"
+      ]
+    },
+    {
+      "source": "This is one of those cases where not having §0§ and forcing every variable to be initialized to some value would be more annoying than dealing with §1§ itself.",
+      "translation": "这是其中一种情况，没有 §0§ 并强制每个变量初始化为某个值会比处理 §1§ 本身更烦人。",
+      "placeholders": [
+        "<code>nil</code>",
+        "<code>nil</code>"
+      ]
+    },
+    {
+      "source": "Once declared, you can, naturally, access and assign a variable using its name.",
+      "translation": "声明后，自然可以通过变量名访问变量，或给它赋值。",
+      "placeholders": []
+    },
+    {
+      "source": "Can you tell that I tend to work on this book in the morning before I’ve had anything to eat?",
+      "translation": "你能看出我倾向于在早上吃东西之前写这本书吗？",
+      "placeholders": []
+    },
+    {
+      "source": "I won’t get into the rules for variable scope here, because we’re going to spend a surprising amount of time in later chapters mapping every square inch of the rules. In most cases, it works like you would expect coming from C or Java.",
+      "translation": "我不会在这里讨论变量作用域的规则，因为我们将在后面的章节中花费大量时间来映射规则的每一平方英寸。在大多数情况下，它的工作方式就像你所期望的来自 C 或 Java。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§Control Flow§2§",
+      "translation": "§0§§1§控制流§2§",
+      "placeholders": [
+        "<a href=\"#control-flow\" id=\"control-flow\">",
+        "<small>3&#8202;.&#8202;7</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "It’s hard to write §0§useful§1§ programs if you can’t skip some code or execute some more than once. That means control flow. In addition to the logical operators we already covered, Lox lifts three statements straight from C.",
+      "translation": "如果你无法跳过某些代码或多次执行某些代码，则很难编写§0§有用的§1§程序。这意味着控制流。除了我们已经介绍过的逻辑运算符之外，Lox 还直接从 C 提升了三个语句。",
+      "placeholders": [
+        "<span name=\"flow\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "We already have §0§ and §1§ for branching, and we §2§could§3§ use recursion to repeat code, so that’s theoretically sufficient. It would be pretty awkward to program that way in an imperative-styled language, though.",
+      "translation": "我们已经有 §0§ 和 §1§ 用于分支，并且我们§2§可以§3§使用递归来重复代码，所以理论上这就足够了。不过，用命令式语言以这种方式进行编程会非常尴尬。",
+      "placeholders": [
+        "<code>and</code>",
+        "<code>or</code>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Scheme, on the other hand, has no built-in looping constructs. It §0§does§1§ rely on recursion for repetition. Smalltalk has no built-in branching constructs, and relies on dynamic dispatch for selectively executing code.",
+      "translation": "另一方面，Scheme 没有内置的循环结构。它§0§确实§1§依赖递归进行重复。 Smalltalk 没有内置的分支结构，并且依赖动态分派来选择性地执行代码。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "An §0§ statement executes one of two statements based on some condition.",
+      "translation": "§0§ 语句根据某些条件执行两个语句之一。",
+      "placeholders": [
+        "<code>if</code>"
+      ]
+    },
+    {
+      "source": "A §0§ §1§loop§2§ executes the body repeatedly as long as the condition expression evaluates to true.",
+      "translation": "只要条件表达式计算结果为 true，§0§ §1§循环§2§就会重复执行主体。",
+      "placeholders": [
+        "<code>while</code>",
+        "<span name=\"do\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "I left §0§ loops out of Lox because they aren’t that common and wouldn’t teach you anything that you won’t already learn from §1§. Go ahead and add it to your implementation if it makes you happy. It’s your party.",
+      "translation": "我将 §0§ 循环保留在 Lox 之外，因为它们并不常见，并且不会教你任何你从 §1§ 中无法学到的东西。如果你满意的话，请继续将其添加到你的实施中。这是你的聚会。",
+      "placeholders": [
+        "<code>do while</code>",
+        "<code>while</code>"
+      ]
+    },
+    {
+      "source": "Finally, we have §0§ loops.",
+      "translation": "最后，我们有 §0§ 循环。",
+      "placeholders": [
+        "<code>for</code>"
+      ]
+    },
+    {
+      "source": "This loop does the same thing as the previous §0§ loop. Most modern languages also have some sort of §1§§2§§3§ or §4§ loop for explicitly iterating over various sequence types. In a real language, that’s nicer than the crude C-style §5§ loop we got here. Lox keeps it basic.",
+      "translation": "此循环与之前的 §0§ 循环执行相同的操作。大多数现代语言还具有某种 §1§§2§§3§ 或 §4§ 循环，用于显式迭代各种序列类型。在真正的语言中，这比我们在这里得到的原始 C 风格的 §5§ 循环更好。 Lox 保持基本。",
+      "placeholders": [
+        "<code>while</code>",
+        "<span name=\"foreach\">",
+        "<code>for-in</code>",
+        "</span>",
+        "<code>foreach</code>",
+        "<code>for</code>"
+      ]
+    },
+    {
+      "source": "This is a concession I made because of how the implementation is split across chapters. A §0§ loop needs some sort of dynamic dispatch in the iterator protocol to handle different kinds of sequences, but we don’t get that until after we’re done with control flow. We could circle back and add §1§ loops later, but I didn’t think doing so would teach you anything super interesting.",
+      "translation": "这是我做出的让步，因为实现是如何跨章节划分的。 §0§ 循环需要迭代器协议中的某种动态分派来处理不同类型的序列，但直到完成控制流后我们才能得到这一点。我们可以稍后再回过头来添加 §1§ 循环，但我认为这样做不会教你任何超级有趣的东西。",
+      "placeholders": [
+        "<code>for-in</code>",
+        "<code>for-in</code>"
+      ]
+    },
+    {
+      "source": "§0§§1§Functions§2§",
+      "translation": "§0§§1§函数§2§",
+      "placeholders": [
+        "<a href=\"#functions\" id=\"functions\">",
+        "<small>3&#8202;.&#8202;8</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "A function call expression looks the same as it does in C.",
+      "translation": "函数调用表达式看起来与 C 中的相同。",
+      "placeholders": []
+    },
+    {
+      "source": "You can also call a function without passing anything to it.",
+      "translation": "你还可以调用函数而不向其传递任何内容。",
+      "placeholders": []
+    },
+    {
+      "source": "Unlike in, say, Ruby, the parentheses are mandatory in this case. If you leave them off, the name doesn’t §0§call§1§ the function, it just refers to it.",
+      "translation": "与 Ruby 不同，在这种情况下括号是强制性的。如果你不考虑它们，则该名称不会§0§调用§1§ 函数，而只是引用它。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "A language isn’t very fun if you can’t define your own functions. In Lox, you do that with §0§§1§§2§.",
+      "translation": "如果你不能定义自己的函数，那么语言就不是很有趣。在 Lox 中，你可以使用 §0§§1§§2§ 来完成此操作。",
+      "placeholders": [
+        "<span name=\"fun\">",
+        "<code>fun</code>",
+        "</span>"
+      ]
+    },
+    {
+      "source": "I’ve seen languages that use §0§, §1§, §2§, and §3§. I’m still hoping to discover a §4§, §5§, or §6§ somewhere.",
+      "translation": "我见过使用 §0§、§1§、§2§ 和 §3§ 的语言。我仍然希望在某个地方发现 §4§、§5§ 或 §6§。",
+      "placeholders": [
+        "<code>fn</code>",
+        "<code>fun</code>",
+        "<code>func</code>",
+        "<code>function</code>",
+        "<code>funct</code>",
+        "<code>functi</code>",
+        "<code>functio</code>"
+      ]
+    },
+    {
+      "source": "Now’s a good time to clarify some §0§terminology§1§. Some people throw around “parameter” and “argument” like they are interchangeable and, to many, they are. We’re going to spend a lot of time splitting the finest of downy hairs around semantics, so let’s sharpen our words. From here on out:",
+      "translation": "现在是澄清一些§0§术语§1§的好时机。有些人乱扔“形参”和“实参”，好像它们是可以互换的，对很多人来说，它们确实是可以互换的。我们将花费大量时间来分裂语义周围最细的绒毛，所以让我们加强我们的措辞。从现在开始：",
+      "placeholders": [
+        "<span name=\"define\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "An §0§argument§1§ is an actual value you pass to a function when you call it. So a function §2§call§3§ has an §4§argument§5§ list. Sometimes you hear §6§actual parameter§7§ used for these.",
+      "translation": "§0§实参§1§ 是你在调用函数时传递给它的实际值。因此，函数 §2§调用§3§有一个§4§实参§5§列表。有时你会听到§6§实际的形参§7§ 用于这些。",
+      "placeholders": [
+        "<strong>",
+        "</strong>",
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>",
+        "<strong>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "A §0§parameter§1§ is a variable that holds the value of the argument inside the body of the function. Thus, a function §2§declaration§3§ has a §4§parameter§5§ list. Others call these §6§formal parameters§7§ or simply §8§formals§9§.",
+      "translation": "§0§形参§1§ 是一个变量，用于保存函数体内实参的值。因此，函数 §2§声明§3§有一个§4§形参§5§列表。其他人将其称为 §6§形参§7§ 或简称为 §8§形参§9§。",
+      "placeholders": [
+        "<strong>",
+        "</strong>",
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>",
+        "<strong>",
+        "</strong>",
+        "<strong>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "Speaking of terminology, some statically typed languages like C make a distinction between §0§declaring§1§ a function and §2§defining§3§ it. A declaration binds the function’s type to its name so that calls can be type-checked but does not provide a body. A definition declares the function and also fills in the body so that the function can be compiled.",
+      "translation": "说到术语，一些静态类型的语言（例如 C）在§0§声明§1§ 函数和§2§定义§3§ 函数之间进行了区分。声明将函数的类型与其名称绑定，以便可以对调用进行类型检查，但不提供主体。定义声明了函数并填充了主体，以便可以编译函数。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Since Lox is dynamically typed, this distinction isn’t meaningful. A function declaration fully specifies the function including its body.",
+      "translation": "由于 Lox 是动态类型的，因此这种区别没有意义。 函数声明完整指定了函数包括其主体。",
+      "placeholders": []
+    },
+    {
+      "source": "The body of a function is always a block. Inside it, you can return a value using a §0§ statement.",
+      "translation": "函数的主体始终是一个块。在其中，你可以使用 §0§ 语句返回一个值。",
+      "placeholders": [
+        "<code>return</code>"
+      ]
+    },
+    {
+      "source": "If execution reaches the end of the block without hitting a §0§, it §1§implicitly§2§ returns §3§.",
+      "translation": "如果执行到达块末尾而没有命中 §0§，则它§1§隐式§2§返回 §3§。",
+      "placeholders": [
+        "<code>return</code>",
+        "<span name=\"sneaky\">",
+        "</span>",
+        "<code>nil</code>"
+      ]
+    },
+    {
+      "source": "See, I told you §0§ would sneak in when we weren’t looking.",
+      "translation": "看，我告诉过你 §0§ 会趁我们不注意的时候潜入。",
+      "placeholders": [
+        "<code>nil</code>"
+      ]
+    },
+    {
+      "source": "§0§§1§Closures§2§",
+      "translation": "§0§§1§闭包§2§",
+      "placeholders": [
+        "<a href=\"#closures\" id=\"closures\">",
+        "<small>3&#8202;.&#8202;8&#8202;.&#8202;1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Functions are §0§first class§1§ in Lox, which just means they are real values that you can get a reference to, store in variables, pass around, etc. This works:",
+      "translation": "Lox 中的函数是§0§一等公民§1§，这意味着它们是真正的值，可以获取引用、存入变量、传递给其他地方等等。这样写是可以的：",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Since function declarations are statements, you can declare local functions inside another function.",
+      "translation": "由于函数声明为语句，因此你可以在另一个函数中声明局部函数。",
+      "placeholders": []
+    },
+    {
+      "source": "If you combine local functions, first-class functions, and block scope, you run into this interesting situation:",
+      "translation": "将局部函数、一等函数和块作用域结合起来，就会遇到下面这个有趣的情况：",
+      "placeholders": []
+    },
+    {
+      "source": "Here, §0§ accesses a local variable declared outside of its body in the surrounding function. Is this kosher? Now that lots of languages have borrowed this feature from Lisp, you probably know the answer is yes.",
+      "translation": "这里，§0§ 访问了一个在自身函数体之外、外层函数中声明的局部变量。这样做可以吗？如今许多语言都从 Lisp 借用了这个特性，你大概知道答案是肯定的。",
+      "placeholders": [
+        "<code>inner()</code>"
+      ]
+    },
+    {
+      "source": "For that to work, §0§ has to “hold on” to references to any surrounding variables that it uses so that they stay around even after the outer function has returned. We call functions that do this §1§§2§closures§3§§4§. These days, the term is often used for §5§any§6§ first-class function, though it’s sort of a misnomer if the function doesn’t happen to close over any variables.",
+      "translation": "为此，§0§ 必须“保留”对其使用的任何周围变量的引用，以便即使在外部函数返回后它们仍然存在。我们将执行此操作的称为函数 §1§§2§闭包§3§§4§。如今，该术语经常用于§5§任何§6§ 一等函数，尽管如果函数没有碰巧捕获任何变量，那么它有点用词不当。",
+      "placeholders": [
+        "<code>inner()</code>",
+        "<span\nname=\"closure\">",
+        "<strong>",
+        "</strong>",
+        "</span>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Peter J. Landin coined the term “closure”. Yes, he invented damn near half the terms in programming languages. Most of them came out of one incredible paper, “§0§The Next 700 Programming Languages§1§”.",
+      "translation": "Peter J. Landin 创造了术语“闭包”。是的，他发明了编程语言中近一半的术语。其中大多数来自一篇令人难以置信的论文，“§0§The Next 700 Programming Languages§1§”。",
+      "placeholders": [
+        "<a href=\"https://homepages.inf.ed.ac.uk/wadler/papers/papers-we-love/landin-next-700.pdf\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "In order to implement these kind of functions, you need to create a data structure that bundles together the function’s code and the surrounding variables it needs. He called this a “closure” because it §0§closes over§1§ and holds on to the variables it needs.",
+      "translation": "要实现这样的函数，需要创建一个数据结构，把函数代码与所需的外围变量放在一起。他将其称为“闭包”，因为它§0§包住§1§并保留了所需的变量。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "As you can imagine, implementing these adds some complexity because we can no longer assume variable scope works strictly like a stack where local variables evaporate the moment the function returns. We’re going to have a fun time learning how to make these work correctly and efficiently.",
+      "translation": "正如你可以想象的那样，实现这些会增加一些复杂性，因为我们不能再假设变量作用域严格地像栈一样工作，其中局部变量在函数返回时消失。我们将度过一段愉快的时光，学习如何使这些工作正确有效地工作。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§Classes§2§",
+      "translation": "§0§§1§类§2§",
+      "placeholders": [
+        "<a href=\"#classes\" id=\"classes\">",
+        "<small>3&#8202;.&#8202;9</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Since Lox has dynamic typing, lexical (roughly, “block”) scope, and closures, it’s about halfway to being a functional language. But as you’ll see, it’s §0§also§1§ about halfway to being an object-oriented language. Both paradigms have a lot going for them, so I thought it was worth covering some of each.",
+      "translation": "由于 Lox 具有动态类型、词法（大致为“块”）作用域和闭包，因此它已经成为函数式语言的一半了。但正如你将看到的，它§0§也§1§已经成为面向对象语言的一半了。这两种范式都有很多优点，所以我认为值得分别介绍其中的一些范式。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Since classes have come under fire for not living up to their hype, let me first explain why I put them into Lox and this book. There are really two questions:",
+      "translation": "类因未能兑现宣传中的好处而受到批评，所以先解释一下，为什么要在 Lox 和本书中加入类。实际上有两个问题：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§Why might any language want to be object oriented?§2§",
+      "translation": "§0§§1§语言为什么可能想采用面向对象？§2§",
+      "placeholders": [
+        "<a href=\"#why-might-any-language-want-to-be-object-oriented\" id=\"why-might-any-language-want-to-be-object-oriented\">",
+        "<small>3&#8202;.&#8202;9&#8202;.&#8202;1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Now that object-oriented languages like Java have sold out and only play arena shows, it’s not cool to like them anymore. Why would anyone make a §0§new§1§ language with objects? Isn’t that like releasing music on 8-track?",
+      "translation": "如今，像 Java 这样的面向对象语言已经向商业妥协，只在大型场馆演出，喜欢它们似乎不再时髦。为什么还会有人创造一种带有对象的§0§新§1§语言？这岂不是像用八轨磁带发行音乐？",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "It is true that the “all inheritance all the time” binge of the ’90s produced some monstrous class hierarchies, but §0§object-oriented programming§1§ (§2§OOP§3§) is still pretty rad. Billions of lines of successful code have been written in OOP languages, shipping millions of apps to happy users. Likely a majority of working programmers today are using an object-oriented language. They can’t all be §4§that§5§ wrong.",
+      "translation": "20 世纪 90 年代那股“万事皆继承”的狂潮确实产生了一些庞大的类层次，但§0§面向对象编程§1§（§2§OOP§3§）仍然相当棒。人们用面向对象语言编写了数十亿行成功运行的代码，交付了数百万个应用，让用户满意。今天，职业程序员中很可能有大多数都在使用面向对象语言。他们总不至于全都错得§4§那么§5§离谱。",
+      "placeholders": [
+        "<strong>",
+        "</strong>",
+        "<strong>",
+        "</strong>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "In particular, for a dynamically typed language, objects are pretty handy. We need §0§some§1§ way of defining compound data types to bundle blobs of stuff together.",
+      "translation": "特别是，对于动态类型的语言，对象非常方便。我们需要§0§某种§1§定义复合数据类型的方法来将数据块捆绑在一起。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "If we can also hang methods off of those, then we avoid the need to prefix all of our functions with the name of the data type they operate on to avoid colliding with similar functions for different types. In, say, Racket, you end up having to name your functions like §0§ (to copy a hash table) and §1§ (to copy a vector) so that they don’t step on each other. Methods are scoped to the object, so that problem goes away.",
+      "translation": "如果我们也可以将方法挂在这些之上，那么我们就不需要在所有函数上加上它们所操作的数据类型的名称作为前缀，以避免与不同类型的类似函数发生冲突。比如说，在 Racket 中，你最终必须将函数命名为 §0§（复制哈希表）和 §1§（复制向量），这样它们就不会互相踩踏。 方法的范围仅限于该对象，因此问题就消失了。",
+      "placeholders": [
+        "<code>hash-copy</code>",
+        "<code>vector-copy</code>"
+      ]
+    },
+    {
+      "source": "§0§§1§Why is Lox object oriented?§2§",
+      "translation": "§0§§1§Lox 为什么采用面向对象？§2§",
+      "placeholders": [
+        "<a href=\"#why-is-lox-object-oriented\" id=\"why-is-lox-object-oriented\">",
+        "<small>3&#8202;.&#8202;9&#8202;.&#8202;2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "I could claim objects are groovy but still out of scope for the book. Most programming language books, especially ones that try to implement a whole language, leave objects out. To me, that means the topic isn’t well covered. With such a widespread paradigm, that omission makes me sad.",
+      "translation": "我可以说对象很绝妙，但仍然超出了这本书的作用域范围。大多数编程语言书籍，尤其是那些试图实现整个语言的书籍，都忽略了对象。对我来说，这意味着这个主题没有得到很好的涵盖。由于范式如此广泛，这种遗漏让我感到难过。",
+      "placeholders": []
+    },
+    {
+      "source": "Given how many of us spend all day §0§using§1§ OOP languages, it seems like the world could use a little documentation on how to §2§make§3§ one. As you’ll see, it turns out to be pretty interesting. Not as hard as you might fear, but not as simple as you might presume, either.",
+      "translation": "考虑到我们中有多少人整天§0§使用§1§ OOP 语言，似乎世界需要一些关于如何§2§制作§3§一种语言的文档。正如你将看到的，事实证明这非常有趣。并不像你可能担心的那么困难，但也不像你想象的那么简单。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§§1§Classes or prototypes§2§",
+      "translation": "§0§§1§类还是原型§2§",
+      "placeholders": [
+        "<a href=\"#classes-or-prototypes\" id=\"classes-or-prototypes\">",
+        "<small>3&#8202;.&#8202;9&#8202;.&#8202;3</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "When it comes to objects, there are actually two approaches to them, §0§classes§1§ and §2§prototypes§3§. Classes came first, and are more common thanks to C++, Java, C#, and friends. Prototypes were a virtually forgotten offshoot until JavaScript accidentally took over the world.",
+      "translation": "谈到对象，其实有两种做法：§0§类§1§和§2§原型§3§。类最早出现，借助 C++、Java、C# 等语言，也更常见。原型则曾是几乎被遗忘的分支，直到 JavaScript 意外地席卷了世界。",
+      "placeholders": [
+        "<a href=\"https://en.wikipedia.org/wiki/Class-based_programming\">",
+        "</a>",
+        "<a href=\"https://en.wikipedia.org/wiki/Prototype-based_programming\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "In class-based languages, there are two core concepts: instances and classes. Instances store the state for each object and have a reference to the instance’s class. Classes contain the methods and inheritance chain. To call a method on an instance, there is always a level of indirection. You §0§look§1§ up the instance’s class and then you find the method §2§there§3§:",
+      "translation": "在基于类的语言中，有两个核心概念：实例和类。 实例存储每个对象的状态并具有对实例类的引用。类包含方法和继承链。要在实例上调用方法，总是存在一定程度的间接性。你§0§查找§1§ 实例的类，然后在§2§那里§3§找到方法：",
+      "placeholders": [
+        "<span\nname=\"dispatch\">",
+        "</span>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "In a statically typed language like C++, method lookup typically happens at compile time based on the §0§static§1§ type of the instance, giving you §2§static dispatch§3§. In contrast, §4§dynamic dispatch§5§ looks up the class of the actual instance object at runtime. This is how virtual methods in statically typed languages and all methods in a dynamically typed language like Lox work.",
+      "translation": "在 C++ 这样的静态类型语言中，方法查找通常在编译时根据实例的§0§静态§1§类型完成，这就是§2§静态分派§3§。相比之下，§4§动态分派§5§会在运行时查找实际实例对象的类。静态类型语言中的虚方法，以及 Lox 这样的动态类型语言中的所有方法，都是这样工作的。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<strong>",
+        "</strong>",
+        "<strong>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "Prototype-based languages §0§merge§1§ these two concepts. There are only objects§2§—§3§no classes§4§—§5§and each individual object may contain state and methods. Objects can directly inherit from each other (or “delegate to” in prototypal lingo):",
+      "translation": "基于原型的语言§0§合并§1§这两个概念。只有对象§2§——§3§没有类§4§——§5§并且每个单独的对象可能包含状态和方法。对象可以直接相互继承（或者用原型术语“委托给”）：",
+      "placeholders": [
+        "<span name=\"blurry\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "In practice the line between class-based and prototype-based languages blurs. JavaScript’s “constructor function” notion §0§pushes you pretty hard§1§ towards defining class-like objects. Meanwhile, class-based Ruby is perfectly happy to let you attach methods to individual instances.",
+      "translation": "在实践中，基于类与基于原型的语言之间的界限并不清晰。JavaScript 的“构造函数”概念§0§强烈引导你§1§定义类似类的对象。与此同时，基于类的 Ruby 完全允许你为单个实例附加方法。",
+      "placeholders": [
+        "<a href=\"http://gameprogrammingpatterns.com/prototype.html#what-about-javascript\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "This means that in some ways prototypal languages are more fundamental than classes. They are really neat to implement because they’re §0§so§1§ simple. Also, they can express lots of unusual patterns that classes steer you away from.",
+      "translation": "这意味着，原型语言在某些方面比类更基础。它们实现起来很巧妙，因为实在§0§太§1§简单了。此外，它们能够表达许多不寻常的模式，而类会让你避开这些模式。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "But I’ve looked at a §0§lot§1§ of code written in prototypal languages§2§—§3§including §4§some of my own devising§5§. Do you know what people generally do with all of the power and flexibility of prototypes? §6§ . . . §7§They use them to reinvent classes.",
+      "translation": "但我看过§0§大量§1§用原型语言编写的代码§2§——§3§包括§4§我自己设计的一些语言§5§。你知道人们通常会拿原型的强大能力和灵活性做什么吗？§6§……§7§他们会用它们重新发明类。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<span class=\"em\">",
+        "</span>",
+        "<a href=\"http://finch.stuffwithstuff.com/\">",
+        "</a>",
+        "<span class=\"ellipse\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "I don’t know §0§why§1§ that is, but people naturally seem to prefer a class-based (Classic? Classy?) style. Prototypes §2§are§3§ simpler in the language, but they seem to accomplish that only by §4§pushing§5§ the complexity onto the user. So, for Lox, we’ll save our users the trouble and bake classes right in.",
+      "translation": "我不知道§0§为什么§1§会这样，但人们似乎自然地更喜欢基于类的（经典的？优雅的？）风格。原型在语言中§2§确实§3§更简单，但似乎只是通过把复杂性§4§推给§5§用户才做到这一点。因此，在 Lox 中，我们会替用户省去麻烦，直接把类纳入语言。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>",
+        "<span name=\"waterbed\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Larry Wall, Perl’s inventor/prophet calls this the “§0§waterbed theory§1§”. Some complexity is essential and cannot be eliminated. If you push it down in one place, it swells up in another.",
+      "translation": "Perl 的发明者/预言家拉里·沃尔 (Larry Wall) 将此称为“§0§水床理论§1§”。某些复杂性是必要的且无法消除。如果你把它压在一个地方，它就会在另一个地方膨胀起来。",
+      "placeholders": [
+        "<a href=\"http://wiki.c2.com/?WaterbedTheory\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Prototypal languages don’t so much §0§eliminate§1§ the complexity of classes as they do make the §2§user§3§ take that complexity by building their own class-like metaprogramming libraries.",
+      "translation": "原型语言并没有§0§消除§1§类的复杂性，而是让§2§用户§3§通过构建自己的类似类的元编程库来承受这种复杂性。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§§1§Classes in Lox§2§",
+      "translation": "§0§§1§Lox 中的类§2§",
+      "placeholders": [
+        "<a href=\"#classes-in-lox\" id=\"classes-in-lox\">",
+        "<small>3&#8202;.&#8202;9&#8202;.&#8202;4</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Enough rationale, let’s see what we actually have. Classes encompass a constellation of features in most languages. For Lox, I’ve selected what I think are the brightest stars. You declare a class and its methods like so:",
+      "translation": "理由已经足够了，让我们看看我们实际上有什么。类包含大多数语言中的一系列功能。对于 Lox，我选择了我认为最亮的星星。你可以像这样声明一个类及其方法：",
+      "placeholders": []
+    },
+    {
+      "source": "The body of a class contains its methods. They look like function declarations but without the §0§ §1§keyword§2§. When the class declaration is executed, Lox creates a class object and stores that in a variable named after the class. Just like functions, classes are first class in Lox.",
+      "translation": "类的主体包含方法。它们看起来像函数声明，只是没有 §0§ §1§关键字§2§。执行类声明时，Lox 创建一个类对象，并将其保存到以类名命名的变量中。与函数一样，类在 Lox 中也是一等公民。",
+      "placeholders": [
+        "<code>fun</code>",
+        "<span name=\"method\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "They are still just as fun, though.",
+      "translation": "不过，它们仍然同样有趣。",
+      "placeholders": []
+    },
+    {
+      "source": "Next, we need a way to create instances. We could add some sort of §0§ keyword, but to keep things simple, in Lox the class itself is a factory function for instances. Call a class like a function, and it produces a new instance of itself.",
+      "translation": "接下来，我们需要一种创建实例的方法。我们可以添加某种 §0§ 关键字，但为了简单起见，在 Lox 中，类本身是实例的工厂函数。调用类似函数的类，它会生成一个新的实例自身。",
+      "placeholders": [
+        "<code>new</code>"
+      ]
+    },
+    {
+      "source": "§0§§1§Instantiation and initialization§2§",
+      "translation": "§0§§1§实例化与初始化§2§",
+      "placeholders": [
+        "<a href=\"#instantiation-and-initialization\" id=\"instantiation-and-initialization\">",
+        "<small>3&#8202;.&#8202;9&#8202;.&#8202;5</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Classes that only have behavior aren’t super useful. The idea behind object-oriented programming is encapsulating behavior §0§and state§1§ together. To do that, you need fields. Lox, like other dynamically typed languages, lets you freely add properties onto objects.",
+      "translation": "只有行为的类用处不大。面向对象编程的想法是把行为§0§与状态§1§封装在一起。为此，需要字段。和其他动态类型语言一样，Lox 允许你自由地给对象添加属性。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Assigning to a field creates it if it doesn’t already exist.",
+      "translation": "如果字段尚不存在，则赋值给它会创建它。",
+      "placeholders": []
+    },
+    {
+      "source": "If you want to access a field or method on the current object from within a method, you use good old §0§.",
+      "translation": "如果你想从方法中访问当前对象上的字段或方法，则可以使用旧的 §0§。",
+      "placeholders": [
+        "<code>this</code>"
+      ]
+    },
+    {
+      "source": "Part of encapsulating data within an object is ensuring the object is in a valid state when it’s created. To do that, you can define an initializer. If your class has a method named §0§, it is called automatically when the object is constructed. Any parameters passed to the class are forwarded to its initializer.",
+      "translation": "将数据封装在对象内的一部分是确保对象在创建时处于有效状态。为此，你可以定义初始化器。如果你的类有一个名为 §0§ 的方法，则在构造对象时会自动调用它。传递到该类的任何形参都会转发到其初始化器。",
+      "placeholders": [
+        "<code>init()</code>"
+      ]
+    },
+    {
+      "source": "§0§§1§Inheritance§2§",
+      "translation": "§0§§1§继承§2§",
+      "placeholders": [
+        "<a href=\"#inheritance\" id=\"inheritance\">",
+        "<small>3&#8202;.&#8202;9&#8202;.&#8202;6</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Every object-oriented language lets you not only define methods, but reuse them across multiple classes or objects. For that, Lox supports single inheritance. When you declare a class, you can specify a class that it inherits from using a less-than §0§(§1§)§2§ operator.",
+      "translation": "每种面向对象的语言不仅允许你定义方法，还可以跨多个类或对象重用它们。为此，Lox 支持单继承。声明类时，可以使用小于 §0§(§1§)§2§ 运算符来指定它继承的类。",
+      "placeholders": [
+        "<span name=\"less\">",
+        "<code>&lt;</code>",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Why the §0§ operator? I didn’t feel like introducing a new keyword like §1§. Lox doesn’t use §2§ for anything else so I didn’t want to reserve that either. Instead, I took a page from Ruby and used §3§.",
+      "translation": "为什么是 §0§ 运算符？我不想介绍像 §1§ 这样的新关键字。 Lox 不会将 §2§ 用于其他用途，所以我也不想保留它。相反，我从 Ruby 获取页面并使用 §3§。",
+      "placeholders": [
+        "<code>&lt;</code>",
+        "<code>extends</code>",
+        "<code>:</code>",
+        "<code>&lt;</code>"
+      ]
+    },
+    {
+      "source": "If you know any type theory, you’ll notice it’s not a §0§totally§1§ arbitrary choice. Every instance of a subclass is an instance of its superclass too, but there may be instances of the superclass that are not instances of the subclass. That means, in the universe of objects, the set of subclass objects is smaller than the superclass’s set, though type nerds usually use §2§ for that relation.",
+      "translation": "如果你了解任何类型理论，你会发现它并不是一个§0§完全§1§任意的选择。 子类的每个实例也是其超类的实例，但超类的实例可能不是子类的实例。这意味着，在对象的宇宙中，子类对象的集合小于超类的集合，尽管类型迷通常使用 §2§ 来表示该关系。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<code>&lt;:</code>"
+      ]
+    },
+    {
+      "source": "Here, Brunch is the §0§derived class§1§ or §2§subclass§3§, and Breakfast is the §4§base class§5§ or §6§superclass§7§.",
+      "translation": "这里，Brunch 是§0§派生类§1§或§2§子类§3§，Breakfast 是§4§基类§5§或§6§超类§7§。",
+      "placeholders": [
+        "<strong>",
+        "</strong>",
+        "<strong>",
+        "</strong>",
+        "<strong>",
+        "</strong>",
+        "<strong>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "Every method defined in the superclass is also available to its subclasses.",
+      "translation": "超类中定义的每个方法也可用于其子类。",
+      "placeholders": []
+    },
+    {
+      "source": "Even the §0§ method gets §1§inherited§2§. In practice, the subclass usually wants to define its own §3§ method too. But the original one also needs to be called so that the superclass can maintain its state. We need some way to call a method on our own §4§instance§5§ without hitting our own §6§methods§7§.",
+      "translation": "连 §0§ 方法也会被§1§继承§2§。实际使用中，子类通常也希望定义自己的 §3§ 方法。但还需要调用原有的方法，让超类能够维护自己的状态。我们需要某种办法，在自身§4§实例§5§上调用方法，同时绕过自身的§6§方法§7§。",
+      "placeholders": [
+        "<code>init()</code>",
+        "<span name=\"init\">",
+        "</span>",
+        "<code>init()</code>",
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Lox is different from C++, Java, and C#, which do not inherit constructors, but similar to Smalltalk and Ruby, which do.",
+      "translation": "Lox 与 C++、Java 和 C# 不同，它们不继承构造函数，但与 Smalltalk 和 Ruby 类似，它们继承了构造函数。",
+      "placeholders": []
+    },
+    {
+      "source": "As in Java, you use §0§ for that.",
+      "translation": "与 Java 一样，你可以使用 §0§ 来实现此目的。",
+      "placeholders": [
+        "<code>super</code>"
+      ]
+    },
+    {
+      "source": "That’s about it for object orientation. I tried to keep the feature set minimal. The structure of the book did force one compromise. Lox is not a §0§pure§1§ object-oriented language. In a true OOP language every object is an instance of a class, even primitive values like numbers and Booleans.",
+      "translation": "这就是面向对象的情况。我试图将功能集保持在最低限度。这本书的结构确实迫使我们做出妥协。 Lox 不是一种§0§纯粹§1§面向对象的语言。在真正的 OOP 语言中，每个对象都是一个类的实例，甚至是数字和布尔值等原始值。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Because we don’t implement classes until well after we start working with the built-in types, that would have been hard. So values of primitive types aren’t real objects in the sense of being instances of classes. They don’t have methods or properties. If I were trying to make Lox a real language for real users, I would fix that.",
+      "translation": "因为开始使用内置类型很久之后才实现类，这样做会很困难。因此，基本类型的值并不是真正作为类实例存在的对象。它们没有方法或属性。如果我要把 Lox 做成供真实用户使用的实际语言，就会修正这一点。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§The Standard Library§2§",
+      "translation": "§0§§1§标准库§2§",
+      "placeholders": [
+        "<a href=\"#the-standard-library\" id=\"the-standard-library\">",
+        "<small>3&#8202;.&#8202;10</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "We’re almost done. That’s the whole language, so all that’s left is the “core” or “standard” library§0§—§1§the set of functionality that is implemented directly in the interpreter and that all user-defined behavior is built on top of.",
+      "translation": "我们快完成了。这就是整个语言，所以剩下的就是“核心”或“标准”库§0§——§1§直接在解释器中实现的一组功能，并且所有用户定义的行为都构建在其之上。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "This is the saddest part of Lox. Its standard library goes beyond minimalism and veers close to outright nihilism. For the sample code in the book, we only need to demonstrate that code is running and doing what it’s supposed to do. For that, we already have the built-in §0§ statement.",
+      "translation": "这是 Lox 最悲伤的部分。它的标准库超越了极简主义，接近彻底的虚无主义。对于书中的示例代码，我们只需要证明代码正在运行并做它应该做的事情。为此，我们已经内置了 §0§ 语句。",
+      "placeholders": [
+        "<code>print</code>"
+      ]
+    },
+    {
+      "source": "Later, when we start optimizing, we’ll write some benchmarks and see how long it takes to execute code. That means we need to track time, so we’ll define one built-in function, §0§, that returns the number of seconds since the program started.",
+      "translation": "稍后，当我们开始优化时，我们将编写一些基准测试，看看执行代码需要多长时间。这意味着我们需要跟踪时间，因此我们将定义一个内置的函数，§0§，它返回自程序启动以来的秒数。",
+      "placeholders": [
+        "<code>clock()</code>"
+      ]
+    },
+    {
+      "source": "And§0§ . . . §1§that’s it. I know, right? It’s embarrassing.",
+      "translation": "然后§0§……§1§就这些了。我知道，你也这么觉得，对吧？实在不好意思。",
+      "placeholders": [
+        "<span class=\"ellipse\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "If you wanted to turn Lox into an actual useful language, the very first thing you should do is flesh this out. String manipulation, trigonometric functions, file I/O, networking, heck, even §0§reading input from the user§1§ would help. But we don’t need any of that for this book, and adding it wouldn’t teach you anything interesting, so I’ve left it out.",
+      "translation": "如果你想把 Lox 变成一种真正有用的语言，你应该做的第一件事就是充实它。字符串操作、三角函数函数、文件 I/O、网络，甚至§0§读取用户的输入§1§都会有帮助。但本书不需要这些内容，而且添加它也不会教给你任何有趣的东西，所以我把它省略了。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Don’t worry, we’ll have plenty of exciting stuff in the language itself to keep us busy.",
+      "translation": "别担心，语言本身将会有很多令人兴奋的东西让我们忙碌。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§Challenges§1§",
+      "translation": "§0§练习§1§",
+      "placeholders": [
+        "<a href=\"#challenges\" id=\"challenges\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Write some sample Lox programs and run them (you can use the implementations of Lox in §0§my repository§1§). Try to come up with edge case behavior I didn’t specify here. Does it do what you expect? Why or why not?",
+      "translation": "编写一些示例 Lox 程序并运行它们（你可以使用§0§我的存储库§1§中的 Lox 的实现）。尝试想出我在这里没有指定的边缘情况行为。它符合你的预期吗？为什么或为什么不呢？",
+      "placeholders": [
+        "<a href=\"https://github.com/munificent/craftinginterpreters\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "This informal introduction leaves a §0§lot§1§ unspecified. List several open questions you have about the language’s syntax and semantics. What do you think the answers should be?",
+      "translation": "这个非正式的介绍留下了§0§很多§1§未说明的内容。列出你对该语言的语法和语义的几个未决问题。你认为答案应该是什么？",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Lox is a pretty tiny language. What features do you think it is missing that would make it annoying to use for real programs? (Aside from the standard library, of course.)",
+      "translation": "Lox 是一种非常小的语言。你认为它缺少哪些功能，导致在实际程序中使用起来很烦人？ （当然，除了标准库。）",
+      "placeholders": []
+    },
+    {
+      "source": "§0§Design Note: Expressions and Statements§1§",
+      "translation": "§0§设计札记：表达式与语句§1§",
+      "placeholders": [
+        "<a href=\"#design-note\" id=\"design-note\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Lox has both expressions and statements. Some languages omit the latter. Instead, they treat declarations and control flow constructs as expressions too. These “everything is an expression” languages tend to have functional pedigrees and include most Lisps, SML, Haskell, Ruby, and CoffeeScript.",
+      "translation": "Lox 同时具有表达式和语句。有些语言省略了后者。相反，它们也将声明和控制流构造视为表达式。这些“一切都是表达式”语言往往具有函数式谱系，包括大多数 Lisp、SML、Haskell、Ruby 和 CoffeeScript。",
+      "placeholders": []
+    },
+    {
+      "source": "To do that, for each “statement-like” construct in the language, you need to decide what value it evaluates to. Some of those are easy:",
+      "translation": "为此，对于语言中的每个“类似语句”的构造，你需要确定它的计算结果是什么。其中一些很简单：",
+      "placeholders": []
+    },
+    {
+      "source": "An §0§ expression evaluates to the result of whichever branch is chosen. Likewise, a §1§ or other multi-way branch evaluates to whichever case is picked.",
+      "translation": "§0§ 表达式求值所选分支的结果。同样，§1§ 或其他多路分支将求值所选择的情况。",
+      "placeholders": [
+        "<code>if</code>",
+        "<code>switch</code>"
+      ]
+    },
+    {
+      "source": "A variable declaration evaluates to the value of the variable.",
+      "translation": "变量声明的计算结果为变量的值。",
+      "placeholders": []
+    },
+    {
+      "source": "A block evaluates to the result of the last expression in the sequence.",
+      "translation": "块求值序列中最后一个表达式的结果。",
+      "placeholders": []
+    },
+    {
+      "source": "Some get a little stranger. What should a loop evaluate to? A §0§ loop in CoffeeScript evaluates to an array containing each element that the body evaluated to. That can be handy, or a waste of memory if you don’t need the array.",
+      "translation": "有些人变得有点陌生。循环应该求值什么？ CoffeeScript 中的 §0§ 循环计算结果为数组，其中包含主体计算结果的每个元素。这可能很方便，但如果你不需要数组，则会浪费内存。",
+      "placeholders": [
+        "<code>while</code>"
+      ]
+    },
+    {
+      "source": "You also have to decide how these statement-like expressions compose with other expressions§0§—§1§you have to fit them into the grammar’s precedence table. For example, Ruby allows:",
+      "translation": "你还必须决定这些类似语句的表达式如何与其他表达式§0§ 组合 - §1§你必须将它们放入文法的优先级表中。例如，Ruby 允许：",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Is this what you’d expect? Is it what your §0§users§1§ expect? How does this affect how you design the syntax for your “statements”? Note that Ruby has an explicit §2§ to tell when the §3§ expression is complete. Without it, the §4§ would likely be parsed as part of the §5§ clause.",
+      "translation": "这是你所期望的吗？这是你的§0§用户§1§所期望的吗？这对你为“语句”设计语法的方式有何影响？请注意，Ruby 有一个显式的 §2§ 来告知 §3§ 表达式何时完成。如果没有它，§4§ 可能会被解析为 §5§ 子句的一部分。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<code>end</code>",
+        "<code>if</code>",
+        "<code>+ 4</code>",
+        "<code>else</code>"
+      ]
+    },
+    {
+      "source": "Turning every statement into an expression forces you to answer a few hairy questions like that. In return, you eliminate some redundancy. C has both blocks for sequencing statements, and the comma operator for sequencing expressions. It has both the §0§ statement and the §1§ conditional operator. If everything was an expression in C, you could unify each of those.",
+      "translation": "把所有语句都变成表达式，迫使你回答一些类似的棘手问题。作为回报，你能消除一些冗余。C 既有用来串联语句的块，也有用来串联表达式的逗号运算符；既有 §0§ 语句，也有 §1§ 条件运算符。如果 C 中一切都是表达式，这两组构造就都可以分别统一。",
+      "placeholders": [
+        "<code>if</code>",
+        "<code>?:</code>"
+      ]
+    },
+    {
+      "source": "Languages that do away with statements usually also feature §0§implicit returns§1§§2§—§3§a function automatically returns whatever value its body evaluates to without need for some explicit §4§ syntax. For small functions and methods, this is really handy. In fact, many languages that do have statements have added syntax like §5§ to be able to define functions whose body is the result of evaluating a single expression.",
+      "translation": "去掉语句的语言通常还支持§0§隐式返回§1§§2§——§3§函数会自动返回其函数体求值所得的值，无须显式的 §4§ 语法。对于小型函数和方法，这很方便。事实上，许多有语句的语言也加入了类似 §5§ 的语法，以便定义函数体为单个表达式求值结果的函数。",
+      "placeholders": [
+        "<strong>",
+        "</strong>",
+        "<span class=\"em\">",
+        "</span>",
+        "<code>return</code>",
+        "<code>=&gt;</code>"
+      ]
+    },
+    {
+      "source": "But making §0§all§1§ functions work that way can be a little strange. If you aren’t careful, your function will leak a return value even if you only intend it to produce a side effect. In practice, though, users of these languages don’t find it to be a problem.",
+      "translation": "但是让§0§所有§1§ 函数都这样工作可能有点奇怪。如果你不小心，你的函数将会泄漏返回值，即使你只是想让它产生副作用。但实际上，这些语言的用户并不认为这是一个问题。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "For Lox, I gave it statements for prosaic reasons. I picked a C-like syntax for familiarity’s sake, and trying to take the existing C statement syntax and interpret it like expressions gets weird pretty fast.",
+      "translation": "对于 Lox，出于平淡的原因，我给了它语句。为了熟悉起见，我选择了类似 C 的语法，并尝试采用现有的 C 语句语法并将其解释为表达式很快就会变得很奇怪。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§   Next Part: “A Tree-Walk Interpreter” → §1§ Handcrafted by Robert Nystrom — §2§© 2015 – 2021§3§",
+      "translation": "§0§   下一部分： “树遍历解释器” → §1§ 由 Robert Nystrom 精心编写 — §2§© 2015 – 2021§3§",
+      "placeholders": [
+        "<a href=\"a-tree-walk-interpreter.html\" class=\"next\">",
+        "</a>",
+        "<a href=\"https://github.com/munificent/craftinginterpreters/blob/master/LICENSE\" target=\"_blank\">",
+        "</a>"
+      ]
+    }
+  ],
+  "attributes": [
+    {
+      "tag": "img",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "A Map of the Territory",
+      "translation": "全景图"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Welcome",
+      "translation": "欢迎"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "A Tree-Walk Interpreter",
+      "translation": "树遍历解释器"
+    },
+    {
+      "tag": "img",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "A Map of the Territory",
+      "translation": "全景图"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "A Tree-Walk Interpreter",
+      "translation": "树遍历解释器"
+    },
+    {
+      "tag": "img",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "A Map of the Territory",
+      "translation": "全景图"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Welcome",
+      "translation": "欢迎"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "A Tree-Walk Interpreter",
+      "translation": "树遍历解释器"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "How fields and methods are looked up on classes and instances",
+      "translation": "如何在类和实例上查找字段和方法"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "How fields and methods are looked up in a prototypal system",
+      "translation": "原型系统如何查找字段和方法"
+    }
+  ],
+  "code_sha256": "dd04651d6cf7ce0f3c75f4ceb7d26e57053f24f13595faead18f6d52a6e9a3b7"
+}

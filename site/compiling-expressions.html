@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-CN">
 <head>
 <meta http-equiv="Content-type" content="text/html;charset=UTF-8" />
-<title>Compiling Expressions &middot; Crafting Interpreters</title>
+<title>编译表达式 · 手写解释器</title>
 
 <!-- Tell mobile browsers we're optimized for them and they don't need to crop
      the viewport. -->
@@ -27,67 +27,66 @@
   ga('send', 'pageview');
 </script>
 
+<link rel="stylesheet" href="language.css" />
+<script src="language-data/compiling-expressions.js" defer></script>
+<script src="language.js" defer></script>
 </head>
 <body id="top">
 
 <!-- <div class="scrim"></div> -->
 <nav class="wide">
-  <a href="/"><img src="image/logotype.png" title="Crafting Interpreters"></a>
+  <a href="/"><img src="image/logotype.png" title="手写解释器"></a>
   <div class="contents">
-<h3><a href="#top">Compiling Expressions<small>17</small></a></h3>
+<h3><a href="#top">编译表达式<small>17</small></a></h3>
 
 <ul>
-    <li><a href="#single-pass-compilation"><small>17.1</small> Single-Pass Compilation</a></li>
-    <li><a href="#parsing-tokens"><small>17.2</small> Parsing Tokens</a></li>
-    <li><a href="#emitting-bytecode"><small>17.3</small> Emitting Bytecode</a></li>
-    <li><a href="#parsing-prefix-expressions"><small>17.4</small> Parsing Prefix Expressions</a></li>
-    <li><a href="#parsing-infix-expressions"><small>17.5</small> Parsing Infix Expressions</a></li>
-    <li><a href="#a-pratt-parser"><small>17.6</small> A Pratt Parser</a></li>
-    <li><a href="#dumping-chunks"><small>17.7</small> Dumping Chunks</a></li>
+    <li><a href="#single-pass-compilation"><small>17.1</small>单遍编译</a></li>
+    <li><a href="#parsing-tokens"><small>17.2</small>解析词法单元</a></li>
+    <li><a href="#emitting-bytecode"><small>17.3</small>生成字节码</a></li>
+    <li><a href="#parsing-prefix-expressions"><small>17.4</small>解析前缀表达式</a></li>
+    <li><a href="#parsing-infix-expressions"><small>17.5</small>解析中缀表达式</a></li>
+    <li><a href="#a-pratt-parser"><small>17.6</small>Pratt 语法分析器</a></li>
+    <li><a href="#dumping-chunks"><small>17.7</small>转储字节码块</a></li>
     <li class="divider"></li>
-    <li class="end-part"><a href="#challenges">Challenges</a></li>
-    <li class="end-part"><a href="#design-note"><small>note</small>It&#x27;s Just Parsing</a></li>
+    <li class="end-part"><a href="#challenges">练习</a></li>
+    <li class="end-part"><a href="#design-note"><small>札记</small>不过是语法分析</a></li>
 </ul>
 
 
 <div class="prev-next">
-    <a href="scanning-on-demand.html" title="Scanning on Demand" class="left">&larr;&nbsp;Previous</a>
-    <a href="a-bytecode-virtual-machine.html" title="A Bytecode Virtual Machine">&uarr;&nbsp;Up</a>
-    <a href="types-of-values.html" title="Types of Values" class="right">Next&nbsp;&rarr;</a>
+    <a href="scanning-on-demand.html" title="按需词法分析" class="left">← 上一页</a> <a href="a-bytecode-virtual-machine.html" title="字节码虚拟机">↑ 返回上级</a> <a href="types-of-values.html" title="值的类型" class="right">下一页 →</a>
 </div>  </div>
 </nav>
 
 <nav class="narrow">
-<a href="/"><img src="image/logotype.png" title="Crafting Interpreters"></a>
-<a href="scanning-on-demand.html" title="Scanning on Demand" class="prev">←</a>
-<a href="types-of-values.html" title="Types of Values" class="next">→</a>
+<a href="/"><img src="image/logotype.png" title="手写解释器"></a>
+<a href="scanning-on-demand.html" title="按需词法分析" class="prev">←</a>
+<a href="types-of-values.html" title="值的类型" class="next">→</a>
 </nav>
 
 <div class="page">
 <div class="nav-wrapper">
 <nav class="floating">
-  <a href="/"><img src="image/logotype.png" title="Crafting Interpreters"></a>
+  <a href="/"><img src="image/logotype.png" title="手写解释器"></a>
   <div class="expandable">
-<h3><a href="#top">Compiling Expressions<small>17</small></a></h3>
+<h3><a href="#top">编译表达式<small>17</small></a></h3>
 
 <ul>
-    <li><a href="#single-pass-compilation"><small>17.1</small> Single-Pass Compilation</a></li>
-    <li><a href="#parsing-tokens"><small>17.2</small> Parsing Tokens</a></li>
-    <li><a href="#emitting-bytecode"><small>17.3</small> Emitting Bytecode</a></li>
-    <li><a href="#parsing-prefix-expressions"><small>17.4</small> Parsing Prefix Expressions</a></li>
-    <li><a href="#parsing-infix-expressions"><small>17.5</small> Parsing Infix Expressions</a></li>
-    <li><a href="#a-pratt-parser"><small>17.6</small> A Pratt Parser</a></li>
-    <li><a href="#dumping-chunks"><small>17.7</small> Dumping Chunks</a></li>
+    <li><a href="#single-pass-compilation"><small>17.1</small>单遍编译</a></li>
+    <li><a href="#parsing-tokens"><small>17.2</small>解析词法单元</a></li>
+    <li><a href="#emitting-bytecode"><small>17.3</small>生成字节码</a></li>
+    <li><a href="#parsing-prefix-expressions"><small>17.4</small>解析前缀表达式</a></li>
+    <li><a href="#parsing-infix-expressions"><small>17.5</small>解析中缀表达式</a></li>
+    <li><a href="#a-pratt-parser"><small>17.6</small>Pratt 语法分析器</a></li>
+    <li><a href="#dumping-chunks"><small>17.7</small>转储字节码块</a></li>
     <li class="divider"></li>
-    <li class="end-part"><a href="#challenges">Challenges</a></li>
-    <li class="end-part"><a href="#design-note"><small>note</small>It&#x27;s Just Parsing</a></li>
+    <li class="end-part"><a href="#challenges">练习</a></li>
+    <li class="end-part"><a href="#design-note"><small>札记</small>不过是语法分析</a></li>
 </ul>
 
 
 <div class="prev-next">
-    <a href="scanning-on-demand.html" title="Scanning on Demand" class="left">&larr;&nbsp;Previous</a>
-    <a href="a-bytecode-virtual-machine.html" title="A Bytecode Virtual Machine">&uarr;&nbsp;Up</a>
-    <a href="types-of-values.html" title="Types of Values" class="right">Next&nbsp;&rarr;</a>
+    <a href="scanning-on-demand.html" title="按需词法分析" class="left">← 上一页</a> <a href="a-bytecode-virtual-machine.html" title="字节码虚拟机">↑ 返回上级</a> <a href="types-of-values.html" title="值的类型" class="right">下一页 →</a>
 </div>  </div>
   <a id="expand-nav">≡</a>
 </nav>
@@ -96,47 +95,26 @@
 <article class="chapter">
 
   <div class="number">17</div>
-  <h1>Compiling Expressions</h1>
+  <h1>编译表达式</h1>
 
 <blockquote>
-<p>In the middle of the journey of our life I found myself within a dark woods
-where the straight way was lost.</p>
-<p><cite>Dante Alighieri, <em>Inferno</em></cite></p>
+<p>在我们人生旅程的中间，我发现自己身处一片黑暗的树林里，那里迷失了正路。</p>
+<p><cite>但丁·阿利吉耶里，<em>地狱</em></cite></p>
 </blockquote>
-<p>This chapter is exciting for not one, not two, but <em>three</em> reasons. First, it
-provides the final segment of our VM&rsquo;s execution pipeline. Once in place, we can
-plumb the user&rsquo;s source code from scanning all the way through to executing it.</p><img src="image/compiling-expressions/pipeline.png" alt="Lowering the 'compiler' section of pipe between 'scanner' and 'VM'." />
-<p>Second, we get to write an actual, honest-to-God <em>compiler</em>. It parses source
-code and outputs a low-level series of binary instructions. Sure, it&rsquo;s <span
-name="wirth">bytecode</span> and not some chip&rsquo;s native instruction set, but
-it&rsquo;s way closer to the metal than jlox was. We&rsquo;re about to be real language
-hackers.</p>
+<p>本章令人兴奋的原因不是一个、不是两个，而是<em>三个</em>。首先，它提供了 VM 执行管道的最后一段。一旦到位，我们就可以从词法分析一直到执行用户的源代码。</p><img src="image/compiling-expressions/pipeline.png" alt="将“scanner”与“VM”之间标为“compiler”的管道段降低。" />
+<p>其次，我们要编写一个货真价实的<em>编译器</em>：解析源代码，输出一串底层二进制指令。当然，它输出的是<span
+name="wirth">字节码</span>，而非某种芯片的原生指令集，但已经比 jlox 更接近硬件。我们马上就要成为真正的语言开发高手了。</p>
 <aside name="wirth">
-<p>Bytecode was good enough for Niklaus Wirth, and no one questions his street
-cred.</p>
+<p>字节码对于 Niklaus Wirth 来说已经足够好了，没有人质疑他的街头信誉。</p>
 </aside>
-<p><span name="pratt">Third</span> and finally, I get to show you one of my
-absolute favorite algorithms: Vaughan Pratt&rsquo;s &ldquo;top-down operator precedence
-parsing&rdquo;. It&rsquo;s the most elegant way I know to parse expressions. It gracefully
-handles prefix operators, postfix, infix, <em>mixfix</em>, any kind of <em>-fix</em> you got.
-It deals with precedence and associativity without breaking a sweat. I love it.</p>
+<p><span name="pratt">第三</span>，最后，我向你展示我最喜欢的算法之一：Vaughan Pratt 的“自顶向下运算符优先级语法分析”。这是我所知道的解析表达式的最优雅的方法。它可以优雅地处理前缀运算符、后缀、中缀、<em>mixfix</em> 以及任何类型的<em>-fix</em>。它可以毫不费力地处理优先级和结合性。我喜欢它。</p>
 <aside name="pratt">
-<p>Pratt parsers are a sort of oral tradition in industry. No compiler or language
-book I&rsquo;ve read teaches them. Academia is very focused on generated parsers, and
-Pratt&rsquo;s technique is for handwritten ones, so it gets overlooked.</p>
-<p>But in production compilers, where hand-rolled parsers are common, you&rsquo;d be
-surprised how many people know it. Ask where they learned it, and it&rsquo;s always,
-&ldquo;Oh, I worked on this compiler years ago and my coworker said they took it from
-this old front end<span class="ellipse">&thinsp;.&thinsp;.&thinsp;.&nbsp;</span>&rdquo;</p>
+<p>Pratt 语法分析器是业界的一种口头传统。我读过的编译器或语言书籍都没有教过它们。学术界非常关注生成的语法分析器，而 Pratt 的技术是针对手写的，所以它被忽视了。</p>
+<p>不过，在常用手写语法分析器的生产级编译器领域，了解它的人之多会让你吃惊。问他们从哪里学来的，答案总是：“哦，我多年前做过这个编译器，同事说他们是从那个老前端里拿来的<span class="ellipse">……</span>”</p>
 </aside>
-<p>As usual, before we get to the fun stuff, we&rsquo;ve got some preliminaries to work
-through. You have to eat your vegetables before you get dessert. First, let&rsquo;s
-ditch that temporary scaffolding we wrote for testing the scanner and replace it
-with something more useful.</p>
+<p>像往常一样，在我们开始有趣的事情之前，我们需要做一些准备工作。在吃甜点之前你必须先吃蔬菜。首先，让我们放弃为测试扫描器编写的临时脚手架，并将其替换为更有用的东西。</p>
 <div class="codehilite"><pre class="insert-before">InterpretResult interpret(const char* source) {
-</pre><div class="source-file"><em>vm.c</em><br>
-in <em>interpret</em>()<br>
-replace 2 lines</div>
+</pre><div class="source-file"><em>vm.c</em> <br>中的<em>interpret</em>()<br>替换 2 行</div>
 <pre class="insert">  <span class="t">Chunk</span> <span class="i">chunk</span>;
   <span class="i">initChunk</span>(&amp;<span class="i">chunk</span>);
 
@@ -154,20 +132,13 @@ replace 2 lines</div>
   <span class="k">return</span> <span class="i">result</span>;
 </pre><pre class="insert-after">}
 </pre></div>
-<div class="source-file-narrow"><em>vm.c</em>, in <em>interpret</em>(), replace 2 lines</div>
+<div class="source-file-narrow"><em>vm.c</em>，在<em>interpret</em>()中，替换 2 行</div>
 
-<p>We create a new empty chunk and pass it over to the compiler. The compiler will
-take the user&rsquo;s program and fill up the chunk with bytecode. At least, that&rsquo;s
-what it will do if the program doesn&rsquo;t have any compile errors. If it does
-encounter an error, <code>compile()</code> returns <code>false</code> and we discard the unusable
-chunk.</p>
-<p>Otherwise, we send the completed chunk over to the VM to be executed. When the
-VM finishes, we free the chunk and we&rsquo;re done. As you can see, the signature to
-<code>compile()</code> is different now.</p>
+<p>我们创建一个新的空字节码块并将其传递给编译器。 编译器将获取用户的程序并用字节码填充字节码块。至少，如果程序没有任何编译错误，它就会这样做。如果确实遇到错误，<code>compile()</code> 返回 <code>false</code>，并且我们丢弃不可用的字节码块。</p>
+<p>否则，我们将完成的字节码块发送到 VM 来执行。当 VM 完成后，我们释放字节码块就完成了。如你所见，<code>compile()</code> 的签名现在不同了。</p>
 <div class="codehilite"><pre class="insert-before">#define clox_compiler_h
 
-</pre><div class="source-file"><em>compiler.h</em><br>
-replace 1 line</div>
+</pre><div class="source-file"><em>compiler.h</em><br> 替换 1 行</div>
 <pre class="insert"><span class="a">#include &quot;vm.h&quot;</span>
 
 <span class="t">bool</span> <span class="i">compile</span>(<span class="k">const</span> <span class="t">char</span>* <span class="i">source</span>, <span class="t">Chunk</span>* <span class="i">chunk</span>);
@@ -175,98 +146,48 @@ replace 1 line</div>
 
 #endif
 </pre></div>
-<div class="source-file-narrow"><em>compiler.h</em>, replace 1 line</div>
+<div class="source-file-narrow"><em>compiler.h</em>，替换 1 行</div>
 
-<p>We pass in the chunk where the compiler will write the code, and then
-<code>compile()</code> returns whether or not compilation succeeded. We make the same
-change to the signature in the implementation.</p>
+<p>我们传入字节码块，编译器将在其中编写代码，然后 <code>compile()</code> 返回编译是否成功。我们在实现中对签名进行了相同的更改。</p>
 <div class="codehilite"><pre class="insert-before">#include &quot;scanner.h&quot;
 
-</pre><div class="source-file"><em>compiler.c</em><br>
-function <em>compile</em>()<br>
-replace 1 line</div>
+</pre><div class="source-file"><em>compiler.c</em><br> 函数 <em>compile</em>()<br> 替换 1 行</div>
 <pre class="insert"><span class="t">bool</span> <span class="i">compile</span>(<span class="k">const</span> <span class="t">char</span>* <span class="i">source</span>, <span class="t">Chunk</span>* <span class="i">chunk</span>) {
 </pre><pre class="insert-after">  initScanner(source);
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, function <em>compile</em>(), replace 1 line</div>
+<div class="source-file-narrow"><em>compiler.c</em>、函数 <em>compile</em>()，替换 1 行</div>
 
-<p>That call to <code>initScanner()</code> is the only line that survives this chapter. Rip
-out the temporary code we wrote to test the scanner and replace it with these
-three lines:</p>
+<p>对 <code>initScanner()</code> 的调用是本章中唯一保留下来的行。撕掉我们为测试扫描器编写的临时代码，并将其替换为以下三行：</p>
 <div class="codehilite"><pre class="insert-before">  initScanner(source);
-</pre><div class="source-file"><em>compiler.c</em><br>
-in <em>compile</em>()<br>
-replace 13 lines</div>
+</pre><div class="source-file"><em>compiler.c</em><br>中的<em>compile</em>()<br>替换 13 行</div>
 <pre class="insert">  <span class="i">advance</span>();
   <span class="i">expression</span>();
   <span class="i">consume</span>(<span class="a">TOKEN_EOF</span>, <span class="s">&quot;Expect end of expression.&quot;</span>);
 </pre><pre class="insert-after">}
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, in <em>compile</em>(), replace 13 lines</div>
+<div class="source-file-narrow"><em>compiler.c</em>，在<em>compile</em>()中，替换 13 行</div>
 
-<p>The call to <code>advance()</code> &ldquo;primes the pump&rdquo; on the scanner. We&rsquo;ll see what it does
-soon. Then we parse a single expression. We aren&rsquo;t going to do statements yet,
-so that&rsquo;s the only subset of the grammar we support. We&rsquo;ll revisit this when we
-<a href="global-variables.html">add statements in a few chapters</a>. After we compile the expression, we
-should be at the end of the source code, so we check for the sentinel EOF token.</p>
-<p>We&rsquo;re going to spend the rest of the chapter making this function work,
-especially that little <code>expression()</code> call. Normally, we&rsquo;d dive right into that
-function definition and work our way through the implementation from top to
-bottom.</p>
-<p>This chapter is <span name="blog">different</span>. Pratt&rsquo;s parsing technique is
-remarkably simple once you have it all loaded in your head, but it&rsquo;s a little
-tricky to break into bite-sized pieces. It&rsquo;s recursive, of course, which is part
-of the problem. But it also relies on a big table of data. As we build up the
-algorithm, that table grows additional columns.</p>
+<p>对 <code>advance()</code> 的调用在扫描器上“启动泵”。我们很快就会看到它的作用。然后我们解析单个表达式。我们还不打算执行语句，因此这是我们支持的文法的唯一子集。当我们<a href="global-variables.html">在几章中添加语句</a> 时，我们将重新讨论这一点。编译完表达式后，我们应该位于源代码的末尾，因此我们检查哨兵 EOF 词法单元。</p>
+<p>我们将用本章的其余部分来使函数工作，特别是那个小小的 <code>expression()</code> 调用。通常，我们会直接深入研究函数定义，并从上到下完成实现。</p>
+<p>本章<span name="blog">有所不同</span>。一旦你把普拉特的语法分析技术全部记在脑子里，它就会变得非常简单，但分解成一口大小的碎片就有点棘手了。当然，它是递归的，这是问题的一部分。但它也依赖于大数据表。当我们构建算法时，该表会增加额外的列。</p>
 <aside name="blog">
-<p>If this chapter isn&rsquo;t clicking with you and you&rsquo;d like another take on the
-concepts, I wrote an article that teaches the same algorithm but using Java and
-an object-oriented style: <a href="http://journal.stuffwithstuff.com/2011/03/19/pratt-parsers-expression-parsing-made-easy/">&ldquo;Pratt Parsing: Expression Parsing Made Easy&rdquo;</a>.</p>
+<p>如果本章不合你的胃口，并且你想重新了解这些概念，我写了一篇文章，讲授相同的算法，但使用 Java 和面向对象的风格：<a href="http://journal.stuffwithstuff.com/2011/03/19/pratt-parsers-expression-parsing-made-easy/">“Pratt 语法分析：表达式语法分析 Made Easy”</a>。</p>
 </aside>
-<p>I don&rsquo;t want to revisit 40-something lines of code each time we extend the
-table. So we&rsquo;re going to work our way into the core of the parser from the
-outside and cover all of the surrounding bits before we get to the juicy center.
-This will require a little more patience and mental scratch space than most
-chapters, but it&rsquo;s the best I could do.</p>
-<h2><a href="#single-pass-compilation" id="single-pass-compilation"><small>17&#8202;.&#8202;1</small>Single-Pass Compilation</a></h2>
-<p>A compiler has roughly two jobs. It parses the user&rsquo;s source code to understand
-what it means. Then it takes that knowledge and outputs low-level instructions
-that produce the same semantics. Many languages split those two roles into two
-separate <span name="passes">passes</span> in the implementation. A parser
-produces an AST<span class="em">&mdash;</span>just like jlox does<span class="em">&mdash;</span>and then a code generator traverses
-the AST and outputs target code.</p>
+<p>我不想每次扩展表时都重新访问 40 多行代码。因此，我们将从外部深入语法分析器的核心，并在到达核心部分之前覆盖所有周围的部分。与大多数章节相比，这需要更多的耐心和心理空间，但这是我能做的最好的了。</p>
+<h2><a href="#single-pass-compilation" id="single-pass-compilation"><small>17&#8202;.&#8202;1</small>单遍编译</a></h2>
+<p>编译器大约有两个工作。它解析用户的源代码以理解其含义。然后，它获取该知识并输出产生相同语义的低级指令。许多语言在实现中将这两个角色分为两个单独的<span name="passes">遍</span>。 语法分析器生成 AST<span class="em">——</span>，就像 jlox 那样<span class="em">——</span>，然后代码生成器遍历 AST 并输出目标代码。</p>
 <aside name="passes">
-<p>In fact, most sophisticated optimizing compilers have a heck of a lot more than
-two passes. Determining not just <em>what</em> optimization passes to have, but how to
-order them to squeeze the most performance out of the compiler<span class="em">&mdash;</span>since the
-optimizations often interact in complex ways<span class="em">&mdash;</span>is somewhere between an &ldquo;open
-area of research&rdquo; and a &ldquo;dark art&rdquo;.</p>
+<p>事实上，大多数复杂的优化编译器远不止两遍处理。既要决定进行<em>哪些</em>优化，又要安排它们的顺序，以尽可能从编译器中榨取性能<span class="em">——</span>因为各项优化经常以复杂的方式相互影响<span class="em">——</span>这件事介于“尚待研究的问题”和“神秘技艺”之间。</p>
 </aside>
-<p>In clox, we&rsquo;re taking an old-school approach and merging these two passes into
-one. Back in the day, language hackers did this because computers literally
-didn&rsquo;t have enough memory to store an entire source file&rsquo;s AST. We&rsquo;re doing it
-because it keeps our compiler simpler, which is a real asset when programming in
-C.</p>
-<p>Single-pass compilers like we&rsquo;re going to build don&rsquo;t work well for all
-languages. Since the compiler has only a peephole view into the user&rsquo;s program
-while generating code, the language must be designed such that you don&rsquo;t need
-much surrounding context to understand a piece of syntax. Fortunately, tiny,
-dynamically typed Lox is <span name="lox">well-suited</span> to that.</p>
+<p>在 clox 中，我们采用了一种老式方法，将这两个通道合并为一个。过去，语言黑客之所以这样做，是因为计算机实际上没有足够的内存来存储整个源文件的 AST。我们这样做是因为它使我们的编译器更简单，这在 C 中编程时是一个真正的资产。</p>
+<p>我们要构建的单遍编译器并不适用于所有语言。由于编译器在生成代码时只能窥视用户的程序，因此该语言的设计必须使你不需要太多周围的上下文来理解语法的一段内容。幸运的是，动态类型的 Lox 很小，<span name="lox">非常适合</span>。</p>
 <aside name="lox">
-<p>Not that this should come as much of a surprise. I did design the language
-specifically for this book after all.</p><img src="image/compiling-expressions/keyhole.png" alt="Peering through a keyhole at 'var x;'" />
+<p>这并不是说这应该让人感到惊讶。毕竟我确实专门为这本书设计了语言。</p><img src="image/compiling-expressions/keyhole.png" alt="透过钥匙孔查看“var x;”。" />
 </aside>
-<p>What this means in practical terms is that our &ldquo;compiler&rdquo; C module has
-functionality you&rsquo;ll recognize from jlox for parsing<span class="em">&mdash;</span>consuming tokens,
-matching expected token types, etc. And it also has functions for code gen<span class="em">&mdash;</span>emitting bytecode and adding constants to the destination chunk. (And it means
-I&rsquo;ll use &ldquo;parsing&rdquo; and &ldquo;compiling&rdquo; interchangeably throughout this and later
-chapters.)</p>
-<p>We&rsquo;ll build the parsing and code generation halves first. Then we&rsquo;ll stitch them
-together with the code in the middle that uses Pratt&rsquo;s technique to parse Lox&rsquo;s
-particular grammar and output the right bytecode.</p>
-<h2><a href="#parsing-tokens" id="parsing-tokens"><small>17&#8202;.&#8202;2</small>Parsing Tokens</a></h2>
-<p>First up, the front half of the compiler. This function&rsquo;s name should sound
-familiar.</p>
+<p>落实到实现上，这意味着 C 的“compiler”模字节码块中包含一些你在 jlox 中见过的语法分析功能<span class="em">——</span>消费词法单元、匹配预期的词法单元类型等。它同时也有代码生成功能<span class="em">——</span>生成字节码，并把常量加入目标字节码块。（因此，在本章及后续章节中，我会交替使用“解析”和“编译”这两个词。）</p>
+<p>我们将首先构建语法分析和代码生成部分。然后我们将它们与中间的代码缝合在一起，使用 Pratt 的技术来解析 Lox 的特定文法并输出正确的字节码。</p>
+<h2><a href="#parsing-tokens" id="parsing-tokens"><small>17&#8202;.&#8202;2</small>解析词法单元</a></h2>
+<p>首先是编译器的前半部分。这个函数的名字听起来应该很耳熟。</p>
 <div class="codehilite"><pre class="insert-before">#include &quot;scanner.h&quot;
 </pre><div class="source-file"><em>compiler.c</em></div>
 <pre class="insert">
@@ -284,16 +205,9 @@ familiar.</p>
 </pre></div>
 <div class="source-file-narrow"><em>compiler.c</em></div>
 
-<p>Just like in jlox, it steps forward through the token stream. It asks the
-scanner for the next token and stores it for later use. Before doing that, it
-takes the old <code>current</code> token and stashes that in a <code>previous</code> field. That will
-come in handy later so that we can get at the lexeme after we match a token.</p>
-<p>The code to read the next token is wrapped in a loop. Remember, clox&rsquo;s scanner
-doesn&rsquo;t report lexical errors. Instead, it creates special <em>error tokens</em> and
-leaves it up to the parser to report them. We do that here.</p>
-<p>We keep looping, reading tokens and reporting the errors, until we hit a
-non-error one or reach the end. That way, the rest of the parser sees only valid
-tokens. The current and previous token are stored in this struct:</p>
+<p>就像在 jlox 中一样，它通过词法单元流前进。它向扫描器询问下一个词法单元并将其存储以供以后使用。在此之前，它需要旧的 <code>current</code> 词法单元并将其存储在 <code>previous</code> 字段中。这稍后会派上用场，以便我们在匹配词法单元后可以找到词素。</p>
+<p>读取下一个词法单元的代码放在循环里。记住，clox 的扫描器不报告词法错误，而是生成特殊的<em>错误词法单元</em>，留给语法分析器报告。这里就负责报告这些错误。</p>
+<p>我们继续循环，读取词法单元并报告错误，直到我们遇到非错误或到达末尾。这样，语法分析器的其余部分只能看到有效的词法单元。当前和之前的词法单元存储在此结构中：</p>
 <div class="codehilite"><pre class="insert-before">#include &quot;scanner.h&quot;
 </pre><div class="source-file"><em>compiler.c</em></div>
 <pre class="insert">
@@ -310,35 +224,26 @@ static void advance() {
 </pre></div>
 <div class="source-file-narrow"><em>compiler.c</em></div>
 
-<p>Like we did in other modules, we have a single global variable of this struct
-type so we don&rsquo;t need to pass the state around from function to function in the
-compiler.</p>
-<h3><a href="#handling-syntax-errors" id="handling-syntax-errors"><small>17&#8202;.&#8202;2&#8202;.&#8202;1</small>Handling syntax errors</a></h3>
-<p>If the scanner hands us an error token, we need to actually tell the user. That
-happens using this:</p>
-<div class="codehilite"><div class="source-file"><em>compiler.c</em><br>
-add after variable <em>parser</em></div>
+<p>就像我们在其他模块中所做的那样，我们有一个这种结构类型的全局变量，因此我们不需要将状态从函数传递到编译器中的函数。</p>
+<h3><a href="#handling-syntax-errors" id="handling-syntax-errors"><small>17&#8202;.&#8202;2&#8202;.&#8202;1</small>处理语法错误</a></h3>
+<p>如果扫描器给我们一个错误词法单元，我们需要实际告诉用户。使用这个会发生这种情况：</p>
+<div class="codehilite"><div class="source-file"><em>compiler.c</em> <br>在变量<em>parser</em>后添加</div>
 <pre><span class="k">static</span> <span class="t">void</span> <span class="i">errorAtCurrent</span>(<span class="k">const</span> <span class="t">char</span>* <span class="i">message</span>) {
   <span class="i">errorAt</span>(&amp;<span class="i">parser</span>.<span class="i">current</span>, <span class="i">message</span>);
 }
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, add after variable <em>parser</em></div>
+<div class="source-file-narrow"><em>compiler.c</em>，在变量 <em>parser</em> 之后添加</div>
 
-<p>We pull the location out of the current token in order to tell the user where
-the error occurred and forward it to <code>errorAt()</code>. More often, we&rsquo;ll report an
-error at the location of the token we just consumed, so we give the shorter name
-to this other function:</p>
-<div class="codehilite"><div class="source-file"><em>compiler.c</em><br>
-add after variable <em>parser</em></div>
+<p>我们从当前的词法单元中提取位置，以便告诉用户错误发生的位置并将其转发到 <code>errorAt()</code>。更常见的是，我们会在刚刚使用的词法单元的位置报告错误，因此我们为另一个函数提供更短的名称：</p>
+<div class="codehilite"><div class="source-file"><em>compiler.c</em> <br>在变量<em>parser</em>后添加</div>
 <pre><span class="k">static</span> <span class="t">void</span> <span class="i">error</span>(<span class="k">const</span> <span class="t">char</span>* <span class="i">message</span>) {
   <span class="i">errorAt</span>(&amp;<span class="i">parser</span>.<span class="i">previous</span>, <span class="i">message</span>);
 }
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, add after variable <em>parser</em></div>
+<div class="source-file-narrow"><em>compiler.c</em>，在变量 <em>parser</em> 之后添加</div>
 
-<p>The actual work happens here:</p>
-<div class="codehilite"><div class="source-file"><em>compiler.c</em><br>
-add after variable <em>parser</em></div>
+<p>实际工作发生在这里：</p>
+<div class="codehilite"><div class="source-file"><em>compiler.c</em> <br>在变量<em>parser</em>后添加</div>
 <pre><span class="k">static</span> <span class="t">void</span> <span class="i">errorAt</span>(<span class="t">Token</span>* <span class="i">token</span>, <span class="k">const</span> <span class="t">char</span>* <span class="i">message</span>) {
   <span class="i">fprintf</span>(<span class="i">stderr</span>, <span class="s">&quot;[line %d] Error&quot;</span>, <span class="i">token</span>-&gt;<span class="i">line</span>);
 
@@ -354,81 +259,57 @@ add after variable <em>parser</em></div>
   <span class="i">parser</span>.<span class="i">hadError</span> = <span class="k">true</span>;
 }
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, add after variable <em>parser</em></div>
+<div class="source-file-narrow"><em>compiler.c</em>，在变量 <em>parser</em> 之后添加</div>
 
-<p>First, we print where the error occurred. We try to show the lexeme if it&rsquo;s
-human-readable. Then we print the error message itself. After that, we set this
-<code>hadError</code> flag. That records whether any errors occurred during compilation.
-This field also lives in the parser struct.</p>
+<p>首先，我们打印发生错误的位置。我们尝试展示词素是否是人类可读的。然后我们打印错误消息本身。之后，我们设置这个 <code>hadError</code> 标志。记录编译过程中是否出现错误。这个字段也存在于语法分析器结构中。</p>
 <div class="codehilite"><pre class="insert-before">  Token previous;
-</pre><div class="source-file"><em>compiler.c</em><br>
-in struct <em>Parser</em></div>
+</pre><div class="source-file"><em>compiler.c</em> <br> 结构体 <em>Parser</em></div>
 <pre class="insert">  <span class="t">bool</span> <span class="i">hadError</span>;
 </pre><pre class="insert-after">} Parser;
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, in struct <em>Parser</em></div>
+<div class="source-file-narrow"><em>compiler.c</em>，结构体 <em>Parser</em></div>
 
-<p>Earlier I said that <code>compile()</code> should return <code>false</code> if an error occurred. Now
-we can make it do that.</p>
+<p>前面我说过，如果发生错误，<code>compile()</code> 应该返回 <code>false</code>。现在我们可以让它做到这一点。</p>
 <div class="codehilite"><pre class="insert-before">  consume(TOKEN_EOF, &quot;Expect end of expression.&quot;);
-</pre><div class="source-file"><em>compiler.c</em><br>
-in <em>compile</em>()</div>
+</pre><div class="source-file"><em>compiler.c</em> <br> 在 <em>compile</em> ()</div>
 <pre class="insert">  <span class="k">return</span> !<span class="i">parser</span>.<span class="i">hadError</span>;
 </pre><pre class="insert-after">}
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, in <em>compile</em>()</div>
+<div class="source-file-narrow"><em>compiler.c</em>，在 <em>compile</em> ()</div>
 
-<p>I&rsquo;ve got another flag to introduce for error handling. We want to avoid error
-cascades. If the user has a mistake in their code and the parser gets confused
-about where it is in the grammar, we don&rsquo;t want it to spew out a whole pile of
-meaningless knock-on errors after the first one.</p>
-<p>We fixed that in jlox using panic mode error recovery. In the Java interpreter,
-we threw an exception to unwind out of all of the parser code to a point where
-we could skip tokens and resynchronize. We don&rsquo;t have <span
-name="setjmp">exceptions</span> in C. Instead, we&rsquo;ll do a little smoke and
-mirrors. We add a flag to track whether we&rsquo;re currently in panic mode.</p>
+<p>我还有另一个标志要引入用于错误处理。我们希望避免错误级联。如果用户的代码中有错误，并且语法分析器对它在文法中的位置感到困惑，我们不希望它在第一个错误之后抛出一大堆无意义的连锁错误。</p>
+<p>我们使用恐慌模式错误恢复在 jlox 中修复了该问题。在 Java 解释器中，我们引发了一个异常，以将所有语法分析器代码展开到可以跳过词法单元并重新同步的位置。我们在 C 中没有<span
+name="setjmp">异常</span>。相反，我们会做一些雾里看花的事情。我们添加一个标志来跟踪我们当前是否处于恐慌模式。</p>
 <aside name="setjmp">
-<p>There is <code>setjmp()</code> and <code>longjmp()</code>, but I&rsquo;d rather not go there. Those make it
-too easy to leak memory, forget to maintain invariants, or otherwise have a Very
-Bad Day.</p>
+<p>有 <code>setjmp()</code> 和 <code>longjmp()</code>，但我不想去那里。这些使得很容易泄漏内存，忘记维护不变量，或者以其他方式度过非常糟糕的一天。</p>
 </aside>
 <div class="codehilite"><pre class="insert-before">  bool hadError;
-</pre><div class="source-file"><em>compiler.c</em><br>
-in struct <em>Parser</em></div>
+</pre><div class="source-file"><em>compiler.c</em> <br> 结构体 <em>Parser</em></div>
 <pre class="insert">  <span class="t">bool</span> <span class="i">panicMode</span>;
 </pre><pre class="insert-after">} Parser;
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, in struct <em>Parser</em></div>
+<div class="source-file-narrow"><em>compiler.c</em>，结构体 <em>Parser</em></div>
 
-<p>When an error occurs, we set it.</p>
+<p>当错误发生时，我们设置它。</p>
 <div class="codehilite"><pre class="insert-before">static void errorAt(Token* token, const char* message) {
-</pre><div class="source-file"><em>compiler.c</em><br>
-in <em>errorAt</em>()</div>
+</pre><div class="source-file"><em>compiler.c</em> <br> 在 <em>errorAt</em> ()</div>
 <pre class="insert">  <span class="i">parser</span>.<span class="i">panicMode</span> = <span class="k">true</span>;
 </pre><pre class="insert-after">  fprintf(stderr, &quot;[line %d] Error&quot;, token-&gt;line);
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, in <em>errorAt</em>()</div>
+<div class="source-file-narrow"><em>compiler.c</em>，在 <em>errorAt</em> ()</div>
 
-<p>After that, we go ahead and keep compiling as normal as if the error never
-occurred. The bytecode will never get executed, so it&rsquo;s harmless to keep on
-trucking. The trick is that while the panic mode flag is set, we simply suppress
-any other errors that get detected.</p>
+<p>之后继续正常编译，就像错误从未发生过。生成的字节码不会执行，因此继续编译并无妨碍。技巧在于：恐慌模式标志置位期间，抑制后续检测到的其他错误。</p>
 <div class="codehilite"><pre class="insert-before">static void errorAt(Token* token, const char* message) {
-</pre><div class="source-file"><em>compiler.c</em><br>
-in <em>errorAt</em>()</div>
+</pre><div class="source-file"><em>compiler.c</em> <br> 在 <em>errorAt</em> ()</div>
 <pre class="insert">  <span class="k">if</span> (<span class="i">parser</span>.<span class="i">panicMode</span>) <span class="k">return</span>;
 </pre><pre class="insert-after">  parser.panicMode = true;
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, in <em>errorAt</em>()</div>
+<div class="source-file-narrow"><em>compiler.c</em>，在 <em>errorAt</em> ()</div>
 
-<p>There&rsquo;s a good chance the parser will go off in the weeds, but the user won&rsquo;t
-know because the errors all get swallowed. Panic mode ends when the parser
-reaches a synchronization point. For Lox, we chose statement boundaries, so when
-we later add those to our compiler, we&rsquo;ll clear the flag there.</p>
-<p>These new fields need to be initialized.</p>
+<p>语法分析器很有可能会在杂草中消失，但用户不会知道，因为错误全部被吞噬。当语法分析器到达同步点时，恐慌模式结束。对于 Lox，我们选择了语句边界，因此当我们稍后将它们添加到编译器时，我们将清除那里的标志。</p>
+<p>这些新的字段需要初始化。</p>
 <div class="codehilite"><pre class="insert-before">  initScanner(source);
-</pre><div class="source-file"><em>compiler.c</em><br>
-in <em>compile</em>()</div>
+</pre><div class="source-file"><em>compiler.c</em> <br> 在 <em>compile</em> ()</div>
 <pre class="insert">
 
   <span class="i">parser</span>.<span class="i">hadError</span> = <span class="k">false</span>;
@@ -436,9 +317,9 @@ in <em>compile</em>()</div>
 
 </pre><pre class="insert-after">  advance();
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, in <em>compile</em>()</div>
+<div class="source-file-narrow"><em>compiler.c</em>，在 <em>compile</em> ()</div>
 
-<p>And to display the errors, we need a standard header.</p>
+<p>为了显示错误，我们需要一个标准标题。</p>
 <div class="codehilite"><pre class="insert-before">#include &lt;stdio.h&gt;
 </pre><div class="source-file"><em>compiler.c</em></div>
 <pre class="insert"><span class="a">#include &lt;stdlib.h&gt;</span>
@@ -448,9 +329,8 @@ in <em>compile</em>()</div>
 </pre></div>
 <div class="source-file-narrow"><em>compiler.c</em></div>
 
-<p>There&rsquo;s one last parsing function, another old friend from jlox.</p>
-<div class="codehilite"><div class="source-file"><em>compiler.c</em><br>
-add after <em>advance</em>()</div>
+<p>最后还有一位语法分析函数，jlox 的另一位老朋友。</p>
+<div class="codehilite"><div class="source-file"><em>compiler.c</em> <br>在<em>advance</em> ()后添加</div>
 <pre><span class="k">static</span> <span class="t">void</span> <span class="i">consume</span>(<span class="t">TokenType</span> <span class="i">type</span>, <span class="k">const</span> <span class="t">char</span>* <span class="i">message</span>) {
   <span class="k">if</span> (<span class="i">parser</span>.<span class="i">current</span>.<span class="i">type</span> == <span class="i">type</span>) {
     <span class="i">advance</span>();
@@ -460,33 +340,23 @@ add after <em>advance</em>()</div>
   <span class="i">errorAtCurrent</span>(<span class="i">message</span>);
 }
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, add after <em>advance</em>()</div>
+<div class="source-file-narrow"><em>compiler.c</em>，添加在 <em>advance</em> () 之后</div>
 
-<p>It&rsquo;s similar to <code>advance()</code> in that it reads the next token. But it also
-validates that the token has an expected type. If not, it reports an error. This
-function is the foundation of most syntax errors in the compiler.</p>
-<p>OK, that&rsquo;s enough on the front end for now.</p>
-<h2><a href="#emitting-bytecode" id="emitting-bytecode"><small>17&#8202;.&#8202;3</small>Emitting Bytecode</a></h2>
-<p>After we parse and understand a piece of the user&rsquo;s program, the next step is to
-translate that to a series of bytecode instructions. It starts with the easiest
-possible step: appending a single byte to the chunk.</p>
-<div class="codehilite"><div class="source-file"><em>compiler.c</em><br>
-add after <em>consume</em>()</div>
+<p>它与 <code>advance()</code> 类似，它读取下一个词法单元。但它也验证了词法单元具有预期的类型。如果不是，则报告错误。这个函数是编译器中大多数语法错误的基础。</p>
+<p>OK，目前前端就足够了。</p>
+<h2><a href="#emitting-bytecode" id="emitting-bytecode"><small>17&#8202;.&#8202;3</small>生成字节码</a></h2>
+<p>在我们解析并理解一段用户程序后，下一步是将其转换为一系列字节码指令。它从最简单的步骤开始：将单个字节附加到字节码块。</p>
+<div class="codehilite"><div class="source-file"><em>compiler.c</em> <br>在<em>consume</em> ()后添加</div>
 <pre><span class="k">static</span> <span class="t">void</span> <span class="i">emitByte</span>(<span class="t">uint8_t</span> <span class="i">byte</span>) {
   <span class="i">writeChunk</span>(<span class="i">currentChunk</span>(), <span class="i">byte</span>, <span class="i">parser</span>.<span class="i">previous</span>.<span class="i">line</span>);
 }
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, add after <em>consume</em>()</div>
+<div class="source-file-narrow"><em>compiler.c</em>，添加在 <em>consume</em> () 之后</div>
 
-<p>It&rsquo;s hard to believe great things will flow through such a simple function. It
-writes the given byte, which may be an opcode or an operand to an instruction.
-It sends in the previous token&rsquo;s line information so that runtime errors are
-associated with that line.</p>
-<p>The chunk that we&rsquo;re writing gets passed into <code>compile()</code>, but it needs to make
-its way to <code>emitByte()</code>. To do that, we rely on this intermediary function:</p>
+<p>很难相信如此简单的函数会产生伟大的事情。它将给定字节（可能是操作码或操作数）写入指令。它发送之前的词法单元的线路信息，以便运行时错误与该线路关联。</p>
+<p>我们正在编写的字节码块被传递到 <code>compile()</code>，但它需要到达 <code>emitByte()</code>。为此，我们依靠这个中介函数：</p>
 <div class="codehilite"><pre class="insert-before">Parser parser;
-</pre><div class="source-file"><em>compiler.c</em><br>
-add after variable <em>parser</em></div>
+</pre><div class="source-file"><em>compiler.c</em> <br>在变量<em>parser</em>后添加</div>
 <pre class="insert"><span class="t">Chunk</span>* <span class="i">compilingChunk</span>;
 
 <span class="k">static</span> <span class="t">Chunk</span>* <span class="i">currentChunk</span>() {
@@ -495,126 +365,94 @@ add after variable <em>parser</em></div>
 
 </pre><pre class="insert-after">static void errorAt(Token* token, const char* message) {
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, add after variable <em>parser</em></div>
+<div class="source-file-narrow"><em>compiler.c</em>，在变量 <em>parser</em> 之后添加</div>
 
-<p>Right now, the chunk pointer is stored in a module-level variable like we store
-other global state. Later, when we start compiling user-defined functions, the
-notion of &ldquo;current chunk&rdquo; gets more complicated. To avoid having to go back and
-change a lot of code, I encapsulate that logic in the <code>currentChunk()</code> function.</p>
-<p>We initialize this new module variable before we write any bytecode:</p>
+<p>现在，字节码块指针存储在模字节码块级变量中，就像我们存储其他全局状态一样。后来，当我们开始编译用户定义的函数时，“当前字节码块”的概念变得更加复杂。为了避免返回并更改大量代码，我将该逻辑封装在 <code>currentChunk()</code> 函数中。</p>
+<p>我们在写入任何字节码之前初始化这个新的模块变量：</p>
 <div class="codehilite"><pre class="insert-before">bool compile(const char* source, Chunk* chunk) {
   initScanner(source);
-</pre><div class="source-file"><em>compiler.c</em><br>
-in <em>compile</em>()</div>
+</pre><div class="source-file"><em>compiler.c</em> <br> 在 <em>compile</em> ()</div>
 <pre class="insert">  <span class="i">compilingChunk</span> = <span class="i">chunk</span>;
 </pre><pre class="insert-after">
 
   parser.hadError = false;
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, in <em>compile</em>()</div>
+<div class="source-file-narrow"><em>compiler.c</em>，在 <em>compile</em> ()</div>
 
-<p>Then, at the very end, when we&rsquo;re done compiling the chunk, we wrap things up.</p>
+<p>然后，最后，当我们编译完字节码块时，我们就结束了。</p>
 <div class="codehilite"><pre class="insert-before">  consume(TOKEN_EOF, &quot;Expect end of expression.&quot;);
-</pre><div class="source-file"><em>compiler.c</em><br>
-in <em>compile</em>()</div>
+</pre><div class="source-file"><em>compiler.c</em> <br> 在 <em>compile</em> ()</div>
 <pre class="insert">  <span class="i">endCompiler</span>();
 </pre><pre class="insert-after">  return !parser.hadError;
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, in <em>compile</em>()</div>
+<div class="source-file-narrow"><em>compiler.c</em>，在 <em>compile</em> ()</div>
 
-<p>That calls this:</p>
-<div class="codehilite"><div class="source-file"><em>compiler.c</em><br>
-add after <em>emitByte</em>()</div>
+<p>这就是所谓的：</p>
+<div class="codehilite"><div class="source-file"><em>compiler.c</em> <br>在<em>emitByte</em> ()后添加</div>
 <pre><span class="k">static</span> <span class="t">void</span> <span class="i">endCompiler</span>() {
   <span class="i">emitReturn</span>();
 }
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, add after <em>emitByte</em>()</div>
+<div class="source-file-narrow"><em>compiler.c</em>，添加在 <em>emitByte</em> () 之后</div>
 
-<p>In this chapter, our VM deals only with expressions. When you run clox, it will
-parse, compile, and execute a single expression, then print the result. To print
-that value, we are temporarily using the <code>OP_RETURN</code> instruction. So we have the
-compiler add one of those to the end of the chunk.</p>
-<div class="codehilite"><div class="source-file"><em>compiler.c</em><br>
-add after <em>emitByte</em>()</div>
+<p>在本章中，我们的 VM 仅处理表达式。当你运行 clox 时，它将解析、编译并执行单个表达式，然后打印结果。为了打印该值，我们暂时使用 <code>OP_RETURN</code> 指令。因此，我们将编译器添加其中之一到字节码块的末尾。</p>
+<div class="codehilite"><div class="source-file"><em>compiler.c</em> <br>在<em>emitByte</em> ()后添加</div>
 <pre><span class="k">static</span> <span class="t">void</span> <span class="i">emitReturn</span>() {
   <span class="i">emitByte</span>(<span class="a">OP_RETURN</span>);
 }
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, add after <em>emitByte</em>()</div>
+<div class="source-file-narrow"><em>compiler.c</em>，添加在 <em>emitByte</em> () 之后</div>
 
-<p>While we&rsquo;re here in the back end we may as well make our lives easier.</p>
-<div class="codehilite"><div class="source-file"><em>compiler.c</em><br>
-add after <em>emitByte</em>()</div>
+<p>当我们处于后端时，我们不妨让我们的生活更轻松。</p>
+<div class="codehilite"><div class="source-file"><em>compiler.c</em> <br>在<em>emitByte</em> ()后添加</div>
 <pre><span class="k">static</span> <span class="t">void</span> <span class="i">emitBytes</span>(<span class="t">uint8_t</span> <span class="i">byte1</span>, <span class="t">uint8_t</span> <span class="i">byte2</span>) {
   <span class="i">emitByte</span>(<span class="i">byte1</span>);
   <span class="i">emitByte</span>(<span class="i">byte2</span>);
 }
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, add after <em>emitByte</em>()</div>
+<div class="source-file-narrow"><em>compiler.c</em>，添加在 <em>emitByte</em> () 之后</div>
 
-<p>Over time, we&rsquo;ll have enough cases where we need to write an opcode followed by
-a one-byte operand that it&rsquo;s worth defining this convenience function.</p>
-<h2><a href="#parsing-prefix-expressions" id="parsing-prefix-expressions"><small>17&#8202;.&#8202;4</small>Parsing Prefix Expressions</a></h2>
-<p>We&rsquo;ve assembled our parsing and code generation utility functions. The missing
-piece is the code in the middle that connects those together.</p><img src="image/compiling-expressions/mystery.png" alt="Parsing functions on the left, bytecode emitting functions on the right. What goes in the middle?" />
-<p>The only step in <code>compile()</code> that we have left to implement is this function:</p>
-<div class="codehilite"><div class="source-file"><em>compiler.c</em><br>
-add after <em>endCompiler</em>()</div>
+<p>随着时间的推移，我们将有足够多的情况需要编写一个操作码后跟一个单字节操作数，因此值得定义这种便利性函数。</p>
+<h2><a href="#parsing-prefix-expressions" id="parsing-prefix-expressions"><small>17&#8202;.&#8202;4</small>解析前缀表达式</a></h2>
+<p>我们已经组装了语法分析和代码生成实用程序函数。缺少的部分是将它们连接在一起的中间代码。</p><img src="image/compiling-expressions/mystery.png" alt="左侧是解析函数，右侧是生成字节码的函数。中间放什么？" />
+<p><code>compile()</code> 中我们剩下要实现的唯一步骤是函数：</p>
+<div class="codehilite"><div class="source-file"><em>compiler.c</em> <br>在<em>endCompiler</em> ()后添加</div>
 <pre><span class="k">static</span> <span class="t">void</span> <span class="i">expression</span>() {
   <span class="c">// What goes here?</span>
 }
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, add after <em>endCompiler</em>()</div>
+<div class="source-file-narrow"><em>compiler.c</em>，添加在 <em>endCompiler</em> () 之后</div>
 
-<p>We aren&rsquo;t ready to implement every kind of expression in Lox yet. Heck, we don&rsquo;t
-even have Booleans. For this chapter, we&rsquo;re only going to worry about four:</p>
+<p>我们还没有准备好在 Lox 中实现每种表达式。哎呀，我们甚至没有布尔值。在本章中，我们只关心四个：</p>
 <ul>
-<li>Number literals: <code>123</code></li>
-<li>Parentheses for grouping: <code>(123)</code></li>
-<li>Unary negation: <code>-123</code></li>
-<li>The Four Horsemen of the Arithmetic: <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code></li>
+<li>数字字面量：<code>123</code></li>
+<li>用于分组的括号：<code>(123)</code></li>
+<li>一元取负：<code>-123</code></li>
+<li>算术四骑士：<code>+</code>、<code>-</code>、<code>*</code>、<code>/</code></li>
 </ul>
-<p>As we work through the functions to compile each of those kinds of expressions,
-we&rsquo;ll also assemble the requirements for the table-driven parser that calls
-them.</p>
-<h3><a href="#parsers-for-tokens" id="parsers-for-tokens"><small>17&#8202;.&#8202;4&#8202;.&#8202;1</small>Parsers for tokens</a></h3>
-<p>For now, let&rsquo;s focus on the Lox expressions that are each only a single token.
-In this chapter, that&rsquo;s just number literals, but there will be more later. Here&rsquo;s
-how we can compile them:</p>
-<p>We map each token type to a different kind of expression. We define a function
-for each expression that outputs the appropriate bytecode. Then we build an
-array of function pointers. The indexes in the array correspond to the
-<code>TokenType</code> enum values, and the function at each index is the code to compile
-an expression of that token type.</p>
-<p>To compile number literals, we store a pointer to the following function at the
-<code>TOKEN_NUMBER</code> index in the array.</p>
-<div class="codehilite"><div class="source-file"><em>compiler.c</em><br>
-add after <em>endCompiler</em>()</div>
+<p>当我们通过函数来编译每种类型的表达式时，我们还将汇总调用它们的表驱动语法分析器的要求。</p>
+<h3><a href="#parsers-for-tokens" id="parsers-for-tokens"><small>17&#8202;.&#8202;4&#8202;.&#8202;1</small>词法单元对应的语法分析器</a></h3>
+<p>现在先关注仅包含一个词法单元的 Lox 表达式。本章只有数字字面量，之后还会加入其他类型。编译方法如下：</p>
+<p>我们将每个词法单元类型映射到不同类型的表达式。我们为每个表达式定义一个函数，输出相应的字节码。然后我们构建一个数组函数指针。 数组中的索引对应于 <code>TokenType</code> 枚举值，每个索引处的函数是编译该词法单元类型的表达式的代码。</p>
+<p>为了编译数字字面量，我们把下面这个函数的指针存入数组的 <code>TOKEN_NUMBER</code> 索引位置。</p>
+<div class="codehilite"><div class="source-file"><em>compiler.c</em> <br>在<em>endCompiler</em> ()后添加</div>
 <pre><span class="k">static</span> <span class="t">void</span> <span class="i">number</span>() {
   <span class="t">double</span> <span class="i">value</span> = <span class="i">strtod</span>(<span class="i">parser</span>.<span class="i">previous</span>.<span class="i">start</span>, <span class="a">NULL</span>);
   <span class="i">emitConstant</span>(<span class="i">value</span>);
 }
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, add after <em>endCompiler</em>()</div>
+<div class="source-file-narrow"><em>compiler.c</em>，添加在 <em>endCompiler</em> () 之后</div>
 
-<p>We assume the token for the number literal has already been consumed and is
-stored in <code>previous</code>. We take that lexeme and use the C standard library to
-convert it to a double value. Then we generate the code to load that value using
-this function:</p>
-<div class="codehilite"><div class="source-file"><em>compiler.c</em><br>
-add after <em>emitReturn</em>()</div>
+<p>我们假定数字字面量的词法单元已经被消费，并存储在 <code>previous</code> 中。取出它的词素，使用 C 标准库转换为 double 值，然后用下面这个函数生成加载该值的代码：</p>
+<div class="codehilite"><div class="source-file"><em>compiler.c</em> <br>在<em>emitReturn</em> ()后添加</div>
 <pre><span class="k">static</span> <span class="t">void</span> <span class="i">emitConstant</span>(<span class="t">Value</span> <span class="i">value</span>) {
   <span class="i">emitBytes</span>(<span class="a">OP_CONSTANT</span>, <span class="i">makeConstant</span>(<span class="i">value</span>));
 }
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, add after <em>emitReturn</em>()</div>
+<div class="source-file-narrow"><em>compiler.c</em>，添加在 <em>emitReturn</em> () 之后</div>
 
-<p>First, we add the value to the constant table, then we emit an <code>OP_CONSTANT</code>
-instruction that pushes it onto the stack at runtime. To insert an entry in the
-constant table, we rely on:</p>
-<div class="codehilite"><div class="source-file"><em>compiler.c</em><br>
-add after <em>emitReturn</em>()</div>
+<p>首先，我们将值添加到常量表中，然后发出一条 <code>OP_CONSTANT</code> 指令，将其推送到位于运行时的栈上。要在常量表中插入条目，我们依赖于：</p>
+<div class="codehilite"><div class="source-file"><em>compiler.c</em> <br>在<em>emitReturn</em> ()后添加</div>
 <pre><span class="k">static</span> <span class="t">uint8_t</span> <span class="i">makeConstant</span>(<span class="t">Value</span> <span class="i">value</span>) {
   <span class="t">int</span> <span class="i">constant</span> = <span class="i">addConstant</span>(<span class="i">currentChunk</span>(), <span class="i">value</span>);
   <span class="k">if</span> (<span class="i">constant</span> &gt; <span class="a">UINT8_MAX</span>) {
@@ -625,60 +463,35 @@ add after <em>emitReturn</em>()</div>
   <span class="k">return</span> (<span class="t">uint8_t</span>)<span class="i">constant</span>;
 }
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, add after <em>emitReturn</em>()</div>
+<div class="source-file-narrow"><em>compiler.c</em>，添加在 <em>emitReturn</em> () 之后</div>
 
-<p>Most of the work happens in <code>addConstant()</code>, which we defined back in an
-<a href="chunks-of-bytecode.html">earlier chapter</a>. That adds the given value to the end of the chunk&rsquo;s
-constant table and returns its index. The new function&rsquo;s job is mostly to make
-sure we don&rsquo;t have too many constants. Since the <code>OP_CONSTANT</code> instruction uses
-a single byte for the index operand, we can store and load only up to <span
-name="256">256</span> constants in a chunk.</p>
+<p>大部分工作发生在 <code>addConstant()</code> 中，我们在<a href="chunks-of-bytecode.html">前面的章节</a>中定义了它。它将给定值添加到字节码块常量表的末尾并返回其索引。新的函数的工作主要是确保我们没有太多常量。由于 <code>OP_CONSTANT</code> 指令使用单个字节作为索引操作数，因此我们只能在字节码块中存储和加载最多 <span
+name="256">256</span> 常量。</p>
 <aside name="256">
-<p>Yes, that limit is pretty low. If this were a full-sized language
-implementation, we&rsquo;d want to add another instruction like <code>OP_CONSTANT_16</code> that
-stores the index as a two-byte operand so we could handle more constants when
-needed.</p>
-<p>The code to support that isn&rsquo;t particularly illuminating, so I omitted it from
-clox, but you&rsquo;ll want your VMs to scale to larger programs.</p>
+<p>是的，这个限制相当低。如果这是一个完整大小的语言实现，我们需要添加另一条指令，例如 <code>OP_CONSTANT_16</code>，它将索引存储为两字节操作数，以便我们可以在需要时处理更多常量。</p>
+<p>支持该功能的代码并不是特别具有启发性，因此我在 clox 中省略了它，但你会希望 VM 能够扩展到更大的程序。</p>
 </aside>
-<p>That&rsquo;s basically all it takes. Provided there is some suitable code that
-consumes a <code>TOKEN_NUMBER</code> token, looks up <code>number()</code> in the function pointer
-array, and then calls it, we can now compile number literals to bytecode.</p>
-<h3><a href="#parentheses-for-grouping" id="parentheses-for-grouping"><small>17&#8202;.&#8202;4&#8202;.&#8202;2</small>Parentheses for grouping</a></h3>
-<p>Our as-yet-imaginary array of parsing function pointers would be great if every
-expression was only a single token long. Alas, most are longer. However, many
-expressions <em>start</em> with a particular token. We call these <em>prefix</em> expressions.
-For example, when we&rsquo;re parsing an expression and the current token is <code>(</code>, we
-know we must be looking at a parenthesized grouping expression.</p>
-<p>It turns out our function pointer array handles those too. The parsing function
-for an expression type can consume any additional tokens that it wants to, just
-like in a regular recursive descent parser. Here&rsquo;s how parentheses work:</p>
-<div class="codehilite"><div class="source-file"><em>compiler.c</em><br>
-add after <em>endCompiler</em>()</div>
+<p>这基本上就是所需的一切。假设有一些合适的代码消耗 <code>TOKEN_NUMBER</code> 词法单元，在函数指针数组中查找 <code>number()</code>，然后调用它，我们现在可以将数字字面量编译为字节码。</p>
+<h3><a href="#parentheses-for-grouping" id="parentheses-for-grouping"><small>17&#8202;.&#8202;4&#8202;.&#8202;2</small>用于分组的括号</a></h3>
+<p>如果每个表达式都只有一个词法单元长，那么我们目前想象的语法分析函数指针的数组会很棒。唉，大多数都更长。然而，许多表达式 <em>以特定的词法单元开头</em>。我们将这些<em>前缀</em>称为表达式。例如，当我们是语法分析和表达式并且当前词法单元是 <code>(</code> 时，我们知道我们必须查看带括号的分组表达式。</p>
+<p>事实证明，我们的函数指针数组也可以处理这些问题。 表达式类型的语法分析函数可以消耗它想要的任何额外的词法单元，就像常规的递归下降语法分析器一样。以下是括号的工作原理：</p>
+<div class="codehilite"><div class="source-file"><em>compiler.c</em> <br>在<em>endCompiler</em> ()后添加</div>
 <pre><span class="k">static</span> <span class="t">void</span> <span class="i">grouping</span>() {
   <span class="i">expression</span>();
   <span class="i">consume</span>(<span class="a">TOKEN_RIGHT_PAREN</span>, <span class="s">&quot;Expect &#39;)&#39; after expression.&quot;</span>);
 }
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, add after <em>endCompiler</em>()</div>
+<div class="source-file-narrow"><em>compiler.c</em>，添加在 <em>endCompiler</em> () 之后</div>
 
-<p>Again, we assume the initial <code>(</code> has already been consumed. We <span
-name="recursive">recursively</span> call back into <code>expression()</code> to compile the
-expression between the parentheses, then parse the closing <code>)</code> at the end.</p>
+<p>再次，我们假设初始 <code>(</code> 已被消耗。我们<span
+name="recursive">递归</span>回调到 <code>expression()</code> 来编译括号之间的表达式，然后在最后解析结束的 <code>)</code>。</p>
 <aside name="recursive">
-<p>A Pratt parser isn&rsquo;t a recursive <em>descent</em> parser, but it&rsquo;s still recursive.
-That&rsquo;s to be expected since the grammar itself is recursive.</p>
+<p>Pratt 语法分析器不是递归<em>下降</em>语法分析器，但仍然使用递归。这很自然，因为文法本身就是递归的。</p>
 </aside>
-<p>As far as the back end is concerned, there&rsquo;s literally nothing to a grouping
-expression. Its sole function is syntactic<span class="em">&mdash;</span>it lets you insert a
-lower-precedence expression where a higher precedence is expected. Thus, it has
-no runtime semantics on its own and therefore doesn&rsquo;t emit any bytecode. The
-inner call to <code>expression()</code> takes care of generating bytecode for the
-expression inside the parentheses.</p>
-<h3><a href="#unary-negation" id="unary-negation"><small>17&#8202;.&#8202;4&#8202;.&#8202;3</small>Unary negation</a></h3>
-<p>Unary minus is also a prefix expression, so it works with our model too.</p>
-<div class="codehilite"><div class="source-file"><em>compiler.c</em><br>
-add after <em>number</em>()</div>
+<p>就后端而言，表达式分组实际上没有任何意义。它唯一的函数是语法<span class="em">——</span>它允许你在需要较高优先级的地方插入较低的优先级表达式。因此，它本身没有运行时语义，因此不会发出任何字节码。对 <code>expression()</code> 的内部调用负责为括号内的表达式生成字节码。</p>
+<h3><a href="#unary-negation" id="unary-negation"><small>17&#8202;.&#8202;4&#8202;.&#8202;3</small>一元取负</a></h3>
+<p>一元减号也是前缀表达式，因此它也适用于我们的模型。</p>
+<div class="codehilite"><div class="source-file"><em>compiler.c</em> <br>在<em>number</em> ()后添加</div>
 <pre><span class="k">static</span> <span class="t">void</span> <span class="i">unary</span>() {
   <span class="t">TokenType</span> <span class="i">operatorType</span> = <span class="i">parser</span>.<span class="i">previous</span>.<span class="i">type</span>;
 
@@ -692,79 +505,43 @@ add after <em>number</em>()</div>
   }
 }
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, add after <em>number</em>()</div>
+<div class="source-file-narrow"><em>compiler.c</em>，添加在 <em>number</em> () 之后</div>
 
-<p>The leading <code>-</code> token has been consumed and is sitting in <code>parser.previous</code>. We
-grab the token type from that to note which unary operator we&rsquo;re dealing with.
-It&rsquo;s unnecessary right now, but this will make more sense when we use this same
-function to compile the <code>!</code> operator in <a href="types-of-values.html">the next chapter</a>.</p>
-<p>As in <code>grouping()</code>, we recursively call <code>expression()</code> to compile the operand.
-After that, we emit the bytecode to perform the negation. It might seem a little
-weird to write the negate instruction <em>after</em> its operand&rsquo;s bytecode since the
-<code>-</code> appears on the left, but think about it in terms of order of execution:</p>
+<p>开头的 <code>-</code> 词法单元已经被消耗，保存在 <code>parser.previous</code> 中。我们从中取得词法单元类型，记录正在处理哪个一元运算符。目前还用不上，但之后会用同一个函数编译 <code>!</code> 运算符，到<a href="types-of-values.html">下一章</a>时就更容易理解了。</p>
+<p>与 <code>grouping()</code> 一样，我们递归调用 <code>expression()</code>，编译操作数。随后，生成执行取负操作的字节码。把取负指令放在操作数字节码的<em>后面</em>，看起来可能有些奇怪，因为 <code>-</code> 写在左边。不过，从执行顺序来看就容易理解：</p>
 <ol>
 <li>
-<p>We evaluate the operand first which leaves its value on the stack.</p>
+<p>我们首先求值操作数，将其值保留在栈上。</p>
 </li>
 <li>
-<p>Then we pop that value, negate it, and push the result.</p>
+<p>然后我们弹出该值，对其求反，然后推送结果。</p>
 </li>
 </ol>
-<p>So the <code>OP_NEGATE</code> instruction should be emitted <span name="line">last</span>.
-This is part of the compiler&rsquo;s job<span class="em">&mdash;</span>parsing the program in the order it
-appears in the source code and rearranging it into the order that execution
-happens.</p>
+<p>因此 <code>OP_NEGATE</code> 指令应该<span name="line">最后</span>发出。这是编译器工作的一部分<span class="em">——</span>语法分析按照程序在源代码中出现的顺序，并将其重新排列为执行发生的顺序。</p>
 <aside name="line">
-<p>Emitting the <code>OP_NEGATE</code> instruction after the operands does mean that the
-current token when the bytecode is written is <em>not</em> the <code>-</code> token. That mostly
-doesn&rsquo;t matter, except that we use that token for the line number to associate
-with that instruction.</p>
-<p>This means if you have a multi-line negation expression, like:</p>
+<p>在操作数之后生成 <code>OP_NEGATE</code> 指令，意味着写入字节码时，当前词法单元<em>已经不是</em>那个 <code>-</code> 词法单元。通常这没有影响，唯一的问题是我们会使用当前词法单元的行号，作为这条指令对应的行号。</p>
+<p>这意味着如果你有多行否定表达式，例如：</p>
 <div class="codehilite"><pre><span class="k">print</span> -
   <span class="k">true</span>;
 </pre></div>
-<p>Then the runtime error will be reported on the wrong line. Here, it would show
-the error on line 2, even though the <code>-</code> is on line 1. A more robust approach
-would be to store the token&rsquo;s line before compiling the operand and then pass
-that into <code>emitByte()</code>, but I wanted to keep things simple for the book.</p>
+<p>那么错误行就会报运行时错误。在这里，即使 <code>-</code> 位于第 1 行，它也会显示第 2 行的错误。更可靠的方法是在编译操作数之前存储词法单元的行，然后将其传递到 <code>emitByte()</code>，但我想让本书保持简单。</p>
 </aside>
-<p>There is one problem with this code, though. The <code>expression()</code> function it
-calls will parse any expression for the operand, regardless of precedence. Once
-we add binary operators and other syntax, that will do the wrong thing.
-Consider:</p>
+<p>不过，这段代码有一个问题。它调用的 <code>expression()</code> 函数将解析任何表达式为操作数，无论优先级如何。一旦我们添加二元运算符和其他语法，就会做错误的事情。考虑：</p>
 <div class="codehilite"><pre>-<span class="i">a</span>.<span class="i">b</span> + <span class="i">c</span>;
 </pre></div>
-<p>Here, the operand to <code>-</code> should be just the <code>a.b</code> expression, not the entire
-<code>a.b + c</code>. But if <code>unary()</code> calls <code>expression()</code>, the latter will happily chew
-through all of the remaining code including the <code>+</code>. It will erroneously treat
-the <code>-</code> as lower precedence than the <code>+</code>.</p>
-<p>When parsing the operand to unary <code>-</code>, we need to compile only expressions at a
-certain precedence level or higher. In jlox&rsquo;s recursive descent parser we
-accomplished that by calling into the parsing method for the lowest-precedence
-expression we wanted to allow (in this case, <code>call()</code>). Each method for parsing
-a specific expression also parsed any expressions of higher precedence too, so
-that included the rest of the precedence table.</p>
-<p>The parsing functions like <code>number()</code> and <code>unary()</code> here in clox are different.
-Each only parses exactly one type of expression. They don&rsquo;t cascade to include
-higher-precedence expression types too. We need a different solution, and it
-looks like this:</p>
-<div class="codehilite"><div class="source-file"><em>compiler.c</em><br>
-add after <em>unary</em>()</div>
+<p>这里，操作数到 <code>-</code> 应该只是 <code>a.b</code> 表达式，而不是整个 <code>a.b + c</code>。但是，如果 <code>unary()</code> 调用 <code>expression()</code>，则后者会很乐意咀嚼所有剩余代码，包括 <code>+</code>。它会错误地将 <code>-</code> 视为比 <code>+</code> 更低的优先级。</p>
+<p>当语法分析、操作数转换为一元 <code>-</code> 时，我们只需要在某个优先级或更高级别编译表达式。在 jlox 的递归下降语法分析器中，我们通过调用语法分析方法来实现我们想要允许的最低优先级表达式（在本例中为 <code>call()</code>）。 语法分析的每个方法和特定的表达式也解析了更高优先级的任何表达式，因此包括了优先级表的其余部分。</p>
+<p>语法分析函数像 <code>number()</code> 和 <code>unary()</code> 这里的 clox 是不同的。每个仅解析表达式的一种类型。它们也不会级联以包含更高的优先级表达式类型。我们需要一个不同的解决方案，它看起来像这样：</p>
+<div class="codehilite"><div class="source-file"><em>compiler.c</em> <br>在<em>unary</em> ()后添加</div>
 <pre><span class="k">static</span> <span class="t">void</span> <span class="i">parsePrecedence</span>(<span class="t">Precedence</span> <span class="i">precedence</span>) {
   <span class="c">// What goes here?</span>
 }
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, add after <em>unary</em>()</div>
+<div class="source-file-narrow"><em>compiler.c</em>，添加在 <em>unary</em> () 之后</div>
 
-<p>This function<span class="em">&mdash;</span>once we implement it<span class="em">&mdash;</span>starts at the current token and parses
-any expression at the given precedence level or higher. We have some other setup
-to get through before we can write the body of this function, but you can
-probably guess that it will use that table of parsing function pointers I&rsquo;ve
-been talking about. For now, don&rsquo;t worry too much about how it works. In order
-to take the &ldquo;precedence&rdquo; as a parameter, we define it numerically.</p>
+<p>这个函数<span class="em">——</span>一旦我们实现它<span class="em">——</span>就会从当前的词法单元开始，并解析给定优先级级别或更高级别的任何表达式。在编写函数的主体之前，我们还需要完成一些其他设置，但你可能会猜到它将使用我一直在谈论的语法分析函数指针表。现在，不用太担心它是如何工作的。为了将“优先级”视为形参，我们对其进行数字定义。</p>
 <div class="codehilite"><pre class="insert-before">} Parser;
-</pre><div class="source-file"><em>compiler.c</em><br>
-add after struct <em>Parser</em></div>
+</pre><div class="source-file"><em>compiler.c</em> <br> 在结构体 <em>Parser</em> 之后添加</div>
 <pre class="insert">
 
 <span class="k">typedef</span> <span class="k">enum</span> {
@@ -784,91 +561,56 @@ add after struct <em>Parser</em></div>
 
 Parser parser;
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, add after struct <em>Parser</em></div>
+<div class="source-file-narrow"><em>compiler.c</em>，添加在 struct <em>Parser</em> 之后</div>
 
-<p>These are all of Lox&rsquo;s precedence levels in order from lowest to highest. Since
-C implicitly gives successively larger numbers for enums, this means that
-<code>PREC_CALL</code> is numerically larger than <code>PREC_UNARY</code>. For example, say the
-compiler is sitting on a chunk of code like:</p>
+<p>这些是 Lox 的所有优先级级别，按从最低到最高的顺序排列。由于 C 隐式给出连续较大的枚举数，这意味着 <code>PREC_CALL</code> 在数值上大于 <code>PREC_UNARY</code>。例如，假设编译器位于字节码块上，代码如下：</p>
 <div class="codehilite"><pre>-<span class="i">a</span>.<span class="i">b</span> + <span class="i">c</span>
 </pre></div>
-<p>If we call <code>parsePrecedence(PREC_ASSIGNMENT)</code>, then it will parse the entire
-expression because <code>+</code> has higher precedence than assignment. If instead we
-call <code>parsePrecedence(PREC_UNARY)</code>, it will compile the <code>-a.b</code> and stop there.
-It doesn&rsquo;t keep going through the <code>+</code> because the addition has lower precedence
-than unary operators.</p>
-<p>With this function in hand, it&rsquo;s a snap to fill in the missing body for
-<code>expression()</code>.</p>
+<p>如果我们调用 <code>parsePrecedence(PREC_ASSIGNMENT)</code>，那么它将解析整个表达式，因为 <code>+</code> 具有比赋值更高的优先级。相反，如果我们调用 <code>parsePrecedence(PREC_UNARY)</code>，它将编译 <code>-a.b</code> 并在那里停止。它不会继续遍历 <code>+</code>，因为加法的优先级低于一元运算符。</p>
+<p>有了这块函数在手，填补 <code>expression()</code> 缺失的身体简直就是轻而易举的事情。</p>
 <div class="codehilite"><pre class="insert-before">static void expression() {
-</pre><div class="source-file"><em>compiler.c</em><br>
-in <em>expression</em>()<br>
-replace 1 line</div>
+</pre><div class="source-file"><em>compiler.c</em><br>中的<em>expression</em>()<br>替换 1 行</div>
 <pre class="insert">  <span class="i">parsePrecedence</span>(<span class="a">PREC_ASSIGNMENT</span>);
 </pre><pre class="insert-after">}
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, in <em>expression</em>(), replace 1 line</div>
+<div class="source-file-narrow"><em>compiler.c</em>，在<em>expression</em>()中，替换 1 行</div>
 
-<p>We simply parse the lowest precedence level, which subsumes all of the
-higher-precedence expressions too. Now, to compile the operand for a unary
-expression, we call this new function and limit it to the appropriate level:</p>
+<p>我们简单地解析最低的优先级级别，它也包含所有较高的优先级表达式级别。现在，要将操作数编译为一元表达式，我们将其称为新的函数并将其限制为适当的级别：</p>
 <div class="codehilite"><pre class="insert-before">  // Compile the operand.
-</pre><div class="source-file"><em>compiler.c</em><br>
-in <em>unary</em>()<br>
-replace 1 line</div>
+</pre><div class="source-file"><em>compiler.c</em><br>中的<em>unary</em>()<br>替换 1 行</div>
 <pre class="insert">  <span class="i">parsePrecedence</span>(<span class="a">PREC_UNARY</span>);
 </pre><pre class="insert-after">
 
   // Emit the operator instruction.
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, in <em>unary</em>(), replace 1 line</div>
+<div class="source-file-narrow"><em>compiler.c</em>，在<em>unary</em>()中，替换 1 行</div>
 
-<p>We use the unary operator&rsquo;s own <code>PREC_UNARY</code> precedence to permit <span
-name="useful">nested</span> unary expressions like <code>!!doubleNegative</code>. Since
-unary operators have pretty high precedence, that correctly excludes things like
-binary operators. Speaking of which<span class="ellipse">&thinsp;.&thinsp;.&thinsp;.&nbsp;</span></p>
+<p>我们使用一元运算符自身的 <code>PREC_UNARY</code> 优先级，以允许<span
+name="useful">嵌套</span>的一元表达式，比如 <code>!!doubleNegative</code>。一元运算符优先级很高，因此这会正确排除二元运算符等情况。说到这里<span class="ellipse">……</span></p>
 <aside name="useful">
-<p>Not that nesting unary expressions is particularly useful in Lox. But other
-languages let you do it, so we do too.</p>
+<p>并不是说嵌套一元表达式在 Lox 中特别有用。但其他语言允许你这样做，所以我们也这样做。</p>
 </aside>
-<h2><a href="#parsing-infix-expressions" id="parsing-infix-expressions"><small>17&#8202;.&#8202;5</small>Parsing Infix Expressions</a></h2>
-<p>Binary operators are different from the previous expressions because they are
-<em>infix</em>. With the other expressions, we know what we are parsing from the very
-first token. With infix expressions, we don&rsquo;t know we&rsquo;re in the middle of a
-binary operator until <em>after</em> we&rsquo;ve parsed its left operand and then stumbled
-onto the operator token in the middle.</p>
-<p>Here&rsquo;s an example:</p>
+<h2><a href="#parsing-infix-expressions" id="parsing-infix-expressions"><small>17&#8202;.&#8202;5</small>解析中缀表达式</a></h2>
+<p>二元运算符与前面的表达式不同，因为它们是<em>中缀</em>的。对于其他表达式，从第一个词法单元就能知道要解析的是什么。而对于中缀表达式，只有解析完左操作数、遇到中间的运算符词法单元<em>之后</em>，才知道自己已经处于一个二元运算符表达式的中间。</p>
+<p>这是一个例子：</p>
 <div class="codehilite"><pre><span class="n">1</span> + <span class="n">2</span>
 </pre></div>
-<p>Let&rsquo;s walk through trying to compile it with what we know so far:</p>
+<p>让我们尝试用目前已知的知识来编译它：</p>
 <ol>
 <li>
-<p>We call <code>expression()</code>. That in turn calls
-<code>parsePrecedence(PREC_ASSIGNMENT)</code>.</p>
+<p>我们称之为 <code>expression()</code>。这又调用 <code>parsePrecedence(PREC_ASSIGNMENT)</code>。</p>
 </li>
 <li>
-<p>That function (once we implement it) sees the leading number token and
-recognizes it is parsing a number literal. It hands off control to
-<code>number()</code>.</p>
+<p>函数（一旦我们实现它）看到前导数字词法单元并识别出它是语法分析和数字字面量。它将控制权移交给 <code>number()</code>。</p>
 </li>
 <li>
-<p><code>number()</code> creates a constant, emits an <code>OP_CONSTANT</code>, and returns back to
-<code>parsePrecedence()</code>.</p>
+<p><code>number()</code> 创建一个常量，发出 <code>OP_CONSTANT</code>，然后返回到 <code>parsePrecedence()</code>。</p>
 </li>
 </ol>
-<p>Now what? The call to <code>parsePrecedence()</code> should consume the entire addition
-expression, so it needs to keep going somehow. Fortunately, the parser is right
-where we need it to be. Now that we&rsquo;ve compiled the leading number expression,
-the next token is <code>+</code>. That&rsquo;s the exact token that <code>parsePrecedence()</code> needs to
-detect that we&rsquo;re in the middle of an infix expression and to realize that the
-expression we already compiled is actually an operand to that.</p>
-<p>So this hypothetical array of function pointers doesn&rsquo;t just list functions to
-parse expressions that start with a given token. Instead, it&rsquo;s a <em>table</em> of
-function pointers. One column associates prefix parser functions with token
-types. The second column associates infix parser functions with token types.</p>
-<p>The function we will use as the infix parser for <code>TOKEN_PLUS</code>, <code>TOKEN_MINUS</code>,
-<code>TOKEN_STAR</code>, and <code>TOKEN_SLASH</code> is this:</p>
-<div class="codehilite"><div class="source-file"><em>compiler.c</em><br>
-add after <em>endCompiler</em>()</div>
+<p>现在怎么办？对 <code>parsePrecedence()</code> 的调用应该消耗整个加法表达式，因此它需要以某种方式继续进行。幸运的是，语法分析器正是我们需要的地方。现在我们已经编译了领先的数字表达式，下一个词法单元是 <code>+</code>。这正是词法单元，<code>parsePrecedence()</code> 需要检测我们处于中缀表达式的中间，并认识到我们已经编译的表达式实际上是一个操作数。</p>
+<p>因此，这个假设的数组或函数指针不仅仅列出函数来解析以给定词法单元开头的表达式。相反，它是函数指针的<em>表</em>。一列将前缀语法分析器函数与词法单元类型相关联。第二列将中缀语法分析器函数与词法单元类型相关联。</p>
+<p>我们将使用函数作为 <code>TOKEN_PLUS</code>、<code>TOKEN_MINUS</code>、<code>TOKEN_STAR</code> 和 <code>TOKEN_SLASH</code> 的中缀语法分析器是这样的：</p>
+<div class="codehilite"><div class="source-file"><em>compiler.c</em> <br>在<em>endCompiler</em> ()后添加</div>
 <pre><span class="k">static</span> <span class="t">void</span> <span class="i">binary</span>() {
   <span class="t">TokenType</span> <span class="i">operatorType</span> = <span class="i">parser</span>.<span class="i">previous</span>.<span class="i">type</span>;
   <span class="t">ParseRule</span>* <span class="i">rule</span> = <span class="i">getRule</span>(<span class="i">operatorType</span>);
@@ -883,85 +625,52 @@ add after <em>endCompiler</em>()</div>
   }
 }
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, add after <em>endCompiler</em>()</div>
+<div class="source-file-narrow"><em>compiler.c</em>，添加在 <em>endCompiler</em> () 之后</div>
 
-<p>When a prefix parser function is called, the leading token has already been
-consumed. An infix parser function is even more <em>in medias res</em><span class="em">&mdash;</span>the entire
-left-hand operand expression has already been compiled and the subsequent infix
-operator consumed.</p>
-<p>The fact that the left operand gets compiled first works out fine. It means at
-runtime, that code gets executed first. When it runs, the value it produces will
-end up on the stack. That&rsquo;s right where the infix operator is going to need it.</p>
-<p>Then we come here to <code>binary()</code> to handle the rest of the arithmetic operators.
-This function compiles the right operand, much like how <code>unary()</code> compiles its
-own trailing operand. Finally, it emits the bytecode instruction that performs
-the binary operation.</p>
-<p>When run, the VM will execute the left and right operand code, in that order,
-leaving their values on the stack. Then it executes the instruction for the
-operator. That pops the two values, computes the operation, and pushes the
-result.</p>
-<p>The code that probably caught your eye here is that <code>getRule()</code> line. When we
-parse the right-hand operand, we again need to worry about precedence. Take an
-expression like:</p>
+<p>调用前缀解析函数时，开头的词法单元已经被消耗。中缀解析函数更是<em>从中途开始</em><span class="em">——</span>整个左操作数表达式已经编译完成，随后的中缀运算符也已消耗。</p>
+<p>事实上，首先编译左侧的操作数效果很好。这意味着在运行时，该代码首先被执行。当它运行时，它产生的值将最终保存在栈上。这正是中缀运算符需要它的地方。</p>
+<p>然后，我们进入 <code>binary()</code>，处理其余的算术运算符。这个函数会编译右操作数，就像 <code>unary()</code> 编译跟在它后面的操作数一样。最后，它会生成执行二元运算的字节码指令。</p>
+<p>运行时，VM 将按顺序执行左右操作数代码，将它们的值保留在栈上。然后执行运算符的指令。这会弹出两个值，计算操作，然后推送结果。</p>
+<p>这里可能引起你注意的代码是 <code>getRule()</code> 行。当我们解析右边的操作数时，我们再次需要担心优先级。以表达式为例：</p>
 <div class="codehilite"><pre><span class="n">2</span> * <span class="n">3</span> + <span class="n">4</span>
 </pre></div>
-<p>When we parse the right operand of the <code>*</code> expression, we need to just capture
-<code>3</code>, and not <code>3 + 4</code>, because <code>+</code> is lower precedence than <code>*</code>. We could define
-a separate function for each binary operator. Each would call
-<code>parsePrecedence()</code> and pass in the correct precedence level for its operand.</p>
-<p>But that&rsquo;s kind of tedious. Each binary operator&rsquo;s right-hand operand precedence
-is one level <span name="higher">higher</span> than its own. We can look that up
-dynamically with this <code>getRule()</code> thing we&rsquo;ll get to soon. Using that, we call
-<code>parsePrecedence()</code> with one level higher than this operator&rsquo;s level.</p>
+<p>当我们解析 <code>*</code> 表达式的右侧操作数时，我们只需要捕获 <code>3</code>，而不是 <code>3 + 4</code>，因为 <code>+</code> 比优先级低 <code>*</code>。我们可以为每个二元运算符定义一个单独的函数。每个都会调用 <code>parsePrecedence()</code> 并为其操作数传递正确的优先级级别。</p>
+<p>不过，这样写有些繁琐。每个二元运算符的右操作数优先级，都比运算符自身<span name="higher">高</span>一级。借助稍后介绍的 <code>getRule()</code>，我们可以动态查到这个优先级，再用比当前运算符高一级的优先级调用 <code>parsePrecedence()</code>。</p>
 <aside name="higher">
-<p>We use one <em>higher</em> level of precedence for the right operand because the binary
-operators are left-associative. Given a series of the <em>same</em> operator, like:</p>
+<p>我们对右侧的操作数使用一个<em>更高</em>级别的优先级，因为二元运算符是左结合的。给定一系列<em>相同</em> 运算符，例如：</p>
 <div class="codehilite"><pre><span class="n">1</span> + <span class="n">2</span> + <span class="n">3</span> + <span class="n">4</span>
 </pre></div>
-<p>We want to parse it like:</p>
+<p>我们想像这样解析它：</p>
 <div class="codehilite"><pre>((<span class="n">1</span> + <span class="n">2</span>) + <span class="n">3</span>) + <span class="n">4</span>
 </pre></div>
-<p>Thus, when parsing the right-hand operand to the first <code>+</code>, we want to consume
-the <code>2</code>, but not the rest, so we use one level above <code>+</code>&rsquo;s precedence. But if
-our operator was <em>right</em>-associative, this would be wrong. Given:</p>
+<p>因此，当语法分析的右手操作数到第一个 <code>+</code> 时，我们想要消耗 <code>2</code>，而不是其余的，因此我们使用 <code>+</code> 的优先级之上的一个级别。但如果我们的运算符是<em>右</em>关联的，那么这将是错误的。鉴于：</p>
 <div class="codehilite"><pre><span class="i">a</span> = <span class="i">b</span> = <span class="i">c</span> = <span class="i">d</span>
 </pre></div>
-<p>Since assignment is right-associative, we want to parse it as:</p>
+<p>由于赋值是右结合的，我们希望将其解析为：</p>
 <div class="codehilite"><pre><span class="i">a</span> = (<span class="i">b</span> = (<span class="i">c</span> = <span class="i">d</span>))
 </pre></div>
-<p>To enable that, we would call <code>parsePrecedence()</code> with the <em>same</em> precedence as
-the current operator.</p>
+<p>为此，我们会调用 <code>parsePrecedence()</code>，使用与当前运算符<em>相同</em>的优先级。</p>
 </aside>
-<p>This way, we can use a single <code>binary()</code> function for all binary operators even
-though they have different precedences.</p>
-<h2><a href="#a-pratt-parser" id="a-pratt-parser"><small>17&#8202;.&#8202;6</small>A Pratt Parser</a></h2>
-<p>We now have all of the pieces and parts of the compiler laid out. We have a
-function for each grammar production: <code>number()</code>, <code>grouping()</code>, <code>unary()</code>, and
-<code>binary()</code>. We still need to implement <code>parsePrecedence()</code>, and <code>getRule()</code>. We
-also know we need a table that, given a token type, lets us find</p>
+<p>这样，我们就可以对所有二元运算符使用单个 <code>binary()</code> 函数，即使它们具有不同的优先级。</p>
+<h2><a href="#a-pratt-parser" id="a-pratt-parser"><small>17&#8202;.&#8202;6</small>Pratt 语法分析器</a></h2>
+<p>现在我们已经布置好了编译器的所有部件。对于每个文法产生式，我们都有一个函数：<code>number()</code>、<code>grouping()</code>、<code>unary()</code> 和 <code>binary()</code>。我们仍然需要实现 <code>parsePrecedence()</code> 和 <code>getRule()</code>。我们还知道我们需要一个表，给定词法单元类型，让我们找到</p>
 <ul>
 <li>
-<p>the function to compile a prefix expression starting with a token of that
-type,</p>
+<p>函数编译以该类型的词法单元开头的前缀表达式，</p>
 </li>
 <li>
-<p>the function to compile an infix expression whose left operand is followed
-by a token of that type, and</p>
+<p>函数编译一个中缀表达式，其左侧操作数后跟该类型的词法单元，并且</p>
 </li>
 <li>
-<p>the precedence of an <span name="prefix">infix</span> expression that uses
-that token as an operator.</p>
+<p><span name="prefix">中缀</span> 表达式的优先级将该词法单元用作运算符。</p>
 </li>
 </ul>
 <aside name="prefix">
-<p>We don&rsquo;t need to track the precedence of the <em>prefix</em> expression starting with a
-given token because all prefix operators in Lox have the same precedence.</p>
+<p>我们不需要跟踪以给定的词法单元开头的<em>前缀</em> 表达式的优先级，因为 Lox 中的所有前缀运算符都具有相同的优先级。</p>
 </aside>
-<p>We wrap these three properties in a little struct which represents a single row
-in the parser table.</p>
+<p>我们将这三个属性包装在一个小结构中，该结构代表语法分析器表中的一行。</p>
 <div class="codehilite"><pre class="insert-before">} Precedence;
-</pre><div class="source-file"><em>compiler.c</em><br>
-add after enum <em>Precedence</em></div>
+</pre><div class="source-file"><em>compiler.c</em><br> 在枚举 <em>Precedence</em> 之后添加</div>
 <pre class="insert">
 
 <span class="k">typedef</span> <span class="k">struct</span> {
@@ -973,18 +682,14 @@ add after enum <em>Precedence</em></div>
 
 Parser parser;
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, add after enum <em>Precedence</em></div>
+<div class="source-file-narrow"><em>compiler.c</em>，在枚举<em>Precedence</em>后添加</div>
 
-<p>That ParseFn type is a simple <span name="typedef">typedef</span> for a function
-type that takes no arguments and returns nothing.</p>
+<p>ParseFn 类型是函数类型的简单 <span name="typedef">typedef</span>，它不接受实参并且不返回任何内容。</p>
 <aside name="typedef" class="bottom">
-<p>C&rsquo;s syntax for function pointer types is so bad that I always hide it behind a
-typedef. I understand the intent behind the syntax<span class="em">&mdash;</span>the whole &ldquo;declaration
-reflects use&rdquo; thing<span class="em">&mdash;</span>but I think it was a failed syntactic experiment.</p>
+<p>C 的函数指针类型语法实在太糟糕，我总是用 typedef 把它藏起来。我理解这套语法的意图<span class="em">——</span>就是“声明反映使用”那一套<span class="em">——</span>但我认为，这是一次失败的语法实验。</p>
 </aside>
 <div class="codehilite"><pre class="insert-before">} Precedence;
-</pre><div class="source-file"><em>compiler.c</em><br>
-add after enum <em>Precedence</em></div>
+</pre><div class="source-file"><em>compiler.c</em><br> 在枚举 <em>Precedence</em> 之后添加</div>
 <pre class="insert">
 
 <span class="k">typedef</span> <span class="t">void</span> (*<span class="t">ParseFn</span>)();
@@ -992,12 +697,10 @@ add after enum <em>Precedence</em></div>
 
 typedef struct {
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, add after enum <em>Precedence</em></div>
+<div class="source-file-narrow"><em>compiler.c</em>，在枚举<em>Precedence</em>后添加</div>
 
-<p>The table that drives our whole parser is an array of ParseRules. We&rsquo;ve been
-talking about it forever, and finally you get to see it.</p>
-<div class="codehilite"><div class="source-file"><em>compiler.c</em><br>
-add after <em>unary</em>()</div>
+<p>驱动我们整个语法分析器的表是 ParseRules 的数组。我们一直在谈论它，终于你能看到它了。</p>
+<div class="codehilite"><div class="source-file"><em>compiler.c</em> <br>在<em>unary</em> ()后添加</div>
 <pre><span class="t">ParseRule</span> <span class="i">rules</span>[] = {
   [<span class="a">TOKEN_LEFT_PAREN</span>]    = {<span class="i">grouping</span>, <span class="a">NULL</span>,   <span class="a">PREC_NONE</span>},
   [<span class="a">TOKEN_RIGHT_PAREN</span>]   = {<span class="a">NULL</span>,     <span class="a">NULL</span>,   <span class="a">PREC_NONE</span>},
@@ -1041,56 +744,32 @@ add after <em>unary</em>()</div>
   [<span class="a">TOKEN_EOF</span>]           = {<span class="a">NULL</span>,     <span class="a">NULL</span>,   <span class="a">PREC_NONE</span>},
 };
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, add after <em>unary</em>()</div>
+<div class="source-file-narrow"><em>compiler.c</em>，添加在 <em>unary</em> () 之后</div>
 
 <aside name="big">
-<p>See what I mean about not wanting to revisit the table each time we needed a new
-column? It&rsquo;s a beast.</p>
-<p>If you haven&rsquo;t seen the <code>[TOKEN_DOT] =</code> syntax in a C array literal, that is
-C99&rsquo;s designated initializer syntax. It&rsquo;s clearer than having to count array
-indexes by hand.</p>
+<p>明白我的意思是不想在每次需要新列时重新访问该表吗？这是一头野兽。</p>
+<p>如果你还没有在 C 数组字面量中看到 <code>[TOKEN_DOT] =</code> 语法，那就是 C99 指定的初始化器语法。这比必须手动计算数组索引更清晰。</p>
 </aside>
-<p>You can see how <code>grouping</code> and <code>unary</code> are slotted into the prefix parser column
-for their respective token types. In the next column, <code>binary</code> is wired up to
-the four arithmetic infix operators. Those infix operators also have their
-precedences set in the last column.</p>
-<p>Aside from those, the rest of the table is full of <code>NULL</code> and <code>PREC_NONE</code>. Most
-of those empty cells are because there is no expression associated with those
-tokens. You can&rsquo;t start an expression with, say, <code>else</code>, and <code>}</code> would make for
-a pretty confusing infix operator.</p>
-<p>But, also, we haven&rsquo;t filled in the entire grammar yet. In later chapters, as we
-add new expression types, some of these slots will get functions in them. One of
-the things I like about this approach to parsing is that it makes it very easy
-to see which tokens are in use by the grammar and which are available.</p>
-<p>Now that we have the table, we are finally ready to write the code that uses it.
-This is where our Pratt parser comes to life. The easiest function to define is
-<code>getRule()</code>.</p>
-<div class="codehilite"><div class="source-file"><em>compiler.c</em><br>
-add after <em>parsePrecedence</em>()</div>
+<p>你可以看到 <code>grouping</code> 和 <code>unary</code> 如何插入到其各自的词法单元类型的前缀语法分析器列中。在下一列中，<code>binary</code> 连接到四个算术中缀运算符。这些中缀运算符的优先级也在最后一列中设置。</p>
+<p>除此之外，表的其余部分充满了 <code>NULL</code> 和 <code>PREC_NONE</code>。大多数空单元格是因为没有与这些词法单元关联的表达式。你不能用 <code>else</code> 来启动表达式，而 <code>}</code> 会造成一个相当混乱的中缀运算符。</p>
+<p>但是，我们还没有填写整个文法。在后面的章节中，当我们添加新的表达式类型时，其中一些插槽将获得函数。我喜欢这种语法分析方法的原因之一是，它可以很容易地看出文法正在使用哪些词法单元以及哪些文法可用。</p>
+<p>现在我们有了表格，我们终于准备好编写使用它的代码了。这就是我们的 Pratt 语法分析器的诞生之处。最容易定义的函数是 <code>getRule()</code>。</p>
+<div class="codehilite"><div class="source-file"><em>compiler.c</em> <br>在<em>parsePrecedence</em> ()后添加</div>
 <pre><span class="k">static</span> <span class="t">ParseRule</span>* <span class="i">getRule</span>(<span class="t">TokenType</span> <span class="i">type</span>) {
   <span class="k">return</span> &amp;<span class="i">rules</span>[<span class="i">type</span>];
 }
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, add after <em>parsePrecedence</em>()</div>
+<div class="source-file-narrow"><em>compiler.c</em>，添加在 <em>parsePrecedence</em> () 之后</div>
 
-<p>It simply returns the rule at the given index. It&rsquo;s called by <code>binary()</code> to look
-up the precedence of the current operator. This function exists solely to handle
-a declaration cycle in the C code. <code>binary()</code> is defined <em>before</em> the rules
-table so that the table can store a pointer to it. That means the body of
-<code>binary()</code> cannot access the table directly.</p>
-<p>Instead, we wrap the lookup in a function. That lets us forward declare
-<code>getRule()</code> before the definition of <code>binary()</code>, and <span
-name="forward">then</span> <em>define</em> <code>getRule()</code> after the table. We&rsquo;ll need a
-couple of other forward declarations to handle the fact that our grammar is
-recursive, so let&rsquo;s get them all out of the way.</p>
+<p>它只返回给定索引处的规则。<code>binary()</code> 调用它来查找当前运算符的优先级。这个函数只为解决 C 代码中的声明循环依赖而存在：<code>binary()</code> 定义在规则表<em>之前</em>，这样规则表才能保存它的指针，因此 <code>binary()</code> 的函数体无法直接访问该表。</p>
+<p>我们把查找包装在一个函数中。这样，就能先做 <code>getRule()</code> 的前向声明，再定义 <code>binary()</code>，<span
+name="forward">然后</span>在表之后<em>定义</em> <code>getRule()</code>。由于文法是递归的，还需要另外几个前向声明，干脆一次把它们都写好。</p>
 <aside name="forward">
-<p>This is what happens when you write your VM in a language that was designed to
-be compiled on a PDP-11.</p>
+<p>当你使用设计用于在 PDP-11 上编译的语言编写 VM 时，就会发生这种情况。</p>
 </aside>
 <div class="codehilite"><pre class="insert-before">  emitReturn();
 }
-</pre><div class="source-file"><em>compiler.c</em><br>
-add after <em>endCompiler</em>()</div>
+</pre><div class="source-file"><em>compiler.c</em> <br>在<em>endCompiler</em> ()后添加</div>
 <pre class="insert">
 
 <span class="k">static</span> <span class="t">void</span> <span class="i">expression</span>();
@@ -1099,19 +778,13 @@ add after <em>endCompiler</em>()</div>
 
 </pre><pre class="insert-after">static void binary() {
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, add after <em>endCompiler</em>()</div>
+<div class="source-file-narrow"><em>compiler.c</em>，添加在 <em>endCompiler</em> () 之后</div>
 
-<p>If you&rsquo;re following along and implementing clox yourself, pay close attention to
-the little annotations that tell you where to put these code snippets. Don&rsquo;t
-worry, though, if you get it wrong, the C compiler will be happy to tell you.</p>
-<h3><a href="#parsing-with-precedence" id="parsing-with-precedence"><small>17&#8202;.&#8202;6&#8202;.&#8202;1</small>Parsing with precedence</a></h3>
-<p>Now we&rsquo;re getting to the fun stuff. The maestro that orchestrates all of the
-parsing functions we&rsquo;ve defined is <code>parsePrecedence()</code>. Let&rsquo;s start with parsing
-prefix expressions.</p>
+<p>如果你自己遵循并实现 clox，请密切注意那些告诉你将这些代码片段放在哪里的小注释。不过，不用担心，如果你弄错了，C 编译器会很乐意告诉你。</p>
+<h3><a href="#parsing-with-precedence" id="parsing-with-precedence"><small>17&#8202;.&#8202;6&#8202;.&#8202;1</small>按优先级解析</a></h3>
+<p>现在我们开始讲有趣的事情了。编排我们定义的所有语法分析函数的大师是 <code>parsePrecedence()</code>。让我们从语法分析前缀表达式开始。</p>
 <div class="codehilite"><pre class="insert-before">static void parsePrecedence(Precedence precedence) {
-</pre><div class="source-file"><em>compiler.c</em><br>
-in <em>parsePrecedence</em>()<br>
-replace 1 line</div>
+</pre><div class="source-file"><em>compiler.c</em><br>中的<em>parsePrecedence</em>()<br>替换 1 行</div>
 <pre class="insert">  <span class="i">advance</span>();
   <span class="t">ParseFn</span> <span class="i">prefixRule</span> = <span class="i">getRule</span>(<span class="i">parser</span>.<span class="i">previous</span>.<span class="i">type</span>)-&gt;<span class="i">prefix</span>;
   <span class="k">if</span> (<span class="i">prefixRule</span> == <span class="a">NULL</span>) {
@@ -1122,19 +795,12 @@ replace 1 line</div>
   <span class="i">prefixRule</span>();
 </pre><pre class="insert-after">}
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, in <em>parsePrecedence</em>(), replace 1 line</div>
+<div class="source-file-narrow"><em>compiler.c</em>，在<em>parsePrecedence</em>()中，替换 1 行</div>
 
-<p>We read the next token and look up the corresponding ParseRule. If there is no
-prefix parser, then the token must be a syntax error. We report that and return
-to the caller.</p>
-<p>Otherwise, we call that prefix parse function and let it do its thing. That
-prefix parser compiles the rest of the prefix expression, consuming any other
-tokens it needs, and returns back here. Infix expressions are where it gets
-interesting since precedence comes into play. The implementation is remarkably
-simple.</p>
+<p>我们读取下一个词法单元，查找对应的 ParseRule。如果没有前缀语法分析器，则词法单元必须是语法错误。我们报告该情况并返回给呼叫者。</p>
+<p>否则，我们调用该前缀语法分析函数并让它做它的事情。该前缀语法分析器编译前缀表达式的其余部分，消耗它需要的任何其他词法单元，然后返回到此处。自从优先级发挥作用以来，中缀表达式就变得有趣了。实现非常简单。</p>
 <div class="codehilite"><pre class="insert-before">  prefixRule();
-</pre><div class="source-file"><em>compiler.c</em><br>
-in <em>parsePrecedence</em>()</div>
+</pre><div class="source-file"><em>compiler.c</em> <br> 在 <em>parsePrecedence</em> ()</div>
 <pre class="insert">
 
   <span class="k">while</span> (<span class="i">precedence</span> &lt;= <span class="i">getRule</span>(<span class="i">parser</span>.<span class="i">current</span>.<span class="i">type</span>)-&gt;<span class="i">precedence</span>) {
@@ -1144,53 +810,22 @@ in <em>parsePrecedence</em>()</div>
   }
 </pre><pre class="insert-after">}
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, in <em>parsePrecedence</em>()</div>
+<div class="source-file-narrow"><em>compiler.c</em>，在 <em>parsePrecedence</em> ()</div>
 
-<p>That&rsquo;s the whole thing. Really. Here&rsquo;s how the entire function works: At the
-beginning of <code>parsePrecedence()</code>, we look up a prefix parser for the current
-token. The first token is <em>always</em> going to belong to some kind of prefix
-expression, by definition. It may turn out to be nested as an operand inside one
-or more infix expressions, but as you read the code from left to right, the
-first token you hit always belongs to a prefix expression.</p>
-<p>After parsing that, which may consume more tokens, the prefix expression is
-done. Now we look for an infix parser for the next token. If we find one, it
-means the prefix expression we already compiled might be an operand for it. But
-only if the call to <code>parsePrecedence()</code> has a <code>precedence</code> that is low enough to
-permit that infix operator.</p>
-<p>If the next token is too low precedence, or isn&rsquo;t an infix operator at all,
-we&rsquo;re done. We&rsquo;ve parsed as much expression as we can. Otherwise, we consume the
-operator and hand off control to the infix parser we found. It consumes whatever
-other tokens it needs (usually the right operand) and returns back to
-<code>parsePrecedence()</code>. Then we loop back around and see if the <em>next</em> token is
-also a valid infix operator that can take the entire preceding expression as its
-operand. We keep looping like that, crunching through infix operators and their
-operands until we hit a token that isn&rsquo;t an infix operator or is too low
-precedence and stop.</p>
-<p>That&rsquo;s a lot of prose, but if you really want to mind meld with Vaughan Pratt
-and fully understand the algorithm, step through the parser in your debugger as
-it works through some expressions. Maybe a picture will help. There&rsquo;s only a
-handful of functions, but they are marvelously intertwined:</p>
+<p>这就是全部事情。真的。整个函数的工作原理如下：在 <code>parsePrecedence()</code> 的开头，我们查找当前词法单元的前缀语法分析器。根据定义，第一个词法单元<em>总是</em>属于某种前缀表达式。它可能会作为操作数嵌套在一个或多个中缀表达式中，但当你从左到右阅读代码时，你遇到的第一个词法单元始终属于前缀表达式。</p>
+<p>在语法分析之后，可能会消耗更多的词法单元，前缀表达式就完成了。现在我们为下一个词法单元寻找中缀语法分析器。如果我们找到一个，则意味着我们已经编译的前缀表达式可能是它的操作数。但前提是对 <code>parsePrecedence()</code> 的调用具有足够低的 <code>precedence</code> 以允许中缀运算符。</p>
+<p>如果下一个词法单元的优先级太低，或者根本不是中缀运算符，我们就完成了工作：能够解析的表达式已经尽数解析。否则，我们会消费这个运算符，并把控制权交给找到的中缀解析函数。它会消费所需的其他词法单元（通常是右操作数），然后返回 <code>parsePrecedence()</code>。随后，我们继续循环，看看<em>下一个</em>词法单元是否也是有效的中缀运算符，能否把前面整个表达式作为它的操作数。我们就这样不断循环，逐一处理中缀运算符及其操作数，直到遇见不是中缀运算符、或者优先级太低的词法单元才停下来。</p>
+<p>前面说了很多，但如果真的想与 Vaughan Pratt 心意相通、彻底理解这个算法，就在调试器中单步跟踪语法分析器解析几个表达式的过程。也许一张图会有帮助。虽然只有几个函数，它们却巧妙地交织在一起：</p>
 <p><span name="connections"></span></p>
-<p><img src="image/compiling-expressions/connections.png" alt="The various parsing
-functions and how they call each other." /></p>
+<p><img src="image/compiling-expressions/connections.png" alt="各个解析函数及其相互调用关系。" /></p>
 <aside name="connections">
-<p>The <img src="image/compiling-expressions/calls.png" alt="A solid arrow."
-class="arrow" /> arrow connects a function to another function it directly
-calls. The <img src="image/compiling-expressions/points-to.png" alt="An open
-arrow." class="arrow" /> arrow shows the table&rsquo;s pointers to the parsing
-functions.</p>
+<p><img src="image/compiling-expressions/calls.png" alt="一个实心箭头。"
+class="arrow" /> 箭头将函数连接到它直接调用的另一个函数。 <img src="image/compiling-expressions/points-to.png" alt="一个空心箭头。" class="arrow" /> 箭头显示表的指针到语法分析函数。</p>
 </aside>
-<p>Later, we&rsquo;ll need to tweak the code in this chapter to handle assignment. But,
-otherwise, what we wrote covers all of our expression compiling needs for the
-rest of the book. We&rsquo;ll plug additional parsing functions into the table when we
-add new kinds of expressions, but <code>parsePrecedence()</code> is complete.</p>
-<h2><a href="#dumping-chunks" id="dumping-chunks"><small>17&#8202;.&#8202;7</small>Dumping Chunks</a></h2>
-<p>While we&rsquo;re here in the core of our compiler, we should put in some
-instrumentation. To help debug the generated bytecode, we&rsquo;ll add support for
-dumping the chunk once the compiler finishes. We had some temporary logging
-earlier when we hand-authored the chunk. Now we&rsquo;ll put in some real code so that
-we can enable it whenever we want.</p>
-<p>Since this isn&rsquo;t for end users, we hide it behind a flag.</p>
+<p>稍后，我们需要调整本章中的代码来处理赋值。但是，除此之外，我们编写的内容涵盖了本书其余部分的所有表达式编译需求。当我们添加新类型的表达式时，我们会将额外的语法分析函数插入表中，但 <code>parsePrecedence()</code> 已完成。</p>
+<h2><a href="#dumping-chunks" id="dumping-chunks"><small>17&#8202;.&#8202;7</small>转储字节码块</a></h2>
+<p>当我们处于编译器的核心时，我们应该放置一些仪器。为了帮助调试生成的字节码，我们将在编译器完成后添加对转储字节码块的支持。之前我们手工编写字节码块时进行了一些临时日志记录。现在我们将输入一些真实的代码，以便我们可以随时启用它。</p>
+<p>由于这不适合最终用户，因此我们将其隐藏在标志后面。</p>
 <div class="codehilite"><pre class="insert-before">#include &lt;stdint.h&gt;
 
 </pre><div class="source-file"><em>common.h</em></div>
@@ -1199,11 +834,9 @@ we can enable it whenever we want.</p>
 </pre></div>
 <div class="source-file-narrow"><em>common.h</em></div>
 
-<p>When that flag is defined, we use our existing &ldquo;debug&rdquo; module to print out the
-chunk&rsquo;s bytecode.</p>
+<p>定义该标志时，我们会使用已有的“debug”模字节码块，打印字节码块中的字节码。</p>
 <div class="codehilite"><pre class="insert-before">  emitReturn();
-</pre><div class="source-file"><em>compiler.c</em><br>
-in <em>endCompiler</em>()</div>
+</pre><div class="source-file"><em>compiler.c</em> <br> 在 <em>endCompiler</em> ()</div>
 <pre class="insert"><span class="a">#ifdef DEBUG_PRINT_CODE</span>
   <span class="k">if</span> (!<span class="i">parser</span>.<span class="i">hadError</span>) {
     <span class="i">disassembleChunk</span>(<span class="i">currentChunk</span>(), <span class="s">&quot;code&quot;</span>);
@@ -1211,13 +844,10 @@ in <em>endCompiler</em>()</div>
 <span class="a">#endif</span>
 </pre><pre class="insert-after">}
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, in <em>endCompiler</em>()</div>
+<div class="source-file-narrow"><em>compiler.c</em>，在 <em>endCompiler</em> ()</div>
 
-<p>We do this only if the code was free of errors. After a syntax error, the
-compiler keeps on going but it&rsquo;s in kind of a weird state and might produce
-broken code. That&rsquo;s harmless because it won&rsquo;t get executed, but we&rsquo;ll just
-confuse ourselves if we try to read it.</p>
-<p>Finally, to access <code>disassembleChunk()</code>, we need to include its header.</p>
+<p>仅当代码没有错误时我们才会这样做。在语法错误之后，编译器继续运行，但它处于一种奇怪的状态，可能会产生损坏的代码。这是无害的，因为它不会被执行，但如果我们尝试阅读它，我们只会感到困惑。</p>
+<p>最后，要访问 <code>disassembleChunk()</code>，我们需要包含其标头。</p>
 <div class="codehilite"><pre class="insert-before">#include &quot;scanner.h&quot;
 </pre><div class="source-file"><em>compiler.c</em></div>
 <pre class="insert">
@@ -1231,97 +861,46 @@ typedef struct {
 </pre></div>
 <div class="source-file-narrow"><em>compiler.c</em></div>
 
-<p>We made it! This was the last major section to install in our VM&rsquo;s compilation
-and execution pipeline. Our interpreter doesn&rsquo;t <em>look</em> like much, but inside it
-is scanning, parsing, compiling to bytecode, and executing.</p>
-<p>Fire up the VM and type in an expression. If we did everything right, it should
-calculate and print the result. We now have a very over-engineered arithmetic
-calculator. We have a lot of language features to add in the coming chapters,
-but the foundation is in place.</p>
+<p>我们成功了！这是安装在 VM 编译和执行管道中的最后一个主要部分。我们的解释器<em>看起来</em>不太像，但里面是词法分析、语法分析，编译为字节码，并执行。</p>
+<p>启动 VM 并输入表达式。如果我们做的一切正确，它应该计算并打印结果。我们现在有一个设计得非常过度的算术计算器。我们将在接下来的章节中添加许多语言功能，但基础已经就位。</p>
 <div class="challenges">
-<h2><a href="#challenges" id="challenges">Challenges</a></h2>
+<h2><a href="#challenges" id="challenges">练习</a></h2>
 <ol>
 <li>
-<p>To really understand the parser, you need to see how execution threads
-through the interesting parsing functions<span class="em">&mdash;</span><code>parsePrecedence()</code> and the
-parser functions stored in the table. Take this (strange) expression:</p>
+<p>要真正理解语法分析器，你需要了解执行线程如何通过存储在表中的有趣的语法分析函数<span class="em">——</span><code>parsePrecedence()</code> 和语法分析器函数。拿这个（奇怪的）表达式：</p>
 <div class="codehilite"><pre>(-<span class="n">1</span> + <span class="n">2</span>) * <span class="n">3</span> - -<span class="n">4</span>
 </pre></div>
-<p>Write a trace of how those functions are called. Show the order they are
-called, which calls which, and the arguments passed to them.</p>
+<p>记录一下这些函数是如何被调用的。显示它们被调用的顺序，哪个调用哪个，以及传递给它们的实参。</p>
 </li>
 <li>
-<p>The ParseRule row for <code>TOKEN_MINUS</code> has both prefix and infix function
-pointers. That&rsquo;s because <code>-</code> is both a prefix operator (unary negation) and
-an infix one (subtraction).</p>
-<p>In the full Lox language, what other tokens can be used in both prefix and
-infix positions? What about in C or in another language of your choice?</p>
+<p><code>TOKEN_MINUS</code> 的 ParseRule 行同时具有前缀和中缀函数指针。这是因为 <code>-</code> 既是前缀运算符（一元取负）又是中缀（减法）。</p>
+<p>在完整的 Lox 语言中，还有哪些词法单元可以同时用于前缀和中缀位置？使用 C 或你选择的其他语言怎么样？</p>
 </li>
 <li>
-<p>You might be wondering about complex &ldquo;mixfix&rdquo; expressions that have more
-than two operands separated by tokens. C&rsquo;s conditional or &ldquo;ternary&rdquo;
-operator, <code>?:</code>, is a widely known one.</p>
-<p>Add support for that operator to the compiler. You don&rsquo;t have to generate
-any bytecode, just show how you would hook it up to the parser and handle
-the operands.</p>
+<p>你可能想知道复杂的“mixfix”表达式，它有两个以上由词法单元分隔的操作数。 C 的条件或“三元”运算符、<code>?:</code> 是众所周知的。</p>
+<p>将对该运算符的支持添加到编译器。你不必生成任何字节码，只需展示如何将其连接到语法分析器并处理操作数。</p>
 </li>
 </ol>
 </div>
 <div class="design-note">
-<h2><a href="#design-note" id="design-note">Design Note: It&rsquo;s Just Parsing</a></h2>
-<p>I&rsquo;m going to make a claim here that will be unpopular with some compiler and
-language people. It&rsquo;s OK if you don&rsquo;t agree. Personally, I learn more from
-strongly stated opinions that I disagree with than I do from several pages of
-qualifiers and equivocation. My claim is that <em>parsing doesn&rsquo;t matter</em>.</p>
-<p>Over the years, many programming language people, especially in academia, have
-gotten <em>really</em> into parsers and taken them very seriously. Initially, it was
-the compiler folks who got into <span name="yacc">compiler-compilers</span>,
-LALR, and other stuff like that. The first half of the dragon book is a long
-love letter to the wonders of parser generators.</p>
+<h2><a href="#design-note" id="design-note">设计札记：不过是语法分析</a></h2>
+<p>我将在这里提出一个不受一些编译器和语言人员欢迎的主张。不同意的话就是 OK。就我个人而言，我从强烈表达的、我不同意的观点中学到的东西比从几页的限定词和模棱两可的东西中学到的东西更多。我的主张是，<em>语法分析并不重要</em>。</p>
+<p>多年来，许多编程语言人士，尤其是学术界人士，已经<em>真正</em>进入语法分析器并非常认真地对待它们。最初，是编译器的人进入了 <span name="yacc">编译器-编译器</span>、LALR 和其他类似的东西。龙书的前半部分是一封写给语法分析器发电机奇迹的长篇情书。</p>
 <aside name="yacc">
-<p>All of us suffer from the vice of &ldquo;when all you have is a hammer, everything
-looks like a nail&rdquo;, but perhaps none so visibly as compiler people. You wouldn&rsquo;t
-believe the breadth of software problems that miraculously seem to require a new
-little language in their solution as soon as you ask a compiler hacker for help.</p>
-<p>Yacc and other compiler-compilers are the most delightfully recursive example.
-&ldquo;Wow, writing compilers is a chore. I know, let&rsquo;s write a compiler to write our
-compiler for us.&rdquo;</p>
-<p>For the record, I don&rsquo;t claim immunity to this affliction.</p>
+<p>我们所有人都患有“当你只有一把锤子时，一切看起来都像钉子”的恶习，但也许没有人比编译器人更明显。当你向编译器黑客寻求帮助时，你不会相信软件问题的范围如此之广，这些问题似乎奇迹般地需要一种新的小语言来解决。</p>
+<p>Yacc 和其他编译器-编译器是最令人愉快的递归的示例。 “哇，写编译器是一件苦差事。我知道，让我们写一个编译器来为我们写我们的编译器。”</p>
+<p>郑重声明，我并不声称自己不受这种痛苦的影响。</p>
 </aside>
-<p>Later, the functional programming folks got into parser combinators, packrat
-parsers, and other sorts of things. Because, obviously, if you give a functional
-programmer a problem, the first thing they&rsquo;ll do is whip out a pocketful of
-higher-order functions.</p>
-<p>Over in math and algorithm analysis land, there is a long legacy of research
-into proving time and memory usage for various parsing techniques, transforming
-parsing problems into other problems and back, and assigning complexity classes
-to different grammars.</p>
-<p>At one level, this stuff is important. If you&rsquo;re implementing a language, you
-want some assurance that your parser won&rsquo;t go exponential and take 7,000 years
-to parse a weird edge case in the grammar. Parser theory gives you that bound.
-As an intellectual exercise, learning about parsing techniques is also fun and
-rewarding.</p>
-<p>But if your goal is just to implement a language and get it in front of users,
-almost all of that stuff doesn&rsquo;t matter. It&rsquo;s really easy to get worked up by
-the enthusiasm of the people who <em>are</em> into it and think that your front end
-<em>needs</em> some whiz-bang generated combinator-parser-factory thing. I&rsquo;ve seen
-people burn tons of time writing and rewriting their parser using whatever
-today&rsquo;s hot library or technique is.</p>
-<p>That&rsquo;s time that doesn&rsquo;t add any value to your user&rsquo;s life. If you&rsquo;re just
-trying to get your parser done, pick one of the bog-standard techniques, use it,
-and move on. Recursive descent, Pratt parsing, and the popular parser generators
-like ANTLR or Bison are all fine.</p>
-<p>Take the extra time you saved not rewriting your parsing code and spend it
-improving the compile error messages your compiler shows users. Good error
-handling and reporting is more valuable to users than almost anything else you
-can put time into in the front end.</p>
+<p>后来，函数式编程人员开始研究语法分析器组合器、Packrat 语法分析器和其他类型的东西。因为，显然，如果你给一个函数式程序员一个问题，他们做的第一件事就是掏出一大袋高阶函数。</p>
+<p>在数学和算法分析领域，长期以来的研究涉及证明各种语法分析技术的时间和内存使用情况、将语法分析问题转换为其他问题并返回，以及将复杂性类别赋值给不同的文法。</p>
+<p>从某种程度上来说，这些东西很重要。如果你正在实现一种语言，你需要确保你的语法分析器不会呈指数级增长，并且需要 7,000 年才能解析文法中的奇怪边缘情况。 Parser 理论给了你这个界限。作为一项智力练习，学习语法分析技术也是有趣且有益的。</p>
+<p>但如果你的目标只是实现一门语言，让用户用上它，这些东西几乎都不重要。你很容易受到那些<em>痴迷于此</em>的人的热情感染，觉得自己的前端<em>需要</em>某种花哨的生成式组合子语法分析器工厂。我见过有人耗费大量时间，使用当下热门的库或技术，一遍遍编写和重写自己的语法分析器。</p>
+<p>那些时间不会改善用户的生活。如果只是想完成语法分析器，就选一种普通而成熟的技术，用它实现，然后继续前进。递归下降、Pratt 语法分析，以及 ANTLR 或 Bison 等流行的语法分析器生成器，都可以。</p>
+<p>花费你节省的额外时间而不是重写语法分析代码，并将其用于改进编译器向用户显示的编译错误消息。对于用户来说，良好的错误处理和报告比你可以在前端投入时间的任何其他事情都更有价值。</p>
 </div>
 
 <footer>
-<a href="types-of-values.html" class="next">
-  Next Chapter: &ldquo;Types of Values&rdquo; &rarr;
-</a>
-Handcrafted by Robert Nystrom&ensp;&mdash;&ensp;<a href="https://github.com/munificent/craftinginterpreters/blob/master/LICENSE" target="_blank">&copy; 2015&hairsp;&ndash;&hairsp;2021</a>
+<a href="types-of-values.html" class="next">   下一章： “值的类型” → </a> 由 Robert Nystrom 精心编写 — <a href="https://github.com/munificent/craftinginterpreters/blob/master/LICENSE" target="_blank">© 2015 – 2021</a>
 </footer>
 </article>
 

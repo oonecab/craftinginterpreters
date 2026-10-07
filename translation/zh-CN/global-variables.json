@@ -1,0 +1,2443 @@
+{
+  "version": 1,
+  "page": "global-variables.html",
+  "source_revision": "4a840f70f69c6ddd17cfef4f6964f8e1bcd8c3d4",
+  "units": [
+    {
+      "source": "Global Variables · Crafting Interpreters",
+      "translation": "全局变量 · 手写解释器",
+      "placeholders": []
+    },
+    {
+      "source": "§0§Global Variables§1§§2§",
+      "translation": "§0§全局变量§1§§2§",
+      "placeholders": [
+        "<a href=\"#top\">",
+        "<small>21</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Statements§2§",
+      "translation": "§0§§1§语句§2§",
+      "placeholders": [
+        "<a href=\"#statements\">",
+        "<small>21.1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Variable Declarations§2§",
+      "translation": "§0§§1§变量声明§2§",
+      "placeholders": [
+        "<a href=\"#variable-declarations\">",
+        "<small>21.2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Reading Variables§2§",
+      "translation": "§0§§1§读取变量§2§",
+      "placeholders": [
+        "<a href=\"#reading-variables\">",
+        "<small>21.3</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Assignment§2§",
+      "translation": "§0§§1§赋值§2§",
+      "placeholders": [
+        "<a href=\"#assignment\">",
+        "<small>21.4</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§Challenges§1§",
+      "translation": "§0§练习§1§",
+      "placeholders": [
+        "<a href=\"#challenges\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§← Previous§1§     §2§↑ Up§3§     §4§Next →§5§",
+      "translation": "§0§← 上一页§1§ §2§↑ 返回上级§3§ §4§下一页 →§5§",
+      "placeholders": [
+        "<a href=\"hash-tables.html\" title=\"Hash Tables\" class=\"left\">",
+        "</a>",
+        "<a href=\"a-bytecode-virtual-machine.html\" title=\"A Bytecode Virtual Machine\">",
+        "</a>",
+        "<a href=\"local-variables.html\" title=\"Local Variables\" class=\"right\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§Global Variables§1§§2§",
+      "translation": "§0§全局变量§1§§2§",
+      "placeholders": [
+        "<a href=\"#top\">",
+        "<small>21</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Statements§2§",
+      "translation": "§0§§1§语句§2§",
+      "placeholders": [
+        "<a href=\"#statements\">",
+        "<small>21.1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Variable Declarations§2§",
+      "translation": "§0§§1§变量声明§2§",
+      "placeholders": [
+        "<a href=\"#variable-declarations\">",
+        "<small>21.2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Reading Variables§2§",
+      "translation": "§0§§1§读取变量§2§",
+      "placeholders": [
+        "<a href=\"#reading-variables\">",
+        "<small>21.3</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Assignment§2§",
+      "translation": "§0§§1§赋值§2§",
+      "placeholders": [
+        "<a href=\"#assignment\">",
+        "<small>21.4</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§Challenges§1§",
+      "translation": "§0§练习§1§",
+      "placeholders": [
+        "<a href=\"#challenges\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§← Previous§1§     §2§↑ Up§3§     §4§Next →§5§",
+      "translation": "§0§← 上一页§1§ §2§↑ 返回上级§3§ §4§下一页 →§5§",
+      "placeholders": [
+        "<a href=\"hash-tables.html\" title=\"Hash Tables\" class=\"left\">",
+        "</a>",
+        "<a href=\"a-bytecode-virtual-machine.html\" title=\"A Bytecode Virtual Machine\">",
+        "</a>",
+        "<a href=\"local-variables.html\" title=\"Local Variables\" class=\"right\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Global Variables",
+      "translation": "全局变量",
+      "placeholders": []
+    },
+    {
+      "source": "If only there could be an invention that bottled up a memory, like scent. And it never faded, and it never got stale. And then, when one wanted it, the bottle could be uncorked, and it would be like living the moment all over again.",
+      "translation": "要是有一种发明能够像气味一样储存记忆就好了。它永远不会褪色，也永远不会变得陈旧。然后，当有人想要的时候，瓶子就可以被打开，这就像是再次经历了这一刻。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§Daphne du Maurier, §1§Rebecca§2§§3§",
+      "translation": "§0§达芙妮·杜穆里埃，§1§丽贝卡§2§§3§",
+      "placeholders": [
+        "<cite>",
+        "<em>",
+        "</em>",
+        "</cite>"
+      ]
+    },
+    {
+      "source": "The §0§previous chapter§1§ was a long exploration of one big, deep, fundamental computer science data structure. Heavy on theory and concept. There may have been some discussion of big-O notation and algorithms. This chapter has fewer intellectual pretensions. There are no large ideas to learn. Instead, it’s a handful of straightforward engineering tasks. Once we’ve completed them, our virtual machine will support variables.",
+      "translation": "§0§上一章§1§深入探讨了一种规模大、层次深、又十分基础的计算机科学数据结构，内容侧重理论和概念，可能还涉及了大 O 记号和算法。这一章就没有那么高深了。没有宏大的新思想要学，只有几项简单的工程任务。完成它们之后，我们的虚拟机就能支持变量。",
+      "placeholders": [
+        "<a href=\"hash-tables.html\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Actually, it will support only §0§global§1§ variables. Locals are coming in the §2§next chapter§3§. In jlox, we managed to cram them both into a single chapter because we used the same implementation technique for all variables. We built a chain of environments, one for each scope, all the way up to the top. That was a simple, clean way to learn how to manage state.",
+      "translation": "实际上，它仅支持 §0§全局§1§ 变量。 局部变量将在§2§下一章§3§中出现。在 jlox 中，我们成功地将它们都塞进了一章中，因为我们对所有变量使用了相同的实现技术。我们构建了一条环境链，每个作用域一个，一直到顶部。这是学习如何管理状态的一种简单、干净的方法。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<a href=\"local-variables.html\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "But it’s also §0§slow§1§. Allocating a new hash table each time you enter a block or call a function is not the road to a fast VM. Given how much code is concerned with using variables, if variables go slow, everything goes slow. For clox, we’ll improve that by using a much more efficient strategy for §2§local§3§ variables, but globals aren’t as easily optimized.",
+      "translation": "但它也§0§慢§1§。每次进入区块或调用函数时分配一个新的哈希表并不是通往快速 VM 的道路。考虑到有多少代码与使用变量有关，如果变量变慢，一切都会变慢。对于 clox，我们将通过对 §2§局部§3§ 变量使用更有效的策略来改进这一点，但全局变量并不那么容易优化。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<span\nname=\"different\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "This is a common meta-strategy in sophisticated language implementations. Often, the same language feature will have multiple implementation techniques, each tuned for different use patterns. For example, JavaScript VMs often have a faster representation for objects that are used more like instances of classes compared to other objects whose set of properties is more freely modified. C and C++ compilers usually have a variety of ways to compile §0§ statements based on the number of cases and how densely packed the case values are.",
+      "translation": "这是成熟的语言实现中常见的一种总体策略：同一种语言特性往往有多种实现技术，每一种都针对不同的使用模式进行调整。例如，相比属性集合可以随意增删的对象，JavaScript 虚拟机通常会为那些用起来更像类实例的对象提供一种更快的表示方式。C 和 C++ 编译器通常也有多种编译 §0§ 语句的方式，会根据分支数量以及分支值的分布密度来选择。",
+      "placeholders": [
+        "<code>switch</code>"
+      ]
+    },
+    {
+      "source": "A quick refresher on Lox semantics: Global variables in Lox are “late bound”, or resolved dynamically. This means you can compile a chunk of code that refers to a global variable before it’s defined. As long as the code doesn’t §0§execute§1§ before the definition happens, everything is fine. In practice, that means you can refer to later variables inside the body of functions.",
+      "translation": "简单回顾一下 Lox 的语义：全局变量采用“后期绑定”，也就是动态解析。这意味着，可以在全局变量定义之前，编译引用它的代码。只要这段代码不在变量定义之前§0§执行§1§，就没有问题。实际使用中，这意味着可以在函数体中引用之后才定义的变量。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Code like this might seem odd, but it’s handy for defining mutually recursive functions. It also plays nicer with the REPL. You can write a little function in one line, then define the variable it uses in the next.",
+      "translation": "这样的代码看起来可能有些奇怪，但它便于定义相互递归的函数，也更适合 REPL：可以先用一行写一个小函数，再在下一行定义它使用的变量。",
+      "placeholders": []
+    },
+    {
+      "source": "Local variables work differently. Since a local variable’s declaration §0§always§1§ occurs before it is used, the VM can resolve them at compile time, even in a simple single-pass compiler. That will let us use a smarter representation for locals. But that’s for the next chapter. Right now, let’s just worry about globals.",
+      "translation": "局部变量的工作方式不同。由于局部变量的声明§0§总是§1§在使用之前发生，因此 VM 可以在编译时解析它们，即使在简单的单遍编译器中也是如此。这将使我们能够对局部变量使用更智能的表示。但这是下一章的内容。现在，我们只关心全局变量。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§§1§Statements§2§",
+      "translation": "§0§§1§语句§2§",
+      "placeholders": [
+        "<a href=\"#statements\" id=\"statements\">",
+        "<small>21&#8202;.&#8202;1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Variables come into being using variable declarations, which means now is also the time to add support for statements to our compiler. If you recall, Lox splits statements into two categories. “Declarations” are those statements that bind a new name to a value. The other kinds of statements§0§—§1§control flow, print, etc.§2§—§3§are just called “statements”. We disallow declarations directly inside control flow statements, like this:",
+      "translation": "变量是通过变量声明产生的，这意味着现在也是时候在我们的编译器中添加对语句的支持了。如果你还记得的话，Lox 将语句分为两类。 “声明”是将新名称绑定到值的语句。其他种类的语句§0§——§1§控制流、打印等§2§——§3§简称为“语句”。我们不允许直接在控制流语句内部进行声明，如下所示：",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Allowing it would raise confusing questions around the scope of the variable. So, like other languages, we prohibit it syntactically by having a separate grammar rule for the subset of statements that §0§are§1§ allowed inside a control flow body.",
+      "translation": "如果允许这样写，就会让变量的作用域变得难以解释。因此，与其他语言一样，我们用一条独立的文法规则，规定控制流主体内§0§允许§1§出现的语句子集，从文法层面禁止这种写法。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Then we use a separate rule for the top level of a script and inside a block.",
+      "translation": "然后我们对脚本的顶层和块内部使用单独的规则。",
+      "placeholders": []
+    },
+    {
+      "source": "The §0§ rule contains the statements that declare names, and also includes §1§ so that all statement types are allowed. Since §2§ itself is in §3§, you can put declarations §4§inside§5§ a control flow construct by nesting them inside a block.",
+      "translation": "§0§ 规则包含声明名称的语句，还包含 §1§，以便允许所有语句类型。由于 §2§ 本身位于 §3§ 中，因此你可以通过将声明嵌套在块内来将声明放入控制流构造§4§内部§5§。",
+      "placeholders": [
+        "<code>declaration</code>",
+        "<code>statement</code>",
+        "<code>block</code>",
+        "<code>statement</code>",
+        "<span\nname=\"parens\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Blocks work sort of like parentheses do for expressions. A block lets you put the “lower-precedence” declaration statements in places where only a “higher-precedence” non-declaring statement is allowed.",
+      "translation": "块的工作方式有点像表达式的括号。块允许你将“lower-优先级”声明语句放置在仅允许“higher-优先级”非声明语句的位置。",
+      "placeholders": []
+    },
+    {
+      "source": "In this chapter, we’ll cover only a couple of statements and one declaration.",
+      "translation": "在本章中，我们将仅介绍几个语句和一个声明。",
+      "placeholders": []
+    },
+    {
+      "source": "Up to now, our VM considered a “program” to be a single expression since that’s all we could parse and compile. In a full Lox implementation, a program is a sequence of declarations. We’re ready to support that now.",
+      "translation": "到目前为止，我们的 VM 认为“程序”是单个表达式，因为这是我们可以解析和编译的全部内容。在完整的 Lox 实现中，程序是一系列声明。我们现在已准备好支持这一点。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ in §3§compile§4§()§5§ replace 2 lines",
+      "translation": "§0§compiler.c§1§ §2§中的§3§compile§4§()§5§替换 2 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, in §2§compile§3§(), replace 2 lines",
+      "translation": "§0§compiler.c§1§，在§2§compile§3§()中，替换 2 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "We keep compiling declarations until we hit the end of the source file. We compile a single declaration using this:",
+      "translation": "我们继续编译声明，直到到达源文件的末尾。我们使用以下方法编译单个声明：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ add after §3§expression§4§()",
+      "translation": "§0§compiler.c§1§ §2§在§3§expression§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, add after §2§expression§3§()",
+      "translation": "§0§compiler.c§1§，添加在 §2§expression§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "We’ll get to variable declarations later in the chapter, so for now, we simply forward to §0§.",
+      "translation": "我们将在本章后面讨论变量声明，所以现在我们简单地转向 §0§。",
+      "placeholders": [
+        "<code>statement()</code>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ add after §3§declaration§4§()",
+      "translation": "§0§compiler.c§1§ §2§在§3§declaration§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, add after §2§declaration§3§()",
+      "translation": "§0§compiler.c§1§，添加在 §2§declaration§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Blocks can contain declarations, and control flow statements can contain other statements. That means these two functions will eventually be recursive. We may as well write out the forward declarations now.",
+      "translation": "代码块可以包含声明，控制流语句也可以包含其他语句，因此这两个函数最终会相互递归。现在就把前向声明写出来。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ add after §3§expression§4§()",
+      "translation": "§0§compiler.c§1§ §2§在§3§expression§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, add after §2§expression§3§()",
+      "translation": "§0§compiler.c§1§，添加在 §2§expression§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§§1§Print statements§2§",
+      "translation": "§0§§1§打印语句§2§",
+      "placeholders": [
+        "<a href=\"#print-statements\" id=\"print-statements\">",
+        "<small>21&#8202;.&#8202;1&#8202;.&#8202;1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "We have two statement types to support in this chapter. Let’s start with §0§ statements, which begin, naturally enough, with a §1§ token. We detect that using this helper function:",
+      "translation": "本章要支持两种语句类型。先从 §0§ 语句开始，它自然以 §1§ 词法单元开头。我们用下面这个辅助函数来检测：",
+      "placeholders": [
+        "<code>print</code>",
+        "<code>print</code>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ add after §3§consume§4§()",
+      "translation": "§0§compiler.c§1§ §2§在§3§consume§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, add after §2§consume§3§()",
+      "translation": "§0§compiler.c§1§，添加在 §2§consume§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "You may recognize it from jlox. If the current token has the given type, we consume the token and return §0§. Otherwise we leave the token alone and return §1§. This §2§helper§3§ function is implemented in terms of this other helper:",
+      "translation": "你可能还记得 jlox 中的这个函数。如果当前词法单元属于给定类型，就消耗它并返回 §0§；否则，保留它并返回 §1§。这个§2§辅助§3§函数借助另一个辅助函数来实现：",
+      "placeholders": [
+        "<code>true</code>",
+        "<code>false</code>",
+        "<span name=\"turtles\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "It’s helpers all the way down!",
+      "translation": "一路往下，全是辅助函数！",
+      "placeholders": []
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ add after §3§consume§4§()",
+      "translation": "§0§compiler.c§1§ §2§在§3§consume§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, add after §2§consume§3§()",
+      "translation": "§0§compiler.c§1§，添加在 §2§consume§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The §0§ function returns §1§ if the current token has the given type. It seems a little §2§silly§3§ to wrap this in a function, but we’ll use it more later, and I think short verb-named functions like this make the parser easier to read.",
+      "translation": "如果当前词法单元具有给定类型，则 §0§ 函数返回 §1§。将其包装在函数中似乎有点§2§愚蠢§3§，但我们稍后会更多地使用它，并且我认为像这样的简短动词命名为函数会使语法分析器更易于阅读。",
+      "placeholders": [
+        "<code>check()</code>",
+        "<code>true</code>",
+        "<span name=\"read\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "This sounds trivial, but handwritten parsers for non-toy languages get pretty big. When you have thousands of lines of code, a utility function that turns two lines into one and makes the result a little more readable easily earns its keep.",
+      "translation": "这听起来微不足道，但对于非玩具语言来说，手写的语法分析器变得相当大。当你有数千行代码时，一个实用程序函数可以轻松地将两行变成一行并使结果更具可读性，从而轻松获得保留。",
+      "placeholders": []
+    },
+    {
+      "source": "If we did match the §0§ token, then we compile the rest of the statement here:",
+      "translation": "如果我们确实匹配了 §0§ 词法单元，那么我们在这里编译语句的其余部分：",
+      "placeholders": [
+        "<code>print</code>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ add after §3§expression§4§()",
+      "translation": "§0§compiler.c§1§ §2§在§3§expression§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, add after §2§expression§3§()",
+      "translation": "§0§compiler.c§1§，添加在 §2§expression§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "A §0§ statement evaluates an expression and prints the result, so we first parse and compile that expression. The grammar expects a semicolon after that, so we consume it. Finally, we emit a new instruction to print the result.",
+      "translation": "§0§ 语句求值表达式并打印结果，因此我们首先解析并编译表达式。 文法期望后面有一个分号，因此我们使用它。最后，我们发出一条新指令来打印结果。",
+      "placeholders": [
+        "<code>print</code>"
+      ]
+    },
+    {
+      "source": "§0§chunk.h§1§§2§ in enum §3§OpCode§4§",
+      "translation": "§0§chunk.h§1§ §2§ 枚举 §3§OpCode§4§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§chunk.h§1§, in enum §2§OpCode§3§",
+      "translation": "§0§chunk.h§1§，枚举 §2§OpCode§3§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "At runtime, we execute this instruction like so:",
+      "translation": "在运行时，我们像这样执行这条指令：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§vm.c§1§§2§ in §3§run§4§()",
+      "translation": "§0§vm.c§1§ §2§ 在 §3§run§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§, in §2§run§3§()",
+      "translation": "§0§vm.c§1§，在 §2§run§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "When the interpreter reaches this instruction, it has already executed the code for the expression, leaving the result value on top of the stack. Now we simply pop and print it.",
+      "translation": "当解释器到达该指令时，它已经执行了表达式的代码，将结果值保留在栈的顶部。现在我们只需弹出并打印它。",
+      "placeholders": []
+    },
+    {
+      "source": "Note that we don’t push anything else after that. This is a key difference between expressions and statements in the VM. Every bytecode instruction has a §0§§1§stack effect§2§§3§ that describes how the instruction modifies the stack. For example, §4§ pops two values and pushes one, leaving the stack one element smaller than before.",
+      "translation": "注意，此后不再压入任何其他值。这是 VM 中表达式与语句的关键区别。每条字节码指令都有§0§§1§栈效应§2§§3§，描述它如何改变栈。例如，§4§ 弹出两个值、压入一个值，使栈比之前少一个元素。",
+      "placeholders": [
+        "<span name=\"effect\">",
+        "<strong>",
+        "</strong>",
+        "</span>",
+        "<code>OP_ADD</code>"
+      ]
+    },
+    {
+      "source": "The stack is one element shorter after an §0§, so its effect is -1:",
+      "translation": "栈比 §0§ 短一个元素，因此其效果为 -1：",
+      "placeholders": [
+        "<code>OP_ADD</code>"
+      ]
+    },
+    {
+      "source": "You can sum the stack effects of a series of instructions to get their total effect. When you add the stack effects of the series of instructions compiled from any complete expression, it will total one. Each expression leaves one result value on the stack.",
+      "translation": "把一系列指令的栈效应相加，就能得到总栈效应。任何完整表达式编译出的指令序列，其栈效应之和都是一，因为每个表达式都会在栈上留下一个结果值。",
+      "placeholders": []
+    },
+    {
+      "source": "The bytecode for an entire statement has a total stack effect of zero. Since a statement produces no values, it ultimately leaves the stack unchanged, though it of course uses the stack while it’s doing its thing. This is important because when we get to control flow and looping, a program might execute a long series of statements. If each statement grew or shrank the stack, it might eventually overflow or underflow.",
+      "translation": "整个语句的字节码的总栈效应为零。由于语句不产生任何值，因此它最终使栈保持不变，尽管它在执行操作时当然使用了栈。这很重要，因为当我们到达控制流并循环时，程序可能会执行一长串语句。如果每个语句增大或缩小栈，它最终可能会溢出或下溢。",
+      "placeholders": []
+    },
+    {
+      "source": "While we’re in the interpreter loop, we should delete a bit of code.",
+      "translation": "当我们处于解释器循环中时，我们应该删除一些代码。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§vm.c§1§§2§ in §3§run§4§()§5§ replace 2 lines",
+      "translation": "§0§vm.c§1§ §2§中的§3§run§4§()§5§替换 2 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§, in §2§run§3§(), replace 2 lines",
+      "translation": "§0§vm.c§1§，在§2§run§3§()中，替换 2 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "When the VM only compiled and evaluated a single expression, we had some temporary code in §0§ to output the value. Now that we have statements and §1§, we don’t need that anymore. We’re one §2§step§3§ closer to the complete implementation of clox.",
+      "translation": "虚拟机还只能编译和求值单个表达式时，我们在 §0§ 中加入了一些临时代码，用来输出结果。现在已经有了语句和 §1§，就不再需要它们了。我们离完整的 clox 实现又近了§2§一步§3§。",
+      "placeholders": [
+        "<code>OP_RETURN</code>",
+        "<code>print</code>",
+        "<span\nname=\"return\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "We’re only one step closer, though. We will revisit §0§ again when we add functions. Right now, it exits the entire interpreter loop.",
+      "translation": "不过，我们距离这一目标仅一步之遥。当我们添加函数时，我们将再次回顾 §0§。现在，它退出整个解释器循环。",
+      "placeholders": [
+        "<code>OP_RETURN</code>"
+      ]
+    },
+    {
+      "source": "As usual, a new instruction needs support in the disassembler.",
+      "translation": "与往常一样，新指令需要反汇编器的支持。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§debug.c§1§§2§ in §3§disassembleInstruction§4§()",
+      "translation": "§0§debug.c§1§ §2§ 在 §3§disassembleInstruction§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§debug.c§1§, in §2§disassembleInstruction§3§()",
+      "translation": "§0§debug.c§1§，在 §2§disassembleInstruction§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "That’s our §0§ statement. If you want, give it a whirl:",
+      "translation": "这就是我们的 §0§ 语句。如果你愿意，请尝试一下：",
+      "placeholders": [
+        "<code>print</code>"
+      ]
+    },
+    {
+      "source": "Exciting! OK, maybe not thrilling, but we can build scripts that contain as many statements as we want now, which feels like progress.",
+      "translation": "令人兴奋！ OK，也许并不令人兴奋，但我们现在可以构建包含尽可能多的语句的脚本，这感觉像是进步。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§Expression statements§2§",
+      "translation": "§0§§1§表达式语句§2§",
+      "placeholders": [
+        "<a href=\"#expression-statements\" id=\"expression-statements\">",
+        "<small>21&#8202;.&#8202;1&#8202;.&#8202;2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Wait until you see the next statement. If we §0§don’t§1§ see a §2§ keyword, then we must be looking at an expression statement.",
+      "translation": "等到看到下一个语句。如果我们§0§没有§1§看到 §2§ 关键字，那么我们一定看到的是表达式语句。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<code>print</code>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ in §3§statement§4§()",
+      "translation": "§0§compiler.c§1§ §2§ 在 §3§statement§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, in §2§statement§3§()",
+      "translation": "§0§compiler.c§1§，在 §2§statement§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "It’s parsed like so:",
+      "translation": "解析如下：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ add after §3§expression§4§()",
+      "translation": "§0§compiler.c§1§ §2§在§3§expression§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, add after §2§expression§3§()",
+      "translation": "§0§compiler.c§1§，添加在 §2§expression§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "An “expression statement” is simply an expression followed by a semicolon. They’re how you write an expression in a context where a statement is expected. Usually, it’s so that you can call a function or evaluate an assignment for its side effect, like this:",
+      "translation": "“表达式语句”只是一个表达式后跟一个分号。它们是你在需要语句的上下文中编写表达式的方式。通常，这样你就可以调用函数或求值赋值的副作用，如下所示：",
+      "placeholders": []
+    },
+    {
+      "source": "Semantically, an expression statement evaluates the expression and discards the result. The compiler directly encodes that behavior. It compiles the expression, and then emits an §0§ instruction.",
+      "translation": "从语义上讲，表达式语句求值表达式并丢弃结果。 编译器直接对该行为进行编码。它编译表达式，然后发出 §0§ 指令。",
+      "placeholders": [
+        "<code>OP_POP</code>"
+      ]
+    },
+    {
+      "source": "§0§chunk.h§1§§2§ in enum §3§OpCode§4§",
+      "translation": "§0§chunk.h§1§ §2§ 枚举 §3§OpCode§4§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§chunk.h§1§, in enum §2§OpCode§3§",
+      "translation": "§0§chunk.h§1§，枚举 §2§OpCode§3§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "As the name implies, that instruction pops the top value off the stack and forgets it.",
+      "translation": "顾名思义，该指令将栈的最高值弹出并忘记它。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§vm.c§1§§2§ in §3§run§4§()",
+      "translation": "§0§vm.c§1§ §2§ 在 §3§run§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§, in §2§run§3§()",
+      "translation": "§0§vm.c§1§，在 §2§run§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "We can disassemble it too.",
+      "translation": "我们也可以反汇编。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§debug.c§1§§2§ in §3§disassembleInstruction§4§()",
+      "translation": "§0§debug.c§1§ §2§ 在 §3§disassembleInstruction§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§debug.c§1§, in §2§disassembleInstruction§3§()",
+      "translation": "§0§debug.c§1§，在 §2§disassembleInstruction§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Expression statements aren’t very useful yet since we can’t create any expressions that have side effects, but they’ll be essential when we §0§add functions later§1§. The §2§majority§3§ of statements in real-world code in languages like C are expression statements.",
+      "translation": "表达式语句还不是很有用，因为我们无法创建任何有副作用的表达式，但当我们§0§稍后添加函数§1§ 时，它们将是必不可少的。在 C 等语言的实际代码中，语句的§2§大多数§3§是表达式语句。",
+      "placeholders": [
+        "<a href=\"calls-and-functions.html\">",
+        "</a>",
+        "<span name=\"majority\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "By my count, 80 of the 149 statements, in the version of “compiler.c” that we have at the end of this chapter are expression statements.",
+      "translation": "据我统计，本章末尾的“compiler.c”版本中的 149 个语句中有 80 个是表达式语句。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§Error synchronization§2§",
+      "translation": "§0§§1§错误后的同步§2§",
+      "placeholders": [
+        "<a href=\"#error-synchronization\" id=\"error-synchronization\">",
+        "<small>21&#8202;.&#8202;1&#8202;.&#8202;3</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "While we’re getting this initial work done in the compiler, we can tie off a loose end we left §0§several chapters back§1§. Like jlox, clox uses panic mode error recovery to minimize the number of cascaded compile errors that it reports. The compiler exits panic mode when it reaches a synchronization point. For Lox, we chose statement boundaries as that point. Now that we have statements, we can implement synchronization.",
+      "translation": "完成编译器的这些初步工作时，也可以处理§0§前面几章§1§留下的一件事。和 jlox 一样，clox 使用恐慌模式错误恢复，尽量减少报告级联编译错误。编译器到达同步点时会退出恐慌模式。Lox 选择语句边界作为同步点。既然现在有了语句，就可以实现同步了。",
+      "placeholders": [
+        "<a href=\"compiling-expressions.html#handling-syntax-errors\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ in §3§declaration§4§()",
+      "translation": "§0§compiler.c§1§ §2§ 在 §3§declaration§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, in §2§declaration§3§()",
+      "translation": "§0§compiler.c§1§，在 §2§declaration§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "If we hit a compile error while parsing the previous statement, we enter panic mode. When that happens, after the statement we start synchronizing.",
+      "translation": "如果分析前一条语句时遇到编译错误，就进入恐慌模式。发生这种情况后，我们在语句结束处开始同步。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ add after §3§printStatement§4§()",
+      "translation": "§0§compiler.c§1§ §2§在§3§printStatement§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, add after §2§printStatement§3§()",
+      "translation": "§0§compiler.c§1§，添加在 §2§printStatement§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "We skip tokens indiscriminately until we reach something that looks like a statement boundary. We recognize the boundary by looking for a preceding token that can end a statement, like a semicolon. Or we’ll look for a subsequent token that begins a statement, usually one of the control flow or declaration keywords.",
+      "translation": "我们不加区分地跳过词法单元，直到遇到看起来像语句边界的位置。识别边界有两种方式：前一个词法单元能够结束语句，例如分号；或者后一个词法单元能够开始语句，通常是控制流或声明的关键字。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§Variable Declarations§2§",
+      "translation": "§0§§1§变量声明§2§",
+      "placeholders": [
+        "<a href=\"#variable-declarations\" id=\"variable-declarations\">",
+        "<small>21&#8202;.&#8202;2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Merely being able to §0§print§1§ doesn’t win your language any prizes at the programming language §2§fair§3§, so let’s move on to something a little more ambitious and get variables going. There are three operations we need to support:",
+      "translation": "仅仅能够§0§打印§1§，还不足以让你的语言在编程语言§2§集市§3§上获奖。来做点更有雄心的事，让变量工作起来。我们需要支持三种操作：",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<span name=\"fair\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "I can’t help but imagine a “language fair” like some country 4H thing. Rows of straw-lined stalls full of baby languages §0§moo§1§ing and §2§baa§3§ing at each other.",
+      "translation": "我忍不住想象一个像乡村 4H 活动那样的“语言集市”：一排排铺着稻草的围栏里，满是刚出生的小语言，彼此§0§哞哞§1§、§2§咩咩§3§地叫着。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Declaring a new variable using a §0§ statement.",
+      "translation": "使用 §0§ 语句声明新变量。",
+      "placeholders": [
+        "<code>var</code>"
+      ]
+    },
+    {
+      "source": "Accessing the value of a variable using an identifier expression.",
+      "translation": "使用标识符表达式访问变量的值。",
+      "placeholders": []
+    },
+    {
+      "source": "Storing a new value in an existing variable using an assignment expression.",
+      "translation": "使用赋值表达式将新值存储在现有变量中。",
+      "placeholders": []
+    },
+    {
+      "source": "We can’t do either of the last two until we have some variables, so we start with declarations.",
+      "translation": "在拥有一些变量之前，我们无法执行后两项操作，因此我们从声明开始。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ in §3§declaration§4§()§5§ replace 1 line",
+      "translation": "§0§compiler.c§1§§2§中的§3§declaration§4§()§5§替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, in §2§declaration§3§(), replace 1 line",
+      "translation": "§0§compiler.c§1§，在§2§declaration§3§()中，替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The placeholder parsing function we sketched out for the declaration grammar rule has an actual production now. If we match a §0§ token, we jump here:",
+      "translation": "之前为声明文法规则写的占位语法分析函数，现在终于有了一条真正的产生式。如果匹配到 §0§ 词法单元，就进入这里：",
+      "placeholders": [
+        "<code>var</code>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ add after §3§expression§4§()",
+      "translation": "§0§compiler.c§1§ §2§在§3§expression§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, add after §2§expression§3§()",
+      "translation": "§0§compiler.c§1§，添加在 §2§expression§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The keyword is followed by the variable name. That’s compiled by §0§, which we’ll get to in a second. Then we look for an §1§ followed by an initializer expression. If the user doesn’t initialize the variable, the compiler implicitly initializes it to §2§§3§§4§ by emitting an §5§ instruction. Either way, we expect the statement to be terminated with a semicolon.",
+      "translation": "关键字之后是变量名，由 §0§ 编译，稍后就会讲到它。随后，寻找 §1§，再接一个初始化表达式。如果用户没有初始化变量，编译器会隐式将其初始化为 §2§§3§§4§，为此生成一条 §5§ 指令。无论哪种情况，语句都应以分号结束。",
+      "placeholders": [
+        "<code>parseVariable()</code>",
+        "<code>=</code>",
+        "<span\nname=\"nil\">",
+        "<code>nil</code>",
+        "</span>",
+        "<code>OP_NIL</code>"
+      ]
+    },
+    {
+      "source": "Essentially, the compiler desugars a variable declaration like:",
+      "translation": "本质上，编译器对变量声明进行了脱糖处理，例如：",
+      "placeholders": []
+    },
+    {
+      "source": "into:",
+      "translation": "进入：",
+      "placeholders": []
+    },
+    {
+      "source": "The code it generates for the former is identical to what it produces for the latter.",
+      "translation": "它为前者生成的代码与为后者生成的代码相同。",
+      "placeholders": []
+    },
+    {
+      "source": "There are two new functions here for working with variables and identifiers. Here is the first:",
+      "translation": "这里有两个新的函数用于处理变量和标识符。这是第一个：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ add after §3§parsePrecedence§4§()",
+      "translation": "§0§compiler.c§1§ §2§在§3§parsePrecedence§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, add after §2§parsePrecedence§3§()",
+      "translation": "§0§compiler.c§1§，添加在 §2§parsePrecedence§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "It requires the next token to be an identifier, which it consumes and sends here:",
+      "translation": "它要求下一个词法单元是标识符，它在此处使用并发送：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ add after §3§parsePrecedence§4§()",
+      "translation": "§0§compiler.c§1§ §2§在§3§parsePrecedence§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, add after §2§parsePrecedence§3§()",
+      "translation": "§0§compiler.c§1§，添加在 §2§parsePrecedence§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "This function takes the given token and adds its lexeme to the chunk’s constant table as a string. It then returns the index of that constant in the constant table.",
+      "translation": "这个函数接受给定的词法单元并将其词素作为字符串添加到字节码块的常量表中。然后它返回常量表中该常量的索引。",
+      "placeholders": []
+    },
+    {
+      "source": "Global variables are looked up §0§by name§1§ at runtime. That means the VM§2§—§3§the bytecode interpreter loop§4§—§5§needs access to the name. A whole string is too big to stuff into the bytecode stream as an operand. Instead, we store the string in the constant table and the instruction then refers to the name by its index in the table.",
+      "translation": "运行时，全局变量是§0§按名字§1§查找的。因此，虚拟机§2§——§3§也就是字节码解释执行循环§4§——§5§必须能够访问变量名。整段字符串太大，不适合直接作为操作数塞进字节码流。所以，我们把字符串保存在常量表中，让指令通过表中的索引引用这个名字。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "This function returns that index all the way to §0§ which later hands it over to here:",
+      "translation": "这个函数将该索引一直返回到 §0§，稍后将其移交给此处：",
+      "placeholders": [
+        "<code>varDeclaration()</code>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ add after §3§parseVariable§4§()",
+      "translation": "§0§compiler.c§1§ §2§在§3§parseVariable§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, add after §2§parseVariable§3§()",
+      "translation": "§0§compiler.c§1§，添加在 §2§parseVariable§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§This§1§ outputs the bytecode instruction that defines the new variable and stores its initial value. The index of the variable’s name in the constant table is the instruction’s operand. As usual in a stack-based VM, we emit this instruction last. At runtime, we execute the code for the variable’s initializer first. That leaves the value on the stack. Then this instruction takes that value and stores it away for later.",
+      "translation": "§0§此§1§输出定义新变量并存储其初始值的字节码指令。变量名在常量表中的索引是指令的操作数。像往常一样，在基于栈的 VM 中，我们最后发出此指令。在运行时，我们首先执行变量初始化器的代码。这将值保留在栈上。然后该指令获取该值并将其存储起来供以后使用。",
+      "placeholders": [
+        "<span name=\"helper\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "I know some of these functions seem pretty pointless right now. But we’ll get more mileage out of them as we add more language features for working with names. Function and class declarations both declare new variables, and variable and assignment expressions access them.",
+      "translation": "我知道其中一些函数现在看起来毫无意义。但是，随着我们添加更多用于处理名称的语言功能，我们将从中获得更多收益。 函数和类声明都声明新变量，变量和赋值表达式访问它们。",
+      "placeholders": []
+    },
+    {
+      "source": "Over in the runtime, we begin with this new instruction:",
+      "translation": "在运行时，我们从这条新指令开始：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§chunk.h§1§§2§ in enum §3§OpCode§4§",
+      "translation": "§0§chunk.h§1§ §2§ 枚举 §3§OpCode§4§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§chunk.h§1§, in enum §2§OpCode§3§",
+      "translation": "§0§chunk.h§1§，枚举 §2§OpCode§3§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Thanks to our handy-dandy hash table, the implementation isn’t too hard.",
+      "translation": "感谢我们方便的哈希表，实施起来并不太难。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§vm.c§1§§2§ in §3§run§4§()",
+      "translation": "§0§vm.c§1§ §2§ 在 §3§run§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§, in §2§run§3§()",
+      "translation": "§0§vm.c§1§，在 §2§run§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "We get the name of the variable from the constant table. Then we §0§take§1§ the value from the top of the stack and store it in a hash table with that name as the key.",
+      "translation": "我们从常量表中取得变量名，再§0§取出§1§栈顶的值，以这个名字为键，把值存入哈希表。",
+      "placeholders": [
+        "<span\nname=\"pop\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Note that we don’t §0§pop§1§ the value until §2§after§3§ we add it to the hash table. That ensures the VM can still find the value if a garbage collection is triggered right in the middle of adding it to the hash table. That’s a distinct possibility since the hash table requires dynamic allocation when it resizes.",
+      "translation": "注意，值不会立即§0§弹出§1§，而是在加入哈希表§2§之后§3§才弹出。这样，如果加入哈希表的过程中触发了垃圾回收，虚拟机仍然能找到这个值。这确实可能发生，因为哈希表扩容时需要动态分配内存。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "This code doesn’t check to see if the key is already in the table. Lox is pretty lax with global variables and lets you redefine them without error. That’s useful in a REPL session, so the VM supports that by simply overwriting the value if the key happens to already be in the hash table.",
+      "translation": "此代码不会检查键是否已在表中。 Lox 与全局变量相当宽松，可以让你重新定义它们而不会出现错误。这在 REPL 会话中很有用，因此如果键恰好已经在哈希表中，则 VM 通过简单地覆盖该值来支持这一点。",
+      "placeholders": []
+    },
+    {
+      "source": "There’s another little helper macro:",
+      "translation": "还有另一个小辅助宏：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§vm.c§1§§2§ in §3§run§4§()",
+      "translation": "§0§vm.c§1§ §2§ 在 §3§run§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§, in §2§run§3§()",
+      "translation": "§0§vm.c§1§，在 §2§run§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "It reads a one-byte operand from the bytecode chunk. It treats that as an index into the chunk’s constant table and returns the string at that index. It doesn’t check that the value §0§is§1§ a string§2§—§3§it just indiscriminately casts it. That’s safe because the compiler never emits an instruction that refers to a non-string constant.",
+      "translation": "它从字节码块中读取一个字节操作数。它将其视为字节码块常量表的索引，并返回该索引处的字符串。它不会检查值§0§是否§1§是一个字符串§2§——§3§它只是不加区别地进行转换。这是安全的，因为编译器永远不会发出引用非字符串常量的指令。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Because we care about lexical hygiene, we also undefine this macro at the end of the interpret function.",
+      "translation": "因为我们关心词法卫生，所以我们也在解释函数的末尾取消定义这个宏。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§vm.c§1§§2§ in §3§run§4§()",
+      "translation": "§0§vm.c§1§ §2§ 在 §3§run§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§, in §2§run§3§()",
+      "translation": "§0§vm.c§1§，在 §2§run§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "I keep saying “the hash table”, but we don’t actually have one yet. We need a place to store these globals. Since we want them to persist as long as clox is running, we store them right in the VM.",
+      "translation": "我一直说“哈希表”，但我们实际上还没有。我们需要一个地方来存储这些全局变量。由于我们希望它们在 clox 运行期间持续存在，因此我们将它们存储在 VM 中。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§vm.h§1§§2§ in struct §3§VM§4§",
+      "translation": "§0§vm.h§1§ §2§ 结构体 §3§VM§4§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§vm.h§1§, in struct §2§VM§3§",
+      "translation": "§0§vm.h§1§，结构体 §2§VM§3§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "As we did with the string table, we need to initialize the hash table to a valid state when the VM boots up.",
+      "translation": "正如我们对字符串表所做的那样，我们需要在 VM 启动时将哈希表初始化为有效状态。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§vm.c§1§§2§ in §3§initVM§4§()",
+      "translation": "§0§vm.c§1§ §2§ 在 §3§initVM§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§, in §2§initVM§3§()",
+      "translation": "§0§vm.c§1§，在 §2§initVM§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "And we §0§tear§1§ it down when we exit.",
+      "translation": "当我们退出时，我们§0§撕掉§1§它。",
+      "placeholders": [
+        "<span name=\"tear\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "The process will free everything on exit, but it feels undignified to require the operating system to clean up our mess.",
+      "translation": "该进程将在退出时释放所有内容，但要求操作系统清理我们的烂摊子感觉有失尊严。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§vm.c§1§§2§ in §3§freeVM§4§()",
+      "translation": "§0§vm.c§1§ §2§ 在 §3§freeVM§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§, in §2§freeVM§3§()",
+      "translation": "§0§vm.c§1§，在 §2§freeVM§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "As usual, we want to be able to disassemble the new instruction too.",
+      "translation": "像往常一样，我们也希望能够反汇编新指令。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§debug.c§1§§2§ in §3§disassembleInstruction§4§()",
+      "translation": "§0§debug.c§1§ §2§ 在 §3§disassembleInstruction§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§debug.c§1§, in §2§disassembleInstruction§3§()",
+      "translation": "§0§debug.c§1§，在 §2§disassembleInstruction§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "And with that, we can define global variables. Not that users can §0§tell§1§ that they’ve done so, because they can’t actually §2§use§3§ them. So let’s fix that next.",
+      "translation": "这样，我们就可以定义全局变量。用户不能§0§告诉§1§他们已经这样做了，因为他们实际上§2§无法使用§3§它们。那么接下来让我们解决这个问题。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§§1§Reading Variables§2§",
+      "translation": "§0§§1§读取变量§2§",
+      "placeholders": [
+        "<a href=\"#reading-variables\" id=\"reading-variables\">",
+        "<small>21&#8202;.&#8202;3</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "As in every programming language ever, we access a variable’s value using its name. We hook up identifier tokens to the expression parser here:",
+      "translation": "与以往的每种编程语言一样，我们使用变量的名称来访问变量的值。我们在这里将标识符词法单元连接到表达式语法分析器：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ replace 1 line",
+      "translation": "§0§compiler.c§1§§2§ 替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, replace 1 line",
+      "translation": "§0§compiler.c§1§，替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "That calls this new parser function:",
+      "translation": "它会调用这个新的语法分析函数：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ add after §3§string§4§()",
+      "translation": "§0§compiler.c§1§ §2§在§3§string§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, add after §2§string§3§()",
+      "translation": "§0§compiler.c§1§，添加在 §2§string§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Like with declarations, there are a couple of tiny helper functions that seem pointless now but will become more useful in later chapters. I promise.",
+      "translation": "与声明一样，有几个小辅助函数现在看起来毫无意义，但在后面的章节中将变得更加有用。我保证。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ add after §3§string§4§()",
+      "translation": "§0§compiler.c§1§ §2§在§3§string§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, add after §2§string§3§()",
+      "translation": "§0§compiler.c§1§，添加在 §2§string§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "This calls the same §0§ function from before to take the given identifier token and add its lexeme to the chunk’s constant table as a string. All that remains is to emit an instruction that loads the global variable with that name. Here’s the instruction:",
+      "translation": "它调用之前的 §0§ 函数，取得标识符词法单元，将其词素作为字符串添加到字节码块的常量表中。剩下的就是生成一条指令，加载指定名称的全局变量。这条指令是：",
+      "placeholders": [
+        "<code>identifierConstant()</code>"
+      ]
+    },
+    {
+      "source": "§0§chunk.h§1§§2§ in enum §3§OpCode§4§",
+      "translation": "§0§chunk.h§1§ §2§ 枚举 §3§OpCode§4§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§chunk.h§1§, in enum §2§OpCode§3§",
+      "translation": "§0§chunk.h§1§，枚举 §2§OpCode§3§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Over in the interpreter, the implementation mirrors §0§.",
+      "translation": "在解释器中，实现镜像 §0§。",
+      "placeholders": [
+        "<code>OP_DEFINE_GLOBAL</code>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§§2§ in §3§run§4§()",
+      "translation": "§0§vm.c§1§ §2§ 在 §3§run§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§, in §2§run§3§()",
+      "translation": "§0§vm.c§1§，在 §2§run§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "We pull the constant table index from the instruction’s operand and get the variable name. Then we use that as a key to look up the variable’s value in the globals hash table.",
+      "translation": "我们从指令的操作数中提取常量表索引并获取变量名称。然后我们用它作为键在全局变量哈希表中查找变量的值。",
+      "placeholders": []
+    },
+    {
+      "source": "If the key isn’t present in the hash table, it means that global variable has never been defined. That’s a runtime error in Lox, so we report it and exit the interpreter loop if that happens. Otherwise, we take the value and push it onto the stack.",
+      "translation": "如果哈希表中不存在该键，则意味着全局变量从未被定义。这是 Lox 中的运行时错误，因此如果发生这种情况，我们会报告它并退出解释器循环。否则，我们获取该值并将其推送到栈上。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§debug.c§1§§2§ in §3§disassembleInstruction§4§()",
+      "translation": "§0§debug.c§1§ §2§ 在 §3§disassembleInstruction§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§debug.c§1§, in §2§disassembleInstruction§3§()",
+      "translation": "§0§debug.c§1§，在 §2§disassembleInstruction§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "A little bit of disassembling, and we’re done. Our interpreter is now able to run code like this:",
+      "translation": "一点点反汇编，我们就完成了。我们的解释器现在可以运行如下代码：",
+      "placeholders": []
+    },
+    {
+      "source": "There’s only one operation left.",
+      "translation": "只剩下一项操作了。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§Assignment§2§",
+      "translation": "§0§§1§赋值§2§",
+      "placeholders": [
+        "<a href=\"#assignment\" id=\"assignment\">",
+        "<small>21&#8202;.&#8202;4</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Throughout this book, I’ve tried to keep you on a fairly safe and easy path. I don’t avoid hard §0§problems§1§, but I try to not make the §2§solutions§3§ more complex than they need to be. Alas, other design choices in our §4§bytecode§5§ compiler make assignment annoying to implement.",
+      "translation": "本书一直尽量带你走安全而平坦的路。我不回避困难的§0§问题§1§，但会避免把§2§解决方案§3§搞得比必要的更复杂。可惜，§4§字节码§5§编译器中的其他设计选择，让赋值的实现变得麻烦。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>",
+        "<span\nname=\"jlox\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "If you recall, assignment was pretty easy in jlox.",
+      "translation": "如果你还记得的话，在 jlox 中赋值非常容易。",
+      "placeholders": []
+    },
+    {
+      "source": "Our bytecode VM uses a single-pass compiler. It parses and generates bytecode on the fly without any intermediate AST. As soon as it recognizes a piece of syntax, it emits code for it. Assignment doesn’t naturally fit that. Consider:",
+      "translation": "我们的字节码 VM 使用单遍编译器。它动态解析并生成字节码，无需任何中间 AST。一旦它识别出一块语法，它就会为其发出代码。赋值自然不适合这种情况。考虑：",
+      "placeholders": []
+    },
+    {
+      "source": "In this code, the parser doesn’t realize §0§ is the target of an assignment and not a normal expression until it reaches §1§, many tokens after the first §2§. By then, the compiler has already emitted bytecode for the whole thing.",
+      "translation": "这段代码中，语法分析器并不知道 §0§ 是赋值目标而非普通表达式，直到读到 §1§ 才明白；此时距离第一个 §2§ 已经经过了许多词法单元。到那时，编译器已经为整个表达式生成了字节码。",
+      "placeholders": [
+        "<code>menu.brunch(sunday).beverage</code>",
+        "<code>=</code>",
+        "<code>menu</code>"
+      ]
+    },
+    {
+      "source": "The problem is not as dire as it might seem, though. Look at how the parser sees that example:",
+      "translation": "不过，问题并不像看上去那么严重。看看语法分析器如何看待该示例：",
+      "placeholders": []
+    },
+    {
+      "source": "Even though the §0§ part must not be compiled as a get expression, everything to the left of the §1§ is an expression, with the normal expression semantics. The §2§ part can be compiled and executed as usual.",
+      "translation": "即使 §0§ 部分不得编译为取值表达式，§1§ 左侧的所有内容都是表达式，以及正常的表达式语义。 §2§ 部分可以照常编译和执行。",
+      "placeholders": [
+        "<code>.beverage</code>",
+        "<code>.</code>",
+        "<code>menu.brunch(sunday)</code>"
+      ]
+    },
+    {
+      "source": "Fortunately for us, the only semantic differences on the left side of an assignment appear at the very right-most end of the tokens, immediately preceding the §0§. Even though the receiver of a setter may be an arbitrarily long expression, the part whose behavior differs from a get expression is only the trailing identifier, which is right before the §1§. We don’t need much lookahead to realize §2§ should be compiled as a set expression and not a getter.",
+      "translation": "幸运的是，赋值左侧的语义差异只出现在词法单元序列的最末端，紧邻 §0§ 之前。虽然属性设置的接收者可以是任意长的表达式，但与获取表达式行为不同的部分，仅仅是 §1§ 前面的末尾标识符。因此，只需很少的向前查看，就能判断 §2§ 应当编译为属性设置表达式，而不是属性获取表达式。",
+      "placeholders": [
+        "<code>=</code>",
+        "<code>=</code>",
+        "<code>beverage</code>"
+      ]
+    },
+    {
+      "source": "Variables are even easier since they are just a single bare identifier before an §0§. The idea then is that right §1§before§2§ compiling an expression that can also be used as an assignment target, we look for a subsequent §3§ token. If we see one, we compile it as an assignment or setter instead of a variable access or getter.",
+      "translation": "变量更简单，因为 §0§ 前面只有一个独立的标识符。我们的思路是，在§1§即将§2§编译一个也能作为赋值目标的表达式时，检查后面是否跟着 §3§ 词法单元。如果存在，就把它编译为赋值或设值表达式，而不是变量访问或取值表达式。",
+      "placeholders": [
+        "<code>=</code>",
+        "<em>",
+        "</em>",
+        "<code>=</code>"
+      ]
+    },
+    {
+      "source": "We don’t have setters to worry about yet, so all we need to handle are variables.",
+      "translation": "我们还不用担心设值器，所以我们需要处理的只是变量。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ in §3§namedVariable§4§()§5§ replace 1 line",
+      "translation": "§0§compiler.c§1§§2§中的§3§namedVariable§4§()§5§替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, in §2§namedVariable§3§(), replace 1 line",
+      "translation": "§0§compiler.c§1§，在§2§namedVariable§3§()中，替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "In the parse function for identifier expressions, we look for an equals sign after the identifier. If we find one, instead of emitting code for a variable access, we compile the assigned value and then emit an assignment instruction.",
+      "translation": "在对标识符表达式的语法分析函数中，我们在标识符后面查找等号。如果我们找到一个，我们不会发出用于变量访问的代码，而是编译赋值的值，然后发出赋值指令。",
+      "placeholders": []
+    },
+    {
+      "source": "That’s the last instruction we need to add in this chapter.",
+      "translation": "这是我们需要在本章中添加的最后一条指令。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§chunk.h§1§§2§ in enum §3§OpCode§4§",
+      "translation": "§0§chunk.h§1§ §2§ 枚举 §3§OpCode§4§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§chunk.h§1§, in enum §2§OpCode§3§",
+      "translation": "§0§chunk.h§1§，枚举 §2§OpCode§3§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "As you’d expect, its runtime behavior is similar to defining a new variable.",
+      "translation": "正如你所期望的，其运行时行为类似于定义新变量。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§vm.c§1§§2§ in §3§run§4§()",
+      "translation": "§0§vm.c§1§ §2§ 在 §3§run§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§, in §2§run§3§()",
+      "translation": "§0§vm.c§1§，在 §2§run§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The main difference is what happens when the key doesn’t already exist in the globals hash table. If the variable hasn’t been defined yet, it’s a runtime error to try to assign to it. Lox §0§doesn’t do implicit variable declaration§1§.",
+      "translation": "主要区别是当全局变量哈希表中尚不存在键时会发生什么。如果该变量尚未定义，则尝试赋值给它会出现运行时错误。 Lox §0§不做隐式变量声明§1§。",
+      "placeholders": [
+        "<a href=\"statements-and-state.html#design-note\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "The call to §0§ stores the value in the global variable table even if the variable wasn’t previously defined. That fact is visible in a REPL session, since it keeps running even after the runtime error is reported. So we also take care to delete that zombie value from the table.",
+      "translation": "即使先前未定义该变量，对 §0§ 的调用也会将值存储在全局变量表中。这一事实在 REPL 会话中可见，因为即使在报告运行时错误后它仍继续运行。因此，我们还要小心地从表中删除该僵尸值。",
+      "placeholders": [
+        "<code>tableSet()</code>"
+      ]
+    },
+    {
+      "source": "The other difference is that setting a variable doesn’t pop the value off the stack. Remember, assignment is an expression, so it needs to leave that value there in case the assignment is nested inside some larger expression.",
+      "translation": "另一个区别是设置变量不会将值从栈中弹出。请记住，赋值是一个表达式，因此需要将该值保留在那里，以防赋值嵌套在某个更大的表达式中。",
+      "placeholders": []
+    },
+    {
+      "source": "Add a dash of disassembly:",
+      "translation": "再加一点反汇编：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§debug.c§1§§2§ in §3§disassembleInstruction§4§()",
+      "translation": "§0§debug.c§1§ §2§ 在 §3§disassembleInstruction§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§debug.c§1§, in §2§disassembleInstruction§3§()",
+      "translation": "§0§debug.c§1§，在 §2§disassembleInstruction§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "So we’re done, right? Well§0§ . . . §1§not quite. We’ve made a mistake! Take a gander at:",
+      "translation": "这样就完成了，对吧？嗯§0§……§1§还没有。我们犯了一个错误！看看：",
+      "placeholders": [
+        "<span class=\"ellipse\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "According to Lox’s grammar, §0§ has the lowest precedence, so this should be parsed roughly like:",
+      "translation": "根据 Lox 的文法，§0§ 具有最低的优先级，所以这应该大致解析为：",
+      "placeholders": [
+        "<code>=</code>"
+      ]
+    },
+    {
+      "source": "Obviously, §0§ isn’t a §1§valid§2§ assignment target, so this should be a syntax error. But here’s what our parser does:",
+      "translation": "显然，§0§ 不是§1§有效的§2§赋值目标，所以应该产生语法错误。但我们的语法分析器却是这样处理的：",
+      "placeholders": [
+        "<code>a * b</code>",
+        "<span name=\"do\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Wouldn’t it be wild if §0§ §1§was§2§ a valid assignment target, though? You could imagine some algebra-like language that tried to divide the assigned value up in some reasonable way and distribute it to §3§ and §4§§5§ . . . §6§that’s probably a terrible idea.",
+      "translation": "如果 §0§ §1§真的能§2§作为赋值目标，岂不是很奇妙？可以想象某种类似代数的语言，把赋进去的值以合理方式拆开，分别赋值给 §3§ 和 §4§§5§……§6§这大概是个很糟的主意。",
+      "placeholders": [
+        "<code>a * b</code>",
+        "<em>",
+        "</em>",
+        "<code>a</code>",
+        "<code>b</code>",
+        "<span class=\"ellipse\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "First, §0§ parses §1§ using the §2§ prefix parser.",
+      "translation": "首先，§0§ 解析 §1§，使用的是 §2§ 前缀解析函数。",
+      "placeholders": [
+        "<code>parsePrecedence()</code>",
+        "<code>a</code>",
+        "<code>variable()</code>"
+      ]
+    },
+    {
+      "source": "After that, it enters the infix parsing loop.",
+      "translation": "之后，进入中缀语法分析的循环。",
+      "placeholders": []
+    },
+    {
+      "source": "It reaches the §0§ and calls §1§.",
+      "translation": "它到达 §0§ 并调用 §1§。",
+      "placeholders": [
+        "<code>*</code>",
+        "<code>binary()</code>"
+      ]
+    },
+    {
+      "source": "That recursively calls §0§ to parse the right-hand operand.",
+      "translation": "这会递归调用 §0§ 来解析右侧的操作数。",
+      "placeholders": [
+        "<code>parsePrecedence()</code>"
+      ]
+    },
+    {
+      "source": "That calls §0§ again for parsing §1§.",
+      "translation": "这再次调用 §0§ 为语法分析 §1§。",
+      "placeholders": [
+        "<code>variable()</code>",
+        "<code>b</code>"
+      ]
+    },
+    {
+      "source": "Inside that call to §0§, it looks for a trailing §1§. It sees one and thus parses the rest of the line as an assignment.",
+      "translation": "在对 §0§ 的调用中，它会查找尾随的 §1§。它看到一个，因此将行的其余部分解析为赋值。",
+      "placeholders": [
+        "<code>variable()</code>",
+        "<code>=</code>"
+      ]
+    },
+    {
+      "source": "In other words, the parser sees the above code like:",
+      "translation": "换句话说，语法分析器看到上面的代码是这样的：",
+      "placeholders": []
+    },
+    {
+      "source": "We’ve messed up the precedence handling because §0§ doesn’t take into account the precedence of the surrounding expression that contains the variable. If the variable happens to be the right-hand side of an infix operator, or the operand of a unary operator, then that containing expression is too high precedence to permit the §1§.",
+      "translation": "我们搞乱了优先级处理，因为 §0§ 没有考虑包含该变量的外层表达式的优先级。如果变量处于中缀运算符的右侧，或是一元运算符的操作数，那么包含它的那个表达式优先级就太高，不允许出现 §1§。",
+      "placeholders": [
+        "<code>variable()</code>",
+        "<code>=</code>"
+      ]
+    },
+    {
+      "source": "To fix this, §0§ should look for and consume the §1§ only if it’s in the context of a low-precedence expression. The code that knows the current precedence is, logically enough, §2§. The §3§ function doesn’t need to know the actual level. It just cares that the precedence is low enough to allow assignment, so we pass that fact in as a Boolean.",
+      "translation": "要修正这个问题，§0§ 只能在低优先级表达式的上下文中寻找并消费 §1§。知道当前优先级的代码，自然是 §2§。§3§ 不需要知道具体的优先级，只需知道它是否低到足以允许赋值，所以我们用一个布尔值传入这个信息。",
+      "placeholders": [
+        "<code>variable()</code>",
+        "<code>=</code>",
+        "<code>parsePrecedence()</code>",
+        "<code>variable()</code>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ in §3§parsePrecedence§4§()§5§ replace 1 line",
+      "translation": "§0§compiler.c§1§§2§中的§3§parsePrecedence§4§()§5§替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, in §2§parsePrecedence§3§(), replace 1 line",
+      "translation": "§0§compiler.c§1§，在§2§parsePrecedence§3§()中，替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Since assignment is the lowest-precedence expression, the only time we allow an assignment is when parsing an assignment expression or top-level expression like in an expression statement. That flag makes its way to the parser function here:",
+      "translation": "由于赋值是最低的 - 优先级表达式，所以我们允许赋值的唯一时间是当语法分析赋值表达式或顶级表达式时，如表达式语句中。该标志在此处到达语法分析器函数：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ function §3§variable§4§()§5§ replace 3 lines",
+      "translation": "§0§compiler.c§1§§2§ 函数 §3§variable§4§()§5§ 替换 3 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, function §2§variable§3§(), replace 3 lines",
+      "translation": "§0§compiler.c§1§、函数 §2§variable§3§()，替换 3 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Which passes it through a new parameter:",
+      "translation": "它通过一个新的形参传递它：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ function §3§namedVariable§4§()§5§ replace 1 line",
+      "translation": "§0§compiler.c§1§§2§ 函数 §3§namedVariable§4§()§5§ 替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, function §2§namedVariable§3§(), replace 1 line",
+      "translation": "§0§compiler.c§1§、函数 §2§namedVariable§3§()，替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "And then finally uses it here:",
+      "translation": "最后在这里使用它：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ in §3§namedVariable§4§()§5§ replace 1 line",
+      "translation": "§0§compiler.c§1§§2§中的§3§namedVariable§4§()§5§替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, in §2§namedVariable§3§(), replace 1 line",
+      "translation": "§0§compiler.c§1§，在§2§namedVariable§3§()中，替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "That’s a lot of plumbing to get literally one bit of data to the right place in the compiler, but arrived it has. If the variable is nested inside some expression with higher precedence, §0§ will be §1§ and this will ignore the §2§ even if there is one there. Then §3§ returns, and execution eventually makes its way back to §4§.",
+      "translation": "为了将一位数据传输到编译器中的正确位置，需要进行大量的管道工作，但它已经到达了。如果该变量嵌套在具有更高优先级的某个表达式中，则 §0§ 将是 §1§，这将忽略 §2§，即使那里有一个。然后 §3§ 返回，执行最终回到 §4§。",
+      "placeholders": [
+        "<code>canAssign</code>",
+        "<code>false</code>",
+        "<code>=</code>",
+        "<code>namedVariable()</code>",
+        "<code>parsePrecedence()</code>"
+      ]
+    },
+    {
+      "source": "Then what? What does the compiler do with our broken example from before? Right now, §0§ won’t consume the §1§, so that will be the current token. The compiler returns back to §2§ from the §3§ prefix parser and then tries to enter the infix parsing loop. There is no parsing function associated with §4§, so it skips that loop.",
+      "translation": "接下来呢？编译器会怎样处理之前那个错误示例？目前，§0§ 不会消耗 §1§，因此它仍是当前词法单元。编译器返回 §2§，此前执行的是 §3§ 前缀语法分析函数，然后尝试进入中缀解析循环。§4§ 没有关联的语法分析函数，因此跳过该循环。",
+      "placeholders": [
+        "<code>variable()</code>",
+        "<code>=</code>",
+        "<code>parsePrecedence()</code>",
+        "<code>variable()</code>",
+        "<code>=</code>"
+      ]
+    },
+    {
+      "source": "Then §0§ silently returns back to the caller. That also isn’t right. If the §1§ doesn’t get consumed as part of the expression, nothing else is going to consume it. It’s an error and we should report it.",
+      "translation": "然后 §0§ 默默地返回给调用者。这也是不对的。如果 §1§ 没有作为表达式的一部分被消耗，那么其他任何东西都不会消耗它。这是一个错误，我们应该报告它。",
+      "placeholders": [
+        "<code>parsePrecedence()</code>",
+        "<code>=</code>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ in §3§parsePrecedence§4§()",
+      "translation": "§0§compiler.c§1§ §2§ 在 §3§parsePrecedence§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, in §2§parsePrecedence§3§()",
+      "translation": "§0§compiler.c§1§，在 §2§parsePrecedence§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "With that, the previous bad program correctly gets an error at compile time. OK, §0§now§1§ are we done? Still not quite. See, we’re passing an argument to one of the parse functions. But those functions are stored in a table of function pointers, so all of the parse functions need to have the same type. Even though most parse functions don’t support being used as an assignment target§2§—§3§setters are the §4§only§5§ other one§6§—§7§our friendly C compiler requires them §8§all§9§ to accept the parameter.",
+      "translation": "这样，前面那个错误程序就会在编译时正确地报错。好了，§0§现在§1§完成了吗？还差一点。我们给某个语法分析函数传入了实参，但这些函数存储在函数指针表中，因此必须具有相同的类型。即使多数语法分析函数不支持用作赋值目标§2§——§3§设值器是§4§唯一§5§的另一种情况§6§——§7§友好的 C 编译器也要求它们§8§全都§9§接受这个形参。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<span class=\"em\">",
+        "</span>",
+        "<span name=\"index\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "If Lox had arrays and subscript operators like §0§ then an infix §1§ would also allow assignment to support §2§.",
+      "translation": "如果 Lox 具有数组和下标运算符（如 §0§），则中缀 §1§ 也将允许赋值以支持 §2§。",
+      "placeholders": [
+        "<code>array[index]</code>",
+        "<code>[</code>",
+        "<code>array[index] = value</code>"
+      ]
+    },
+    {
+      "source": "So we’re going to finish off this chapter with some grunt work. First, let’s go ahead and pass the flag to the infix parse functions.",
+      "translation": "本章最后还要做一些机械性的工作。先把这个标志传给中缀语法分析函数。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ in §3§parsePrecedence§4§()§5§ replace 1 line",
+      "translation": "§0§compiler.c§1§§2§中的§3§parsePrecedence§4§()§5§替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, in §2§parsePrecedence§3§(), replace 1 line",
+      "translation": "§0§compiler.c§1§，在§2§parsePrecedence§3§()中，替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "We’ll need that for setters eventually. Then we’ll fix the typedef for the function type.",
+      "translation": "我们最终需要设值器。然后我们将修复函数类型的 typedef。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ add after enum §3§Precedence§4§§5§ replace 1 line",
+      "translation": "§0§compiler.c§1§§2§ 在枚举 §3§Precedence§4§§5§ 后添加替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, add after enum §2§Precedence§3§, replace 1 line",
+      "translation": "§0§compiler.c§1§，在枚举§2§Precedence§3§后添加，替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "And some completely tedious code to accept this parameter in all of our existing parse functions. Here:",
+      "translation": "还有一些乏味的代码，让所有现有的语法分析函数都接受这个形参。如下：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ function §3§binary§4§()§5§ replace 1 line",
+      "translation": "§0§compiler.c§1§§2§ 函数 §3§binary§4§()§5§ 替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, function §2§binary§3§(), replace 1 line",
+      "translation": "§0§compiler.c§1§、函数 §2§binary§3§()，替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "And here:",
+      "translation": "这里：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ function §3§literal§4§()§5§ replace 1 line",
+      "translation": "§0§compiler.c§1§§2§ 函数 §3§literal§4§()§5§ 替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, function §2§literal§3§(), replace 1 line",
+      "translation": "§0§compiler.c§1§、函数 §2§literal§3§()，替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "And here:",
+      "translation": "这里：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ function §3§grouping§4§()§5§ replace 1 line",
+      "translation": "§0§compiler.c§1§§2§ 函数 §3§grouping§4§()§5§ 替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, function §2§grouping§3§(), replace 1 line",
+      "translation": "§0§compiler.c§1§、函数 §2§grouping§3§()，替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "And here:",
+      "translation": "这里：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ function §3§number§4§()§5§ replace 1 line",
+      "translation": "§0§compiler.c§1§§2§ 函数 §3§number§4§()§5§ 替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, function §2§number§3§(), replace 1 line",
+      "translation": "§0§compiler.c§1§、函数 §2§number§3§()，替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "And here too:",
+      "translation": "这里也是：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ function §3§string§4§()§5§ replace 1 line",
+      "translation": "§0§compiler.c§1§§2§ 函数 §3§string§4§()§5§ 替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, function §2§string§3§(), replace 1 line",
+      "translation": "§0§compiler.c§1§、函数 §2§string§3§()，替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "And, finally:",
+      "translation": "最后：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ function §3§unary§4§()§5§ replace 1 line",
+      "translation": "§0§compiler.c§1§§2§ 函数 §3§unary§4§()§5§ 替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, function §2§unary§3§(), replace 1 line",
+      "translation": "§0§compiler.c§1§、函数 §2§unary§3§()，替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Phew! We’re back to a C program we can compile. Fire it up and now you can run this:",
+      "translation": "唷！我们回到了可以编译的 C 程序。启动它，现在你可以运行这个：",
+      "placeholders": []
+    },
+    {
+      "source": "It’s starting to look like real code for an actual language!",
+      "translation": "它开始看起来像实际语言的真实代码！",
+      "placeholders": []
+    },
+    {
+      "source": "§0§Challenges§1§",
+      "translation": "§0§练习§1§",
+      "placeholders": [
+        "<a href=\"#challenges\" id=\"challenges\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "The compiler adds a global variable’s name to the constant table as a string every time an identifier is encountered. It creates a new constant each time, even if that variable name is already in a previous slot in the constant table. That’s wasteful in cases where the same variable is referenced multiple times by the same function. That, in turn, increases the odds of filling up the constant table and running out of slots since we allow only 256 constants in a single chunk.",
+      "translation": "每次遇到标识符时，编译器都会将全局变量的名称作为字符串添加到常量表中。它每次都会创建一个新常量，即使该变量名称已经位于常量表的前一个槽中。当同一个变量被同一个函数多次引用时，这是浪费的。这反过来又增加了填满常量表和用完槽的可能性，因为我们只允许在单个字节码块中使用 256 个常量。",
+      "placeholders": []
+    },
+    {
+      "source": "Optimize this. How does your optimization affect the performance of the compiler compared to the runtime? Is this the right trade-off?",
+      "translation": "优化这个。与运行时相比，你的优化对编译器的性能有何影响？这是正确的权衡吗？",
+      "placeholders": []
+    },
+    {
+      "source": "Looking up a global variable by name in a hash table each time it is used is pretty slow, even with a good hash table. Can you come up with a more efficient way to store and access global variables without changing the semantics?",
+      "translation": "每次使用时在哈希表中按名称查找全局变量的速度相当慢，即使有一个好的哈希表也是如此。你能想出一种更有效的方法来存储和访问全局变量而不更改语义吗？",
+      "placeholders": []
+    },
+    {
+      "source": "When running in the REPL, a user might write a function that references an unknown global variable. Then, in the next line, they declare the variable. Lox should handle this gracefully by not reporting an “unknown variable” compile error when the function is first defined.",
+      "translation": "在 REPL 中运行时，用户可能会编写引用未知全局变量的函数。然后，在下一行中，他们声明变量。 Lox 应该通过在首次定义函数时不报告“未知变量”编译错误来妥善处理此问题。",
+      "placeholders": []
+    },
+    {
+      "source": "But when a user runs a Lox §0§script§1§, the compiler has access to the full text of the entire program before any code is run. Consider this program:",
+      "translation": "但是，当用户运行 Lox §0§脚本§1§时，编译器可以在运行任何代码之前访问整个程序的全文。考虑这个程序：",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Here, we can tell statically that §0§ will not be defined because there is §1§no§2§ declaration of that global anywhere in the program. Note that §3§ is never called either, so even though the variable isn’t defined, no runtime error will occur because it’s never used either.",
+      "translation": "在这里，我们可以静态地判断 §0§ 不会被定义，因为程序中的任何地方都§1§没有§2§声明全局。请注意，§3§ 也从未被调用，因此即使未定义该变量，也不会出现运行时错误，因为它也从未被使用过。",
+      "placeholders": [
+        "<code>oops</code>",
+        "<em>",
+        "</em>",
+        "<code>useVar()</code>"
+      ]
+    },
+    {
+      "source": "We could report mistakes like this as compile errors, at least when running from a script. Do you think we should? Justify your answer. What do other scripting languages you know do?",
+      "translation": "这类错误也可以报告为编译错误，至少从脚本运行时可以。你认为应该这样做吗？论证你的回答。你知道的其他脚本语言是怎样处理的？",
+      "placeholders": []
+    },
+    {
+      "source": "§0§   Next Chapter: “Local Variables” → §1§ Handcrafted by Robert Nystrom — §2§© 2015 – 2021§3§",
+      "translation": "§0§   下一章： “局部变量” → §1§ 由 Robert Nystrom 精心编写 — §2§© 2015 – 2021§3§",
+      "placeholders": [
+        "<a href=\"local-variables.html\" class=\"next\">",
+        "</a>",
+        "<a href=\"https://github.com/munificent/craftinginterpreters/blob/master/LICENSE\" target=\"_blank\">",
+        "</a>"
+      ]
+    }
+  ],
+  "attributes": [
+    {
+      "tag": "img",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Hash Tables",
+      "translation": "哈希表"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "A Bytecode Virtual Machine",
+      "translation": "字节码虚拟机"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Local Variables",
+      "translation": "局部变量"
+    },
+    {
+      "tag": "img",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Hash Tables",
+      "translation": "哈希表"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Local Variables",
+      "translation": "局部变量"
+    },
+    {
+      "tag": "img",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Hash Tables",
+      "translation": "哈希表"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "A Bytecode Virtual Machine",
+      "translation": "字节码虚拟机"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Local Variables",
+      "translation": "局部变量"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "The stack effect of an OP_ADD instruction.",
+      "translation": "OP_ADD 指令对栈的影响。"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "The 'menu.brunch(sunday).beverage = \"mimosa\"' statement, showing that 'menu.brunch(sunday)' is an expression.",
+      "translation": "“menu.brunch(sunday).beverage = \"mimosa\"”语句，显示“menu.brunch(sunday)”是一个表达式。"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "The expected parse, like '(a * b) = (c + d)'.",
+      "translation": "预期的解析方式，类似“(a * b) = (c + d)”。"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "The actual parse, like 'a * (b = c + d)'.",
+      "translation": "实际的解析方式，类似“a * (b = c + d)”。"
+    }
+  ],
+  "code_sha256": "346a5b07a25368fa8758e6be327b8b3e42419b715e47d02f0424ab44ef764d0f"
+}

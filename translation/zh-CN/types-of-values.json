@@ -1,0 +1,1901 @@
+{
+  "version": 1,
+  "page": "types-of-values.html",
+  "source_revision": "4a840f70f69c6ddd17cfef4f6964f8e1bcd8c3d4",
+  "units": [
+    {
+      "source": "Types of Values · Crafting Interpreters",
+      "translation": "值的类型 · 手写解释器",
+      "placeholders": []
+    },
+    {
+      "source": "§0§Types of Values§1§§2§",
+      "translation": "§0§值的类型§1§§2§",
+      "placeholders": [
+        "<a href=\"#top\">",
+        "<small>18</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Tagged Unions§2§",
+      "translation": "§0§§1§带标签的联合体§2§",
+      "placeholders": [
+        "<a href=\"#tagged-unions\">",
+        "<small>18.1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Lox Values and C Values§2§",
+      "translation": "§0§§1§Lox 值与 C 值§2§",
+      "placeholders": [
+        "<a href=\"#lox-values-and-c-values\">",
+        "<small>18.2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Dynamically Typed Numbers§2§",
+      "translation": "§0§§1§动态类型的数字§2§",
+      "placeholders": [
+        "<a href=\"#dynamically-typed-numbers\">",
+        "<small>18.3</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Two New Types§2§",
+      "translation": "§0§§1§两种新类型§2§",
+      "placeholders": [
+        "<a href=\"#two-new-types\">",
+        "<small>18.4</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§Challenges§1§",
+      "translation": "§0§练习§1§",
+      "placeholders": [
+        "<a href=\"#challenges\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§← Previous§1§     §2§↑ Up§3§     §4§Next →§5§",
+      "translation": "§0§← 上一页§1§ §2§↑ 返回上级§3§ §4§下一页 →§5§",
+      "placeholders": [
+        "<a href=\"compiling-expressions.html\" title=\"Compiling Expressions\" class=\"left\">",
+        "</a>",
+        "<a href=\"a-bytecode-virtual-machine.html\" title=\"A Bytecode Virtual Machine\">",
+        "</a>",
+        "<a href=\"strings.html\" title=\"Strings\" class=\"right\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§Types of Values§1§§2§",
+      "translation": "§0§值的类型§1§§2§",
+      "placeholders": [
+        "<a href=\"#top\">",
+        "<small>18</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Tagged Unions§2§",
+      "translation": "§0§§1§带标签的联合体§2§",
+      "placeholders": [
+        "<a href=\"#tagged-unions\">",
+        "<small>18.1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Lox Values and C Values§2§",
+      "translation": "§0§§1§Lox 值与 C 值§2§",
+      "placeholders": [
+        "<a href=\"#lox-values-and-c-values\">",
+        "<small>18.2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Dynamically Typed Numbers§2§",
+      "translation": "§0§§1§动态类型的数字§2§",
+      "placeholders": [
+        "<a href=\"#dynamically-typed-numbers\">",
+        "<small>18.3</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Two New Types§2§",
+      "translation": "§0§§1§两种新类型§2§",
+      "placeholders": [
+        "<a href=\"#two-new-types\">",
+        "<small>18.4</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§Challenges§1§",
+      "translation": "§0§练习§1§",
+      "placeholders": [
+        "<a href=\"#challenges\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§← Previous§1§     §2§↑ Up§3§     §4§Next →§5§",
+      "translation": "§0§← 上一页§1§ §2§↑ 返回上级§3§ §4§下一页 →§5§",
+      "placeholders": [
+        "<a href=\"compiling-expressions.html\" title=\"Compiling Expressions\" class=\"left\">",
+        "</a>",
+        "<a href=\"a-bytecode-virtual-machine.html\" title=\"A Bytecode Virtual Machine\">",
+        "</a>",
+        "<a href=\"strings.html\" title=\"Strings\" class=\"right\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Types of Values",
+      "translation": "值的类型",
+      "placeholders": []
+    },
+    {
+      "source": "When you are a Bear of Very Little Brain, and you Think of Things, you find sometimes that a Thing which seemed very Thingish inside you is quite different when it gets out into the open and has other people looking at it.",
+      "translation": "当你是一只大脑很小的熊时，你会思考事物，有时你会发现，在你内心看来非常像事物的事物，当它公开并让其他人看到它时，它就会变得完全不同。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§A. A. Milne, §1§Winnie-the-Pooh§2§§3§",
+      "translation": "§0§A. A. Milne，§1§《小熊维尼》§2§§3§",
+      "placeholders": [
+        "<cite>",
+        "<em>",
+        "</em>",
+        "</cite>"
+      ]
+    },
+    {
+      "source": "The past few chapters were huge, packed full of complex techniques and pages of code. In this chapter, there’s only one new concept to learn and a scattering of straightforward code. You’ve earned a respite.",
+      "translation": "前几章篇幅很大，充满了复杂的技术和一页页代码。这一章只需要学习一个新概念，再编写少量简单的代码。你可以喘口气了。",
+      "placeholders": []
+    },
+    {
+      "source": "Lox is §0§dynamically§1§ typed. A single variable can hold a Boolean, number, or string at different points in time. At least, that’s the idea. Right now, in clox, all values are numbers. By the end of the chapter, it will also support Booleans and §2§. While those aren’t super interesting, they force us to figure out how our value representation can dynamically handle different types.",
+      "translation": "Lox 是§0§动态§1§类型语言。同一个变量在不同时间可以保存布尔值、数字或字符串。至少设计上如此。目前 clox 中所有值都是数字。本章结束时，它还会支持布尔值和 §2§。虽然这些类型本身没那么有趣，却迫使我们解决值表示如何动态处理不同类型的问题。",
+      "placeholders": [
+        "<span name=\"unityped\">",
+        "</span>",
+        "<code>nil</code>"
+      ]
+    },
+    {
+      "source": "There is a third category next to statically typed and dynamically typed: §0§unityped§1§. In that paradigm, all variables have a single type, usually a machine register integer. Unityped languages aren’t common today, but some Forths and BCPL, the language that inspired C, worked like this.",
+      "translation": "除了静态类型的和动态类型的之外还有第三个类别：§0§untypeped§1§。在该范例中，所有变量都具有单一类型，通常是机器寄存器整数。 Unityped 语言如今并不常见，但一些 Forth 和 BCPL（启发 C 的语言）是这样工作的。",
+      "placeholders": [
+        "<strong>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "As of this moment, clox is unityped.",
+      "translation": "此时的 clox 只有一种类型。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§Tagged Unions§2§",
+      "translation": "§0§§1§带标签的联合体§2§",
+      "placeholders": [
+        "<a href=\"#tagged-unions\" id=\"tagged-unions\">",
+        "<small>18&#8202;.&#8202;1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "The nice thing about working in C is that we can build our data structures from the raw bits up. The bad thing is that we §0§have§1§ to do that. C doesn’t give you much for free at compile time and even less at runtime. As far as C is concerned, the universe is an undifferentiated array of bytes. It’s up to us to decide how many of those bytes to use and what they mean.",
+      "translation": "在 C 中工作的好处是我们可以从原始位开始构建我们的数据结构。糟糕的是我们§0§必须§1§这样做。 C 在编译时并不能免费为你提供太多，在运行时则更少。就 C 而言，宇宙是一个无差别的字节数组。由我们决定使用多少字节以及它们的含义。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "In order to choose a value representation, we need to answer two key questions:",
+      "translation": "为了选择值表示，我们需要回答两个关键问题：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§How do we represent the type of a value?§1§ If you try to, say, multiply a number by §2§, we need to detect that error at runtime and report it. In order to do that, we need to be able to tell what a value’s type is.",
+      "translation": "§0§我们如何表示值的类型？§1§如果你尝试将数字乘以 §2§，我们需要在运行时检测该错误并报告它。为了做到这一点，我们需要能够知道值的类型是什么。",
+      "placeholders": [
+        "<strong>",
+        "</strong>",
+        "<code>true</code>"
+      ]
+    },
+    {
+      "source": "§0§How do we store the value itself?§1§ We need to not only be able to tell that three is a number, but that it’s different from the number four. I know, seems obvious, right? But we’re operating at a level where it’s good to spell these things out.",
+      "translation": "§0§如何存储值本身？§1§我们不仅要知道三是数字，还要知道它与数字四不同。我知道，这似乎显而易见，对吧？但我们正在这个底层层面工作，把这些事情说清楚很有必要。",
+      "placeholders": [
+        "<strong>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "Since we’re not just designing this language but building it ourselves, when answering these two questions we also have to keep in mind the implementer’s eternal quest: to do it §0§efficiently§1§.",
+      "translation": "由于我们不仅设计这种语言，而且自己构建它，因此在回答这两个问题时，我们还必须牢记实现者的永恒追求：§0§高效§1§。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Language hackers over the years have come up with a variety of clever ways to pack the above information into as few bits as possible. For now, we’ll start with the simplest, classic solution: a §0§tagged union§1§. A value contains two parts: a type “tag”, and a payload for the actual value. To store the value’s type, we define an enum for each kind of value the VM supports.",
+      "translation": "多年来，语言黑客想出了各种巧妙的方法将上述信息打包到尽可能少的位中。现在，我们将从最简单、经典的解决方案开始：§0§带标签的联合体§1§。值包含两部分：类型“标签”和实际值的有效负载。为了存储值的类型，我们为 VM 支持的每种值定义一个枚举。",
+      "placeholders": [
+        "<strong>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "§0§value.h§1§",
+      "translation": "§0§value.h§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§value.h§1§",
+      "translation": "§0§value.h§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The cases here cover each kind of value that has §0§built-in support in the VM§1§. When we get to adding classes to the language, each class the user defines doesn’t need its own entry in this enum. As far as the VM is concerned, every instance of a class is the same type: “instance”.",
+      "translation": "这里的枚举项涵盖了§0§虚拟机内置支持§1§的每一种值。之后给语言添加类时，用户定义的每个类都不需要在这个枚举中单独占一个枚举项。对虚拟机而言，所有类的实例都是同一种类型：“实例”。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "In other words, this is the VM’s notion of “type”, not the user’s.",
+      "translation": "换句话说，这是 VM 的“类型”概念，而不是用户的。",
+      "placeholders": []
+    },
+    {
+      "source": "For now, we have only a couple of cases, but this will grow as we add strings, functions, and classes to clox. In addition to the type, we also need to store the data for the value§0§—§1§the §2§ for a number, §3§ or §4§ for a Boolean. We could define a struct with fields for each possible type.",
+      "translation": "目前，我们只有几个案例，但随着我们向 clox 添加字符串、函数和类，这个案例将会增长。除了类型之外，我们还需要存储值的数据§0§——§1§数字的 §2§，布尔的 §3§ 或 §4§。我们可以为每种可能的类型定义一个带有字段的结构体。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<code>double</code>",
+        "<code>true</code>",
+        "<code>false</code>"
+      ]
+    },
+    {
+      "source": "But this is a waste of memory. A value can’t simultaneously be both a number and a Boolean. So at any point in time, only one of those fields will be used. C lets you optimize this by defining a §0§union§1§. A union looks like a struct except that all of its fields overlap in memory.",
+      "translation": "但这样浪费内存：一个值不能同时既是数字又是布尔值，所以任何时候都只会使用其中一个字段。C 允许通过定义§0§联合体§1§来优化这一点。联合体类似结构体，只是所有字段在内存中相互重叠。",
+      "placeholders": [
+        "<span name=\"sum\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "If you’re familiar with a language in the ML family, structs and unions in C roughly mirror the difference between product and sum types, between tuples and algebraic data types.",
+      "translation": "如果你熟悉 ML 家族的语言，C 中的结构体与联合体大致对应积类型与和类型的区别，也对应元组与代数数据类型的区别。",
+      "placeholders": []
+    },
+    {
+      "source": "The size of a union is the size of its largest field. Since the fields all reuse the same bits, you have to be very careful when working with them. If you store data using one field and then access it using §0§another§1§, you will reinterpret what the underlying bits mean.",
+      "translation": "联合体的大小等于其最大字段的大小。由于各字段共用相同的位，操作时必须非常小心。如果通过一个字段存储数据，再通过§0§另一个字段§1§访问，就会重新解释底层位的含义。",
+      "placeholders": [
+        "<span\nname=\"reinterpret\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Using a union to interpret bits as different types is the quintessence of C. It opens up a number of clever optimizations and lets you slice and dice each byte of memory in ways that memory-safe languages disallow. But it is also wildly unsafe and will happily saw your fingers off if you don’t watch out.",
+      "translation": "利用联合体把同一组位解释为不同类型，是 C 的精髓。它带来许多巧妙的优化，让你用内存安全语言所不允许的方式拆分和处理每个字节。不过，这也极不安全，稍不留神就可能把你的手指锯掉。",
+      "placeholders": []
+    },
+    {
+      "source": "As the name “tagged union” implies, our new value representation combines these two parts into a single struct.",
+      "translation": "正如“带标签的联合体”这个名称所暗示的，新值表示把这两部分合并到一个结构体中。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§value.h§1§§2§ add after enum §3§ValueType§4§§5§ replace 1 line",
+      "translation": "§0§value.h§1§§2§ 在枚举 §3§ValueType§4§§5§ 后添加替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§value.h§1§, add after enum §2§ValueType§3§, replace 1 line",
+      "translation": "§0§value.h§1§，在枚举§2§ValueType§3§后添加，替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "There’s a field for the type tag, and then a second field containing the union of all of the underlying values. On a 64-bit machine with a typical C compiler, the layout looks like this:",
+      "translation": "一个字段保存类型标签，另一个字段则是容纳各种底层值的联合体。在使用典型 C 编译器的 64 位机器上，布局如下：",
+      "placeholders": []
+    },
+    {
+      "source": "A smart language hacker gave me the idea to use “as” for the name of the union field because it reads nicely, almost like a cast, when you pull the various values out.",
+      "translation": "一位聪明的语言开发者建议把联合体字段命名为“as”，因为取出各种值时，这样写很顺畅，看起来几乎像一次类型转换。",
+      "placeholders": []
+    },
+    {
+      "source": "The four-byte type tag comes first, then the union. Most architectures prefer values be aligned to their size. Since the union field contains an eight-byte double, the compiler adds four bytes of §0§padding§1§ after the type field to keep that double on the nearest eight-byte boundary. That means we’re effectively spending eight bytes on the type tag, which only needs to represent a number between zero and three. We could stuff the enum in a smaller size, but all that would do is increase the padding.",
+      "translation": "首先是四字节的类型标签，然后是联合体。大多数架构倾向于让值按自身大小对齐。由于联合体字段包含八字节的 double，编译器会在类型字段后添加四字节的§0§填充§1§，让 double 位于最近的八字节边界上。这意味着，类型标签实际上占用了八字节，而它只需要表示零到三之间的数。即使把枚举压缩到更小，也只会增加填充的大小。",
+      "placeholders": [
+        "<span name=\"pad\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "We could move the tag field §0§after§1§ the union, but that doesn’t help much either. Whenever we create an array of Values§2§—§3§which is where most of our memory usage for Values will be§4§—§5§the C compiler will insert that same padding §6§between§7§ each Value to keep the doubles aligned.",
+      "translation": "我们可以把标签字段放到联合体§0§后面§1§，但这也没有多大帮助。创建 Value 数组时§2§——§3§这正是 Value 的大部分内存使用所在§4§——§5§C 编译器会在每两个 Value §6§之间§7§插入同样的填充字节，以保持 double 对齐。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "So our Values are 16 bytes, which seems a little large. We’ll improve it §0§later§1§. In the meantime, they’re still small enough to store on the C stack and pass around by value. Lox’s semantics allow that because the only types we support so far are §2§immutable§3§. If we pass a copy of a Value containing the number three to some function, we don’t need to worry about the caller seeing modifications to the value. You can’t “modify” three. It’s three forever.",
+      "translation": "因此，Value 占用 16 字节，看起来有点大。§0§之后§1§我们会改进它。目前，它仍然足够小，可以放到 C 的栈上并按值传递。Lox 的语义允许这样做，因为到目前为止，我们支持的类型都是§2§不可变的§3§。如果把一个包含数字三的 Value 副本传给某个函数，无须担心调用者会看到这个值被修改。你不能“修改”三，它永远是三。",
+      "placeholders": [
+        "<a href=\"optimization.html\">",
+        "</a>",
+        "<strong>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "§0§§1§Lox Values and C Values§2§",
+      "translation": "§0§§1§Lox 值与 C 值§2§",
+      "placeholders": [
+        "<a href=\"#lox-values-and-c-values\" id=\"lox-values-and-c-values\">",
+        "<small>18&#8202;.&#8202;2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "That’s our new value representation, but we aren’t done. Right now, the rest of clox assumes Value is an alias for §0§. We have code that does a straight C cast from one to the other. That code is all broken now. So sad.",
+      "translation": "这是我们新的值表示，但我们还没有完成。现在，clox 的其余部分假设 Value 是 §0§ 的别名。我们有代码可以从一个到另一个进行直接 C 转换。现在该代码已全部损坏。好难过。",
+      "placeholders": [
+        "<code>double</code>"
+      ]
+    },
+    {
+      "source": "With our new representation, a Value can §0§contain§1§ a double, but it’s not §2§equivalent§3§ to it. There is a mandatory conversion step to get from one to the other. We need to go through the code and insert those conversions to get clox working again.",
+      "translation": "在新的表示中，Value 可以§0§包含§1§ double，但并不与 double §2§等同§3§。两者之间必须经过一步转换。我们需要遍历代码，插入这些转换，让 clox 重新工作。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "We’ll implement these conversions as a handful of macros, one for each type and operation. First, to promote a native C value to a clox Value:",
+      "translation": "我们用几个宏来实现这些转换，每个类型和操作各有一个宏。首先，把 C 原生值转换为 clox 的 Value：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§value.h§1§§2§ add after struct §3§Value§4§",
+      "translation": "§0§value.h§1§ §2§ 在结构体 §3§Value§4§ 之后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§value.h§1§, add after struct §2§Value§3§",
+      "translation": "§0§value.h§1§，添加在 struct §2§Value§3§ 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Each one of these takes a C value of the appropriate type and produces a Value that has the correct type tag and contains the underlying value. This hoists statically typed values up into clox’s dynamically typed universe. In order to §0§do§1§ anything with a Value, though, we need to unpack it and get the C value back out.",
+      "translation": "其中每一个都采用适当类型的 C 值，并生成具有正确类型标记并包含基础值的 Value。这会将静态类型的值提升到 clox 的动态类型的宇宙中。不过，为了使用 Value §0§执行§1§任何操作，我们需要将其解压并获取 C 值。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§value.h§1§§2§ add after struct §3§Value§4§",
+      "translation": "§0§value.h§1§ §2§ 在结构体 §3§Value§4§ 之后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§value.h§1§, add after struct §2§Value§3§",
+      "translation": "§0§value.h§1§，添加在 struct §2§Value§3§ 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "There’s no §0§ macro because there is only one §1§ value, so a Value with type §2§ doesn’t carry any extra data.",
+      "translation": "没有 §0§ 宏，因为只有一个 §1§ 值，因此类型为 §2§ 的 Value 不携带任何额外数据。",
+      "placeholders": [
+        "<code>AS_NIL</code>",
+        "<code>nil</code>",
+        "<code>VAL_NIL</code>"
+      ]
+    },
+    {
+      "source": "§0§These§1§ macros go in the opposite direction. Given a Value of the right type, they unwrap it and return the corresponding raw C value. The “right type” part is important! These macros directly access the union fields. If we were to do something like:",
+      "translation": "§0§这些§1§宏的方向相反。给定正确类型的 Value，它们将其解包并返回相应的原始 C 值。 “正确的类型”部分很重要！这些宏直接访问联合体字段。如果我们要做类似的事情：",
+      "placeholders": [
+        "<span name=\"as-null\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Then we may open a smoldering portal to the Shadow Realm. It’s not safe to use any of the §0§ macros unless we know the Value contains the appropriate type. To that end, we define a last few macros to check a Value’s type.",
+      "translation": "然后我们就可以打开通往暗影领域的阴燃之门。除非我们知道 Value 包含适当的类型，否则使用任何 §0§ 宏都是不安全的。为此，我们定义了最后几个宏来检查 Value 的类型。",
+      "placeholders": [
+        "<code>AS_</code>"
+      ]
+    },
+    {
+      "source": "§0§value.h§1§§2§ add after struct §3§Value§4§",
+      "translation": "§0§value.h§1§ §2§ 在结构体 §3§Value§4§ 之后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§value.h§1§, add after struct §2§Value§3§",
+      "translation": "§0§value.h§1§，添加在 struct §2§Value§3§ 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§These§1§ macros return §2§ if the Value has that type. Any time we call one of the §3§ macros, we need to guard it behind a call to one of these first. With these eight macros, we can now safely shuttle data between Lox’s dynamic world and C’s static one.",
+      "translation": "如果 Value 属于相应类型，§0§这些§1§宏返回 §2§。每次调用 §3§ 宏之前，都必须先用这些检查宏把关。有了这八个宏，就能安全地在 Lox 的动态世界与 C 的静态世界之间传递数据。",
+      "placeholders": [
+        "<span name=\"universe\">",
+        "</span>",
+        "<code>true</code>",
+        "<code>AS_</code>"
+      ]
+    },
+    {
+      "source": "The §0§ macros lift a C value into the heavens. The §1§ macros bring it back down.",
+      "translation": "§0§ 宏将 C 值提升到天堂。 §1§ 宏将其恢复。",
+      "placeholders": [
+        "<code>_VAL</code>",
+        "<code>AS_</code>"
+      ]
+    },
+    {
+      "source": "§0§§1§Dynamically Typed Numbers§2§",
+      "translation": "§0§§1§动态类型的数字§2§",
+      "placeholders": [
+        "<a href=\"#dynamically-typed-numbers\" id=\"dynamically-typed-numbers\">",
+        "<small>18&#8202;.&#8202;3</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "We’ve got our value representation and the tools to convert to and from it. All that’s left to get clox running again is to grind through the code and fix every place where data moves across that boundary. This is one of those sections of the book that isn’t exactly mind-blowing, but I promised I’d show you every single line of code, so here we are.",
+      "translation": "我们已经有了我们的值表示以及与之转换的工具。要让 clox 再次运行，剩下的就是仔细研究代码并修复数据跨越该边界的每个地方。这是本书中并不令人兴奋的部分之一，但我保证我会向你展示每一行代码，所以我们就到这里了。",
+      "placeholders": []
+    },
+    {
+      "source": "The first values we create are the constants generated when we compile number literals. After we convert the lexeme to a C double, we simply wrap it in a Value before storing it in the constant table.",
+      "translation": "我们创建的第一个值是编译数字字面量时生成的常量。将词素转换为 C 双精度后，我们只需将其包装在 Value 中，然后将其存储在常量表中。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ in §3§number§4§()§5§ replace 1 line",
+      "translation": "§0§compiler.c§1§§2§中的§3§number§4§()§5§替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, in §2§number§3§(), replace 1 line",
+      "translation": "§0§compiler.c§1§，在§2§number§3§()中，替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Over in the runtime, we have a function to print values.",
+      "translation": "在运行时，我们有一个函数来打印值。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§value.c§1§§2§ in §3§printValue§4§()§5§ replace 1 line",
+      "translation": "§0§value.c§1§§2§中的§3§printValue§4§()§5§替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§value.c§1§, in §2§printValue§3§(), replace 1 line",
+      "translation": "§0§value.c§1§，在§2§printValue§3§()中，替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Right before we send the Value to §0§, we unwrap it and extract the double value. We’ll revisit this function shortly to add the other types, but let’s get our existing code working first.",
+      "translation": "在我们将 Value 发送到 §0§ 之前，我们将其解开并提取双精度值。我们很快就会重新访问这个函数以添加其他类型，但让我们先让现有的代码运行起来。",
+      "placeholders": [
+        "<code>printf()</code>"
+      ]
+    },
+    {
+      "source": "§0§§1§Unary negation and runtime errors§2§",
+      "translation": "§0§§1§一元取负与运行时错误§2§",
+      "placeholders": [
+        "<a href=\"#unary-negation-and-runtime-errors\" id=\"unary-negation-and-runtime-errors\">",
+        "<small>18&#8202;.&#8202;3&#8202;.&#8202;1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "The next simplest operation is unary negation. It pops a value off the stack, negates it, and pushes the result. Now that we have other types of values, we can’t assume the operand is a number anymore. The user could just as well do:",
+      "translation": "下一个最简单的运算是一元取负。它从栈中弹出一个值，对其取负，然后推送结果。现在我们有了其他类型的值，我们不能再假设操作数是一个数字。用户也可以这样做：",
+      "placeholders": []
+    },
+    {
+      "source": "We need to handle that gracefully, which means it’s time for §0§runtime errors§1§. Before performing an operation that requires a certain type, we need to make sure the Value §2§is§3§ that type.",
+      "translation": "我们需要优雅地处理这个问题，这意味着是时候使用 §0§运行时错误§1§ 了。在执行需要某种类型的操作之前，我们需要确保 Value §2§是§3§该类型。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "For unary negation, the check looks like this:",
+      "translation": "对于一元取负，检查如下所示：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§vm.c§1§§2§ in §3§run§4§()§5§ replace 1 line",
+      "translation": "§0§vm.c§1§§2§中的§3§run§4§()§5§替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§, in §2§run§3§(), replace 1 line",
+      "translation": "§0§vm.c§1§，在§2§run§3§()中，替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "First, we check to see if the Value on top of the stack is a number. If it’s not, we report the runtime error and §0§stop§1§ the interpreter. Otherwise, we keep going. Only after this validation do we unwrap the operand, negate it, wrap the result and push it.",
+      "translation": "首先，我们检查栈顶部的 Value 是否是一个数字。如果不是，我们会报告运行时错误并§0§停止§1§ 解释器。否则，我们继续前进。只有在验证之后，我们才会解包操作数，对其取反，包装结果并推送它。",
+      "placeholders": [
+        "<span name=\"halt\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Lox’s approach to error-handling is rather§0§ . . . §1§§2§spare§3§. All errors are fatal and immediately halt the interpreter. There’s no way for user code to recover from an error. If Lox were a real language, this is one of the first things I would remedy.",
+      "translation": "Lox 的错误处理方式相当§0§……§1§§2§简陋§3§。所有错误都是致命的，会立即停止解释器。用户代码没有办法从错误中恢复。如果 Lox 是一门实际使用的语言，这是我最先会改进的地方之一。",
+      "placeholders": [
+        "<span class=\"ellipse\">",
+        "</span>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "To access the Value, we use a new little function.",
+      "translation": "为了访问 Value，我们使用一个新的小函数。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§vm.c§1§§2§ add after §3§pop§4§()",
+      "translation": "§0§vm.c§1§ §2§在§3§pop§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§, add after §2§pop§3§()",
+      "translation": "§0§vm.c§1§，添加在 §2§pop§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "It returns a Value from the stack but doesn’t §0§pop§1§ it. The §2§ argument is how far down from the top of the stack to look: zero is the top, one is one slot down, etc.",
+      "translation": "它从栈返回 Value，但不会§0§弹出§1§它。 §2§ 实参是从栈顶部向下看的距离：0 是顶部，1 是向下一个槽，等等。",
+      "placeholders": [
+        "<span name=\"peek\">",
+        "</span>",
+        "<code>distance</code>"
+      ]
+    },
+    {
+      "source": "Why not just pop the operand and then validate it? We could do that. In later chapters, it will be important to leave operands on the stack to ensure the garbage collector can find them if a collection is triggered in the middle of the operation. I do the same thing here mostly out of habit.",
+      "translation": "为什么不直接弹出操作数然后验证它呢？我们可以做到这一点。在后面的章节中，将操作数保留在栈上非常重要，以确保在操作过程中触发收集时垃圾回收器可以找到它们。我在这里做同样的事情主要是出于习惯。",
+      "placeholders": []
+    },
+    {
+      "source": "We report the runtime error using a new function that we’ll get a lot of mileage out of over the remainder of the book.",
+      "translation": "我们使用新的函数来报告运行时错误，我们将在本书的其余部分中获得很多收获。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§vm.c§1§§2§ add after §3§resetStack§4§()",
+      "translation": "§0§vm.c§1§ §2§在§3§resetStack§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§, add after §2§resetStack§3§()",
+      "translation": "§0§vm.c§1§，添加在 §2§resetStack§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "You’ve certainly §0§called§1§ variadic functions§2§—§3§ones that take a varying number of arguments§4§—§5§in C before: §6§ is one. But you may not have §7§defined§8§ your own. This book isn’t a C §9§tutorial§10§, so I’ll skim over it here, but basically the §11§ and §12§ stuff let us pass an arbitrary number of arguments to §13§. It forwards those on to §14§, which is the flavor of §15§ that takes an explicit §16§.",
+      "translation": "你一定在 C 中§0§调用§1§过可变参数函数§2§——§3§也就是接受数量可变的实参的函数§4§——§5§：§6§ 就是一个。但你未必§7§定义§8§过自己的可变参数函数。本书不是 C 的§9§教程§10§，所以这里只简单带过。基本上，§11§ 和 §12§ 这些机制让我们能给 §13§ 传入任意数量的实参。它会把这些实参转交给 §14§，后者是 §15§ 的一个版本，接受显式的 §16§。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>",
+        "<code>printf()</code>",
+        "<em>",
+        "</em>",
+        "<span name=\"tutorial\">",
+        "</span>",
+        "<code>...</code>",
+        "<code>va_list</code>",
+        "<code>runtimeError()</code>",
+        "<code>vfprintf()</code>",
+        "<code>printf()</code>",
+        "<code>va_list</code>"
+      ]
+    },
+    {
+      "source": "If you are looking for a C tutorial, I love §0§§1§The C Programming Language§2§§3§, usually called “K&R” in honor of its authors. It’s not entirely up to date, but the quality of the writing more than makes up for it.",
+      "translation": "如果你正在寻找 C 教程，我喜欢§0§§1§C 编程语言§2§§3§，通常称为“K&R”以纪念其作者。它并不完全是最新的，但写作的质量足以弥补它。",
+      "placeholders": [
+        "<em>",
+        "<a href=\"https://www.cs.princeton.edu/~bwk/cbook.html\">",
+        "</a>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Callers can pass a format string to §0§ followed by a number of arguments, just like they can when calling §1§ directly. §2§ then formats and prints those arguments. We won’t take advantage of that in this chapter, but later chapters will produce formatted runtime error messages that contain other data.",
+      "translation": "调用者可以将格式字符串传递给 §0§，后跟数字实参，就像直接调用 §1§ 时一样。 §2§ 然后格式化并打印这些实参。我们不会在本章中利用这一点，但后面的章节将生成包含其他数据的格式化运行时错误消息。",
+      "placeholders": [
+        "<code>runtimeError()</code>",
+        "<code>printf()</code>",
+        "<code>runtimeError()</code>"
+      ]
+    },
+    {
+      "source": "After we show the hopefully helpful error message, we tell the user which §0§line§1§ of their code was being executed when the error occurred. Since we left the tokens behind in the compiler, we look up the line in the debug information compiled into the chunk. If our compiler did its job right, that corresponds to the line of source code that the bytecode was compiled from.",
+      "translation": "在显示希望有用的错误消息后，我们会告诉用户发生错误时正在执行其代码的哪§0§行§1§。由于我们将词法单元留在了编译器中，因此我们在编译到字节码块中的调试信息中查找该行。如果我们的编译器正确完成了它的工作，那么它对应于编译字节码的源代码行。",
+      "placeholders": [
+        "<span\nname=\"stack\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "We look into the chunk’s debug line array using the current bytecode instruction index §0§minus one§1§. That’s because the interpreter advances past each instruction before executing it. So, at the point that we call §2§, the failed instruction is the previous one.",
+      "translation": "我们使用当前的字节码指令索引§0§减一§1§来查看字节码块的调试线数组。这是因为解释器在执行每条指令之前都会前进。因此，在我们调用 §2§ 时，失败的指令是前一条指令。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<code>runtimeError()</code>"
+      ]
+    },
+    {
+      "source": "Just showing the immediate line where the error occurred doesn’t provide much context. Better would be a full stack trace. But we don’t even have functions to call yet, so there is no call stack to trace.",
+      "translation": "仅显示发生错误的直接行并不能提供太多上下文。最好是完整的栈跟踪。但我们甚至还没有函数可以调用，所以没有调用栈可以跟踪。",
+      "placeholders": []
+    },
+    {
+      "source": "In order to use §0§ and the macros for working with it, we need to bring in a standard header.",
+      "translation": "为了使用 §0§ 及其宏，我们需要引入一个标准标头。",
+      "placeholders": [
+        "<code>va_list</code>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§§2§ add to top of file",
+      "translation": "§0§vm.c§1§ §2§ 添加到文件顶部",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§, add to top of file",
+      "translation": "§0§vm.c§1§，添加到文件顶部",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "With this, our VM can not only do the right thing when we negate numbers (like it used to before we broke it), but it also gracefully handles erroneous attempts to negate other types (which we don’t have yet, but still).",
+      "translation": "有了这个，我们的 VM 不仅可以在我们否定数字时做正确的事情（就像我们破坏它之前一样），而且它还可以优雅地处理否定其他类型的错误尝试（我们还没有，但仍然如此）。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§Binary arithmetic operators§2§",
+      "translation": "§0§§1§二元算术运算符§2§",
+      "placeholders": [
+        "<a href=\"#binary-arithmetic-operators\" id=\"binary-arithmetic-operators\">",
+        "<small>18&#8202;.&#8202;3&#8202;.&#8202;2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "We have our runtime error machinery in place now, so fixing the binary operators is easier even though they’re more complex. We support four binary operators today: §0§, §1§, §2§, and §3§. The only difference between them is which underlying C operator they use. To minimize redundant code between the four operators, we wrapped up the commonality in a big preprocessor macro that takes the operator token as a parameter.",
+      "translation": "我们现在已经有了运行时错误机器，因此修复二元运算符更容易，尽管它们更复杂。我们现在支持四个二元运算符：§0§、§1§、§2§ 和 §3§。它们之间唯一的区别是它们使用哪个底层 C 运算符。为了最大限度地减少四个运算符之间的冗余代码，我们将通用性封装在一个大型预处理器宏中，该宏将运算符词法单元作为形参。",
+      "placeholders": [
+        "<code>+</code>",
+        "<code>-</code>",
+        "<code>*</code>",
+        "<code>/</code>"
+      ]
+    },
+    {
+      "source": "That macro seemed like overkill a §0§few chapters ago§1§, but we get the benefit from it today. It lets us add the necessary type checking and conversions in one place.",
+      "translation": "在§0§几章前§1§看来，这个宏似乎杀伤力太大，但我们今天却从中受益匪浅。它允许我们在一处添加必要的类型检查和转换。",
+      "placeholders": [
+        "<a href=\"a-virtual-machine.html#binary-operators\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§§2§ in §3§run§4§()§5§ replace 6 lines",
+      "translation": "§0§vm.c§1§§2§中的§3§run§4§()§5§替换 6 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§, in §2§run§3§(), replace 6 lines",
+      "translation": "§0§vm.c§1§，在§2§run§3§()中，替换 6 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Yeah, I realize that’s a monster of a macro. It’s not what I’d normally consider good C practice, but let’s roll with it. The changes are similar to what we did for unary negate. First, we check that the two operands are both numbers. If either isn’t, we report a runtime error and yank the ejection seat lever.",
+      "translation": "是的，我意识到这是一个宏的怪物。这不是我通常认为好的 C 练习，但让我们继续吧。这些变化与我们对一元否定所做的类似。首先，我们检查两个操作数都是数字。如果其中一个不是，我们会报告运行时错误并拉动弹射座椅控制杆。",
+      "placeholders": []
+    },
+    {
+      "source": "If the operands are fine, we pop them both and unwrap them. Then we apply the given operator, wrap the result, and push it back on the stack. Note that we don’t wrap the result by directly using §0§. Instead, the wrapper to use is passed in as a macro §1§parameter§2§. For our existing arithmetic operators, the result is a number, so we pass in the §3§ macro.",
+      "translation": "如果操作数没问题，我们将它们都弹出并打开它们。然后我们应用给定的运算符，包装结果，并将其推回到栈上。请注意，我们不会直接使用 §0§ 来包装结果。相反，要使用的包装器作为宏 §1§形参§2§ 传入。对于我们现有的算术运算符，结果是一个数字，所以我们传入 §3§ 宏。",
+      "placeholders": [
+        "<code>NUMBER_VAL()</code>",
+        "<span name=\"macro\">",
+        "</span>",
+        "<code>NUMBER_VAL</code>"
+      ]
+    },
+    {
+      "source": "Did you know you can pass macros as parameters to macros? Now you do!",
+      "translation": "你知道可以将宏作为形参传递给宏吗？现在你做到了！",
+      "placeholders": []
+    },
+    {
+      "source": "§0§vm.c§1§§2§ in §3§run§4§()§5§ replace 4 lines",
+      "translation": "§0§vm.c§1§§2§中的§3§run§4§()§5§替换 4 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§, in §2§run§3§(), replace 4 lines",
+      "translation": "§0§vm.c§1§，在§2§run§3§()中，替换 4 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Soon, I’ll show you why we made the wrapping macro an argument.",
+      "translation": "很快，我将向你展示为什么我们将包装宏设为实参。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§Two New Types§2§",
+      "translation": "§0§§1§两种新类型§2§",
+      "placeholders": [
+        "<a href=\"#two-new-types\" id=\"two-new-types\">",
+        "<small>18&#8202;.&#8202;4</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "All of our existing clox code is back in working order. Finally, it’s time to add some new types. We’ve got a running numeric calculator that now does a number of pointless paranoid runtime type checks. We can represent other types internally, but there’s no way for a user’s program to ever create a Value of one of those types.",
+      "translation": "我们所有现有的 clox 代码均已恢复正常工作。最后，是时候添加一些新类型了。我们有一个正在运行的数字计算器，它现在执行许多毫无意义的偏执运行时类型检查。我们可以在内部表示其他类型，但用户的程序无法创建其中一种类型的 Value。",
+      "placeholders": []
+    },
+    {
+      "source": "Not until now, that is. We’ll start by adding compiler support for the three new literals: §0§, §1§, and §2§. They’re all pretty simple, so we’ll do all three in a single batch.",
+      "translation": "不过，从现在起就不一样了。我们先让编译器支持三个新的字面量：§0§、§1§ 和 §2§。它们都很简单，因此一次把三个都实现。",
+      "placeholders": [
+        "<code>true</code>",
+        "<code>false</code>",
+        "<code>nil</code>"
+      ]
+    },
+    {
+      "source": "With number literals, we had to deal with the fact that there are billions of possible numeric values. We attended to that by storing the literal’s value in the chunk’s constant table and emitting a bytecode instruction that simply loaded that constant. We could do the same thing for the new types. We’d store, say, §0§, in the constant table, and use an §1§ to read it out.",
+      "translation": "对于数字字面量，我们必须处理存在数十亿个可能的数值的事实。我们通过将字面量的值存储在字节码块的常量表中并发出简单加载该常量的字节码指令来解决这一问题。我们可以对新类型做同样的事情。例如，我们将 §0§ 存储在常量表中，并使用 §1§ 将其读出。",
+      "placeholders": [
+        "<code>true</code>",
+        "<code>OP_CONSTANT</code>"
+      ]
+    },
+    {
+      "source": "But given that there are literally (heh) only three possible values we need to worry about with these new types, it’s gratuitous§0§—§1§and §2§slow!§3§§4§—§5§to waste a two-byte instruction and a constant table entry on them. Instead, we’ll define three dedicated instructions to push each of these literals on the stack.",
+      "translation": "但考虑到字面上（呵呵）我们只需要担心这些新类型的三个可能值，浪费一个两字节指令和一个常量表条目是无缘无故的§0§——§1§而且§2§慢！§3§§4§——§5§。相反，我们将定义三个专用指令来将每个字面量推送到栈上。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<span\nname=\"small\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "I’m not kidding about dedicated operations for certain constant values being faster. A bytecode VM spends much of its execution time reading and decoding instructions. The fewer, simpler instructions you need for a given piece of behavior, the faster it goes. Short instructions dedicated to common operations are a classic optimization.",
+      "translation": "我并不是在开玩笑，说某些常量值的专用操作会更快。 字节码 VM 花费大量执行时间来读取和解码指令。对于特定的行为，你需要的指令越少、越简单，它的速度就越快。专门用于常见操作的简短指令是一种经典的优化。",
+      "placeholders": []
+    },
+    {
+      "source": "For example, the Java bytecode instruction set has dedicated instructions for loading 0.0, 1.0, 2.0, and the integer values from -1 through 5. (This ends up being a vestigial optimization given that most mature JVMs now JIT-compile the bytecode to machine code before execution anyway.)",
+      "translation": "例如，Java 字节码指令集有专门的指令用于加载 0.0、1.0、2.0 以及从 -1 到 5 的整数值。（考虑到最成熟的 JVMs 现在 JIT 将字节码编译为无论如何，在执行之前都是机器代码。）",
+      "placeholders": []
+    },
+    {
+      "source": "§0§chunk.h§1§§2§ in enum §3§OpCode§4§",
+      "translation": "§0§chunk.h§1§ §2§ 枚举 §3§OpCode§4§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§chunk.h§1§, in enum §2§OpCode§3§",
+      "translation": "§0§chunk.h§1§，枚举 §2§OpCode§3§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Our scanner already treats §0§, §1§, and §2§ as keywords, so we can skip right to the parser. With our table-based Pratt parser, we just need to slot parser functions into the rows associated with those keyword token types. We’ll use the same function in all three slots. Here:",
+      "translation": "我们的扫描器已经将 §0§、§1§ 和 §2§ 视为关键字，所以我们可以直接跳到语法分析器。使用基于表的 Pratt 语法分析器，我们只需将语法分析器函数插入与这些关键字词法单元类型关联的行中。我们将在所有三个插槽中使用相同的函数。这里：",
+      "placeholders": [
+        "<code>true</code>",
+        "<code>false</code>",
+        "<code>nil</code>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ replace 1 line",
+      "translation": "§0§compiler.c§1§§2§ 替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, replace 1 line",
+      "translation": "§0§compiler.c§1§，替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Here:",
+      "translation": "这里：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ replace 1 line",
+      "translation": "§0§compiler.c§1§§2§ 替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, replace 1 line",
+      "translation": "§0§compiler.c§1§，替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "And here:",
+      "translation": "这里：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ replace 1 line",
+      "translation": "§0§compiler.c§1§§2§ 替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, replace 1 line",
+      "translation": "§0§compiler.c§1§，替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "When the parser encounters §0§, §1§, or §2§, in prefix position, it calls this new parser function:",
+      "translation": "当语法分析器在前缀位置遇到 §0§、§1§ 或 §2§ 时，它会调用这个新的语法分析器函数：",
+      "placeholders": [
+        "<code>false</code>",
+        "<code>nil</code>",
+        "<code>true</code>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ add after §3§binary§4§()",
+      "translation": "§0§compiler.c§1§ §2§在§3§binary§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, add after §2§binary§3§()",
+      "translation": "§0§compiler.c§1§，添加在 §2§binary§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Since §0§ has already consumed the keyword token, all we need to do is output the proper instruction. We §1§figure§2§ that out based on the type of token we parsed. Our front end can now compile Boolean and nil literals to bytecode. Moving down the execution pipeline, we reach the interpreter.",
+      "translation": "由于 §0§ 已经消耗了关键字词法单元，所以我们需要做的就是输出正确的指令。我们根据解析的词法单元的类型§1§计算出§2§。我们的前端现在可以将布尔和 nil 字面量编译为字节码。沿着执行管道向下移动，我们到达解释器。",
+      "placeholders": [
+        "<code>parsePrecedence()</code>",
+        "<span name=\"switch\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "We could have used separate parser functions for each literal and saved ourselves a switch but that felt needlessly verbose to me. I think it’s mostly a matter of taste.",
+      "translation": "我们可以为每个字面量使用单独的语法分析器函数并为自己节省一个开关，但这对我来说感觉不必要的冗长。我认为这主要是品味问题。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§vm.c§1§§2§ in §3§run§4§()",
+      "translation": "§0§vm.c§1§ §2§ 在 §3§run§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§, in §2§run§3§()",
+      "translation": "§0§vm.c§1§，在 §2§run§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "This is pretty self-explanatory. Each instruction summons the appropriate value and pushes it onto the stack. We shouldn’t forget our disassembler either.",
+      "translation": "这是不言自明的。每条指令都会调用适当的值并将其推送到栈上。我们也不应该忘记我们的反汇编器。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§debug.c§1§§2§ in §3§disassembleInstruction§4§()",
+      "translation": "§0§debug.c§1§ §2§ 在 §3§disassembleInstruction§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§debug.c§1§, in §2§disassembleInstruction§3§()",
+      "translation": "§0§debug.c§1§，在 §2§disassembleInstruction§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "With this in place, we can run this Earth-shattering program:",
+      "translation": "有了这个，我们就可以运行这个惊天动地的程序了：",
+      "placeholders": []
+    },
+    {
+      "source": "Except that when the interpreter tries to print the result, it blows up. We need to extend §0§ to handle the new types too:",
+      "translation": "但当解释器尝试打印结果时，它会崩溃。我们还需要扩展 §0§ 来处理新类型：",
+      "placeholders": [
+        "<code>printValue()</code>"
+      ]
+    },
+    {
+      "source": "§0§value.c§1§§2§ in §3§printValue§4§()§5§ replace 1 line",
+      "translation": "§0§value.c§1§§2§中的§3§printValue§4§()§5§替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§value.c§1§, in §2§printValue§3§(), replace 1 line",
+      "translation": "§0§value.c§1§，在§2§printValue§3§()中，替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "There we go! Now we have some new types. They just aren’t very useful yet. Aside from the literals, you can’t really §0§do§1§ anything with them. It will be a while before §2§ comes into play, but we can start putting Booleans to work in the logical operators.",
+      "translation": "我们开始吧！现在我们有了一些新类型。它们只是还不是很有用。除了字面量之外，你实际上不能用它们§0§做§1§任何事情。 §2§ 发挥作用还需要一段时间，但我们可以开始在逻辑运算符中使用布尔值。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<code>nil</code>"
+      ]
+    },
+    {
+      "source": "§0§§1§Logical not and falsiness§2§",
+      "translation": "§0§§1§逻辑非与假值§2§",
+      "placeholders": [
+        "<a href=\"#logical-not-and-falsiness\" id=\"logical-not-and-falsiness\">",
+        "<small>18&#8202;.&#8202;4&#8202;.&#8202;1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "The simplest logical operator is our old exclamatory friend unary not.",
+      "translation": "最简单的逻辑运算符，是那位感叹号老朋友——一元逻辑非。",
+      "placeholders": []
+    },
+    {
+      "source": "This new operation gets a new instruction.",
+      "translation": "这个新的操作得到了新的指令。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§chunk.h§1§§2§ in enum §3§OpCode§4§",
+      "translation": "§0§chunk.h§1§ §2§ 枚举 §3§OpCode§4§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§chunk.h§1§, in enum §2§OpCode§3§",
+      "translation": "§0§chunk.h§1§，枚举 §2§OpCode§3§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "We can reuse the §0§ parser function we wrote for unary negation to compile a not expression. We just need to slot it into the parsing table.",
+      "translation": "我们可以重用我们为一元否定编写的 §0§ 语法分析器函数来编译一个非表达式。我们只需要把它插入语法分析表中即可。",
+      "placeholders": [
+        "<code>unary()</code>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ replace 1 line",
+      "translation": "§0§compiler.c§1§§2§ 替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, replace 1 line",
+      "translation": "§0§compiler.c§1§，替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Because I knew we were going to do this, the §0§ function already has a switch on the token type to figure out which bytecode instruction to output. We merely add another case.",
+      "translation": "因为早就知道要做这件事，§0§ 函数已经根据词法单元类型执行 switch，决定生成哪条字节码指令。只要再添加一个分支即可。",
+      "placeholders": [
+        "<code>unary()</code>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ in §3§unary§4§()",
+      "translation": "§0§compiler.c§1§ §2§ 在 §3§unary§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, in §2§unary§3§()",
+      "translation": "§0§compiler.c§1§，在 §2§unary§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "That’s it for the front end. Let’s head over to the VM and conjure this instruction into life.",
+      "translation": "这就是前端的内容。让我们转向 VM 并将这条指令变成现实。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§vm.c§1§§2§ in §3§run§4§()",
+      "translation": "§0§vm.c§1§ §2§ 在 §3§run§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§, in §2§run§3§()",
+      "translation": "§0§vm.c§1§，在 §2§run§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Like our previous unary operator, it pops the one operand, performs the operation, and pushes the result. And, as we did there, we have to worry about dynamic typing. Taking the logical not of §0§ is easy, but there’s nothing preventing an unruly programmer from writing something like this:",
+      "translation": "与之前的一元运算符一样，它弹出唯一的操作数，执行运算，再将结果压栈。也和之前一样，我们必须考虑动态类型。对 §0§ 进行逻辑非运算很容易，但没有什么能阻止不守规矩的程序员写出这样的代码：",
+      "placeholders": [
+        "<code>true</code>"
+      ]
+    },
+    {
+      "source": "For unary minus, we made it an error to negate anything that isn’t a §0§number§1§. But Lox, like most scripting languages, is more permissive when it comes to §2§ and other contexts where a Boolean is expected. The rule for how other types are handled is called “falsiness”, and we implement it here:",
+      "translation": "对于一元减号，我们规定，对任何非§0§数字§1§取负都会产生错误。但与大多数脚本语言一样，Lox 在 §2§ 以及其他需要布尔值的上下文中更为宽松。处理其他类型的规则称为“假值判定”，我们在这里实现它：",
+      "placeholders": [
+        "<span\nname=\"negate\">",
+        "</span>",
+        "<code>!</code>"
+      ]
+    },
+    {
+      "source": "Now I can’t help but try to figure out what it would mean to negate other types of values. §0§ is probably its own negation, sort of like a weird pseudo-zero. Negating a string could, uh, reverse it?",
+      "translation": "现在我忍不住想弄清楚否定其他类型的值意味着什么。 §0§ 可能是它自己的否定，有点像一个奇怪的伪零。否定一个字符串可以，呃，反转它？",
+      "placeholders": [
+        "<code>nil</code>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§§2§ add after §3§peek§4§()",
+      "translation": "§0§vm.c§1§ §2§在§3§peek§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§, add after §2§peek§3§()",
+      "translation": "§0§vm.c§1§，添加在 §2§peek§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Lox follows Ruby in that §0§ and §1§ are falsey and every other value behaves like §2§. We’ve got a new instruction we can generate, so we also need to be able to §3§un§4§generate it in the disassembler.",
+      "translation": "Lox 沿用 Ruby 的规则：§0§ 和 §1§ 为假值，其他所有值都表现得像 §2§。我们已经能生成一条新指令，因此也需要让反汇编器能§3§反向§4§解读它。",
+      "placeholders": [
+        "<code>nil</code>",
+        "<code>false</code>",
+        "<code>true</code>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§debug.c§1§§2§ in §3§disassembleInstruction§4§()",
+      "translation": "§0§debug.c§1§ §2§ 在 §3§disassembleInstruction§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§debug.c§1§, in §2§disassembleInstruction§3§()",
+      "translation": "§0§debug.c§1§，在 §2§disassembleInstruction§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§§1§Equality and comparison operators§2§",
+      "translation": "§0§§1§相等与比较运算符§2§",
+      "placeholders": [
+        "<a href=\"#equality-and-comparison-operators\" id=\"equality-and-comparison-operators\">",
+        "<small>18&#8202;.&#8202;4&#8202;.&#8202;2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "That wasn’t too bad. Let’s keep the momentum going and knock out the equality and comparison operators too: §0§, §1§, §2§, §3§, §4§, and §5§. That covers all of the operators that return Boolean results except the logical operators §6§ and §7§. Since those need to short-circuit (basically do a little control flow) we aren’t ready for them yet.",
+      "translation": "那还不错。让我们继续保持势头，消除相等和比较运算符：§0§、§1§、§2§、§3§、§4§ 和 §5§。这涵盖了返回布尔结果的所有运算符，逻辑运算符、§6§ 和 §7§ 除外。由于这些需要短路（基本上做一点控制流），我们还没有准备好。",
+      "placeholders": [
+        "<code>==</code>",
+        "<code>!=</code>",
+        "<code>&lt;</code>",
+        "<code>&gt;</code>",
+        "<code>&lt;=</code>",
+        "<code>&gt;=</code>",
+        "<code>and</code>",
+        "<code>or</code>"
+      ]
+    },
+    {
+      "source": "Here are the new instructions for those operators:",
+      "translation": "以下是针对运算符的新说明：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§chunk.h§1§§2§ in enum §3§OpCode§4§",
+      "translation": "§0§chunk.h§1§ §2§ 枚举 §3§OpCode§4§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§chunk.h§1§, in enum §2§OpCode§3§",
+      "translation": "§0§chunk.h§1§，枚举 §2§OpCode§3§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Wait, only three? What about §0§, §1§, and §2§? We could create instructions for those too. Honestly, the VM would execute faster if we did, so we §3§should§4§ do that if the goal is performance.",
+      "translation": "等等，只有三个？ §0§、§1§ 和 §2§ 怎么样？我们也可以为这些创建说明。老实说，如果我们这样做，VM 的执行速度会更快，所以如果我们的目标是性能，我们§3§应该§4§这样做。",
+      "placeholders": [
+        "<code>!=</code>",
+        "<code>&lt;=</code>",
+        "<code>&gt;=</code>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "But my main goal is to teach you about bytecode compilers. I want you to start internalizing the idea that the bytecode instructions don’t need to closely follow the user’s source code. The VM has total freedom to use whatever instruction set and code sequences it wants as long as they have the right user-visible behavior.",
+      "translation": "但我的主要目标是教你有关字节码编译器的知识。我希望你开始内化这样的想法：字节码指令不需要严格遵循用户的源代码。 VM 可以完全自由地使用它想要的任何指令集和代码序列，只要它们具有正确的用户可见行为。",
+      "placeholders": []
+    },
+    {
+      "source": "The expression §0§ has the same semantics as §1§, so the compiler is free to compile the former as if it were the latter. Instead of a dedicated §2§ instruction, it can output an §3§ followed by an §4§. Likewise, §5§ is the §6§same§7§ as §8§ and §9§ is §10§. Thus, we only need three new instructions.",
+      "translation": "表达式 §0§ 与 §1§ 的语义相同，因此编译器可以把前者当作后者编译。无须专用的 §2§ 指令，可以生成一条 §3§，再接一条 §4§。同样，§5§ §6§等同于§7§ §8§，而 §9§ 等同于 §10§。因此，只需要三条新指令。",
+      "placeholders": [
+        "<code>a != b</code>",
+        "<code>!(a == b)</code>",
+        "<code>OP_NOT_EQUAL</code>",
+        "<code>OP_EQUAL</code>",
+        "<code>OP_NOT</code>",
+        "<code>a &lt;= b</code>",
+        "<span name=\"same\">",
+        "</span>",
+        "<code>!(a &gt; b)</code>",
+        "<code>a &gt;= b</code>",
+        "<code>!(a &lt; b)</code>"
+      ]
+    },
+    {
+      "source": "§0§Is§1§ §2§ always the same as §3§? According to §4§IEEE 754§5§, all comparison operators return false when an operand is NaN. That means §6§ is false and §7§ is also false. But our desugaring assumes the latter is always the negation of the former.",
+      "translation": "§0§是否§1§ §2§ 总与 §3§ 相同？根据 §4§IEEE 754§5§，只要操作数是 NaN，所有比较运算符都会返回 false。这意味着 §6§ 为 false，§7§ 也为 false。但我们的脱糖处理假定后者始终是前者的逻辑非。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<code>a &lt;= b</code>",
+        "<code>!(a &gt; b)</code>",
+        "<a href=\"https://en.wikipedia.org/wiki/IEEE_754\">",
+        "</a>",
+        "<code>NaN &lt;= 1</code>",
+        "<code>NaN &gt; 1</code>"
+      ]
+    },
+    {
+      "source": "For the book, we won’t get hung up on this, but these kinds of details will matter in your real language implementations.",
+      "translation": "对于这本书，我们不会纠结于此，但这些细节在你真正的语言实现中很重要。",
+      "placeholders": []
+    },
+    {
+      "source": "Over in the parser, though, we do have six new operators to slot into the parse table. We use the same §0§ parser function from before. Here’s the row for §1§:",
+      "translation": "不过，在语法分析器中，我们确实有六个新的运算符可以插入解析表中。我们使用之前相同的 §0§ 语法分析器函数。这是 §1§ 的行：",
+      "placeholders": [
+        "<code>binary()</code>",
+        "<code>!=</code>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ replace 1 line",
+      "translation": "§0§compiler.c§1§§2§ 替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, replace 1 line",
+      "translation": "§0§compiler.c§1§，替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The remaining five operators are a little farther down in the table.",
+      "translation": "其余五个运算符在表中的位置稍靠后。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ replace 5 lines",
+      "translation": "§0§compiler.c§1§§2§替换 5 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, replace 5 lines",
+      "translation": "§0§compiler.c§1§，替换 5 行",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Inside §0§ we already have a switch to generate the right bytecode for each token type. We add cases for the six new operators.",
+      "translation": "在 §0§ 内部，我们已经有一个开关可以为每个词法单元类型生成正确的字节码。我们为六款新运算符添加了案例。",
+      "placeholders": [
+        "<code>binary()</code>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ in §3§binary§4§()",
+      "translation": "§0§compiler.c§1§ §2§ 在 §3§binary§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, in §2§binary§3§()",
+      "translation": "§0§compiler.c§1§，在 §2§binary§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The §0§, §1§, and §2§ operators output a single instruction. The others output a pair of instructions, one to evalute the inverse operation, and then an §3§ to flip the result. Six operators for the price of three instructions!",
+      "translation": "§0§、§1§ 和 §2§ 运算符各生成一条指令，其余运算符生成一对指令：先执行相反的运算，再用 §3§ 翻转结果。只用三种指令，就支持了六种运算符！",
+      "placeholders": [
+        "<code>==</code>",
+        "<code>&lt;</code>",
+        "<code>&gt;</code>",
+        "<code>OP_NOT</code>"
+      ]
+    },
+    {
+      "source": "That means over in the VM, our job is simpler. Equality is the most general operation.",
+      "translation": "这意味着 VM 中的工作更简单了。相等比较是最通用的运算。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§vm.c§1§§2§ in §3§run§4§()",
+      "translation": "§0§vm.c§1§ §2§ 在 §3§run§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§, in §2§run§3§()",
+      "translation": "§0§vm.c§1§，在 §2§run§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "You can evaluate §0§ on any pair of objects, even objects of different types. There’s enough complexity that it makes sense to shunt that logic over to a separate function. That function always returns a C §1§, so we can safely wrap the result in a §2§. The function relates to Values, so it lives over in the “value” module.",
+      "translation": "你可以在任何一对对象（甚至不同类型的对象）上求值 §0§。由于足够复杂，因此将该逻辑分流到单独的函数是有意义的。 函数始终返回 C §1§，因此我们可以安全地将结果包装在 §2§ 中。 函数与值相关，因此它存在于“值”模块中。",
+      "placeholders": [
+        "<code>==</code>",
+        "<code>bool</code>",
+        "<code>BOOL_VAL</code>"
+      ]
+    },
+    {
+      "source": "§0§value.h§1§§2§ add after struct §3§ValueArray§4§",
+      "translation": "§0§value.h§1§ §2§ 在结构体 §3§ValueArray§4§ 之后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§value.h§1§, add after struct §2§ValueArray§3§",
+      "translation": "§0§value.h§1§，添加在 struct §2§ValueArray§3§ 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "And here’s the implementation:",
+      "translation": "这是实现：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§value.c§1§§2§ add after §3§printValue§4§()",
+      "translation": "§0§value.c§1§ §2§在§3§printValue§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§value.c§1§, add after §2§printValue§3§()",
+      "translation": "§0§value.c§1§，添加在 §2§printValue§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "First, we check the types. If the Values have §0§different§1§ types, they are definitely not equal. Otherwise, we unwrap the two Values and compare them directly.",
+      "translation": "首先，我们检查类型。如果值有§0§不同§1§类型，它们肯定不相等。否则，我们解开两个值并直接比较它们。",
+      "placeholders": [
+        "<span\nname=\"equal\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Some languages have “implicit conversions” where values of different types may be considered equal if one can be converted to the other’s type. For example, the number 0 is equivalent to the string “0” in JavaScript. This looseness was a large enough source of pain that JS added a separate “strict equality” operator, §0§.",
+      "translation": "某些语言支持“隐式转换”：如果一种类型的值可以转换为另一种类型，不同类型的值就可能被视为相等。例如，在 JavaScript 中，数字 0 等同于字符串“0”。这种宽松的规则带来了太多麻烦，因此 JavaScript 另外加入了一个“严格相等”运算符 §0§。",
+      "placeholders": [
+        "<code>===</code>"
+      ]
+    },
+    {
+      "source": "PHP considers the strings “1” and “01” to be equivalent because both can be converted to equivalent numbers, though the ultimate reason is because PHP was designed by a Lovecraftian eldritch god to destroy the mind.",
+      "translation": "PHP 认为字符串“1”和“01”是等效的，因为两者都可以转换为等效的数字，尽管最终原因是因为 PHP 是由洛夫克拉夫特式的邪恶之神设计的，目的是摧毁心灵。",
+      "placeholders": []
+    },
+    {
+      "source": "Most dynamically typed languages that have separate integer and floating-point number types consider values of different number types equal if the numeric values are the same (so, say, 1.0 is equal to 1), though even that seemingly innocuous convenience can bite the unwary.",
+      "translation": "大多数具有单独整数和浮点数类型的动态类型的语言认为，如果数值相同（例如，1.0 等于 1），则不同数字类型的值相等，尽管即使这种看似无害的便利也会让粗心的人感到不安。",
+      "placeholders": []
+    },
+    {
+      "source": "For each value type, we have a separate case that handles comparing the value itself. Given how similar the cases are, you might wonder why we can’t simply §0§ the two Value structs and be done with it. The problem is that because of padding and different-sized union fields, a Value contains unused bits. C gives no guarantee about what is in those, so it’s possible that two equal Values actually differ in memory that isn’t used.",
+      "translation": "对于每一种值类型，我们都有一个单独的分支来比较值本身。这些分支如此相似，你可能会想，为什么不能直接对两个 Value 结构体调用 §0§，就完成比较？问题在于，由于内存填充以及大小不同的联合体字段，Value 中存在一些未使用的位。C 并不保证这些位里存放着什么，因此，即使两个 Value 的值相等，它们未使用的内存部分也可能不同。",
+      "placeholders": [
+        "<code>memcmp()</code>"
+      ]
+    },
+    {
+      "source": "(You wouldn’t believe how much pain I went through before learning this fact.)",
+      "translation": "（你不会相信在得知这个事实之前我经历了多少痛苦。）",
+      "placeholders": []
+    },
+    {
+      "source": "Anyway, as we add more types to clox, this function will grow new cases. For now, these three are sufficient. The other comparison operators are easier since they work only on numbers.",
+      "translation": "无论如何，随着我们向 clox 添加更多类型，这个函数将会增加新的案例。目前来说，这三个就足够了。另一个比较运算符更容易，因为它们仅适用于数字。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§vm.c§1§§2§ in §3§run§4§()",
+      "translation": "§0§vm.c§1§ §2§ 在 §3§run§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§, in §2§run§3§()",
+      "translation": "§0§vm.c§1§，在 §2§run§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "We already extended the §0§ macro to handle operators that return non-numeric types. Now we get to use that. We pass in §1§ since the result value type is Boolean. Otherwise, it’s no different from plus or minus.",
+      "translation": "我们已经扩展了 §0§ 宏来处理返回非数字类型的运算符。现在我们可以使用它了。我们传入 §1§，因为结果值类型是布尔。否则的话，就和加减没有什么区别了。",
+      "placeholders": [
+        "<code>BINARY_OP</code>",
+        "<code>BOOL_VAL</code>"
+      ]
+    },
+    {
+      "source": "As always, the coda to today’s aria is disassembling the new instructions.",
+      "translation": "一如既往，今天咏叹调的尾声是反汇编新指令。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§debug.c§1§§2§ in §3§disassembleInstruction§4§()",
+      "translation": "§0§debug.c§1§ §2§ 在 §3§disassembleInstruction§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§debug.c§1§, in §2§disassembleInstruction§3§()",
+      "translation": "§0§debug.c§1§，在 §2§disassembleInstruction§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "With that, our numeric calculator has become something closer to a general expression evaluator. Fire up clox and type in:",
+      "translation": "这样，我们的数字计算器就变得更接近通用的表达式计算器。启动 clox 并输入：",
+      "placeholders": []
+    },
+    {
+      "source": "OK, I’ll admit that’s maybe not the most §0§useful§1§ expression, but we’re making progress. We have one missing built-in type with its own literal form: strings. Those are much more complex because strings can vary in size. That tiny difference turns out to have implications so large that we give strings §2§their very own chapter§3§.",
+      "translation": "OK，我承认这可能不是最§0§有用§1§的表达式，但我们正在取得进展。我们缺少一种具有自己的字面量形式的内置类型：字符串。这些要复杂得多，因为字符串的大小可能不同。事实证明，这一微小的差异所产生的影响是如此之大，以至于我们为字符串赋予了§2§它们自己的章节§3§。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<a href=\"strings.html\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§Challenges§1§",
+      "translation": "§0§练习§1§",
+      "placeholders": [
+        "<a href=\"#challenges\" id=\"challenges\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "We could reduce our binary operators even further than we did here. Which other instructions can you eliminate, and how would the compiler cope with their absence?",
+      "translation": "我们可以比这里进一步减少二元运算符。你还可以消除哪些其他指令，编译器将如何处理它们的缺失？",
+      "placeholders": []
+    },
+    {
+      "source": "Conversely, we can improve the speed of our bytecode VM by adding more specific instructions that correspond to higher-level operations. What instructions would you define to speed up the kind of user code we added support for in this chapter?",
+      "translation": "相反，我们可以通过添加与更高级别操作相对应的更多特定指令来提高字节码 VM 的速度。你将定义哪些指令来加速我们在本章中添加的支持类型的用户代码？",
+      "placeholders": []
+    },
+    {
+      "source": "§0§   Next Chapter: “Strings” → §1§ Handcrafted by Robert Nystrom — §2§© 2015 – 2021§3§",
+      "translation": "§0§   下一章： “字符串” → §1§ 由 Robert Nystrom 精心编写 — §2§© 2015 – 2021§3§",
+      "placeholders": [
+        "<a href=\"strings.html\" class=\"next\">",
+        "</a>",
+        "<a href=\"https://github.com/munificent/craftinginterpreters/blob/master/LICENSE\" target=\"_blank\">",
+        "</a>"
+      ]
+    }
+  ],
+  "attributes": [
+    {
+      "tag": "img",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Compiling Expressions",
+      "translation": "编译表达式"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "A Bytecode Virtual Machine",
+      "translation": "字节码虚拟机"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Strings",
+      "translation": "字符串"
+    },
+    {
+      "tag": "img",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Compiling Expressions",
+      "translation": "编译表达式"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Strings",
+      "translation": "字符串"
+    },
+    {
+      "tag": "img",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Compiling Expressions",
+      "translation": "编译表达式"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "A Bytecode Virtual Machine",
+      "translation": "字节码虚拟机"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Strings",
+      "translation": "字符串"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "A struct with two fields laid next to each other in memory.",
+      "translation": "一个结构体，它的两个字段在内存中相邻排列。"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "A union with two fields overlapping in memory.",
+      "translation": "一个联合体，它的两个字段在内存中重叠。"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "The full value struct, with the type and as fields next to each other in memory.",
+      "translation": "完整的值结构体，type 和 as 字段在内存中相邻排列。"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "The earthly C firmament with the Lox heavens above.",
+      "translation": "地上的 C 天穹，以及更高处的 Lox 天堂。"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "The memory respresentations of two equal values that differ in unused bytes.",
+      "translation": "两个相等值的内存表示，在未使用的字节上有所不同。"
+    }
+  ],
+  "code_sha256": "d2fc9403e215a2be09ed9903f1d6eeeef9b43bffe14aa74f3cae95b8494f7ec9"
+}

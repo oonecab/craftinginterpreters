@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-CN">
 <head>
 <meta http-equiv="Content-type" content="text/html;charset=UTF-8" />
-<title>A Tree-Walk Interpreter &middot; Crafting Interpreters</title>
+<title>树遍历解释器 · 手写解释器</title>
 
 <!-- Tell mobile browsers we're optimized for them and they don't need to crop
      the viewport. -->
@@ -27,67 +27,66 @@
   ga('send', 'pageview');
 </script>
 
+<link rel="stylesheet" href="language.css" />
+<script src="language-data/a-tree-walk-interpreter.js" defer></script>
+<script src="language.js" defer></script>
 </head>
 <body id="top">
 
 <!-- <div class="scrim"></div> -->
 <nav class="wide">
-  <a href="/"><img src="image/logotype.png" title="Crafting Interpreters"></a>
+  <a href="/"><img src="image/logotype.png" title="手写解释器"></a>
   <div class="contents">
-<h2><small>II</small>A Tree-Walk Interpreter</h2>
+<h2><small>II</small>树遍历解释器</h2>
 
 <ul>
-    <li><a href="scanning.html"><small>4</small>Scanning</a></li>
-    <li><a href="representing-code.html"><small>5</small>Representing Code</a></li>
-    <li><a href="parsing-expressions.html"><small>6</small>Parsing Expressions</a></li>
-    <li><a href="evaluating-expressions.html"><small>7</small>Evaluating Expressions</a></li>
-    <li><a href="statements-and-state.html"><small>8</small>Statements and State</a></li>
-    <li><a href="control-flow.html"><small>9</small>Control Flow</a></li>
-    <li><a href="functions.html"><small>10</small>Functions</a></li>
-    <li><a href="resolving-and-binding.html"><small>11</small>Resolving and Binding</a></li>
-    <li><a href="classes.html"><small>12</small>Classes</a></li>
-    <li><a href="inheritance.html"><small>13</small>Inheritance</a></li>
+    <li><a href="scanning.html"><small>4</small>词法分析</a></li>
+    <li><a href="representing-code.html"><small>5</small>表示代码</a></li>
+    <li><a href="parsing-expressions.html"><small>6</small>表达式的语法分析</a></li>
+    <li><a href="evaluating-expressions.html"><small>7</small>表达式求值</a></li>
+    <li><a href="statements-and-state.html"><small>8</small>语句与状态</a></li>
+    <li><a href="control-flow.html"><small>9</small>控制流</a></li>
+    <li><a href="functions.html"><small>10</small>函数</a></li>
+    <li><a href="resolving-and-binding.html"><small>11</small>解析与绑定</a></li>
+    <li><a href="classes.html"><small>12</small>类</a></li>
+    <li><a href="inheritance.html"><small>13</small>继承</a></li>
 </ul>
 
 
 <div class="prev-next">
-    <a href="the-lox-language.html" title="The Lox Language" class="left">&larr;&nbsp;Previous</a>
-    <a href="contents.html" title="Table of Contents">&uarr;&nbsp;Up</a>
-    <a href="scanning.html" title="Scanning" class="right">Next&nbsp;&rarr;</a>
+    <a href="the-lox-language.html" title="Lox 语言" class="left">← 上一页</a> <a href="contents.html" title="目录">↑ 目录</a> <a href="scanning.html" title="词法分析" class="right">下一页 →</a>
 </div>  </div>
 </nav>
 
 <nav class="narrow">
-<a href="/"><img src="image/logotype.png" title="Crafting Interpreters"></a>
-<a href="the-lox-language.html" title="The Lox Language" class="prev">←</a>
-<a href="scanning.html" title="Scanning" class="next">→</a>
+<a href="/"><img src="image/logotype.png" title="手写解释器"></a>
+<a href="the-lox-language.html" title="Lox 语言" class="prev">←</a>
+<a href="scanning.html" title="词法分析" class="next">→</a>
 </nav>
 
 <div class="page">
 <div class="nav-wrapper">
 <nav class="floating">
-  <a href="/"><img src="image/logotype.png" title="Crafting Interpreters"></a>
+  <a href="/"><img src="image/logotype.png" title="手写解释器"></a>
   <div class="expandable">
-<h2><small>II</small>A Tree-Walk Interpreter</h2>
+<h2><small>II</small>树遍历解释器</h2>
 
 <ul>
-    <li><a href="scanning.html"><small>4</small>Scanning</a></li>
-    <li><a href="representing-code.html"><small>5</small>Representing Code</a></li>
-    <li><a href="parsing-expressions.html"><small>6</small>Parsing Expressions</a></li>
-    <li><a href="evaluating-expressions.html"><small>7</small>Evaluating Expressions</a></li>
-    <li><a href="statements-and-state.html"><small>8</small>Statements and State</a></li>
-    <li><a href="control-flow.html"><small>9</small>Control Flow</a></li>
-    <li><a href="functions.html"><small>10</small>Functions</a></li>
-    <li><a href="resolving-and-binding.html"><small>11</small>Resolving and Binding</a></li>
-    <li><a href="classes.html"><small>12</small>Classes</a></li>
-    <li><a href="inheritance.html"><small>13</small>Inheritance</a></li>
+    <li><a href="scanning.html"><small>4</small>词法分析</a></li>
+    <li><a href="representing-code.html"><small>5</small>表示代码</a></li>
+    <li><a href="parsing-expressions.html"><small>6</small>表达式的语法分析</a></li>
+    <li><a href="evaluating-expressions.html"><small>7</small>表达式求值</a></li>
+    <li><a href="statements-and-state.html"><small>8</small>语句与状态</a></li>
+    <li><a href="control-flow.html"><small>9</small>控制流</a></li>
+    <li><a href="functions.html"><small>10</small>函数</a></li>
+    <li><a href="resolving-and-binding.html"><small>11</small>解析与绑定</a></li>
+    <li><a href="classes.html"><small>12</small>类</a></li>
+    <li><a href="inheritance.html"><small>13</small>继承</a></li>
 </ul>
 
 
 <div class="prev-next">
-    <a href="the-lox-language.html" title="The Lox Language" class="left">&larr;&nbsp;Previous</a>
-    <a href="contents.html" title="Table of Contents">&uarr;&nbsp;Up</a>
-    <a href="scanning.html" title="Scanning" class="right">Next&nbsp;&rarr;</a>
+    <a href="the-lox-language.html" title="Lox 语言" class="left">← 上一页</a> <a href="contents.html" title="目录">↑ 目录</a> <a href="scanning.html" title="词法分析" class="right">下一页 →</a>
 </div>  </div>
   <a id="expand-nav">≡</a>
 </nav>
@@ -96,29 +95,14 @@
 <article class="chapter">
 
   <div class="number">II</div>
-  <h1 class="part">A Tree-Walk Interpreter</h1>
+  <h1 class="part">树遍历解释器</h1>
 
-<p>With this part, we begin jlox, the first of our two interpreters. Programming
-languages are a huge topic with piles of concepts and terminology to cram into
-your brain all at once. Programming language theory requires a level of mental
-rigor that you probably haven&rsquo;t had to summon since your last calculus final.
-(Fortunately there isn&rsquo;t too much theory in this book.)</p>
-<p>Implementing an interpreter uses a few architectural tricks and design
-patterns uncommon in other kinds of applications, so we&rsquo;ll be getting used to
-the engineering side of things too. Given all of that, we&rsquo;ll keep the code we
-have to write as simple and plain as possible.</p>
-<p>In less than two thousand lines of clean Java code, we&rsquo;ll build a complete
-interpreter for Lox that implements every single feature of the language,
-exactly as we&rsquo;ve specified. The first few chapters work front-to-back through
-the phases of the interpreter<span class="em">&mdash;</span><a href="scanning.html">scanning</a>, <a href="parsing-expressions.html">parsing</a>, and
-<a href="evaluating-expressions.html">evaluating code</a>. After that, we add language features one at a time,
-growing a simple calculator into a full-fledged scripting language.</p>
+<p>从这一部分开始，我们着手实现 jlox，也就是两个解释器中的第一个。编程语言是一个庞大的主题，大量概念和术语会一下子涌入你的脑海。研究编程语言理论需要严谨的思考；自从上次微积分期末考试以来，你可能还没有如此绷紧过思维。（幸好，本书并没有太多理论。）</p>
+<p>实现解释器需要一些在其他应用程序中不常见的架构技巧和设计模式，因此我们也要熟悉工程实现这一面。考虑到这些，我们会尽可能把需要编写的代码写得简单明了。</p>
+<p>我们将用不到两千行简洁的 Java 代码，构建一个完整的 Lox 解释器，严格按照语言规范实现它的每一项功能。前几章会依次介绍解释器的各个阶段<span class="em">——</span><a href="scanning.html">词法分析</a>、<a href="parsing-expressions.html">语法分析</a>和<a href="evaluating-expressions.html">代码求值</a>。之后，我们会逐项添加语言特性，把一个简单的计算器逐步扩展成一门完整的脚本语言。</p>
 
 <footer>
-<a href="scanning.html" class="next">
-  Next Chapter: &ldquo;Scanning&rdquo; &rarr;
-</a>
-Handcrafted by Robert Nystrom&ensp;&mdash;&ensp;<a href="https://github.com/munificent/craftinginterpreters/blob/master/LICENSE" target="_blank">&copy; 2015&hairsp;&ndash;&hairsp;2021</a>
+<a href="scanning.html" class="next">   下一章： “词法分析” → </a> 由 Robert Nystrom 精心编写 — <a href="https://github.com/munificent/craftinginterpreters/blob/master/LICENSE" target="_blank">© 2015 – 2021</a>
 </footer>
 </article>
 

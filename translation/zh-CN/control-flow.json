@@ -1,0 +1,1744 @@
+{
+  "version": 1,
+  "page": "control-flow.html",
+  "source_revision": "4a840f70f69c6ddd17cfef4f6964f8e1bcd8c3d4",
+  "units": [
+    {
+      "source": "Control Flow · Crafting Interpreters",
+      "translation": "控制流 · 手写解释器",
+      "placeholders": []
+    },
+    {
+      "source": "§0§Control Flow§1§§2§",
+      "translation": "§0§控制流§1§§2§",
+      "placeholders": [
+        "<a href=\"#top\">",
+        "<small>9</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Turing Machines (Briefly)§2§",
+      "translation": "§0§§1§图灵机（简述）§2§",
+      "placeholders": [
+        "<a href=\"#turing-machines-briefly\">",
+        "<small>9.1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Conditional Execution§2§",
+      "translation": "§0§§1§条件执行§2§",
+      "placeholders": [
+        "<a href=\"#conditional-execution\">",
+        "<small>9.2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Logical Operators§2§",
+      "translation": "§0§§1§逻辑运算符§2§",
+      "placeholders": [
+        "<a href=\"#logical-operators\">",
+        "<small>9.3</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ While Loops§2§",
+      "translation": "§0§§1§while 循环§2§",
+      "placeholders": [
+        "<a href=\"#while-loops\">",
+        "<small>9.4</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ For Loops§2§",
+      "translation": "§0§§1§for 循环§2§",
+      "placeholders": [
+        "<a href=\"#for-loops\">",
+        "<small>9.5</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§Challenges§1§",
+      "translation": "§0§练习§1§",
+      "placeholders": [
+        "<a href=\"#challenges\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§note§2§Spoonfuls of Syntactic Sugar§3§",
+      "translation": "§0§§1§札记§2§几勺语法糖§3§",
+      "placeholders": [
+        "<a href=\"#design-note\">",
+        "<small>",
+        "</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§← Previous§1§     §2§↑ Up§3§     §4§Next →§5§",
+      "translation": "§0§← 上一页§1§ §2§↑ 返回上级§3§ §4§下一页 →§5§",
+      "placeholders": [
+        "<a href=\"statements-and-state.html\" title=\"Statements and State\" class=\"left\">",
+        "</a>",
+        "<a href=\"a-tree-walk-interpreter.html\" title=\"A Tree-Walk Interpreter\">",
+        "</a>",
+        "<a href=\"functions.html\" title=\"Functions\" class=\"right\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§Control Flow§1§§2§",
+      "translation": "§0§控制流§1§§2§",
+      "placeholders": [
+        "<a href=\"#top\">",
+        "<small>9</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Turing Machines (Briefly)§2§",
+      "translation": "§0§§1§图灵机（简述）§2§",
+      "placeholders": [
+        "<a href=\"#turing-machines-briefly\">",
+        "<small>9.1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Conditional Execution§2§",
+      "translation": "§0§§1§条件执行§2§",
+      "placeholders": [
+        "<a href=\"#conditional-execution\">",
+        "<small>9.2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Logical Operators§2§",
+      "translation": "§0§§1§逻辑运算符§2§",
+      "placeholders": [
+        "<a href=\"#logical-operators\">",
+        "<small>9.3</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ While Loops§2§",
+      "translation": "§0§§1§while 循环§2§",
+      "placeholders": [
+        "<a href=\"#while-loops\">",
+        "<small>9.4</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ For Loops§2§",
+      "translation": "§0§§1§for 循环§2§",
+      "placeholders": [
+        "<a href=\"#for-loops\">",
+        "<small>9.5</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§Challenges§1§",
+      "translation": "§0§练习§1§",
+      "placeholders": [
+        "<a href=\"#challenges\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§note§2§Spoonfuls of Syntactic Sugar§3§",
+      "translation": "§0§§1§札记§2§几勺语法糖§3§",
+      "placeholders": [
+        "<a href=\"#design-note\">",
+        "<small>",
+        "</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§← Previous§1§     §2§↑ Up§3§     §4§Next →§5§",
+      "translation": "§0§← 上一页§1§ §2§↑ 返回上级§3§ §4§下一页 →§5§",
+      "placeholders": [
+        "<a href=\"statements-and-state.html\" title=\"Statements and State\" class=\"left\">",
+        "</a>",
+        "<a href=\"a-tree-walk-interpreter.html\" title=\"A Tree-Walk Interpreter\">",
+        "</a>",
+        "<a href=\"functions.html\" title=\"Functions\" class=\"right\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Control Flow",
+      "translation": "控制流",
+      "placeholders": []
+    },
+    {
+      "source": "Logic, like whiskey, loses its beneficial effect when taken in too large quantities.",
+      "translation": "逻辑就像威士忌一样，如果摄入过多，就会失去其有益作用。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§Edward John Moreton Drax Plunkett, Lord Dunsany§1§",
+      "translation": "§0§爱德华·约翰·莫顿、德拉克斯·普朗克特、邓塞尼勋爵§1§",
+      "placeholders": [
+        "<cite>",
+        "</cite>"
+      ]
+    },
+    {
+      "source": "Compared to §0§last chapter’s§1§ grueling marathon, today is a lighthearted frolic through a daisy meadow. But while the work is easy, the reward is surprisingly large.",
+      "translation": "与§0§上一章的艰苦马拉松§1§相比，今天是在雏菊草地上轻松嬉戏。虽然工作很轻松，但回报却出奇的大。",
+      "placeholders": [
+        "<a href=\"statements-and-state.html\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Right now, our interpreter is little more than a calculator. A Lox program can only do a fixed amount of work before completing. To make it run twice as long you have to make the source code twice as lengthy. We’re about to fix that. In this chapter, our interpreter takes a big step towards the programming language major leagues: §0§Turing-completeness§1§.",
+      "translation": "现在，解释器还只不过是个计算器。Lox 程序只能完成固定数量的工作后结束。想让它运行时间翻倍，就得把源代码长度也翻倍。我们马上要改变这一点。本章中，解释器将朝真正的编程语言迈出一大步：实现§0§图灵完备性§1§。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§§1§Turing Machines (Briefly)§2§",
+      "translation": "§0§§1§图灵机（简述）§2§",
+      "placeholders": [
+        "<a href=\"#turing-machines-briefly\" id=\"turing-machines-briefly\">",
+        "<small>9&#8202;.&#8202;1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "In the early part of last century, mathematicians stumbled into a series of confusing §0§paradoxes§1§ that led them to doubt the stability of the foundation they had built their work upon. To address that §2§crisis§3§, they went back to square one. Starting from a handful of axioms, logic, and set theory, they hoped to rebuild mathematics on top of an impervious foundation.",
+      "translation": "上世纪初，数学家遇到一系列令人困惑的§0§悖论§1§，开始怀疑自己研究工作赖以建立的基础是否稳固。为应对这场§2§危机§3§，他们从头开始，希望从少量公理、逻辑和集合论出发，在牢不可破的基础上重建数学。",
+      "placeholders": [
+        "<span name=\"paradox\">",
+        "</span>",
+        "<a href=\"https://en.wikipedia.org/wiki/Foundations_of_mathematics#Foundational_crisis\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "The most famous is §0§§1§Russell’s paradox§2§§3§. Initially, set theory allowed you to define any sort of set. If you could describe it in English, it was valid. Naturally, given mathematicians’ predilection for self-reference, sets can contain other sets. So Russell, rascal that he was, came up with:",
+      "translation": "最著名的是§0§§1§罗素悖论§2§§3§。最初，集合论允许你定义任何类型的集合。如果你能用英语描述它，那就是有效的。当然，考虑到数学家对自我参照的偏好，集合可以包含其他集合。所以拉塞尔，这个无赖，想出了：",
+      "placeholders": [
+        "<a href=\"https://en.wikipedia.org/wiki/Russell%27s_paradox\">",
+        "<strong>",
+        "</strong>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§R is the set of all sets that do not contain themselves.§1§",
+      "translation": "§0§R 是所有不包含自身的集合的集合。§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Does R contain itself? If it doesn’t, then according to the second half of the definition it should. But if it does, then it no longer meets the definition. Cue mind exploding.",
+      "translation": "R 包含自身吗？如果没有，那么根据定义的后半部分它应该是。但如果确实如此，那么它就不再符合定义。提示心灵爆炸。",
+      "placeholders": []
+    },
+    {
+      "source": "They wanted to rigorously answer questions like, “Can all true statements be proven?”, “Can we §0§compute§1§ all functions that we can define?”, or even the more general question, “What do we mean when we claim a function is ‘computable’?”",
+      "translation": "他们想要严格回答这样的问题：“所有真实的语句都能被证明吗？”、“我们可以§0§计算§1§我们可以定义的所有函数吗？”，甚至是更一般的问题，“当我们声称函数是‘可计算的’时，我们的意思是什么？”",
+      "placeholders": [
+        "<a href=\"https://en.wikipedia.org/wiki/Computable_function\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "They presumed the answer to the first two questions would be “yes”. All that remained was to prove it. It turns out that the answer to both is “no”, and astonishingly, the two questions are deeply intertwined. This is a fascinating corner of mathematics that touches fundamental questions about what brains are able to do and how the universe works. I can’t do it justice here.",
+      "translation": "他们认为前两个问题的答案是“是”。剩下的就是证明这一点。事实证明，两个问题的答案都是“否”，而且令人惊讶的是，这两个问题紧密地交织在一起。这是数学的一个迷人的角落，涉及有关大脑能够做什么以及宇宙如何运作的基本问题。我在这里无法公正地对待它。",
+      "placeholders": []
+    },
+    {
+      "source": "What I do want to note is that in the process of proving that the answer to the first two questions is “no”, Alan Turing and Alonzo Church devised a precise answer to the last question§0§—§1§a definition of what kinds of functions are §2§computable§3§. They each crafted a tiny system with a minimum set of machinery that is still powerful enough to compute any of a (very) large class of functions.",
+      "translation": "我想要指出的是，在证明前两个问题的答案是否定的过程中，艾伦·图灵和阿隆佐·丘奇为最后一个问题设计了一个精确的答案§0§——§1§定义什么样的函数是§2§可计算的§3§。他们每个人都用最少的机器制作了一个微型系统，该系统仍然足够强大，可以计算任何（非常）大的函数类。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<span\nname=\"uncomputable\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "They proved the answer to the first question is “no” by showing that the function that returns the truth value of a given statement is §0§not§1§ a computable one.",
+      "translation": "他们通过证明返回给定语句真值的函数 §0§不§1§是可计算的值，证明了第一个问题的答案是“否”。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "These are now considered the “computable functions”. Turing’s system is called a §0§§1§Turing machine§2§§3§. Church’s is the §4§lambda calculus§5§. Both are still widely used as the basis for models of computation and, in fact, many modern functional programming languages use the lambda calculus at their core.",
+      "translation": "这些现在被认为是“可计算的函数”。图灵的系统称为§0§§1§图灵机§2§§3§。 Church 的算法是§4§lambda 演算§5§。两者仍然被广泛用作计算模型的基础，事实上，许多现代函数式编程语言都使用 lambda 演算作为其核心。",
+      "placeholders": [
+        "<span name=\"turing\">",
+        "<strong>",
+        "</strong>",
+        "</span>",
+        "<strong>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "Turing called his inventions “a-machines” for “automatic”. He wasn’t so self-aggrandizing as to put his §0§own§1§ name on them. Later mathematicians did that for him. That’s how you get famous while still retaining some modesty.",
+      "translation": "图灵称他的发明为“a-machine”，意为“自动”。他并没有自我夸大到把§0§自己的§1§名字写在上面。后来的数学家为他做到了这一点。这就是你如何在保持谦虚的同时出名。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Turing machines have better name recognition§0§—§1§there’s no Hollywood film about Alonzo Church yet§2§—§3§but the two formalisms are §4§equivalent in power§5§. In fact, any programming language with some minimal level of expressiveness is powerful enough to compute §6§any§7§ computable function.",
+      "translation": "图灵机具有更好的知名度§0§——§1§目前还没有关于阿朗佐·丘奇的好莱坞电影§2§——§3§但这两种形式主义§4§能力相当§5§。事实上，任何具有一定最低表达能力的编程语言都足以计算§6§任何§7§可计算的函数。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>",
+        "<a href=\"https://en.wikipedia.org/wiki/Church%E2%80%93Turing_thesis\">",
+        "</a>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "You can prove that by writing a simulator for a Turing machine in your language. Since Turing proved his machine can compute any computable function, by extension, that means your language can too. All you need to do is translate the function into a Turing machine, and then run that on your simulator.",
+      "translation": "你可以通过用你的语言为图灵机编写模拟器来证明这一点。由于图灵证明了他的机器可以计算任何可计算的函数，通过扩展，这意味着你的语言也可以。你所需要做的就是将函数转换为图灵机，然后在模拟器上运行它。",
+      "placeholders": []
+    },
+    {
+      "source": "If your language is expressive enough to do that, it’s considered §0§Turing-complete§1§. Turing machines are pretty dang simple, so it doesn’t take much power to do this. You basically need arithmetic, a little control flow, and the ability to allocate and use (theoretically) arbitrary amounts of memory. We’ve got the first. By the end of this chapter, we’ll have the §2§second§3§.",
+      "translation": "如果你的语言具有足够的表达能力来做到这一点，那么它就被认为是§0§图灵完备§1§。图灵机非常简单，所以不需要太多的能量就能做到这一点。你基本上需要算术，一点控制流，以及分配和使用（理论上）任意数量的内存的能力。我们有第一个。到本章结束时，我们将迎来§2§第二个§3§。",
+      "placeholders": [
+        "<strong>",
+        "</strong>",
+        "<span\nname=\"memory\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "We §0§almost§1§ have the third too. You can create and concatenate strings of arbitrary size, so you can §2§store§3§ unbounded memory. But we don’t have any way to access parts of a string.",
+      "translation": "我们也§0§几乎§1§有了第三个。你可以创建和连接任意大小的字符串，因此可以§2§存储§3§无限的内存。但我们没有任何方法来访问字符串的各个部分。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§§1§Conditional Execution§2§",
+      "translation": "§0§§1§条件执行§2§",
+      "placeholders": [
+        "<a href=\"#conditional-execution\" id=\"conditional-execution\">",
+        "<small>9&#8202;.&#8202;2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Enough history, let’s jazz up our language. We can divide control flow roughly into two kinds:",
+      "translation": "历史已经够多了，让我们的语言变得生动起来吧。我们可以将控制流大致分为两种：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§Conditional§1§ or §2§branching control flow§3§ is used to §4§not§5§ execute some piece of code. Imperatively, you can think of it as jumping §6§ahead§7§ over a region of code.",
+      "translation": "§0§条件§1§或§2§分支控制流§3§用于§4§不§5§执行某些代码段。你可以将其视为在代码区域上§6§向前§7§跳跃。",
+      "placeholders": [
+        "<strong>",
+        "</strong>",
+        "<strong>",
+        "</strong>",
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§Looping control flow§1§ executes a chunk of code more than once. It jumps §2§back§3§ so that you can do something again. Since you don’t usually want §4§infinite§5§ loops, it typically has some conditional logic to know when to stop looping as well.",
+      "translation": "§0§循环控制流§1§ 多次执行块代码。它会跳§2§回§3§来，以便你可以再次执行某些操作。由于你通常不需要§4§无限§5§循环，因此它通常也有一些条件逻辑来知道何时停止循环。",
+      "placeholders": [
+        "<strong>",
+        "</strong>",
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Branching is simpler, so we’ll start there. C-derived languages have two main conditional execution features, the §0§ statement and the perspicaciously named “conditional” §1§operator§2§ (§3§). An §4§ statement lets you conditionally execute statements and the conditional operator lets you conditionally execute expressions.",
+      "translation": "分支更简单，所以我们从那里开始。 C 派生语言有两个主要的条件执行功能，§0§ 语句和明确命名的“条件”§1§运算符§2§ (§3§)。 §4§ 语句允许你有条件地执行语句，而条件运算符则允许你有条件地执行表达式。",
+      "placeholders": [
+        "<code>if</code>",
+        "<span name=\"ternary\">",
+        "</span>",
+        "<code>?:</code>",
+        "<code>if</code>"
+      ]
+    },
+    {
+      "source": "The conditional operator is also called the “ternary” operator because it’s the only operator in C that takes three operands.",
+      "translation": "条件运算符也称为“三元”运算符，因为它是 C 中唯一需要三个操作数的运算符。",
+      "placeholders": []
+    },
+    {
+      "source": "For simplicity’s sake, Lox doesn’t have a conditional operator, so let’s get our §0§ statement on. Our statement grammar gets a new production.",
+      "translation": "为了保持简单，Lox 没有条件运算符。那就来实现 §0§ 语句吧。语句文法新增一条产生式。",
+      "placeholders": [
+        "<code>if</code>"
+      ]
+    },
+    {
+      "source": "The semicolons in the rules aren’t quoted, which means they are part of the grammar metasyntax, not Lox’s syntax. A block does not have a §0§ at the end and an §1§ statement doesn’t either, unless the then or else statement happens to be one that ends in a semicolon.",
+      "translation": "规则中的分号没有被引用，这意味着它们是文法元语法的一部分，而不是 Lox 的语法的一部分。块末尾没有 §0§，§1§ 语句也没有，除非 then 或 else 语句恰好是以分号结尾。",
+      "placeholders": [
+        "<code>;</code>",
+        "<code>if</code>"
+      ]
+    },
+    {
+      "source": "An §0§ statement has an expression for the condition, then a statement to execute if the condition is truthy. Optionally, it may also have an §1§ keyword and a statement to execute if the condition is falsey. The §2§syntax tree node§3§ has fields for each of those three pieces.",
+      "translation": "§0§ 语句的条件为表达式，如果条件为真值，则执行语句。或者，如果条件是假值，它还可以有一个 §1§、关键字和语句来执行。对于这三个部分，§2§语法树节点§3§ 都有字段。",
+      "placeholders": [
+        "<code>if</code>",
+        "<code>else</code>",
+        "<span name=\"if-ast\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "§0§tool/GenerateAst.java§1§§2§ in §3§main§4§()",
+      "translation": "§0§tool/GenerateAst.java§1§ §2§ 在 §3§main§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§tool/GenerateAst.java§1§, in §2§main§3§()",
+      "translation": "§0§tool/GenerateAst.java§1§，在 §2§main§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The generated code for the new node is in §0§Appendix II§1§.",
+      "translation": "新节点生成的代码位于§0§附录 II§1§中。",
+      "placeholders": [
+        "<a href=\"appendix-ii.html#if-statement\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Like other statements, the parser recognizes an §0§ statement by the leading §1§ keyword.",
+      "translation": "与其他语句一样，语法分析器通过开头的 §0§ 关键字识别 §1§ 语句。",
+      "placeholders": [
+        "<code>if</code>",
+        "<code>if</code>"
+      ]
+    },
+    {
+      "source": "§0§lox/Parser.java§1§§2§ in §3§statement§4§()",
+      "translation": "§0§lox/Parser.java§1§ §2§ 在 §3§statement§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Parser.java§1§, in §2§statement§3§()",
+      "translation": "§0§lox/Parser.java§1§，在 §2§statement§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "When it finds one, it calls this new method to parse the rest:",
+      "translation": "当它找到一个时，它会调用这个新的方法来解析其余的：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Parser.java§1§§2§ add after §3§statement§4§()",
+      "translation": "§0§lox/Parser.java§1§ §2§在§3§statement§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Parser.java§1§, add after §2§statement§3§()",
+      "translation": "§0§lox/Parser.java§1§，添加在 §2§statement§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The parentheses around the condition are only half useful. You need some kind of delimiter §0§between§1§ the condition and the then statement, otherwise the parser can’t tell when it has reached the end of the condition expression. But the §2§opening§3§ parenthesis after §4§ doesn’t do anything useful. Dennis Ritchie put it there so he could use §5§ as the ending delimiter without having unbalanced parentheses.",
+      "translation": "条件周围的括号只有一半有用。条件§0§与§1§ then 语句之间需要某种分隔符，否则语法分析器无法判断条件表达式何时结束。但§2§左§3§括号放在 §4§ 后面并没有实际用处。Dennis Ritchie 把它放在那里，是为了能用 §5§ 作为结束分隔符，同时保持括号配对。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>",
+        "<code>if</code>",
+        "<code>)</code>"
+      ]
+    },
+    {
+      "source": "Other languages like Lua and some BASICs use a keyword like §0§ as the ending delimiter and don’t have anything before the condition. Go and Swift instead require the statement to be a braced block. That lets them use the §1§ at the beginning of the statement to tell when the condition is done.",
+      "translation": "其他语言（如 Lua 和某些 BASICs）使用关键字（如 §0§）作为结束分隔符，并且条件之前没有任何内容。相反，Go 和 Swift 要求语句是支撑块。这让他们可以在语句开头使用 §1§ 来告知条件何时完成。",
+      "placeholders": [
+        "<code>then</code>",
+        "<code>{</code>"
+      ]
+    },
+    {
+      "source": "As usual, the parsing code hews closely to the grammar. It detects an else clause by looking for the preceding §0§ keyword. If there isn’t one, the §1§ field in the syntax tree is §2§.",
+      "translation": "与往常一样，语法分析代码与文法密切相关。它通过查找前面的 §0§ 关键字来检测 else 子句。如果没有，则语法树中的 §1§ 字段为 §2§。",
+      "placeholders": [
+        "<code>else</code>",
+        "<code>elseBranch</code>",
+        "<code>null</code>"
+      ]
+    },
+    {
+      "source": "That seemingly innocuous optional else has, in fact, opened up an ambiguity in our grammar. Consider:",
+      "translation": "事实上，这个看似无害的可选选项在我们的文法中造成了歧义。考虑：",
+      "placeholders": []
+    },
+    {
+      "source": "Here’s the riddle: Which §0§ statement does that else clause belong to? This isn’t just a theoretical question about how we notate our grammar. It actually affects how the code executes:",
+      "translation": "谜语如下： else 子句属于哪个 §0§ 语句？这不仅仅是一个关于我们如何标记文法的理论问题。它实际上影响代码的执行方式：",
+      "placeholders": [
+        "<code>if</code>"
+      ]
+    },
+    {
+      "source": "If we attach the else to the first §0§ statement, then §1§ is called if §2§ is falsey, regardless of what value §3§ has.",
+      "translation": "如果把 else 归到第一个 §0§ 语句，那么 §1§ 会在 §2§ 为假值时调用，无论 §3§ 的值是什么。",
+      "placeholders": [
+        "<code>if</code>",
+        "<code>whenFalse()</code>",
+        "<code>first</code>",
+        "<code>second</code>"
+      ]
+    },
+    {
+      "source": "If we attach it to the second §0§ statement, then §1§ is only called if §2§ is truthy and §3§ is falsey.",
+      "translation": "如果归到第二个 §0§ 语句，那么 §1§ 只会在 §2§ 为真值、且 §3§ 为假值时调用。",
+      "placeholders": [
+        "<code>if</code>",
+        "<code>whenFalse()</code>",
+        "<code>first</code>",
+        "<code>second</code>"
+      ]
+    },
+    {
+      "source": "Since else clauses are optional, and there is no explicit delimiter marking the end of the §0§ statement, the grammar is ambiguous when you nest §1§s in this way. This classic pitfall of syntax is called the §2§§3§dangling else§4§§5§ problem.",
+      "translation": "由于 else 子句是可选的，并且没有明确的分隔符标记 §0§ 语句的结尾，因此当你以这种方式嵌套 §1§s 时，文法是不明确的。 语法的这个经典陷阱称为§2§§3§悬空 else§4§§5§ 问题。",
+      "placeholders": [
+        "<code>if</code>",
+        "<code>if</code>",
+        "<strong>",
+        "<a href=\"https://en.wikipedia.org/wiki/Dangling_else\">",
+        "</a>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "Here, formatting highlights the two ways the else could be parsed. But note that since whitespace characters are ignored by the parser, this is only a guide to the human reader.",
+      "translation": "这里的排版凸显了 else 的两种分析方式。但要注意，语法分析器会忽略空白字符，因此排版只是给人类读者的提示。",
+      "placeholders": []
+    },
+    {
+      "source": "It §0§is§1§ possible to define a context-free grammar that avoids the ambiguity directly, but it requires splitting most of the statement rules into pairs, one that allows an §2§ with an §3§ and one that doesn’t. It’s annoying.",
+      "translation": "§0§确实§1§可以定义一种直接避免歧义的上下文无关文法，但需要把大多数语句规则拆成成对的两条：一条允许 §2§ 带有 §3§，另一条不允许。这很麻烦。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<code>if</code>",
+        "<code>else</code>"
+      ]
+    },
+    {
+      "source": "Instead, most languages and parsers avoid the problem in an ad hoc way. No matter what hack they use to get themselves out of the trouble, they always choose the same interpretation§0§—§1§the §2§ is bound to the nearest §3§ that precedes it.",
+      "translation": "相反，大多数语言和语法分析器以临时方式避免该问题。无论他们使用什么技巧来摆脱困境，他们总是选择相同的解释§0§——§1§§2§ 绑定到它前面最近的 §3§。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<code>else</code>",
+        "<code>if</code>"
+      ]
+    },
+    {
+      "source": "Our parser conveniently does that already. Since §0§ eagerly looks for an §1§ before returning, the innermost call to a nested series will claim the else clause for itself before returning to the outer §2§ statements.",
+      "translation": "我们的语法分析器已经方便地做到了这一点。由于 §0§ 在返回之前急切地查找 §1§，因此对嵌套系列的最内部调用将在返回到外部 §2§ 语句之前为自己声明 else 子句。",
+      "placeholders": [
+        "<code>ifStatement()</code>",
+        "<code>else</code>",
+        "<code>if</code>"
+      ]
+    },
+    {
+      "source": "Syntax in hand, we are ready to interpret.",
+      "translation": "语法已经就绪，可以开始解释执行了。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Interpreter.java§1§§2§ add after §3§visitExpressionStmt§4§()",
+      "translation": "§0§lox/Interpreter.java§1§ §2§在§3§visitExpressionStmt§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Interpreter.java§1§, add after §2§visitExpressionStmt§3§()",
+      "translation": "§0§lox/Interpreter.java§1§，添加在 §2§visitExpressionStmt§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The interpreter implementation is a thin wrapper around the self-same Java code. It evaluates the condition. If truthy, it executes the then branch. Otherwise, if there is an else branch, it executes that.",
+      "translation": "解释器实现是对相同的 Java 代码的精简包装。它求值条件。如果是真值，则执行 then 分支。否则，如果有 else 分支，它就会执行该分支。",
+      "placeholders": []
+    },
+    {
+      "source": "If you compare this code to how the interpreter handles other syntax we’ve implemented, the part that makes control flow special is that Java §0§ statement. Most other syntax trees always evaluate their subtrees. Here, we may not evaluate the then or else statement. If either of those has a side effect, the choice not to evaluate it becomes user visible.",
+      "translation": "把这段代码与解释器处理其他已实现语法的代码比较，控制流的特殊之处就在那个 Java §0§ 语句。大多数其他语法树总会求值子树，而这里可能不执行 then 或 else 语句。如果某个分支有副作用，是否执行它就会影响用户能观察到的行为。",
+      "placeholders": [
+        "<code>if</code>"
+      ]
+    },
+    {
+      "source": "§0§§1§Logical Operators§2§",
+      "translation": "§0§§1§逻辑运算符§2§",
+      "placeholders": [
+        "<a href=\"#logical-operators\" id=\"logical-operators\">",
+        "<small>9&#8202;.&#8202;3</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Since we don’t have the conditional operator, you might think we’re done with branching, but no. Even without the ternary operator, there are two other operators that are technically control flow constructs§0§—§1§the logical operators §2§ and §3§.",
+      "translation": "由于我们没有条件运算符，你可能会认为我们已经完成了分支，但事实并非如此。即使没有三元运算符，还有另外两个运算符技术上是控制流构造§0§——§1§逻辑运算符、§2§ 和 §3§。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<code>and</code>",
+        "<code>or</code>"
+      ]
+    },
+    {
+      "source": "These aren’t like other binary operators because they §0§short-circuit§1§. If, after evaluating the left operand, we know what the result of the logical expression must be, we don’t evaluate the right operand. For example:",
+      "translation": "这些与其他二元运算符不同，因为它们§0§短路§1§。如果在求值左侧操作数后，我们知道逻辑表达式的结果一定是什么，则我们不会求值右侧操作数。例如：",
+      "placeholders": [
+        "<strong>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "For an §0§ expression to evaluate to something truthy, both operands must be truthy. We can see as soon as we evaluate the left §1§ operand that that isn’t going to be the case, so there’s no need to evaluate §2§ and it gets skipped.",
+      "translation": "对于要计算为真值的 §0§ 表达式，两个操作数都必须是真值。一旦我们求值左边的 §1§ 操作数，我们就可以看到情况并非如此，因此不需要求值 §2§ 并且它会被跳过。",
+      "placeholders": [
+        "<code>and</code>",
+        "<code>false</code>",
+        "<code>sideEffect()</code>"
+      ]
+    },
+    {
+      "source": "This is why we didn’t implement the logical operators with the other binary operators. Now we’re ready. The two new operators are low in the precedence table. Similar to §0§ and §1§ in C, they each have their §2§own§3§ precedence with §4§ lower than §5§. We slot them right between §6§ and §7§.",
+      "translation": "这就是为什么我们没有使用其他二元运算符来实现逻辑运算符。现在我们准备好了。两个新的运算符在优先级表中处于低位。与 C 中的 §0§ 和 §1§ 类似，它们都有自己§2§自己的§3§ 优先级，其中 §4§ 低于 §5§。我们将它们插入到 §6§ 和 §7§ 之间。",
+      "placeholders": [
+        "<code>||</code>",
+        "<code>&amp;&amp;</code>",
+        "<span\nname=\"logical\">",
+        "</span>",
+        "<code>or</code>",
+        "<code>and</code>",
+        "<code>assignment</code>",
+        "<code>equality</code>"
+      ]
+    },
+    {
+      "source": "I’ve always wondered why they don’t have the same precedence, like the various comparison or equality operators do.",
+      "translation": "我一直想知道为什么他们没有相同的优先级，就像各种比较或相等的运算符那样。",
+      "placeholders": []
+    },
+    {
+      "source": "Instead of falling back to §0§, §1§ now cascades to §2§. The two new rules, §3§ and §4§, are §5§similar§6§ to other binary operators. Then §7§ calls out to §8§ for its operands, and we chain back to the rest of the expression rules.",
+      "translation": "我们不再回退到 §0§，而让 §1§ 转而进入 §2§。新增的两条规则 §3§ 和 §4§ 与其他二元运算符§5§类似§6§。随后，§7§ 调用 §8§ 来解析操作数，就又接回了其余表达式规则。",
+      "placeholders": [
+        "<code>equality</code>",
+        "<code>assignment</code>",
+        "<code>logic_or</code>",
+        "<code>logic_or</code>",
+        "<code>logic_and</code>",
+        "<span\nname=\"same\">",
+        "</span>",
+        "<code>logic_and</code>",
+        "<code>equality</code>"
+      ]
+    },
+    {
+      "source": "The §0§syntax§1§ doesn’t care that they short-circuit. That’s a semantic concern.",
+      "translation": "§0§语法§1§并不关心它们是否短路。这是一个语义问题。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "We could reuse the existing Expr.Binary class for these two new expressions since they have the same fields. But then §0§ would have to check to see if the operator is one of the logical operators and use a different code path to handle the short circuiting. I think it’s cleaner to define a §1§new class§2§ for these operators so that they get their own visit method.",
+      "translation": "我们可以为这两个新的表达式重用现有的 Expr.Binary 类，因为它们具有相同的字段。但随后 §0§ 必须检查运算符是否是逻辑运算符之一，并使用不同的代码路径来处理短路。我认为为这些运算符定义一个§1§新类§2§会更干净，这样它们就可以自己访问方法。",
+      "placeholders": [
+        "<code>visitBinaryExpr()</code>",
+        "<span\nname=\"logical-ast\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "§0§tool/GenerateAst.java§1§§2§ in §3§main§4§()",
+      "translation": "§0§tool/GenerateAst.java§1§ §2§ 在 §3§main§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§tool/GenerateAst.java§1§, in §2§main§3§()",
+      "translation": "§0§tool/GenerateAst.java§1§，在 §2§main§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The generated code for the new node is in §0§Appendix II§1§.",
+      "translation": "新节点生成的代码位于§0§附录 II§1§中。",
+      "placeholders": [
+        "<a href=\"appendix-ii.html#logical-expression\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "To weave the new expressions into the parser, we first change the parsing code for assignment to call §0§.",
+      "translation": "为了将新的表达式编织到语法分析器中，我们首先更改语法分析的赋值代码以调用 §0§。",
+      "placeholders": [
+        "<code>or()</code>"
+      ]
+    },
+    {
+      "source": "§0§lox/Parser.java§1§§2§ in §3§assignment§4§()§5§ replace 1 line",
+      "translation": "§0§lox/Parser.java§1§§2§中的§3§assignment§4§()§5§替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§lox/Parser.java§1§, in §2§assignment§3§(), replace 1 line",
+      "translation": "§0§lox/Parser.java§1§，在§2§assignment§3§()中，替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The code to parse a series of §0§ expressions mirrors other binary operators.",
+      "translation": "解析一系列 §0§ 表达式的代码镜像其他二元运算符。",
+      "placeholders": [
+        "<code>or</code>"
+      ]
+    },
+    {
+      "source": "§0§lox/Parser.java§1§§2§ add after §3§assignment§4§()",
+      "translation": "§0§lox/Parser.java§1§ §2§在§3§assignment§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Parser.java§1§, add after §2§assignment§3§()",
+      "translation": "§0§lox/Parser.java§1§，添加在 §2§assignment§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Its operands are the next higher level of precedence, the new §0§ expression.",
+      "translation": "其操作数是优先级的下一个更高级别，新的 §0§ 表达式。",
+      "placeholders": [
+        "<code>and</code>"
+      ]
+    },
+    {
+      "source": "§0§lox/Parser.java§1§§2§ add after §3§or§4§()",
+      "translation": "§0§lox/Parser.java§1§ §2§在§3§or§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Parser.java§1§, add after §2§or§3§()",
+      "translation": "§0§lox/Parser.java§1§，添加在 §2§or§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "That calls §0§ for its operands, and with that, the expression parser is all tied back together again. We’re ready to interpret.",
+      "translation": "它调用 §0§ 来分析操作数，至此，表达式语法分析器又完整地串联起来了。可以开始解释执行了。",
+      "placeholders": [
+        "<code>equality()</code>"
+      ]
+    },
+    {
+      "source": "§0§lox/Interpreter.java§1§§2§ add after §3§visitLiteralExpr§4§()",
+      "translation": "§0§lox/Interpreter.java§1§ §2§在§3§visitLiteralExpr§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Interpreter.java§1§, add after §2§visitLiteralExpr§3§()",
+      "translation": "§0§lox/Interpreter.java§1§，添加在 §2§visitLiteralExpr§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "If you compare this to the §0§earlier chapter’s§1§ §2§ method, you can see the difference. Here, we evaluate the left operand first. We look at its value to see if we can short-circuit. If not, and only then, do we evaluate the right operand.",
+      "translation": "与§0§前面一章§1§的 §2§ 方法比较，就能看出区别。在这里，我们先对左操作数求值，再检查它的值，判断是否可以短路。只有不能短路时，才会对右操作数求值。",
+      "placeholders": [
+        "<a href=\"evaluating-expressions.html\">",
+        "</a>",
+        "<code>visitBinaryExpr()</code>"
+      ]
+    },
+    {
+      "source": "The other interesting piece here is deciding what actual value to return. Since Lox is dynamically typed, we allow operands of any type and use truthiness to determine what each operand represents. We apply similar reasoning to the result. Instead of promising to literally return §0§ or §1§, a logic operator merely guarantees it will return a value with appropriate truthiness.",
+      "translation": "这里另一个有趣的部分是决定返回什么实际值。由于 Lox 是动态类型的，因此我们允许任何类型的操作数并使用真实性来确定每个操作数代表什么。我们对结果应用类似的推理。逻辑运算符并不承诺按字面返回 §0§ 或 §1§，而是仅保证它将返回具有适当真实性的值。",
+      "placeholders": [
+        "<code>true</code>",
+        "<code>false</code>"
+      ]
+    },
+    {
+      "source": "Fortunately, we have values with proper truthiness right at hand§0§—§1§the results of the operands themselves. So we use those. For example:",
+      "translation": "幸运的是，我们手头有具有适当真实性的值§0§——§1§操作数本身的结果。所以我们使用这些。例如：",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "On the first line, §0§ is truthy, so the §1§ short-circuits and returns that. On the second line, §2§ is falsey, so it evaluates and returns the second operand, §3§.",
+      "translation": "在第一行，§0§ 是真值，因此 §1§ 短路并返回该值。在第二行，§2§ 是假值，因此它计算并返回第二个操作数、§3§。",
+      "placeholders": [
+        "<code>\"hi\"</code>",
+        "<code>or</code>",
+        "<code>nil</code>",
+        "<code>\"yes\"</code>"
+      ]
+    },
+    {
+      "source": "That covers all of the branching primitives in Lox. We’re ready to jump ahead to loops. You see what I did there? §0§Jump. Ahead.§1§ Get it? See, it’s like a reference to§2§ . . . §3§oh, forget it.",
+      "translation": "到这里，Lox 的所有基本分支结构都介绍完了。接下来，我们可以向前跳到循环。发现我刚才做了什么吗？§0§向前。跳。§1§明白了吗？这就像在暗示§2§……§3§唉，算了。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<span class=\"ellipse\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "§0§§1§While Loops§2§",
+      "translation": "§0§§1§while 循环§2§",
+      "placeholders": [
+        "<a href=\"#while-loops\" id=\"while-loops\">",
+        "<small>9&#8202;.&#8202;4</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Lox features two looping control flow statements, §0§ and §1§. The §2§ loop is the simpler one, so we’ll start there. Its grammar is the same as in C.",
+      "translation": "Lox 具有两个循环控制流、语句、§0§ 和 §1§。 §2§ 循环是比较简单的循环，因此我们将从这里开始。其文法与 C 相同。",
+      "placeholders": [
+        "<code>while</code>",
+        "<code>for</code>",
+        "<code>while</code>"
+      ]
+    },
+    {
+      "source": "We add another clause to the statement rule that points to the new rule for while. It takes a §0§ keyword, followed by a parenthesized condition expression, then a statement for the body. That new grammar rule gets a §1§syntax tree node§2§.",
+      "translation": "我们向语句规则添加另一个子句，该子句指向 while 的新规则。它采用 §0§ 关键字，后跟带括号的条件表达式，然后是主体的语句。新的文法规则获得一个 §1§语法树节点§2§。",
+      "placeholders": [
+        "<code>while</code>",
+        "<span\nname=\"while-ast\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "§0§tool/GenerateAst.java§1§§2§ in §3§main§4§()§5§ add §6§“,”§7§ to previous line",
+      "translation": "§0§tool/GenerateAst.java§1§§2§ 在 §3§main§4§()§5§ 添加 §6§“,”§7§ 到上一行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§tool/GenerateAst.java§1§, in §2§main§3§(), add §4§“,”§5§ to previous line",
+      "translation": "§0§tool/GenerateAst.java§1§，在§2§main§3§()中，将§4§“,”§5§添加到上一行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The generated code for the new node is in §0§Appendix II§1§.",
+      "translation": "新节点生成的代码位于§0§附录 II§1§中。",
+      "placeholders": [
+        "<a href=\"appendix-ii.html#while-statement\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "The node stores the condition and body. Here you can see why it’s nice to have separate base classes for expressions and statements. The field declarations make it clear that the condition is an expression and the body is a statement.",
+      "translation": "节点存储条件和主体。在这里你可以看到为什么表达式和语句有单独的基类是很好的。 字段声明清楚地表明条件是表达式，主体是语句。",
+      "placeholders": []
+    },
+    {
+      "source": "Over in the parser, we follow the same process we used for §0§ statements. First, we add another case in §1§ to detect and match the leading keyword.",
+      "translation": "在语法分析器中，我们遵循与 §0§ 语句相同的流程。首先，我们在 §1§ 中添加另一个案例来检测并匹配领先的关键字。",
+      "placeholders": [
+        "<code>if</code>",
+        "<code>statement()</code>"
+      ]
+    },
+    {
+      "source": "§0§lox/Parser.java§1§§2§ in §3§statement§4§()",
+      "translation": "§0§lox/Parser.java§1§ §2§ 在 §3§statement§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Parser.java§1§, in §2§statement§3§()",
+      "translation": "§0§lox/Parser.java§1§，在 §2§statement§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "That delegates the real work to this method:",
+      "translation": "这将真正的工作委托给了方法：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Parser.java§1§§2§ add after §3§varDeclaration§4§()",
+      "translation": "§0§lox/Parser.java§1§ §2§在§3§varDeclaration§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Parser.java§1§, add after §2§varDeclaration§3§()",
+      "translation": "§0§lox/Parser.java§1§，添加在 §2§varDeclaration§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The grammar is dead simple and this is a straight translation of it to Java. Speaking of translating straight to Java, here’s how we execute the new syntax:",
+      "translation": "文法非常简单，这是 Java 的直接翻译。说到直接转换为 Java，以下是我们执行新语法的方法：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Interpreter.java§1§§2§ add after §3§visitVarStmt§4§()",
+      "translation": "§0§lox/Interpreter.java§1§ §2§在§3§visitVarStmt§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Interpreter.java§1§, add after §2§visitVarStmt§3§()",
+      "translation": "§0§lox/Interpreter.java§1§，添加在 §2§visitVarStmt§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Like the visit method for §0§, this visitor uses the corresponding Java feature. This method isn’t complex, but it makes Lox much more powerful. We can finally write a program whose running time isn’t strictly bound by the length of the source code.",
+      "translation": "与 §0§ 的访问方法一样，该访问者使用相应的 Java 功能。这个方法并不复杂，但它让 Lox 更加强大。我们终于可以编写一个运行时间不受源代码长度严格限制的程序了。",
+      "placeholders": [
+        "<code>if</code>"
+      ]
+    },
+    {
+      "source": "§0§§1§For Loops§2§",
+      "translation": "§0§§1§for 循环§2§",
+      "placeholders": [
+        "<a href=\"#for-loops\" id=\"for-loops\">",
+        "<small>9&#8202;.&#8202;5</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "We’re down to the last control flow construct, §0§Ye Olde§1§ C-style §2§ loop. I probably don’t need to remind you, but it looks like this:",
+      "translation": "我们到最后一个控制流构造，§0§Ye Olde§1§ C 样式的 §2§ 循环。我可能不需要提醒你，但它看起来像这样：",
+      "placeholders": [
+        "<span name=\"for\">",
+        "</span>",
+        "<code>for</code>"
+      ]
+    },
+    {
+      "source": "In grammarese, that’s:",
+      "translation": "用语法语来说，就是：",
+      "placeholders": []
+    },
+    {
+      "source": "Most modern languages have a higher-level looping statement for iterating over arbitrary user-defined sequences. C# has §0§, Java has “enhanced for”, even C++ has range-based §1§ statements now. Those offer cleaner syntax than C’s §2§ statement by implicitly calling into an iteration protocol that the object being looped over supports.",
+      "translation": "大多数现代语言都有一个更高级别的循环语句，用于迭代任意用户定义的序列。 C#有 §0§，Java 有“增强”，甚至 C++现在有基于范围的 §1§ 语句。通过隐式调用循环对象支持的迭代协议，它们提供了比 C 的 §2§ 语句更干净的语法。",
+      "placeholders": [
+        "<code>foreach</code>",
+        "<code>for</code>",
+        "<code>for</code>"
+      ]
+    },
+    {
+      "source": "I love those. For Lox, though, we’re limited by building up the interpreter a chapter at a time. We don’t have objects and methods yet, so we have no way of defining an iteration protocol that the §0§ loop could use. So we’ll stick with the old school C §1§ loop. Think of it as “vintage”. The fixie of control flow statements.",
+      "translation": "我很喜欢这些做法。但 Lox 受到逐章构建解释器的限制：目前还没有对象和方法，无法定义供 §0§ 循环使用的迭代协议。因此，我们坚持采用老式的 C 风格 §1§ 循环。就把它当作“复古”设计吧——控制流语句里的死飞自行车。",
+      "placeholders": [
+        "<code>for</code>",
+        "<code>for</code>"
+      ]
+    },
+    {
+      "source": "Inside the parentheses, you have three clauses separated by semicolons:",
+      "translation": "括号内有三个用分号分隔的子句：",
+      "placeholders": []
+    },
+    {
+      "source": "The first clause is the §0§initializer§1§. It is executed exactly once, before anything else. It’s usually an expression, but for convenience, we also allow a variable declaration. In that case, the variable is scoped to the rest of the §2§ loop§3§—§4§the other two clauses and the body.",
+      "translation": "第一个子句是 §0§初始化器§1§。它在其他任何事情之前只执行一次。它通常是表达式，但为了方便起见，我们也允许变量声明。在这种情况下，变量的作用域为 §2§ 循环的其余部分§3§——§4§其他两个子句和主体。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<code>for</code>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Next is the §0§condition§1§. As in a §2§ loop, this expression controls when to exit the loop. It’s evaluated once at the beginning of each iteration, including the first. If the result is truthy, it executes the loop body. Otherwise, it bails.",
+      "translation": "接下来是§0§条件§1§。和 §2§ 循环一样，这个表达式控制何时退出循环。每次迭代开始时，包括第一次，都会求值它。如果结果为真，就执行循环体；否则退出循环。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<code>while</code>"
+      ]
+    },
+    {
+      "source": "The last clause is the §0§increment§1§. It’s an arbitrary expression that does some work at the end of each loop iteration. The result of the expression is discarded, so it must have a side effect to be useful. In practice, it usually increments a variable.",
+      "translation": "最后一个子句是§0§递增部分§1§。它可以是任意表达式，在每次循环迭代结束时执行一些工作。表达式结果会被丢弃，因此必须有副作用才有意义。在实践中，它通常用来递增某个变量。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Any of these clauses can be omitted. Following the closing parenthesis is a statement for the body, which is typically a block.",
+      "translation": "这些子句中的任何一个都可以省略。右括号后面是主体的语句，它通常是一个块。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§Desugaring§2§",
+      "translation": "§0§§1§脱糖§2§",
+      "placeholders": [
+        "<a href=\"#desugaring\" id=\"desugaring\">",
+        "<small>9&#8202;.&#8202;5&#8202;.&#8202;1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "That’s a lot of machinery, but note that none of it does anything you couldn’t do with the statements we already have. If §0§ loops didn’t support initializer clauses, you could just put the initializer expression before the §1§ statement. Without an increment clause, you could simply put the increment expression at the end of the body yourself.",
+      "translation": "这是很多机器，但请注意，它们都无法完成我们已有的语句无法完成的任何操作。如果 §0§ 循环不支持初始化器子句，你可以将初始化器表达式放在 §1§ 语句之前。如果没有增量子句，你可以简单地将增量表达式自己放在主体的末尾。",
+      "placeholders": [
+        "<code>for</code>",
+        "<code>for</code>"
+      ]
+    },
+    {
+      "source": "In other words, Lox doesn’t §0§need§1§ §2§ loops, they just make some common code patterns more pleasant to write. These kinds of features are called §3§§4§syntactic sugar§5§§6§. For example, the previous §7§ loop could be rewritten like so:",
+      "translation": "换句话说，Lox 不§0§需要§1§ §2§ 循环，它们只是让一些常见的代码模式更容易编写。这些类型的特征称为§3§§4§语法糖§5§§6§。例如，前面的 §7§ 循环可以重写如下：",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<code>for</code>",
+        "<span\nname=\"sugar\">",
+        "<strong>",
+        "</strong>",
+        "</span>",
+        "<code>for</code>"
+      ]
+    },
+    {
+      "source": "This delightful turn of phrase was coined by Peter J. Landin in 1964 to describe how some of the nice expression forms supported by languages like ALGOL were a sweetener sprinkled over the more fundamental§0§—§1§but presumably less palatable§2§—§3§lambda calculus underneath.",
+      "translation": "这个令人愉快的措辞是 Peter J. Landin 在 1964 年创造的，用来描述 ALGOL 等语言支持的一些漂亮的表达式形式如何成为更基本的§0§——§1§但可能不太令人愉快的 §2§——§3§ lambda 演算的甜味剂。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "This script has the exact same semantics as the previous one, though it’s not as easy on the eyes. Syntactic sugar features like Lox’s §0§ loop make a language more pleasant and productive to work in. But, especially in sophisticated language implementations, every language feature that requires back-end support and optimization is expensive.",
+      "translation": "该脚本的语义与前一个脚本完全相同，但看起来并不那么容易。像 Lox 的 §0§ 循环这样的语法糖功能使语言的工作更加愉快和高效。但是，特别是在复杂的语言实现中，每个需要后端支持和优化的语言功能都是昂贵的。",
+      "placeholders": [
+        "<code>for</code>"
+      ]
+    },
+    {
+      "source": "We can have our cake and eat it too by §0§§1§desugaring§2§§3§. That funny word describes a process where the front end takes code using syntax sugar and translates it to a more primitive form that the back end already knows how to execute.",
+      "translation": "通过§0§§1§脱糖§2§§3§，我们可以鱼与熊掌兼得。这个有趣的词描述了一个过程，其中前端使用语法糖获取代码并将其转换为后端已经知道如何执行的更原始的形式。",
+      "placeholders": [
+        "<span\nname=\"caramel\">",
+        "<strong>",
+        "</strong>",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Oh, how I wish the accepted term for this was “caramelization”. Why introduce a metaphor if you aren’t going to stick with it?",
+      "translation": "哦，我多么希望公认的术语是“焦糖化”。如果你不打算坚持使用一个比喻，为什么还要引入它呢？",
+      "placeholders": []
+    },
+    {
+      "source": "We’re going to desugar §0§ loops to the §1§ loops and other statements the interpreter already handles. In our simple interpreter, desugaring really doesn’t save us much work, but it does give me an excuse to introduce you to the technique. So, unlike the previous statements, we §2§won’t§3§ add a new syntax tree node. Instead, we go straight to parsing. First, add an import we’ll need soon.",
+      "translation": "我们要将 §0§ 循环脱糖为 §1§ 循环以及解释器已处理的其他语句。在我们简单的解释器中，脱糖确实并没有为我们节省太多工作，但它确实给了我一个向你介绍该技术的借口。因此，与之前的语句不同，我们§2§不会§3§添加新的语法树节点。相反，我们直接进入语法分析。首先，添加我们很快需要的导入。",
+      "placeholders": [
+        "<code>for</code>",
+        "<code>while</code>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Parser.java§1§",
+      "translation": "§0§lox/Parser.java§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Parser.java§1§",
+      "translation": "§0§lox/Parser.java§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Like every statement, we start parsing a §0§ loop by matching its keyword.",
+      "translation": "与每个语句一样，我们通过匹配关键字来启动语法分析一个 §0§ 循环。",
+      "placeholders": [
+        "<code>for</code>"
+      ]
+    },
+    {
+      "source": "§0§lox/Parser.java§1§§2§ in §3§statement§4§()",
+      "translation": "§0§lox/Parser.java§1§ §2§ 在 §3§statement§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Parser.java§1§, in §2§statement§3§()",
+      "translation": "§0§lox/Parser.java§1§，在 §2§statement§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Here is where it gets interesting. The desugaring is going to happen here, so we’ll build this method a piece at a time, starting with the opening parenthesis before the clauses.",
+      "translation": "这就是有趣的地方。脱糖将在这里进行，因此我们将从子句之前的左括号开始一次构建这个方法。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Parser.java§1§§2§ add after §3§statement§4§()",
+      "translation": "§0§lox/Parser.java§1§ §2§在§3§statement§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Parser.java§1§, add after §2§statement§3§()",
+      "translation": "§0§lox/Parser.java§1§，添加在 §2§statement§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The first clause following that is the initializer.",
+      "translation": "接下来的第一个子句是初始化器。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Parser.java§1§§2§ in §3§forStatement§4§()§5§ replace 1 line",
+      "translation": "§0§lox/Parser.java§1§§2§中的§3§forStatement§4§()§5§替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§lox/Parser.java§1§, in §2§forStatement§3§(), replace 1 line",
+      "translation": "§0§lox/Parser.java§1§，在§2§forStatement§3§()中，替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "If the token following the §0§ is a semicolon then the initializer has been omitted. Otherwise, we check for a §1§ keyword to see if it’s a §2§variable§3§ declaration. If neither of those matched, it must be an expression. We parse that and wrap it in an expression statement so that the initializer is always of type Stmt.",
+      "translation": "如果 §0§ 后面的词法单元是分号，则初始化器已被省略。否则，我们检查 §1§ 关键字以查看它是否是§2§变量§3§声明。如果两者都不匹配，则它必须是表达式。我们解析它并将其包装在表达式语句中，以便初始化器始终为 Stmt 类型。",
+      "placeholders": [
+        "<code>(</code>",
+        "<code>var</code>",
+        "<span\nname=\"variable\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "In a previous chapter, I said we can split expression and statement syntax trees into two separate class hierarchies because there’s no single place in the grammar that allows both an expression and a statement. That wasn’t §0§entirely§1§ true, I guess.",
+      "translation": "在上一章中，我说过我们可以将表达式和语句语法树拆分为两个单独的类层次结构，因为文法中没有一个位置同时允许表达式和语句。我想这并不§0§完全§1§正确。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Next up is the condition.",
+      "translation": "接下来是条件。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Parser.java§1§§2§ in §3§forStatement§4§()",
+      "translation": "§0§lox/Parser.java§1§ §2§ 在 §3§forStatement§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Parser.java§1§, in §2§forStatement§3§()",
+      "translation": "§0§lox/Parser.java§1§，在 §2§forStatement§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Again, we look for a semicolon to see if the clause has been omitted. The last clause is the increment.",
+      "translation": "我们再次查找分号来查看该子句是否已被省略。最后一个子句是增量。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Parser.java§1§§2§ in §3§forStatement§4§()",
+      "translation": "§0§lox/Parser.java§1§ §2§ 在 §3§forStatement§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Parser.java§1§, in §2§forStatement§3§()",
+      "translation": "§0§lox/Parser.java§1§，在 §2§forStatement§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "It’s similar to the condition clause except this one is terminated by the closing parenthesis. All that remains is the §0§body§1§.",
+      "translation": "它与条件子句类似，只是该子句由右括号终止。剩下的就是§0§主体§1§。",
+      "placeholders": [
+        "<span name=\"body\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Is it just me or does that sound morbid? “All that remained§0§ . . . §1§was the §2§body§3§”.",
+      "translation": "只有我这么认为还是这听起来很病态？ “剩下的就是§0§ …… §1§§2§身体§3§”。",
+      "placeholders": [
+        "<span class=\"ellipse\">",
+        "</span>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Parser.java§1§§2§ in §3§forStatement§4§()",
+      "translation": "§0§lox/Parser.java§1§ §2§ 在 §3§forStatement§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Parser.java§1§, in §2§forStatement§3§()",
+      "translation": "§0§lox/Parser.java§1§，在 §2§forStatement§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "We’ve parsed all of the various pieces of the §0§ loop and the resulting AST nodes are sitting in a handful of Java local variables. This is where the desugaring comes in. We take those and use them to synthesize syntax tree nodes that express the semantics of the §1§ loop, like the hand-desugared example I showed you earlier.",
+      "translation": "我们已经解析了 §0§ 循环的所有各个部分，生成的 AST 节点位于少数 Java 局部变量中。这就是脱糖的用武之地。我们使用它们来合成语法树节点，这些节点表示 §1§ 循环的语义，就像我之前向你展示的手动脱糖示例一样。",
+      "placeholders": [
+        "<code>for</code>",
+        "<code>for</code>"
+      ]
+    },
+    {
+      "source": "The code is a little simpler if we work backward, so we start with the increment clause.",
+      "translation": "如果我们向后看，代码会更简单一些，所以我们从增量子句开始。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Parser.java§1§§2§ in §3§forStatement§4§()",
+      "translation": "§0§lox/Parser.java§1§ §2§ 在 §3§forStatement§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Parser.java§1§, in §2§forStatement§3§()",
+      "translation": "§0§lox/Parser.java§1§，在 §2§forStatement§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The increment, if there is one, executes after the body in each iteration of the loop. We do that by replacing the body with a little block that contains the original body followed by an expression statement that evaluates the increment.",
+      "translation": "增量（如果有）在循环的每次迭代中在主体之后执行。我们通过用一个小块替换主体来做到这一点，该小块包含原始主体，后跟求值增量的表达式语句。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Parser.java§1§§2§ in §3§forStatement§4§()",
+      "translation": "§0§lox/Parser.java§1§ §2§ 在 §3§forStatement§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Parser.java§1§, in §2§forStatement§3§()",
+      "translation": "§0§lox/Parser.java§1§，在 §2§forStatement§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Next, we take the condition and the body and build the loop using a primitive §0§ loop. If the condition is omitted, we jam in §1§ to make an infinite loop.",
+      "translation": "接下来，我们采用条件和主体并使用原始 §0§ 循环构建循环。如果省略条件，我们会插入 §1§ 来进行无限循环。",
+      "placeholders": [
+        "<code>while</code>",
+        "<code>true</code>"
+      ]
+    },
+    {
+      "source": "§0§lox/Parser.java§1§§2§ in §3§forStatement§4§()",
+      "translation": "§0§lox/Parser.java§1§ §2§ 在 §3§forStatement§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Parser.java§1§, in §2§forStatement§3§()",
+      "translation": "§0§lox/Parser.java§1§，在 §2§forStatement§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Finally, if there is an initializer, it runs once before the entire loop. We do that by, again, replacing the whole statement with a block that runs the initializer and then executes the loop.",
+      "translation": "最后，如果有初始化器，它会在整个循环之前运行一次。为此，我们再次将整个语句替换为运行初始化器的块，然后执行循环。",
+      "placeholders": []
+    },
+    {
+      "source": "That’s it. Our interpreter now supports C-style §0§ loops and we didn’t have to touch the Interpreter class at all. Since we desugared to nodes the interpreter already knows how to visit, there is no more work to do.",
+      "translation": "就是这样。我们的解释器现在支持 C 风格的 §0§ 循环，我们根本不必接触 Interpreter 类。由于我们对节点进行脱糖处理，解释器已经知道如何访问，因此无需再做任何工作。",
+      "placeholders": [
+        "<code>for</code>"
+      ]
+    },
+    {
+      "source": "Finally, Lox is powerful enough to entertain us, at least for a few minutes. Here’s a tiny program to print the first 21 elements in the Fibonacci sequence:",
+      "translation": "最后，Lox 的功能足够强大，足以让我们开心，至少几分钟。这是一个打印斐波那契数列中前 21 个元素的小程序：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§Challenges§1§",
+      "translation": "§0§练习§1§",
+      "placeholders": [
+        "<a href=\"#challenges\" id=\"challenges\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "A few chapters from now, when Lox supports first-class functions and dynamic dispatch, we technically won’t §0§need§1§ branching statements built into the language. Show how conditional execution can be implemented in terms of those. Name a language that uses this technique for its control flow.",
+      "translation": "再过几章，当 Lox 支持一等函数和动态分派时，从技术上说，语言将不再§0§需要§1§内置分支语句。展示如何利用这些机制实现条件执行。举出一种用这种技术实现控制流的语言。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Likewise, looping can be implemented using those same tools, provided our interpreter supports an important optimization. What is it, and why is it necessary? Name a language that uses this technique for iteration.",
+      "translation": "同样，只要解释器支持某项重要的优化，就能使用相同的机制实现循环。这项优化是什么，为什么必不可少？举出一种用这种技术实现迭代的语言。",
+      "placeholders": []
+    },
+    {
+      "source": "Unlike Lox, most other C-style languages also support §0§ and §1§ statements inside loops. Add support for §2§ statements.",
+      "translation": "与 Lox 不同，大多数其他 C 风格的语言也支持 §0§ 和 §1§ 语句内部循环。添加对 §2§ 语句的支持。",
+      "placeholders": [
+        "<code>break</code>",
+        "<code>continue</code>",
+        "<code>break</code>"
+      ]
+    },
+    {
+      "source": "The syntax is a §0§ keyword followed by a semicolon. It should be a syntax error to have a §1§ statement appear outside of any enclosing loop. At runtime, a §2§ statement causes execution to jump to the end of the nearest enclosing loop and proceeds from there. Note that the §3§ may be nested inside other blocks and §4§ statements that also need to be exited.",
+      "translation": "语法是 §0§ 关键字后接一个分号。如果 §1§ 语句不在任何循环内部，就应当报语法错误。运行时，§2§ 语句会使执行过程跳到包含它的最近一层循环的末尾，再从那里继续。注意，§3§ 可能嵌套在其他块或 §4§ 语句内部，而这些结构也需要一并退出。",
+      "placeholders": [
+        "<code>break</code>",
+        "<code>break</code>",
+        "<code>break</code>",
+        "<code>break</code>",
+        "<code>if</code>"
+      ]
+    },
+    {
+      "source": "§0§Design Note: Spoonfuls of Syntactic Sugar§1§",
+      "translation": "§0§设计札记：几勺语法糖§1§",
+      "placeholders": [
+        "<a href=\"#design-note\" id=\"design-note\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "When you design your own language, you choose how much syntactic sugar to pour into the grammar. Do you make an unsweetened health food where each semantic operation maps to a single syntactic unit, or some decadent dessert where every bit of behavior can be expressed ten different ways? Successful languages inhabit all points along this continuum.",
+      "translation": "当你设计自己的语言时，你可以选择向文法中注入多少文法糖。你是否制作了一种不加糖的健康食品，其中每个语义操作都映射到一个文法单元，或者制作了一些颓废的甜点，其中每一个行为都可以用十种不同的方式表达？成功的语言存在于这个连续体的所有点上。",
+      "placeholders": []
+    },
+    {
+      "source": "On the extreme acrid end are those with ruthlessly minimal syntax like Lisp, Forth, and Smalltalk. Lispers famously claim their language “has no syntax”, while Smalltalkers proudly show that you can fit the entire grammar on an index card. This tribe has the philosophy that the §0§language§1§ doesn’t need syntactic sugar. Instead, the minimal syntax and semantics it provides are powerful enough to let library code be as expressive as if it were part of the language itself.",
+      "translation": "最尖酸刻薄的是那些拥有极简语法的人，比如 Lisp、Forth 和 Smalltalk。 Lispers 声称他们的语言“没有语法”，而 Smalltalkers 则自豪地表明你可以将整个文法放在索引卡上。这个部落的哲学是§0§语言§1§不需要语法糖。相反，它提供的最小语法和语义足够强大，可以让库代码具有表现力，就好像它是语言本身的一部分一样。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Near these are languages like C, Lua, and Go. They aim for simplicity and clarity over minimalism. Some, like Go, deliberately eschew both syntactic sugar and the kind of syntactic extensibility of the previous category. They want the syntax to get out of the way of the semantics, so they focus on keeping both the grammar and libraries simple. Code should be obvious more than beautiful.",
+      "translation": "附近有 C、Lua 和 Go 等语言。他们的目标是简单和清晰，而不是极简主义。有些，比如 Go，故意避开语法糖和前一类的语法可扩展性。他们希望语法摆脱语义的干扰，因此他们专注于保持文法和库的简单性。代码应该明显而不是美观。",
+      "placeholders": []
+    },
+    {
+      "source": "Somewhere in the middle you have languages like Java, C#, and Python. Eventually you reach Ruby, C++, Perl, and D§0§—§1§languages which have stuffed so much syntax into their grammar, they are running out of punctuation characters on the keyboard.",
+      "translation": "中间有 Java、C# 和 Python 这样的语言。再往另一端走，就会遇到 Ruby、C++、Perl 和 D§0§——§1§它们在文法中塞进了如此多的语法，键盘上的标点符号都快不够用了。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "To some degree, location on the spectrum correlates with age. It’s relatively easy to add bits of syntactic sugar in later releases. New syntax is a crowd pleaser, and it’s less likely to break existing programs than mucking with the semantics. Once added, you can never take it away, so languages tend to sweeten with time. One of the main benefits of creating a new language from scratch is it gives you an opportunity to scrape off those accumulated layers of frosting and start over.",
+      "translation": "在某种程度上，语言在这个谱系中的位置与其年龄有关。在后续版本中添加一点语法糖相对容易。新语法很受欢迎，而且比修改语义更不容易破坏已有程序。一旦加入就再也无法移除，因此语言往往会随着时间变得越来越甜。从头创建一门新语言的一大好处，就是有机会刮掉累积的层层糖霜，重新开始。",
+      "placeholders": []
+    },
+    {
+      "source": "Syntactic sugar has a bad rap among the PL intelligentsia. There’s a real fetish for minimalism in that crowd. There is some justification for that. Poorly designed, unneeded syntax raises the cognitive load without adding enough expressiveness to carry its weight. Since there is always pressure to cram new features into the language, it takes discipline and a focus on simplicity to avoid bloat. Once you add some syntax, you’re stuck with it, so it’s smart to be parsimonious.",
+      "translation": "语法糖在 PL 知识分子中名声不好。这群人对极简主义有着真正的迷恋。这是有一定道理的。设计不佳、不必要的语法会增加认知负担，而不会增加足够的表现力来承载其重量。由于总是存在向语言中塞入新功能的压力，因此需要遵守纪律并注重简单性以避免臃肿。一旦你添加了一些语法，你就会被困住，所以节俭是明智的。",
+      "placeholders": []
+    },
+    {
+      "source": "At the same time, most successful languages do have fairly complex grammars, at least by the time they are widely used. Programmers spend a ton of time in their language of choice, and a few niceties here and there really can improve the comfort and efficiency of their work.",
+      "translation": "与此同时，大多数成功的语言确实具有相当复杂的文法，至少在它们被广泛使用时是这样。程序员在他们选择的语言上花费了大量的时间，这里那里的一些细节确实可以提高他们工作的舒适度和效率。",
+      "placeholders": []
+    },
+    {
+      "source": "Striking the right balance§0§—§1§choosing the right level of sweetness for your language§2§—§3§relies on your own sense of taste.",
+      "translation": "达到正确的平衡§0§——§1§为你的语言选择正确的甜度§2§——§3§取决于你自己的味觉。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "§0§   Next Chapter: “Functions” → §1§ Handcrafted by Robert Nystrom — §2§© 2015 – 2021§3§",
+      "translation": "§0§   下一章： “函数” → §1§ 由 Robert Nystrom 精心编写 — §2§© 2015 – 2021§3§",
+      "placeholders": [
+        "<a href=\"functions.html\" class=\"next\">",
+        "</a>",
+        "<a href=\"https://github.com/munificent/craftinginterpreters/blob/master/LICENSE\" target=\"_blank\">",
+        "</a>"
+      ]
+    }
+  ],
+  "attributes": [
+    {
+      "tag": "img",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Statements and State",
+      "translation": "语句与状态"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "A Tree-Walk Interpreter",
+      "translation": "树遍历解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Functions",
+      "translation": "函数"
+    },
+    {
+      "tag": "img",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Statements and State",
+      "translation": "语句与状态"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Functions",
+      "translation": "函数"
+    },
+    {
+      "tag": "img",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Statements and State",
+      "translation": "语句与状态"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "A Tree-Walk Interpreter",
+      "translation": "树遍历解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Functions",
+      "translation": "函数"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "A Turing machine.",
+      "translation": "一台图灵机。"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "Two ways the else can be interpreted.",
+      "translation": "else 的两种解释方式。"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "Slightly more than a spoonful of sugar.",
+      "translation": "比一勺糖稍微多一点。"
+    }
+  ],
+  "code_sha256": "f9a19911611fe4ff7036ad4ec6a7abef48ec0bf13315f6a24c8ef5e2d639964f"
+}

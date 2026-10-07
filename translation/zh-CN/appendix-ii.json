@@ -1,0 +1,1037 @@
+{
+  "version": 1,
+  "page": "appendix-ii.html",
+  "source_revision": "4a840f70f69c6ddd17cfef4f6964f8e1bcd8c3d4",
+  "units": [
+    {
+      "source": "Appendix II · Crafting Interpreters",
+      "translation": "附录 II · 手写解释器",
+      "placeholders": []
+    },
+    {
+      "source": "§0§Appendix II§1§§2§",
+      "translation": "§0§附录 II§1§§2§",
+      "placeholders": [
+        "<a href=\"#top\">",
+        "<small>A2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Expressions§2§",
+      "translation": "§0§§1§表达式§2§",
+      "placeholders": [
+        "<a href=\"#expressions\">",
+        "<small>A2.1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Statements§2§",
+      "translation": "§0§§1§语句§2§",
+      "placeholders": [
+        "<a href=\"#statements\">",
+        "<small>A2.2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§← Previous§1§     §2§↑ Up§3§",
+      "translation": "§0§← 上一页§1§ §2§↑ 返回上级§3§",
+      "placeholders": [
+        "<a href=\"appendix-i.html\" title=\"Appendix I\" class=\"left\">",
+        "</a>",
+        "<a href=\"backmatter.html\" title=\"Backmatter\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§Appendix II§1§§2§",
+      "translation": "§0§附录 II§1§§2§",
+      "placeholders": [
+        "<a href=\"#top\">",
+        "<small>A2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Expressions§2§",
+      "translation": "§0§§1§表达式§2§",
+      "placeholders": [
+        "<a href=\"#expressions\">",
+        "<small>A2.1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Statements§2§",
+      "translation": "§0§§1§语句§2§",
+      "placeholders": [
+        "<a href=\"#statements\">",
+        "<small>A2.2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§← Previous§1§     §2§↑ Up§3§",
+      "translation": "§0§← 上一页§1§ §2§↑ 返回上级§3§",
+      "placeholders": [
+        "<a href=\"appendix-i.html\" title=\"Appendix I\" class=\"left\">",
+        "</a>",
+        "<a href=\"backmatter.html\" title=\"Backmatter\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "A2",
+      "translation": "A2",
+      "placeholders": []
+    },
+    {
+      "source": "Appendix II",
+      "translation": "附录 II",
+      "placeholders": []
+    },
+    {
+      "source": "For your edification, here is the code produced by §0§the little script we built§1§ to automate generating the syntax tree classes for jlox.",
+      "translation": "为了方便你的启发，这里是§0§我们构建的小脚本§1§生成的代码，用于自动生成 jlox 的语法树类。",
+      "placeholders": [
+        "<a href=\"representing-code.html#metaprogramming-the-trees\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Expressions§2§",
+      "translation": "§0§§1§表达式§2§",
+      "placeholders": [
+        "<a href=\"#expressions\" id=\"expressions\">",
+        "<small>A2&#8202;.&#8202;1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Expressions are the first syntax tree nodes we see, introduced in “§0§Representing Code§1§”. The main Expr class defines the visitor interface used to dispatch against the specific expression types, and contains the other expression subclasses as nested classes.",
+      "translation": "表达式是我们看到的第一个语法树节点，在“§0§表示代码§1§”中介绍。主 Expr 类定义用于针对特定表达式类型进行分派的访问者接口，并包含其他表达式子类作为嵌套类。",
+      "placeholders": [
+        "<a href=\"representing-code.html\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§lox/Expr.java§1§§2§ create new file",
+      "translation": "§0§lox/Expr.java§1§ §2§创建新文件",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§lox/Expr.java§1§, create new file",
+      "translation": "§0§lox/Expr.java§1§，创建新文件",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§§1§Assign expression§2§",
+      "translation": "§0§§1§赋值表达式§2§",
+      "placeholders": [
+        "<a href=\"#assign-expression\" id=\"assign-expression\">",
+        "<small>A2&#8202;.&#8202;1&#8202;.&#8202;1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Variable assignment is introduced in “§0§Statements and State§1§”.",
+      "translation": "变量赋值在“§0§语句与状态§1§”中介绍。",
+      "placeholders": [
+        "<a href=\"statements-and-state.html#assignment\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§lox/Expr.java§1§§2§ nest inside class §3§Expr§4§",
+      "translation": "§0§lox/Expr.java§1§§2§ 嵌套在类 §3§Expr§4§ 中",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Expr.java§1§, nest inside class §2§Expr§3§",
+      "translation": "§0§lox/Expr.java§1§，嵌套在类 §2§Expr§3§ 中",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§§1§Binary expression§2§",
+      "translation": "§0§§1§二元表达式§2§",
+      "placeholders": [
+        "<a href=\"#binary-expression\" id=\"binary-expression\">",
+        "<small>A2&#8202;.&#8202;1&#8202;.&#8202;2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Binary operators are introduced in “§0§Representing Code§1§”.",
+      "translation": "二元运算符在“§0§表示代码§1§”中有介绍。",
+      "placeholders": [
+        "<a href=\"representing-code.html\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§lox/Expr.java§1§§2§ nest inside class §3§Expr§4§",
+      "translation": "§0§lox/Expr.java§1§§2§ 嵌套在类 §3§Expr§4§ 中",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Expr.java§1§, nest inside class §2§Expr§3§",
+      "translation": "§0§lox/Expr.java§1§，嵌套在类 §2§Expr§3§ 中",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§§1§Call expression§2§",
+      "translation": "§0§§1§调用表达式§2§",
+      "placeholders": [
+        "<a href=\"#call-expression\" id=\"call-expression\">",
+        "<small>A2&#8202;.&#8202;1&#8202;.&#8202;3</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Function call expressions are introduced in “§0§Functions§1§”.",
+      "translation": "函数调用表达式在“§0§函数§1§”中介绍。",
+      "placeholders": [
+        "<a href=\"functions.html#function-calls\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§lox/Expr.java§1§§2§ nest inside class §3§Expr§4§",
+      "translation": "§0§lox/Expr.java§1§§2§ 嵌套在类 §3§Expr§4§ 中",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Expr.java§1§, nest inside class §2§Expr§3§",
+      "translation": "§0§lox/Expr.java§1§，嵌套在类 §2§Expr§3§ 中",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§§1§Get expression§2§",
+      "translation": "§0§§1§取值表达式§2§",
+      "placeholders": [
+        "<a href=\"#get-expression\" id=\"get-expression\">",
+        "<small>A2&#8202;.&#8202;1&#8202;.&#8202;4</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Property access, or “get” expressions are introduced in “§0§Classes§1§”.",
+      "translation": "属性访问，或“获取”表达式在“§0§类§1§”中介绍。",
+      "placeholders": [
+        "<a href=\"classes.html#properties-on-instances\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§lox/Expr.java§1§§2§ nest inside class §3§Expr§4§",
+      "translation": "§0§lox/Expr.java§1§§2§ 嵌套在类 §3§Expr§4§ 中",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Expr.java§1§, nest inside class §2§Expr§3§",
+      "translation": "§0§lox/Expr.java§1§，嵌套在类 §2§Expr§3§ 中",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§§1§Grouping expression§2§",
+      "translation": "§0§§1§分组表达式§2§",
+      "placeholders": [
+        "<a href=\"#grouping-expression\" id=\"grouping-expression\">",
+        "<small>A2&#8202;.&#8202;1&#8202;.&#8202;5</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Using parentheses to group expressions is introduced in “§0§Representing Code§1§”.",
+      "translation": "使用括号对表达式进行分组的方法在“§0§表示代码§1§”中有介绍。",
+      "placeholders": [
+        "<a href=\"representing-code.html\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§lox/Expr.java§1§§2§ nest inside class §3§Expr§4§",
+      "translation": "§0§lox/Expr.java§1§§2§ 嵌套在类 §3§Expr§4§ 中",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Expr.java§1§, nest inside class §2§Expr§3§",
+      "translation": "§0§lox/Expr.java§1§，嵌套在类 §2§Expr§3§ 中",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§§1§Literal expression§2§",
+      "translation": "§0§§1§字面量表达式§2§",
+      "placeholders": [
+        "<a href=\"#literal-expression\" id=\"literal-expression\">",
+        "<small>A2&#8202;.&#8202;1&#8202;.&#8202;6</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Literal value expressions are introduced in “§0§Representing Code§1§”.",
+      "translation": "字面量值表达式在“§0§代码表示§1§”中介绍。",
+      "placeholders": [
+        "<a href=\"representing-code.html\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§lox/Expr.java§1§§2§ nest inside class §3§Expr§4§",
+      "translation": "§0§lox/Expr.java§1§§2§ 嵌套在类 §3§Expr§4§ 中",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Expr.java§1§, nest inside class §2§Expr§3§",
+      "translation": "§0§lox/Expr.java§1§，嵌套在类 §2§Expr§3§ 中",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§§1§Logical expression§2§",
+      "translation": "§0§§1§逻辑表达式§2§",
+      "placeholders": [
+        "<a href=\"#logical-expression\" id=\"logical-expression\">",
+        "<small>A2&#8202;.&#8202;1&#8202;.&#8202;7</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "The logical §0§ and §1§ operators are introduced in “§2§Control Flow§3§”.",
+      "translation": "逻辑 §0§ 和 §1§ 运算符在“§2§控制流§3§”中介绍。",
+      "placeholders": [
+        "<code>and</code>",
+        "<code>or</code>",
+        "<a href=\"control-flow.html#logical-operators\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§lox/Expr.java§1§§2§ nest inside class §3§Expr§4§",
+      "translation": "§0§lox/Expr.java§1§§2§ 嵌套在类 §3§Expr§4§ 中",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Expr.java§1§, nest inside class §2§Expr§3§",
+      "translation": "§0§lox/Expr.java§1§，嵌套在类 §2§Expr§3§ 中",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§§1§Set expression§2§",
+      "translation": "§0§§1§设值表达式§2§",
+      "placeholders": [
+        "<a href=\"#set-expression\" id=\"set-expression\">",
+        "<small>A2&#8202;.&#8202;1&#8202;.&#8202;8</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Property assignment, or “set” expressions are introduced in “§0§Classes§1§”.",
+      "translation": "属性赋值或“设置”表达式在“§0§类§1§”中介绍。",
+      "placeholders": [
+        "<a href=\"classes.html#properties-on-instances\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§lox/Expr.java§1§§2§ nest inside class §3§Expr§4§",
+      "translation": "§0§lox/Expr.java§1§§2§ 嵌套在类 §3§Expr§4§ 中",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Expr.java§1§, nest inside class §2§Expr§3§",
+      "translation": "§0§lox/Expr.java§1§，嵌套在类 §2§Expr§3§ 中",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§§1§Super expression§2§",
+      "translation": "§0§§1§super 表达式§2§",
+      "placeholders": [
+        "<a href=\"#super-expression\" id=\"super-expression\">",
+        "<small>A2&#8202;.&#8202;1&#8202;.&#8202;9</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "The §0§ expression is introduced in “§1§Inheritance§2§”.",
+      "translation": "§0§ 表达式在“§1§继承§2§”中介绍。",
+      "placeholders": [
+        "<code>super</code>",
+        "<a href=\"inheritance.html#calling-superclass-methods\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§lox/Expr.java§1§§2§ nest inside class §3§Expr§4§",
+      "translation": "§0§lox/Expr.java§1§§2§ 嵌套在类 §3§Expr§4§ 中",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Expr.java§1§, nest inside class §2§Expr§3§",
+      "translation": "§0§lox/Expr.java§1§，嵌套在类 §2§Expr§3§ 中",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§§1§This expression§2§",
+      "translation": "§0§§1§this 表达式§2§",
+      "placeholders": [
+        "<a href=\"#this-expression\" id=\"this-expression\">",
+        "<small>A2&#8202;.&#8202;1&#8202;.&#8202;10</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "The §0§ expression is introduced in “§1§Classes§2§”.",
+      "translation": "§0§ 表达式在“§1§类§2§”中介绍。",
+      "placeholders": [
+        "<code>this</code>",
+        "<a href=\"classes.html#this\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§lox/Expr.java§1§§2§ nest inside class §3§Expr§4§",
+      "translation": "§0§lox/Expr.java§1§§2§ 嵌套在类 §3§Expr§4§ 中",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Expr.java§1§, nest inside class §2§Expr§3§",
+      "translation": "§0§lox/Expr.java§1§，嵌套在类 §2§Expr§3§ 中",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§§1§Unary expression§2§",
+      "translation": "§0§§1§一元表达式§2§",
+      "placeholders": [
+        "<a href=\"#unary-expression\" id=\"unary-expression\">",
+        "<small>A2&#8202;.&#8202;1&#8202;.&#8202;11</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Unary operators are introduced in “§0§Representing Code§1§”.",
+      "translation": "一元运算符在“§0§表示代码§1§”中引入。",
+      "placeholders": [
+        "<a href=\"representing-code.html\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§lox/Expr.java§1§§2§ nest inside class §3§Expr§4§",
+      "translation": "§0§lox/Expr.java§1§§2§ 嵌套在类 §3§Expr§4§ 中",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Expr.java§1§, nest inside class §2§Expr§3§",
+      "translation": "§0§lox/Expr.java§1§，嵌套在类 §2§Expr§3§ 中",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§§1§Variable expression§2§",
+      "translation": "§0§§1§变量表达式§2§",
+      "placeholders": [
+        "<a href=\"#variable-expression\" id=\"variable-expression\">",
+        "<small>A2&#8202;.&#8202;1&#8202;.&#8202;12</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Variable access expressions are introduced in “§0§Statements and State§1§”.",
+      "translation": "变量访问表达式在“§0§语句与状态§1§”中介绍。",
+      "placeholders": [
+        "<a href=\"statements-and-state.html#variable-syntax\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§lox/Expr.java§1§§2§ nest inside class §3§Expr§4§",
+      "translation": "§0§lox/Expr.java§1§§2§ 嵌套在类 §3§Expr§4§ 中",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Expr.java§1§, nest inside class §2§Expr§3§",
+      "translation": "§0§lox/Expr.java§1§，嵌套在类 §2§Expr§3§ 中",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§§1§Statements§2§",
+      "translation": "§0§§1§语句§2§",
+      "placeholders": [
+        "<a href=\"#statements\" id=\"statements\">",
+        "<small>A2&#8202;.&#8202;2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Statements form a second hierarchy of syntax tree nodes independent of expressions. We add the first couple of them in “§0§Statements and State§1§”.",
+      "translation": "语句形成独立于表达式的语法树节点的第二层次结构。我们将前几个添加到“§0§语句与状态§1§”中。",
+      "placeholders": [
+        "<a href=\"statements-and-state.html\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§lox/Stmt.java§1§§2§ create new file",
+      "translation": "§0§lox/Stmt.java§1§ §2§创建新文件",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§lox/Stmt.java§1§, create new file",
+      "translation": "§0§lox/Stmt.java§1§，创建新文件",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§§1§Block statement§2§",
+      "translation": "§0§§1§块语句§2§",
+      "placeholders": [
+        "<a href=\"#block-statement\" id=\"block-statement\">",
+        "<small>A2&#8202;.&#8202;2&#8202;.&#8202;1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "The curly-braced block statement that defines a local scope is introduced in “§0§Statements and State§1§”.",
+      "translation": "定义局部作用域的花括号块语句在“§0§语句与状态§1§”中介绍。",
+      "placeholders": [
+        "<a href=\"statements-and-state.html#block-syntax-and-semantics\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§lox/Stmt.java§1§§2§ nest inside class §3§Stmt§4§",
+      "translation": "§0§lox/Stmt.java§1§§2§ 嵌套在类 §3§Stmt§4§ 中",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Stmt.java§1§, nest inside class §2§Stmt§3§",
+      "translation": "§0§lox/Stmt.java§1§，嵌套在类 §2§Stmt§3§ 中",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§§1§Class statement§2§",
+      "translation": "§0§§1§类语句§2§",
+      "placeholders": [
+        "<a href=\"#class-statement\" id=\"class-statement\">",
+        "<small>A2&#8202;.&#8202;2&#8202;.&#8202;2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Class declarations are introduced in, unsurprisingly, “§0§Classes§1§”.",
+      "translation": "毫不奇怪，类声明是在“§0§类§1§”中引入的。",
+      "placeholders": [
+        "<a href=\"classes.html#class-declarations\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§lox/Stmt.java§1§§2§ nest inside class §3§Stmt§4§",
+      "translation": "§0§lox/Stmt.java§1§§2§ 嵌套在类 §3§Stmt§4§ 中",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Stmt.java§1§, nest inside class §2§Stmt§3§",
+      "translation": "§0§lox/Stmt.java§1§，嵌套在类 §2§Stmt§3§ 中",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§§1§Expression statement§2§",
+      "translation": "§0§§1§表达式语句§2§",
+      "placeholders": [
+        "<a href=\"#expression-statement\" id=\"expression-statement\">",
+        "<small>A2&#8202;.&#8202;2&#8202;.&#8202;3</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "The expression statement is introduced in “§0§Statements and State§1§”.",
+      "translation": "表达式语句在“§0§语句与状态§1§”中介绍。",
+      "placeholders": [
+        "<a href=\"statements-and-state.html#statements\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§lox/Stmt.java§1§§2§ nest inside class §3§Stmt§4§",
+      "translation": "§0§lox/Stmt.java§1§§2§ 嵌套在类 §3§Stmt§4§ 中",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Stmt.java§1§, nest inside class §2§Stmt§3§",
+      "translation": "§0§lox/Stmt.java§1§，嵌套在类 §2§Stmt§3§ 中",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§§1§Function statement§2§",
+      "translation": "§0§§1§函数语句§2§",
+      "placeholders": [
+        "<a href=\"#function-statement\" id=\"function-statement\">",
+        "<small>A2&#8202;.&#8202;2&#8202;.&#8202;4</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Function declarations are introduced in, you guessed it, “§0§Functions§1§”.",
+      "translation": "你猜对了，函数声明是在“§0§函数§1§”中引入的。",
+      "placeholders": [
+        "<a href=\"functions.html#function-declarations\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§lox/Stmt.java§1§§2§ nest inside class §3§Stmt§4§",
+      "translation": "§0§lox/Stmt.java§1§§2§ 嵌套在类 §3§Stmt§4§ 中",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Stmt.java§1§, nest inside class §2§Stmt§3§",
+      "translation": "§0§lox/Stmt.java§1§，嵌套在类 §2§Stmt§3§ 中",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§§1§If statement§2§",
+      "translation": "§0§§1§if 语句§2§",
+      "placeholders": [
+        "<a href=\"#if-statement\" id=\"if-statement\">",
+        "<small>A2&#8202;.&#8202;2&#8202;.&#8202;5</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "The §0§ statement is introduced in “§1§Control Flow§2§”.",
+      "translation": "§0§ 语句在“§1§控制流程§2§”中介绍。",
+      "placeholders": [
+        "<code>if</code>",
+        "<a href=\"control-flow.html#conditional-execution\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§lox/Stmt.java§1§§2§ nest inside class §3§Stmt§4§",
+      "translation": "§0§lox/Stmt.java§1§§2§ 嵌套在类 §3§Stmt§4§ 中",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Stmt.java§1§, nest inside class §2§Stmt§3§",
+      "translation": "§0§lox/Stmt.java§1§，嵌套在类 §2§Stmt§3§ 中",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§§1§Print statement§2§",
+      "translation": "§0§§1§打印语句§2§",
+      "placeholders": [
+        "<a href=\"#print-statement\" id=\"print-statement\">",
+        "<small>A2&#8202;.&#8202;2&#8202;.&#8202;6</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "The §0§ statement is introduced in “§1§Statements and State§2§”.",
+      "translation": "§0§ 语句在“§1§语句与状态§2§”中介绍。",
+      "placeholders": [
+        "<code>print</code>",
+        "<a href=\"statements-and-state.html#statements\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§lox/Stmt.java§1§§2§ nest inside class §3§Stmt§4§",
+      "translation": "§0§lox/Stmt.java§1§§2§ 嵌套在类 §3§Stmt§4§ 中",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Stmt.java§1§, nest inside class §2§Stmt§3§",
+      "translation": "§0§lox/Stmt.java§1§，嵌套在类 §2§Stmt§3§ 中",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§§1§Return statement§2§",
+      "translation": "§0§§1§return 语句§2§",
+      "placeholders": [
+        "<a href=\"#return-statement\" id=\"return-statement\">",
+        "<small>A2&#8202;.&#8202;2&#8202;.&#8202;7</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "You need a function to return from, so §0§ statements are introduced in “§1§Functions§2§”.",
+      "translation": "你需要一个函数来返回，所以 §0§ 语句在“§1§函数§2§”中引入。",
+      "placeholders": [
+        "<code>return</code>",
+        "<a href=\"functions.html#return-statements\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§lox/Stmt.java§1§§2§ nest inside class §3§Stmt§4§",
+      "translation": "§0§lox/Stmt.java§1§§2§ 嵌套在类 §3§Stmt§4§ 中",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Stmt.java§1§, nest inside class §2§Stmt§3§",
+      "translation": "§0§lox/Stmt.java§1§，嵌套在类 §2§Stmt§3§ 中",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§§1§Variable statement§2§",
+      "translation": "§0§§1§变量语句§2§",
+      "placeholders": [
+        "<a href=\"#variable-statement\" id=\"variable-statement\">",
+        "<small>A2&#8202;.&#8202;2&#8202;.&#8202;8</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Variable declarations are introduced in “§0§Statements and State§1§”.",
+      "translation": "变量声明在“§0§语句与状态§1§”中介绍。",
+      "placeholders": [
+        "<a href=\"statements-and-state.html#variable-syntax\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§lox/Stmt.java§1§§2§ nest inside class §3§Stmt§4§",
+      "translation": "§0§lox/Stmt.java§1§§2§ 嵌套在类 §3§Stmt§4§ 中",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Stmt.java§1§, nest inside class §2§Stmt§3§",
+      "translation": "§0§lox/Stmt.java§1§，嵌套在类 §2§Stmt§3§ 中",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§§1§While statement§2§",
+      "translation": "§0§§1§while 语句§2§",
+      "placeholders": [
+        "<a href=\"#while-statement\" id=\"while-statement\">",
+        "<small>A2&#8202;.&#8202;2&#8202;.&#8202;9</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "The §0§ statement is introduced in “§1§Control Flow§2§”.",
+      "translation": "§0§ 语句在“§1§控制流程§2§”中介绍。",
+      "placeholders": [
+        "<code>while</code>",
+        "<a href=\"control-flow.html#while-loops\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§lox/Stmt.java§1§§2§ nest inside class §3§Stmt§4§",
+      "translation": "§0§lox/Stmt.java§1§§2§ 嵌套在类 §3§Stmt§4§ 中",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Stmt.java§1§, nest inside class §2§Stmt§3§",
+      "translation": "§0§lox/Stmt.java§1§，嵌套在类 §2§Stmt§3§ 中",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Handcrafted by Robert Nystrom — §0§© 2015 – 2021§1§",
+      "translation": "由 Robert Nystrom 精心编写 — §0§© 2015 – 2021§1§",
+      "placeholders": [
+        "<a href=\"https://github.com/munificent/craftinginterpreters/blob/master/LICENSE\" target=\"_blank\">",
+        "</a>"
+      ]
+    }
+  ],
+  "attributes": [
+    {
+      "tag": "img",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Appendix I",
+      "translation": "附录 I"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Backmatter",
+      "translation": "书末资料"
+    },
+    {
+      "tag": "img",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Appendix I",
+      "translation": "附录 I"
+    },
+    {
+      "tag": "img",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Appendix I",
+      "translation": "附录 I"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Backmatter",
+      "translation": "书末资料"
+    }
+  ],
+  "code_sha256": "d68e21b2cea157e445d7e9b31b5b8221c1ce1ab4c4087cbfdc8107dac6d5384e"
+}

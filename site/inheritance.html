@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-CN">
 <head>
 <meta http-equiv="Content-type" content="text/html;charset=UTF-8" />
-<title>Inheritance &middot; Crafting Interpreters</title>
+<title>继承 · 手写解释器</title>
 
 <!-- Tell mobile browsers we're optimized for them and they don't need to crop
      the viewport. -->
@@ -27,59 +27,58 @@
   ga('send', 'pageview');
 </script>
 
+<link rel="stylesheet" href="language.css" />
+<script src="language-data/inheritance.js" defer></script>
+<script src="language.js" defer></script>
 </head>
 <body id="top">
 
 <!-- <div class="scrim"></div> -->
 <nav class="wide">
-  <a href="/"><img src="image/logotype.png" title="Crafting Interpreters"></a>
+  <a href="/"><img src="image/logotype.png" title="手写解释器"></a>
   <div class="contents">
-<h3><a href="#top">Inheritance<small>13</small></a></h3>
+<h3><a href="#top">继承<small>13</small></a></h3>
 
 <ul>
-    <li><a href="#superclasses-and-subclasses"><small>13.1</small> Superclasses and Subclasses</a></li>
-    <li><a href="#inheriting-methods"><small>13.2</small> Inheriting Methods</a></li>
-    <li><a href="#calling-superclass-methods"><small>13.3</small> Calling Superclass Methods</a></li>
-    <li><a href="#conclusion"><small>13.4</small> Conclusion</a></li>
+    <li><a href="#superclasses-and-subclasses"><small>13.1</small>超类与子类</a></li>
+    <li><a href="#inheriting-methods"><small>13.2</small>继承方法</a></li>
+    <li><a href="#calling-superclass-methods"><small>13.3</small>调用超类方法</a></li>
+    <li><a href="#conclusion"><small>13.4</small>结语</a></li>
     <li class="divider"></li>
-    <li class="end-part"><a href="#challenges">Challenges</a></li>
+    <li class="end-part"><a href="#challenges">练习</a></li>
 </ul>
 
 
 <div class="prev-next">
-    <a href="classes.html" title="Classes" class="left">&larr;&nbsp;Previous</a>
-    <a href="a-tree-walk-interpreter.html" title="A Tree-Walk Interpreter">&uarr;&nbsp;Up</a>
-    <a href="a-bytecode-virtual-machine.html" title="A Bytecode Virtual Machine" class="right">Next&nbsp;&rarr;</a>
+    <a href="classes.html" title="类" class="left">← 上一页</a> <a href="a-tree-walk-interpreter.html" title="树遍历解释器">↑ 返回上级</a> <a href="a-bytecode-virtual-machine.html" title="字节码虚拟机" class="right">下一页 →</a>
 </div>  </div>
 </nav>
 
 <nav class="narrow">
-<a href="/"><img src="image/logotype.png" title="Crafting Interpreters"></a>
-<a href="classes.html" title="Classes" class="prev">←</a>
-<a href="a-bytecode-virtual-machine.html" title="A Bytecode Virtual Machine" class="next">→</a>
+<a href="/"><img src="image/logotype.png" title="手写解释器"></a>
+<a href="classes.html" title="类" class="prev">←</a>
+<a href="a-bytecode-virtual-machine.html" title="字节码虚拟机" class="next">→</a>
 </nav>
 
 <div class="page">
 <div class="nav-wrapper">
 <nav class="floating">
-  <a href="/"><img src="image/logotype.png" title="Crafting Interpreters"></a>
+  <a href="/"><img src="image/logotype.png" title="手写解释器"></a>
   <div class="expandable">
-<h3><a href="#top">Inheritance<small>13</small></a></h3>
+<h3><a href="#top">继承<small>13</small></a></h3>
 
 <ul>
-    <li><a href="#superclasses-and-subclasses"><small>13.1</small> Superclasses and Subclasses</a></li>
-    <li><a href="#inheriting-methods"><small>13.2</small> Inheriting Methods</a></li>
-    <li><a href="#calling-superclass-methods"><small>13.3</small> Calling Superclass Methods</a></li>
-    <li><a href="#conclusion"><small>13.4</small> Conclusion</a></li>
+    <li><a href="#superclasses-and-subclasses"><small>13.1</small>超类与子类</a></li>
+    <li><a href="#inheriting-methods"><small>13.2</small>继承方法</a></li>
+    <li><a href="#calling-superclass-methods"><small>13.3</small>调用超类方法</a></li>
+    <li><a href="#conclusion"><small>13.4</small>结语</a></li>
     <li class="divider"></li>
-    <li class="end-part"><a href="#challenges">Challenges</a></li>
+    <li class="end-part"><a href="#challenges">练习</a></li>
 </ul>
 
 
 <div class="prev-next">
-    <a href="classes.html" title="Classes" class="left">&larr;&nbsp;Previous</a>
-    <a href="a-tree-walk-interpreter.html" title="A Tree-Walk Interpreter">&uarr;&nbsp;Up</a>
-    <a href="a-bytecode-virtual-machine.html" title="A Bytecode Virtual Machine" class="right">Next&nbsp;&rarr;</a>
+    <a href="classes.html" title="类" class="left">← 上一页</a> <a href="a-tree-walk-interpreter.html" title="树遍历解释器">↑ 返回上级</a> <a href="a-bytecode-virtual-machine.html" title="字节码虚拟机" class="right">下一页 →</a>
 </div>  </div>
   <a id="expand-nav">≡</a>
 </nav>
@@ -88,69 +87,29 @@
 <article class="chapter">
 
   <div class="number">13</div>
-  <h1>Inheritance</h1>
+  <h1>继承</h1>
 
 <blockquote>
-<p>Once we were blobs in the sea, and then fishes, and then lizards and rats and
-then monkeys, and hundreds of things in between. This hand was once a fin,
-this hand once had claws! In my human mouth I have the pointy teeth of a wolf
-and the chisel teeth of a rabbit and the grinding teeth of a cow! Our blood is
-as salty as the sea we used to live in! When we&rsquo;re frightened, the hair on our
-skin stands up, just like it did when we had fur. We are history! Everything
-we&rsquo;ve ever been on the way to becoming us, we still are.</p>
-<p><cite>Terry Pratchett, <em>A Hat Full of Sky</em></cite></p>
+<p>我们曾是海里的一团生命，然后是鱼，再是蜥蜴、老鼠、猴子，以及中间数百种生物。这只手曾是鳍，这只手曾长着爪子！在我的人类口腔中，有狼的尖牙、兔子的凿齿和牛的臼齿！我们的血液和曾经生活的海水一样咸！害怕时，皮肤上的毛发会竖起来，就像我们还披着皮毛时一样。我们就是历史！在成为今天的我们的过程中，曾经的一切仍然存在于我们身上。</p>
+<p><cite>特里·普拉切特，<em>一顶充满天空的帽子</em></cite></p>
 </blockquote>
-<p>Can you believe it? We&rsquo;ve reached the last chapter of <a href="a-tree-walk-interpreter.html">Part II</a>. We&rsquo;re almost
-done with our first Lox interpreter. The <a href="classes.html">previous chapter</a> was a big ball of
-intertwined object-orientation features. I couldn&rsquo;t separate those from each
-other, but I did manage to untangle one piece. In this chapter, we&rsquo;ll finish
-off Lox&rsquo;s class support by adding inheritance.</p>
-<p>Inheritance appears in object-oriented languages all the way back to the <span
-name="inherited">first</span> one, <a href="https://en.wikipedia.org/wiki/Simula">Simula</a>. Early on, Kristen Nygaard and
-Ole-Johan Dahl noticed commonalities across classes in the simulation programs
-they wrote. Inheritance gave them a way to reuse the code for those similar
-parts.</p>
+<p>你能相信吗？我们已经到达<a href="a-tree-walk-interpreter.html">II 部分</a>的最后一章。我们的第一个 Lox 解释器即将完成。 <a href="classes.html">前一章</a>是一个由相互交织的面向对象功能组成的大球。我无法将它们分开，但我确实设法解开了其中的一块。在本章中，我们将通过添加继承来完成 Lox 的类支持。</p>
+<p>继承出现在面向对象语言中，可以追溯到<span
+name="inherited">第一个</span>语言，<a href="https://en.wikipedia.org/wiki/Simula">Simula</a>。早期，克里斯汀·尼加德 (Kristen Nygaard) 和奥勒·约翰·达尔 (Ole-Johan Dahl) 在他们编写的模拟程序中注意到了跨类的共性。 继承为他们提供了一种重用这些相似部分的代码的方法。</p>
 <aside name="inherited">
-<p>You could say all those other languages <em>inherited</em> it from Simula. Hey-ooo!
-I&rsquo;ll, uh, see myself out.</p>
+<p>你可以说所有其他语言都从 Simula <em>继承</em>了它。嘿-哦！我会，呃，看看自己。</p>
 </aside>
-<h2><a href="#superclasses-and-subclasses" id="superclasses-and-subclasses"><small>13&#8202;.&#8202;1</small>Superclasses and Subclasses</a></h2>
-<p>Given that the concept is &ldquo;inheritance&rdquo;, you would hope they would pick a
-consistent metaphor and call them &ldquo;parent&rdquo; and &ldquo;child&rdquo; classes, but that would
-be too easy. Way back when, C. A. R. Hoare coined the term &ldquo;<span
-name="subclass">subclass</span>&rdquo; to refer to a record type that refines another
-type. Simula borrowed that term to refer to a <em>class</em> that inherits from
-another. I don&rsquo;t think it was until Smalltalk came along that someone flipped
-the Latin prefix to get &ldquo;superclass&rdquo; to refer to the other side of the
-relationship. From C++, you also hear &ldquo;base&rdquo; and &ldquo;derived&rdquo; classes. I&rsquo;ll mostly
-stick with &ldquo;superclass&rdquo; and &ldquo;subclass&rdquo;.</p>
+<h2><a href="#superclasses-and-subclasses" id="superclasses-and-subclasses"><small>13&#8202;.&#8202;1</small>超类与子类</a></h2>
+<p>既然概念叫“继承”，你可能希望采用一致的比喻，把它们称为“父”类和“子”类，但那也太简单了。很早以前，C. A. R. Hoare 创造了“<span
+name="subclass">子类</span>”一词，用来指细化另一种类型的记录类型。Simula 借用了这个词，指继承另一类的<em>类</em>。我想，直到 Smalltalk 出现，才有人把拉丁语前缀反过来，用“超类”表示关系的另一端。在 C++ 中，你还会听到“基类”和“派生类”。本书主要采用“超类”和“子类”。</p>
 <aside name="subclass">
-<p>&ldquo;Super-&rdquo; and &ldquo;sub-&rdquo; mean &ldquo;above&rdquo; and &ldquo;below&rdquo; in Latin, respectively. Picture an
-inheritance tree like a family tree with the root at the top<span class="em">&mdash;</span>subclasses are
-below their superclasses on the diagram. More generally, &ldquo;sub-&rdquo; refers to things
-that refine or are contained by some more general concept. In zoology, a
-subclass is a finer categorization of a larger class of living things.</p>
-<p>In set theory, a subset is contained by a larger superset which has all of the
-elements of the subset and possibly more. Set theory and programming languages
-meet each other in type theory. There, you have &ldquo;supertypes&rdquo; and &ldquo;subtypes&rdquo;.</p>
-<p>In statically typed object-oriented languages, a subclass is also often a
-subtype of its superclass. Say we have a Doughnut superclass and a BostonCream
-subclass. Every BostonCream is also an instance of Doughnut, but there may be
-doughnut objects that are not BostonCreams (like Crullers).</p>
-<p>Think of a type as the set of all values of that type. The set of all Doughnut
-instances contains the set of all BostonCream instances since every BostonCream
-is also a Doughnut. So BostonCream is a subclass, and a subtype, and its
-instances are a subset. It all lines up.</p><img src="image/inheritance/doughnuts.png" alt="Boston cream &lt;: doughnut." />
+<p>“Super-”和“sub-”在拉丁语中分别表示“之上”和“之下”。将继承树想象成根在顶部的家谱<span class="em">——</span>子类位于图表中的超类下方。更一般地说，“子”指的是一些更一般概念的细化或包含的事物。在动物学中，子类是对更大类别的生物的更精细的分类。</p>
+<p>在集合论中，子集由更大的超集包含，该超集具有子集的所有元素，甚至可能更多。集合论和编程语言在类型论中相遇。在那里，你有“超类型”和“子类型”。</p>
+<p>在静态类型的面向对象语言中，子类通常也是其超类的子类型。假设我们有一个 Donut 超类和一个 BostonCream 子类。每个 BostonCream 也是 Doughnut 的实例，但可能存在不是 BostonCreams 的甜甜圈对象（如 Crullers）。</p>
+<p>将类型视为该类型的所有值的集合。所有甜甜圈实例的集合包含所有 BostonCream 实例的集合，因为每个 BostonCream 也是一个甜甜圈。所以 BostonCream 是一个子类，也是一个子类型，而它的实例是一个子集。一切都在排队。</p><img src="image/inheritance/doughnuts.png" alt="波士顿奶油 &lt;: 甜甜圈。" />
 </aside>
-<p>Our first step towards supporting inheritance in Lox is a way to specify a
-superclass when declaring a class. There&rsquo;s a lot of variety in syntax for this.
-C++ and C# place a <code>:</code> after the subclass&rsquo;s name, followed by the superclass
-name. Java uses <code>extends</code> instead of the colon. Python puts the superclass(es)
-in parentheses after the class name. Simula puts the superclass&rsquo;s name <em>before</em>
-the <code>class</code> keyword.</p>
-<p>This late in the game, I&rsquo;d rather not add a new reserved word or token to the
-lexer. We don&rsquo;t have <code>extends</code> or even <code>:</code>, so we&rsquo;ll follow Ruby and use a
-less-than sign (<code>&lt;</code>).</p>
+<p>在 Lox 中支持继承，第一步是让类声明能够指定超类。各语言对此采用了多种语法。C++ 和 C# 在子类名后放一个 <code>:</code>，再接超类名。Java 用 <code>extends</code> 替代冒号。Python 把一个或多个超类放在类名之后的括号里。Simula 则把超类名放在一个关键字<em>之前</em>，这个关键字就是 <code>class</code>。</p>
+<p>在游戏后期，我不想向词法分析器添加新的保留字或词法单元。我们没有 <code>extends</code> 甚至 <code>:</code>，因此我们将遵循 Ruby 并使用小于号 (<code>&lt;</code>)。</p>
 <div class="codehilite"><pre><span class="k">class</span> <span class="t">Doughnut</span> {
   <span class="c">// General doughnut stuff...</span>
 }
@@ -159,36 +118,24 @@ less-than sign (<code>&lt;</code>).</p>
   <span class="c">// Boston Cream-specific stuff...</span>
 }
 </pre></div>
-<p>To work this into the grammar, we add a new optional clause in our existing
-<code>classDecl</code> rule.</p>
+<p>为了将其应用到文法中，我们在现有的 <code>classDecl</code> 规则中添加了一个新的可选子句。</p>
 <div class="codehilite"><pre><span class="i">classDecl</span>      → <span class="s">&quot;class&quot;</span> <span class="t">IDENTIFIER</span> ( <span class="s">&quot;&lt;&quot;</span> <span class="t">IDENTIFIER</span> )?
                  <span class="s">&quot;{&quot;</span> <span class="i">function</span>* <span class="s">&quot;}&quot;</span> ;
 </pre></div>
-<p>After the class name, you can have a <code>&lt;</code> followed by the superclass&rsquo;s name. The
-superclass clause is optional because you don&rsquo;t <em>have</em> to have a superclass.
-Unlike some other object-oriented languages like Java, Lox has no root &ldquo;Object&rdquo;
-class that everything inherits from, so when you omit the superclass clause, the
-class has <em>no</em> superclass, not even an implicit one.</p>
-<p>We want to capture this new syntax in the class declaration&rsquo;s AST node.</p>
+<p>在类名之后，你可以有一个 <code>&lt;</code>，后跟超类的名称。 超类子句是可选的，因为你没有超类。与 Java 等其他一些面向对象的语言不同，Lox 没有所有内容都继承自的根“Object”类，因此当你省略超类子句时，该类<em>没有</em> 超类，甚至<em>不</em>是隐式类。</p>
+<p>我们希望在类声明的 AST 节点中捕获这个新的语法。</p>
 <div class="codehilite"><pre class="insert-before">      &quot;Block      : List&lt;Stmt&gt; statements&quot;,
-</pre><div class="source-file"><em>tool/GenerateAst.java</em><br>
-in <em>main</em>()<br>
-replace 1 line</div>
+</pre><div class="source-file"><em>tool/GenerateAst.java</em><br>中的<em>main</em>()<br>替换 1 行</div>
 <pre class="insert">      <span class="s">&quot;Class      : Token name, Expr.Variable superclass,&quot;</span> +
                   <span class="s">&quot; List&lt;Stmt.Function&gt; methods&quot;</span>,
 </pre><pre class="insert-after">      &quot;Expression : Expr expression&quot;,
 </pre></div>
-<div class="source-file-narrow"><em>tool/GenerateAst.java</em>, in <em>main</em>(), replace 1 line</div>
+<div class="source-file-narrow"><em>tool/GenerateAst.java</em>，在<em>main</em>()中，替换 1 行</div>
 
-<p>You might be surprised that we store the superclass name as an Expr.Variable,
-not a Token. The grammar restricts the superclass clause to a single identifier,
-but at runtime, that identifier is evaluated as a variable access. Wrapping the
-name in an Expr.Variable early on in the parser gives us an object that the
-resolver can hang the resolution information off of.</p>
-<p>The new parser code follows the grammar directly.</p>
+<p>你可能会感到惊讶，我们将超类名称存储为 Expr.Variable，而不是 Token。 文法将超类子句限制为单个标识符，但在运行时，标识符被求值为变量访问。在语法分析器的早期将名称包装在 Expr.Variable 中为我们提供了一个解析器可以挂起解析信息的对象。</p>
+<p>新的语法分析器代码直接遵循文法。</p>
 <div class="codehilite"><pre class="insert-before">    Token name = consume(IDENTIFIER, &quot;Expect class name.&quot;);
-</pre><div class="source-file"><em>lox/Parser.java</em><br>
-in <em>classDeclaration</em>()</div>
+</pre><div class="source-file"><em>lox/Parser.java</em> <br> 在 <em>classDeclaration</em> ()</div>
 <pre class="insert">
 
     <span class="t">Expr</span>.<span class="t">Variable</span> <span class="i">superclass</span> = <span class="k">null</span>;
@@ -199,25 +146,20 @@ in <em>classDeclaration</em>()</div>
 
 </pre><pre class="insert-after">    consume(LEFT_BRACE, &quot;Expect '{' before class body.&quot;);
 </pre></div>
-<div class="source-file-narrow"><em>lox/Parser.java</em>, in <em>classDeclaration</em>()</div>
+<div class="source-file-narrow"><em>lox/Parser.java</em>，在 <em>classDeclaration</em> ()</div>
 
-<p>Once we&rsquo;ve (possibly) parsed a superclass declaration, we store it in the AST.</p>
+<p>一旦我们（可能）解析了超类声明，我们就把它存储在 AST 中。</p>
 <div class="codehilite"><pre class="insert-before">    consume(RIGHT_BRACE, &quot;Expect '}' after class body.&quot;);
 
-</pre><div class="source-file"><em>lox/Parser.java</em><br>
-in <em>classDeclaration</em>()<br>
-replace 1 line</div>
+</pre><div class="source-file"><em>lox/Parser.java</em><br>中的<em>classDeclaration</em>()<br>替换 1 行</div>
 <pre class="insert">    <span class="k">return</span> <span class="k">new</span> <span class="t">Stmt</span>.<span class="t">Class</span>(<span class="i">name</span>, <span class="i">superclass</span>, <span class="i">methods</span>);
 </pre><pre class="insert-after">  }
 </pre></div>
-<div class="source-file-narrow"><em>lox/Parser.java</em>, in <em>classDeclaration</em>(), replace 1 line</div>
+<div class="source-file-narrow"><em>lox/Parser.java</em>，在<em>classDeclaration</em>()中，替换 1 行</div>
 
-<p>If we didn&rsquo;t parse a superclass clause, the superclass expression will be
-<code>null</code>. We&rsquo;ll have to make sure the later passes check for that. The first of
-those is the resolver.</p>
+<p>如果没有解析超类子句，超类表达式就是 <code>null</code>。后续各遍处理都必须检查这一点。首先要检查的是解析器。</p>
 <div class="codehilite"><pre class="insert-before">    define(stmt.name);
-</pre><div class="source-file"><em>lox/Resolver.java</em><br>
-in <em>visitClassStmt</em>()</div>
+</pre><div class="source-file"><em>lox/Resolver.java</em> <br> 在 <em>visitClassStmt</em> ()</div>
 <pre class="insert">
 
     <span class="k">if</span> (<span class="i">stmt</span>.<span class="i">superclass</span> != <span class="k">null</span>) {
@@ -227,26 +169,16 @@ in <em>visitClassStmt</em>()</div>
 
     beginScope();
 </pre></div>
-<div class="source-file-narrow"><em>lox/Resolver.java</em>, in <em>visitClassStmt</em>()</div>
+<div class="source-file-narrow"><em>lox/Resolver.java</em>，在 <em>visitClassStmt</em> ()</div>
 
-<p>The class declaration AST node has a new subexpression, so we traverse into and
-resolve that. Since classes are usually declared at the top level, the
-superclass name will most likely be a global variable, so this doesn&rsquo;t usually
-do anything useful. However, Lox allows class declarations even inside blocks,
-so it&rsquo;s possible the superclass name refers to a local variable. In that case,
-we need to make sure it&rsquo;s resolved.</p>
-<p>Because even well-intentioned programmers sometimes write weird code, there&rsquo;s a
-silly edge case we need to worry about while we&rsquo;re in here. Take a look at this:</p>
+<p>类声明 AST 节点有一个新的子表达式，因此我们遍历并解析它。由于类通常在顶层声明，因此超类名称很可能是全局变量，因此这通常不会做任何有用的事情。但是，Lox 甚至允许在块内进行类声明，因此超类名称可能引用局部变量。在这种情况下，我们需要确保问题得到解决。</p>
+<p>因为即使是善意的程序员有时也会编写奇怪的代码，所以当我们在这里时，我们需要担心一个愚蠢的边缘情况。看看这个：</p>
 <div class="codehilite"><pre><span class="k">class</span> <span class="t">Oops</span> &lt; <span class="t">Oops</span> {}
 </pre></div>
-<p>There&rsquo;s no way this will do anything useful, and if we let the runtime try to
-run this, it will break the expectation the interpreter has about there not
-being cycles in the inheritance chain. The safest thing is to detect this case
-statically and report it as an error.</p>
+<p>这不可能做任何有用的事情，如果我们让运行时尝试运行它，它将打破解释器对继承链中没有循环的期望。最安全的方法是静态检测这种情况并将其报告为错误。</p>
 <div class="codehilite"><pre class="insert-before">    define(stmt.name);
 
-</pre><div class="source-file"><em>lox/Resolver.java</em><br>
-in <em>visitClassStmt</em>()</div>
+</pre><div class="source-file"><em>lox/Resolver.java</em> <br> 在 <em>visitClassStmt</em> ()</div>
 <pre class="insert">    <span class="k">if</span> (<span class="i">stmt</span>.<span class="i">superclass</span> != <span class="k">null</span> &amp;&amp;
         <span class="i">stmt</span>.<span class="i">name</span>.<span class="i">lexeme</span>.<span class="i">equals</span>(<span class="i">stmt</span>.<span class="i">superclass</span>.<span class="i">name</span>.<span class="i">lexeme</span>)) {
       <span class="t">Lox</span>.<span class="i">error</span>(<span class="i">stmt</span>.<span class="i">superclass</span>.<span class="i">name</span>,
@@ -255,12 +187,11 @@ in <em>visitClassStmt</em>()</div>
 
 </pre><pre class="insert-after">    if (stmt.superclass != null) {
 </pre></div>
-<div class="source-file-narrow"><em>lox/Resolver.java</em>, in <em>visitClassStmt</em>()</div>
+<div class="source-file-narrow"><em>lox/Resolver.java</em>，在 <em>visitClassStmt</em> ()</div>
 
-<p>Assuming the code resolves without error, the AST travels to the interpreter.</p>
+<p>假设代码解析无错误，AST 将传输至解释器。</p>
 <div class="codehilite"><pre class="insert-before">  public Void visitClassStmt(Stmt.Class stmt) {
-</pre><div class="source-file"><em>lox/Interpreter.java</em><br>
-in <em>visitClassStmt</em>()</div>
+</pre><div class="source-file"><em>lox/Interpreter.java</em> <br> 在 <em>visitClassStmt</em> ()</div>
 <pre class="insert">    <span class="t">Object</span> <span class="i">superclass</span> = <span class="k">null</span>;
     <span class="k">if</span> (<span class="i">stmt</span>.<span class="i">superclass</span> != <span class="k">null</span>) {
       <span class="i">superclass</span> = <span class="i">evaluate</span>(<span class="i">stmt</span>.<span class="i">superclass</span>);
@@ -272,90 +203,64 @@ in <em>visitClassStmt</em>()</div>
 
 </pre><pre class="insert-after">    environment.define(stmt.name.lexeme, null);
 </pre></div>
-<div class="source-file-narrow"><em>lox/Interpreter.java</em>, in <em>visitClassStmt</em>()</div>
+<div class="source-file-narrow"><em>lox/Interpreter.java</em>，在 <em>visitClassStmt</em> ()</div>
 
-<p>If the class has a superclass expression, we evaluate it. Since that could
-potentially evaluate to some other kind of object, we have to check at runtime
-that the thing we want to be the superclass is actually a class. Bad things
-would happen if we allowed code like:</p>
+<p>如果该类具有超类表达式，我们将对其进行求值。由于这可能会求值为其他类型的对象，因此我们必须在运行时检查我们想要成为超类的东西实际上是一个类。如果我们允许这样的代码，就会发生不好的事情：</p>
 <div class="codehilite"><pre><span class="k">var</span> <span class="t">NotAClass</span> = <span class="s">&quot;I am totally not a class&quot;</span>;
 
 <span class="k">class</span> <span class="t">Subclass</span> &lt; <span class="t">NotAClass</span> {} <span class="c">// ?!</span>
 </pre></div>
-<p>Assuming that check passes, we continue on. Executing a class declaration turns
-the syntactic representation of a class<span class="em">&mdash;</span>its AST node<span class="em">&mdash;</span>into its runtime
-representation, a LoxClass object. We need to plumb the superclass through to
-that too. We pass the superclass to the constructor.</p>
+<p>检查通过后，就继续执行。执行类声明时，我们把类的语法表示<span class="em">——</span>也就是 AST 节点<span class="em">——</span>转换为运行时表示，也就是一个 LoxClass 对象。超类也需要传递到那里，因此我们把它交给构造函数。</p>
 <div class="codehilite"><pre class="insert-before">      methods.put(method.name.lexeme, function);
     }
 
-</pre><div class="source-file"><em>lox/Interpreter.java</em><br>
-in <em>visitClassStmt</em>()<br>
-replace 1 line</div>
+</pre><div class="source-file"><em>lox/Interpreter.java</em><br>中的<em>visitClassStmt</em>()<br>替换 1 行</div>
 <pre class="insert">    <span class="t">LoxClass</span> <span class="i">klass</span> = <span class="k">new</span> <span class="t">LoxClass</span>(<span class="i">stmt</span>.<span class="i">name</span>.<span class="i">lexeme</span>,
         (<span class="t">LoxClass</span>)<span class="i">superclass</span>, <span class="i">methods</span>);
 
 </pre><pre class="insert-after">    environment.assign(stmt.name, klass);
 </pre></div>
-<div class="source-file-narrow"><em>lox/Interpreter.java</em>, in <em>visitClassStmt</em>(), replace 1 line</div>
+<div class="source-file-narrow"><em>lox/Interpreter.java</em>，在<em>visitClassStmt</em>()中，替换 1 行</div>
 
-<p>The constructor stores it in a field.</p>
-<div class="codehilite"><div class="source-file"><em>lox/LoxClass.java</em><br>
-constructor <em>LoxClass</em>()<br>
-replace 1 line</div>
+<p>构造函数将其存储在字段中。</p>
+<div class="codehilite"><div class="source-file"><em>lox/LoxClass.java</em><br> 构造函数 <em>LoxClass</em>()<br> 替换 1 行</div>
 <pre class="insert">  <span class="t">LoxClass</span>(<span class="t">String</span> <span class="i">name</span>, <span class="t">LoxClass</span> <span class="i">superclass</span>,
            <span class="t">Map</span>&lt;<span class="t">String</span>, <span class="t">LoxFunction</span>&gt; <span class="i">methods</span>) {
     <span class="k">this</span>.<span class="i">superclass</span> = <span class="i">superclass</span>;
 </pre><pre class="insert-after">    this.name = name;
 </pre></div>
-<div class="source-file-narrow"><em>lox/LoxClass.java</em>, constructor <em>LoxClass</em>(), replace 1 line</div>
+<div class="source-file-narrow"><em>lox/LoxClass.java</em>、构造函数 <em>LoxClass</em>()，替换 1 行</div>
 
-<p>Which we declare here:</p>
+<p>我们在此声明：</p>
 <div class="codehilite"><pre class="insert-before">  final String name;
-</pre><div class="source-file"><em>lox/LoxClass.java</em><br>
-in class <em>LoxClass</em></div>
+</pre><div class="source-file"><em>lox/LoxClass.java</em><br> 类 <em>LoxClass</em></div>
 <pre class="insert">  <span class="k">final</span> <span class="t">LoxClass</span> <span class="i">superclass</span>;
 </pre><pre class="insert-after">  private final Map&lt;String, LoxFunction&gt; methods;
 </pre></div>
-<div class="source-file-narrow"><em>lox/LoxClass.java</em>, in class <em>LoxClass</em></div>
+<div class="source-file-narrow"><em>lox/LoxClass.java</em>，<em>LoxClass</em> 类</div>
 
-<p>With that, we can define classes that are subclasses of other classes. Now, what
-does having a superclass actually <em>do?</em></p>
-<h2><a href="#inheriting-methods" id="inheriting-methods"><small>13&#8202;.&#8202;2</small>Inheriting Methods</a></h2>
-<p>Inheriting from another class means that everything that&rsquo;s <span
-name="liskov">true</span> of the superclass should be true, more or less, of the
-subclass. In statically typed languages, that carries a lot of implications. The
-sub<em>class</em> must also be a sub<em>type</em>, and the memory layout is controlled so that
-you can pass an instance of a subclass to a function expecting a superclass and
-it can still access the inherited fields correctly.</p>
+<p>这样就能定义其他类的子类了。那么，拥有一个超类，究竟<em>有什么作用？</em></p>
+<h2><a href="#inheriting-methods" id="inheriting-methods"><small>13&#8202;.&#8202;2</small>继承方法</a></h2>
+<p>从另一个类继承意味着超类中 <span
+name="liskov">true</span> 的所有内容或多或少都应该是子类中的 true。在静态类型的语言中，这具有很多含义。子<em>类</em>也必须是子<em>类型</em>，并且内存布局受到控制，以便你可以将子类的实例传递给期望超类的函数，并且它仍然可以正确访问继承的字段。</p>
 <aside name="liskov">
-<p>A fancier name for this hand-wavey guideline is the <a href="https://en.wikipedia.org/wiki/Liskov_substitution_principle"><em>Liskov substitution
-principle</em></a>. Barbara Liskov introduced it in a keynote during the
-formative period of object-oriented programming.</p>
+<p>这种手动指导方针的一个更奇特的名字是<a href="https://en.wikipedia.org/wiki/Liskov_substitution_principle"><em>里氏替换原则</em></a>。 Barbara Liskov 在面向对象编程形成时期的一次主题演讲中介绍了它。</p>
 </aside>
-<p>Lox is a dynamically typed language, so our requirements are much simpler.
-Basically, it means that if you can call some method on an instance of the
-superclass, you should be able to call that method when given an instance of the
-subclass. In other words, methods are inherited from the superclass.</p>
-<p>This lines up with one of the goals of inheritance<span class="em">&mdash;</span>to give users a way to
-reuse code across classes. Implementing this in our interpreter is
-astonishingly easy.</p>
+<p>Lox 是动态类型的语言，所以我们的要求简单得多。基本上，这意味着如果你可以在超类的实例上调用某些方法，那么当给定子类的实例时，你应该能够调用该方法。也就是说，方法继承自超类。</p>
+<p>这符合继承的一项目标<span class="em">——</span>让用户能在不同类之间复用代码。在解释器中实现这一点，简单得令人惊讶。</p>
 <div class="codehilite"><pre class="insert-before">      return methods.get(name);
     }
 
-</pre><div class="source-file"><em>lox/LoxClass.java</em><br>
-in <em>findMethod</em>()</div>
+</pre><div class="source-file"><em>lox/LoxClass.java</em> <br> 在 <em>findMethod</em> ()</div>
 <pre class="insert">    <span class="k">if</span> (<span class="i">superclass</span> != <span class="k">null</span>) {
       <span class="k">return</span> <span class="i">superclass</span>.<span class="i">findMethod</span>(<span class="i">name</span>);
     }
 
 </pre><pre class="insert-after">    return null;
 </pre></div>
-<div class="source-file-narrow"><em>lox/LoxClass.java</em>, in <em>findMethod</em>()</div>
+<div class="source-file-narrow"><em>lox/LoxClass.java</em>，在 <em>findMethod</em> ()</div>
 
-<p>That&rsquo;s literally all there is to it. When we are looking up a method on an
-instance, if we don&rsquo;t find it on the instance&rsquo;s class, we recurse up through the
-superclass chain and look there. Give it a try:</p>
+<p>这就是它的全部内容。当我们在实例上查找方法时，如果在实例的类中没有找到它，我们会通过超类链向上递归并在那里查找。尝试一下：</p>
 <div class="codehilite"><pre><span class="k">class</span> <span class="t">Doughnut</span> {
   <span class="i">cook</span>() {
     <span class="k">print</span> <span class="s">&quot;Fry until golden brown.&quot;</span>;
@@ -366,22 +271,11 @@ superclass chain and look there. Give it a try:</p>
 
 <span class="t">BostonCream</span>().<span class="i">cook</span>();
 </pre></div>
-<p>There we go, half of our inheritance features are complete with only three lines
-of Java code.</p>
-<h2><a href="#calling-superclass-methods" id="calling-superclass-methods"><small>13&#8202;.&#8202;3</small>Calling Superclass Methods</a></h2>
-<p>In <code>findMethod()</code> we look for a method on the current class <em>before</em> walking up
-the superclass chain. If a method with the same name exists in both the subclass
-and the superclass, the subclass one takes precedence or <strong>overrides</strong> the
-superclass method. Sort of like how variables in inner scopes shadow outer ones.</p>
-<p>That&rsquo;s great if the subclass wants to <em>replace</em> some superclass behavior
-completely. But, in practice, subclasses often want to <em>refine</em> the superclass&rsquo;s
-behavior. They want to do a little work specific to the subclass, but also
-execute the original superclass behavior too.</p>
-<p>However, since the subclass has overridden the method, there&rsquo;s no way to refer
-to the original one. If the subclass method tries to call it by name, it will
-just recursively hit its own override. We need a way to say &ldquo;Call this method,
-but look for it directly on my superclass and ignore my override&rdquo;. Java uses
-<code>super</code> for this, and we&rsquo;ll use that same syntax in Lox. Here is an example:</p>
+<p>好了，只用了三行 Java 代码，继承功能就完成了一半。</p>
+<h2><a href="#calling-superclass-methods" id="calling-superclass-methods"><small>13&#8202;.&#8202;3</small>调用超类方法</a></h2>
+<p>在 <code>findMethod()</code> 中，沿超类链向上查找<em>之前</em>，先在当前类中寻找方法。如果子类和超类都有同名方法，子类的方法优先，也就是<strong>覆盖</strong>超类的方法。这有点像内层作用域中的变量遮蔽外层变量。</p>
+<p>如果子类想完全<em>替换</em>超类的某些行为，这很好。但实际工作中，子类通常希望<em>改进</em>超类的行为：完成一点子类特有的工作，同时仍执行超类原有的行为。</p>
+<p>然而，子类覆盖方法后，就无法引用原来的方法了。如果子类方法试图按名称调用它，只会递归地调用自身的覆盖版本。我们需要一种方式表达：“调用这个方法，但直接到我的超类中查找，忽略我的覆盖版本。”Java 用 <code>super</code> 完成这件事，Lox 也采用相同语法。例如：</p>
 <div class="codehilite"><pre><span class="k">class</span> <span class="t">Doughnut</span> {
   <span class="i">cook</span>() {
     <span class="k">print</span> <span class="s">&quot;Fry until golden brown.&quot;</span>;
@@ -397,53 +291,40 @@ but look for it directly on my superclass and ignore my override&rdquo;. Java us
 
 <span class="t">BostonCream</span>().<span class="i">cook</span>();
 </pre></div>
-<p>If you run this, it should print:</p>
+<p>如果你运行它，它应该打印：</p>
 <div class="codehilite"><pre>Fry until golden brown.
 Pipe full of custard and coat with chocolate.
 </pre></div>
-<p>We have a new expression form. The <code>super</code> keyword, followed by a dot and an
-identifier, looks for a method with that name. Unlike calls on <code>this</code>, the search
-starts at the superclass.</p>
-<h3><a href="#syntax" id="syntax"><small>13&#8202;.&#8202;3&#8202;.&#8202;1</small>Syntax</a></h3>
-<p>With <code>this</code>, the keyword works sort of like a magic variable, and the expression
-is that one lone token. But with <code>super</code>, the subsequent <code>.</code> and property name
-are inseparable parts of the <code>super</code> expression. You can&rsquo;t have a bare <code>super</code>
-token all by itself.</p>
+<p>我们新增一种表达式形式：<code>super</code> 关键字后跟一个点号和标识符，用来查找同名方法。与 <code>this</code> 上的调用不同，查找从超类开始。</p>
+<h3><a href="#syntax" id="syntax"><small>13&#8202;.&#8202;3&#8202;.&#8202;1</small>语法</a></h3>
+<p>对于 <code>this</code>，关键字的工作方式有点像一个神奇的变量，而表达式就是一个单独的词法单元。但对于 <code>super</code> 来说，后续的 <code>.</code> 和属性名称是 <code>super</code> 表达式不可分割的一部分。你不可能拥有一个裸露的 <code>super</code> 词法单元本身。</p>
 <div class="codehilite"><pre><span class="k">print</span> <span class="k">super</span>; <span class="c">// Syntax error.</span>
 </pre></div>
-<p>So the new clause we add to the <code>primary</code> rule in our grammar includes the
-property access as well.</p>
+<p>因此，文法中为 <code>primary</code> 规则添加的新子句也包含属性访问。</p>
 <div class="codehilite"><pre><span class="i">primary</span>        → <span class="s">&quot;true&quot;</span> | <span class="s">&quot;false&quot;</span> | <span class="s">&quot;nil&quot;</span> | <span class="s">&quot;this&quot;</span>
                | <span class="t">NUMBER</span> | <span class="t">STRING</span> | <span class="t">IDENTIFIER</span> | <span class="s">&quot;(&quot;</span> <span class="i">expression</span> <span class="s">&quot;)&quot;</span>
                | <span class="s">&quot;super&quot;</span> <span class="s">&quot;.&quot;</span> <span class="t">IDENTIFIER</span> ;
 </pre></div>
-<p>Typically, a <code>super</code> expression is used for a method call, but, as with regular
-methods, the argument list is <em>not</em> part of the expression. Instead, a super
-<em>call</em> is a super <em>access</em> followed by a function call. Like other method calls,
-you can get a handle to a superclass method and invoke it separately.</p>
+<p><code>super</code> 表达式通常用于方法调用，但和普通方法一样，实参列表<em>不是</em>表达式的一部分。super <em>调用</em>实际是 super <em>访问</em>后接一个函数调用。和其他方法调用一样，你可以先取得超类方法的引用，再单独调用它。</p>
 <div class="codehilite"><pre><span class="k">var</span> <span class="i">method</span> = <span class="k">super</span>.<span class="i">cook</span>;
 <span class="i">method</span>();
 </pre></div>
-<p>So the <code>super</code> expression itself contains only the token for the <code>super</code> keyword
-and the name of the method being looked up. The corresponding <span
-name="super-ast">syntax tree node</span> is thus:</p>
+<p>因此，<code>super</code> 表达式本身仅包含 <code>super</code> 关键字的词法单元以及正在查找的方法的名称。对应的<span
+name="super-ast">语法树节点</span>是：</p>
 <div class="codehilite"><pre class="insert-before">      &quot;Set      : Expr object, Token name, Expr value&quot;,
-</pre><div class="source-file"><em>tool/GenerateAst.java</em><br>
-in <em>main</em>()</div>
+</pre><div class="source-file"><em>tool/GenerateAst.java</em> <br> 在 <em>main</em> ()</div>
 <pre class="insert">      <span class="s">&quot;Super    : Token keyword, Token method&quot;</span>,
 </pre><pre class="insert-after">      &quot;This     : Token keyword&quot;,
 </pre></div>
-<div class="source-file-narrow"><em>tool/GenerateAst.java</em>, in <em>main</em>()</div>
+<div class="source-file-narrow"><em>tool/GenerateAst.java</em>，在 <em>main</em> ()</div>
 
 <aside name="super-ast">
-<p>The generated code for the new node is in <a href="appendix-ii.html#super-expression">Appendix II</a>.</p>
+<p>新节点生成的代码位于<a href="appendix-ii.html#super-expression">附录 II</a>中。</p>
 </aside>
-<p>Following the grammar, the new parsing code goes inside our existing <code>primary()</code>
-method.</p>
+<p>继文法之后，新的语法分析代码位于我们现有的 <code>primary()</code> 方法中。</p>
 <div class="codehilite"><pre class="insert-before">      return new Expr.Literal(previous().literal);
     }
-</pre><div class="source-file"><em>lox/Parser.java</em><br>
-in <em>primary</em>()</div>
+</pre><div class="source-file"><em>lox/Parser.java</em> <br> 在 <em>primary</em> ()</div>
 <pre class="insert">
 
     <span class="k">if</span> (<span class="i">match</span>(<span class="i">SUPER</span>)) {
@@ -457,16 +338,11 @@ in <em>primary</em>()</div>
 
     if (match(THIS)) return new Expr.This(previous());
 </pre></div>
-<div class="source-file-narrow"><em>lox/Parser.java</em>, in <em>primary</em>()</div>
+<div class="source-file-narrow"><em>lox/Parser.java</em>，在 <em>primary</em> ()</div>
 
-<p>A leading <code>super</code> keyword tells us we&rsquo;ve hit a <code>super</code> expression. After that we
-consume the expected <code>.</code> and method name.</p>
-<h3><a href="#semantics" id="semantics"><small>13&#8202;.&#8202;3&#8202;.&#8202;2</small>Semantics</a></h3>
-<p>Earlier, I said a <code>super</code> expression starts the method lookup from &ldquo;the
-superclass&rdquo;, but <em>which</em> superclass? The naïve answer is the superclass of
-<code>this</code>, the object the surrounding method was called on. That coincidentally
-produces the right behavior in a lot of cases, but that&rsquo;s not actually correct.
-Gaze upon:</p>
+<p>领先的 <code>super</code> 关键字告诉我们我们已经击中了 <code>super</code> 表达式。之后我们使用预期的 <code>.</code> 和方法名称。</p>
+<h3><a href="#semantics" id="semantics"><small>13&#8202;.&#8202;3&#8202;.&#8202;2</small>语义</a></h3>
+<p>之前，我说过 <code>super</code> 表达式从“超类”开始方法查找，但是<em>哪个</em> 超类呢？天真的答案是 <code>this</code> 的超类，周围的方法被调用的对象。在很多情况下，这恰好会产生正确的行为，但这实际上并不正确。凝视：</p>
 <div class="codehilite"><pre><span class="k">class</span> <span class="t">A</span> {
   <span class="i">method</span>() {
     <span class="k">print</span> <span class="s">&quot;A method&quot;</span>;
@@ -487,67 +363,37 @@ Gaze upon:</p>
 
 <span class="t">C</span>().<span class="i">test</span>();
 </pre></div>
-<p>Translate this program to Java, C#, or C++ and it will print &ldquo;A method&rdquo;, which
-is what we want Lox to do too. When this program runs, inside the body of
-<code>test()</code>, <code>this</code> is an instance of C. The superclass of C is B, but that is
-<em>not</em> where the lookup should start. If it did, we would hit B&rsquo;s <code>method()</code>.</p>
-<p>Instead, lookup should start on the superclass of <em>the class containing the
-<code>super</code> expression</em>. In this case, since <code>test()</code> is defined inside B, the
-<code>super</code> expression inside it should start the lookup on <em>B</em>&rsquo;s superclass<span class="em">&mdash;</span>A.</p>
-<p><span name="flow"></span></p><img src="image/inheritance/classes.png" alt="The call chain flowing through the classes." />
+<p>把这个程序改写成 Java、C# 或 C++，会打印“A method”，这也是我们希望 Lox 做到的。程序运行时，在 <code>test()</code> 的方法体内，<code>this</code> 是 C 的实例。C 的超类是 B，但查找<em>不</em>应该从这里开始。否则，就会找到 B 的 <code>method()</code>。</p>
+<p>查找应该从<em>包含 <code>super</code> 表达式的类</em>的超类开始。在这里，<code>test()</code> 定义在 B 中，因此它里面的 <code>super</code> 表达式，应从 <em>B</em> 的超类<span class="em">——</span>A 开始查找。</p>
+<p><span name="flow"></span></p><img src="image/inheritance/classes.png" alt="穿过各个类的调用链。" />
 <aside name="flow">
-<p>The execution flow looks something like this:</p>
+<p>执行流程如下所示：</p>
 <ol>
 <li>
-<p>We call <code>test()</code> on an instance of C.</p>
+<p>我们在 C 的实例上调用 <code>test()</code>。</p>
 </li>
 <li>
-<p>That enters the <code>test()</code> method inherited from B. That calls
-<code>super.method()</code>.</p>
+<p>即进入从 B 继承的 <code>test()</code> 方法。即调用 <code>super.method()</code>。</p>
 </li>
 <li>
-<p>The superclass of B is A, so that chains to <code>method()</code> on A, and the program
-prints &ldquo;A method&rdquo;.</p>
+<p>B 的超类是 A，因此查找会沿着继承关系到达 A 上的 <code>method()</code>，程序打印“A method”。</p>
 </li>
 </ol>
 </aside>
-<p>Thus, in order to evaluate a <code>super</code> expression, we need access to the
-superclass of the class definition surrounding the call. Alack and alas, at the
-point in the interpreter where we are executing a <code>super</code> expression, we don&rsquo;t
-have that easily available.</p>
-<p>We <em>could</em> add a field to LoxFunction to store a reference to the LoxClass that
-owns that method. The interpreter would keep a reference to the
-currently executing LoxFunction so that we could look it up later when we hit a
-<code>super</code> expression. From there, we&rsquo;d get the LoxClass of the method, then its
-superclass.</p>
-<p>That&rsquo;s a lot of plumbing. In the <a href="classes.html">last chapter</a>, we had a similar problem when
-we needed to add support for <code>this</code>. In that case, we used our existing
-environment and closure mechanism to store a reference to the current object.
-Could we do something similar for storing the superclass<span
-name="rhetorical">?</span> Well, I probably wouldn&rsquo;t be talking about it if the
-answer was no, so<span class="ellipse">&thinsp;.&thinsp;.&thinsp;.&nbsp;</span>yes.</p>
+<p>因此，为了求值 <code>super</code> 表达式，我们需要访问调用周围的类定义的超类。唉，可惜，在解释器中我们执行 <code>super</code> 表达式的时候，我们并没有那么容易获得。</p>
+<p>我们<em>可以</em>在 LoxFunction 中添加一个字段，保存拥有这个方法的 LoxClass 的引用。解释器再保留当前正在执行的 LoxFunction，遇到 <code>super</code> 表达式时，就能从它找到方法所属的 LoxClass，再找到超类。</p>
+<p>这样要接入不少额外的机制。<a href="classes.html">上一章</a>加入 <code>this</code> 时，我们遇到过类似的问题，当时用现有的环境和闭包机制保存了当前对象的引用。能不能用类似的办法保存超类<span
+name="rhetorical">？</span>如果不能，我大概就不会提起它，所以<span class="ellipse">……</span>答案是能。</p>
 <aside name="rhetorical">
-<p>Does anyone even like rhetorical questions?</p>
+<p>有人喜欢反问句吗？</p>
 </aside>
-<p>One important difference is that we bound <code>this</code> when the method was <em>accessed</em>.
-The same method can be called on different instances and each needs its own
-<code>this</code>. With <code>super</code> expressions, the superclass is a fixed property of the
-<em>class declaration itself</em>. Every time you evaluate some <code>super</code> expression, the
-superclass is always the same.</p>
-<p>That means we can create the environment for the superclass once, when the class
-definition is executed. Immediately before we define the methods, we make a new
-environment to bind the class&rsquo;s superclass to the name <code>super</code>.</p><img src="image/inheritance/superclass.png" alt="The superclass environment." />
-<p>When we create the LoxFunction runtime representation for each method, that is
-the environment they will capture in their closure. Later, when a method is
-invoked and <code>this</code> is bound, the superclass environment becomes the parent for
-the method&rsquo;s environment, like so:</p><img src="image/inheritance/environments.png" alt="The environment chain including the superclass environment." />
-<p>That&rsquo;s a lot of machinery, but we&rsquo;ll get through it a step at a time. Before we
-can get to creating the environment at runtime, we need to handle the
-corresponding scope chain in the resolver.</p>
+<p>一个重要区别是，<code>this</code> 在方法被<em>访问</em>时才绑定。同一个方法可以在不同实例上调用，每个实例都需要自己的 <code>this</code>。而在 <code>super</code> 表达式中，超类是<em>类声明本身</em>的固定属性。每次求值某个 <code>super</code> 表达式时，超类都相同。</p>
+<p>这意味着我们可以在执行类定义时为超类创建一次环境。在定义方法之前，我们创建一个新的环境将类的超类绑定到名称 <code>super</code>。</p><img src="image/inheritance/superclass.png" alt="超类环境。" />
+<p>当我们为每个方法创建 LoxFunction 运行时表示时，这就是它们将在闭包中捕获的环境。稍后，当调用方法并绑定 <code>this</code> 时，超类环境成为方法的环境的父级，如下所示：</p><img src="image/inheritance/environments.png" alt="包含超类环境的环境链。" />
+<p>这是很多机器，但我们会一步一步地完成它。在我们开始在运行时创建环境之前，我们需要在解析器中处理相应的作用域链。</p>
 <div class="codehilite"><pre class="insert-before">      resolve(stmt.superclass);
     }
-</pre><div class="source-file"><em>lox/Resolver.java</em><br>
-in <em>visitClassStmt</em>()</div>
+</pre><div class="source-file"><em>lox/Resolver.java</em> <br> 在 <em>visitClassStmt</em> ()</div>
 <pre class="insert">
 
     <span class="k">if</span> (<span class="i">stmt</span>.<span class="i">superclass</span> != <span class="k">null</span>) {
@@ -558,49 +404,38 @@ in <em>visitClassStmt</em>()</div>
 
     beginScope();
 </pre></div>
-<div class="source-file-narrow"><em>lox/Resolver.java</em>, in <em>visitClassStmt</em>()</div>
+<div class="source-file-narrow"><em>lox/Resolver.java</em>，在 <em>visitClassStmt</em> ()</div>
 
-<p>If the class declaration has a superclass, then we create a new scope
-surrounding all of its methods. In that scope, we define the name &ldquo;super&rdquo;. Once
-we&rsquo;re done resolving the class&rsquo;s methods, we discard that scope.</p>
+<p>如果类声明有超类，那么我们将创建一个新的作用域围绕其所有方法。在作用域中，我们定义了“super”这个名字。一旦我们完成了类的方法的解析，我们就丢弃该作用域。</p>
 <div class="codehilite"><pre class="insert-before">    endScope();
 
-</pre><div class="source-file"><em>lox/Resolver.java</em><br>
-in <em>visitClassStmt</em>()</div>
+</pre><div class="source-file"><em>lox/Resolver.java</em> <br> 在 <em>visitClassStmt</em> ()</div>
 <pre class="insert">    <span class="k">if</span> (<span class="i">stmt</span>.<span class="i">superclass</span> != <span class="k">null</span>) <span class="i">endScope</span>();
 
 </pre><pre class="insert-after">    currentClass = enclosingClass;
 </pre></div>
-<div class="source-file-narrow"><em>lox/Resolver.java</em>, in <em>visitClassStmt</em>()</div>
+<div class="source-file-narrow"><em>lox/Resolver.java</em>，在 <em>visitClassStmt</em> ()</div>
 
-<p>It&rsquo;s a minor optimization, but we only create the superclass environment if the
-class actually <em>has</em> a superclass. There&rsquo;s no point creating it when there isn&rsquo;t
-a superclass since there&rsquo;d be no superclass to store in it anyway.</p>
-<p>With &ldquo;super&rdquo; defined in a scope chain, we are able to resolve the <code>super</code>
-expression itself.</p>
-<div class="codehilite"><div class="source-file"><em>lox/Resolver.java</em><br>
-add after <em>visitSetExpr</em>()</div>
+<p>这是一个小的优化，但如果类实际上<em>有</em>一个超类，我们只会创建超类环境。当没有超类时，创建它是没有意义的，因为无论如何也没有超类可以存储在其中。</p>
+<p>通过在作用域链中定义“super”，我们能够解析 <code>super</code> 表达式本身。</p>
+<div class="codehilite"><div class="source-file"><em>lox/Resolver.java</em> <br>在<em>visitSetExpr</em> ()后添加</div>
 <pre>  <span class="a">@Override</span>
   <span class="k">public</span> <span class="t">Void</span> <span class="i">visitSuperExpr</span>(<span class="t">Expr</span>.<span class="t">Super</span> <span class="i">expr</span>) {
     <span class="i">resolveLocal</span>(<span class="i">expr</span>, <span class="i">expr</span>.<span class="i">keyword</span>);
     <span class="k">return</span> <span class="k">null</span>;
   }
 </pre></div>
-<div class="source-file-narrow"><em>lox/Resolver.java</em>, add after <em>visitSetExpr</em>()</div>
+<div class="source-file-narrow"><em>lox/Resolver.java</em>，添加在 <em>visitSetExpr</em> () 之后</div>
 
-<p>We resolve the <code>super</code> token exactly as if it were a variable. The resolution
-stores the number of hops along the environment chain that the interpreter needs
-to walk to find the environment where the superclass is stored.</p>
-<p>This code is mirrored in the interpreter. When we evaluate a subclass
-definition, we create a new environment.</p>
+<p>我们解析 <code>super</code> 词法单元就像它是一个变量一样。该解析存储解释器沿着环境链查找存储超类的环境所需走过的跳数。</p>
+<p>此代码镜像在解释器中。当我们求值子类定义时，我们创建一个新的环境。</p>
 <div class="codehilite"><pre class="insert-before">        throw new RuntimeError(stmt.superclass.name,
             &quot;Superclass must be a class.&quot;);
       }
     }
 
     environment.define(stmt.name.lexeme, null);
-</pre><div class="source-file"><em>lox/Interpreter.java</em><br>
-in <em>visitClassStmt</em>()</div>
+</pre><div class="source-file"><em>lox/Interpreter.java</em> <br> 在 <em>visitClassStmt</em> ()</div>
 <pre class="insert">
 
     <span class="k">if</span> (<span class="i">stmt</span>.<span class="i">superclass</span> != <span class="k">null</span>) {
@@ -611,17 +446,12 @@ in <em>visitClassStmt</em>()</div>
 
     Map&lt;String, LoxFunction&gt; methods = new HashMap&lt;&gt;();
 </pre></div>
-<div class="source-file-narrow"><em>lox/Interpreter.java</em>, in <em>visitClassStmt</em>()</div>
+<div class="source-file-narrow"><em>lox/Interpreter.java</em>，在 <em>visitClassStmt</em> ()</div>
 
-<p>Inside that environment, we store a reference to the superclass<span class="em">&mdash;</span>the actual
-LoxClass object for the superclass which we have now that we are in the runtime.
-Then we create the LoxFunctions for each method. Those will capture the current
-environment<span class="em">&mdash;</span>the one where we just bound &ldquo;super&rdquo;<span class="em">&mdash;</span>as their closure, holding
-on to the superclass like we need. Once that&rsquo;s done, we pop the environment.</p>
+<p>在环境内部，我们存储对超类<span class="em"> 的引用 - </span>超类的实际 LoxClass 对象，我们现在位于运行时中。然后我们为每个方法创建 LoxFunctions。这些将捕获当前的环境<span class="em">——</span>我们刚刚绑定“super”<span class="em">——</span>作为他们的闭包，并像我们需要的那样保留超类。完成后，我们弹出环境。</p>
 <div class="codehilite"><pre class="insert-before">    LoxClass klass = new LoxClass(stmt.name.lexeme,
         (LoxClass)superclass, methods);
-</pre><div class="source-file"><em>lox/Interpreter.java</em><br>
-in <em>visitClassStmt</em>()</div>
+</pre><div class="source-file"><em>lox/Interpreter.java</em> <br> 在 <em>visitClassStmt</em> ()</div>
 <pre class="insert">
 
     <span class="k">if</span> (<span class="i">superclass</span> != <span class="k">null</span>) {
@@ -631,12 +461,10 @@ in <em>visitClassStmt</em>()</div>
 
     environment.assign(stmt.name, klass);
 </pre></div>
-<div class="source-file-narrow"><em>lox/Interpreter.java</em>, in <em>visitClassStmt</em>()</div>
+<div class="source-file-narrow"><em>lox/Interpreter.java</em>，在 <em>visitClassStmt</em> ()</div>
 
-<p>We&rsquo;re ready to interpret <code>super</code> expressions themselves. There are a few moving
-parts, so we&rsquo;ll build this method up in pieces.</p>
-<div class="codehilite"><div class="source-file"><em>lox/Interpreter.java</em><br>
-add after <em>visitSetExpr</em>()</div>
+<p>我们准备好自己解释 <code>super</code> 表达式了。有一些活动部件，因此我们将把这个方法分成几个部分。</p>
+<div class="codehilite"><div class="source-file"><em>lox/Interpreter.java</em> <br>在<em>visitSetExpr</em> ()后添加</div>
 <pre>  <span class="a">@Override</span>
   <span class="k">public</span> <span class="t">Object</span> <span class="i">visitSuperExpr</span>(<span class="t">Expr</span>.<span class="t">Super</span> <span class="i">expr</span>) {
     <span class="t">int</span> <span class="i">distance</span> = <span class="i">locals</span>.<span class="i">get</span>(<span class="i">expr</span>);
@@ -644,62 +472,44 @@ add after <em>visitSetExpr</em>()</div>
         <span class="i">distance</span>, <span class="s">&quot;super&quot;</span>);
   }
 </pre></div>
-<div class="source-file-narrow"><em>lox/Interpreter.java</em>, add after <em>visitSetExpr</em>()</div>
+<div class="source-file-narrow"><em>lox/Interpreter.java</em>，添加在 <em>visitSetExpr</em> () 之后</div>
 
-<p>First, the work we&rsquo;ve been leading up to. We look up the surrounding class&rsquo;s
-superclass by looking up &ldquo;super&rdquo; in the proper environment.</p>
-<p>When we access a method, we also need to bind <code>this</code> to the object the method is
-accessed from. In an expression like <code>doughnut.cook</code>, the object is whatever we
-get from evaluating <code>doughnut</code>. In a <code>super</code> expression like <code>super.cook</code>, the
-current object is implicitly the <em>same</em> current object that we&rsquo;re using. In
-other words, <code>this</code>. Even though we are looking up the <em>method</em> on the
-superclass, the <em>instance</em> is still <code>this</code>.</p>
-<p>Unfortunately, inside the <code>super</code> expression, we don&rsquo;t have a convenient node
-for the resolver to hang the number of hops to <code>this</code> on. Fortunately, we do
-control the layout of the environment chains. The environment where &ldquo;this&rdquo; is
-bound is always right inside the environment where we store &ldquo;super&rdquo;.</p>
+<p>首先，我们一直在开展的工作。我们通过在正确的环境中查找“super”来查找周围类的超类。</p>
+<p>访问方法时，还必须把 <code>this</code> 绑定到访问该方法的对象上。对于 <code>doughnut.cook</code> 这样的表达式，对象是 <code>doughnut</code> 求值的结果。对于 <code>super</code> 表达式，例如 <code>super.cook</code>，当前对象隐式地仍是我们正在使用的<em>同一个</em>对象，也就是 <code>this</code>。虽然查找的是超类上的<em>方法</em>，但<em>实例</em>仍然是 <code>this</code>。</p>
+<p>不幸的是，在 <code>super</code> 表达式内部，我们没有一个方便的节点供解析器挂起到 <code>this</code> 的跳数。幸运的是，我们确实控制了环境链的布局。绑定“this”的环境始终位于我们存储“super”的环境内部。</p>
 <div class="codehilite"><pre class="insert-before">    LoxClass superclass = (LoxClass)environment.getAt(
         distance, &quot;super&quot;);
-</pre><div class="source-file"><em>lox/Interpreter.java</em><br>
-in <em>visitSuperExpr</em>()</div>
+</pre><div class="source-file"><em>lox/Interpreter.java</em> <br> 在 <em>visitSuperExpr</em> ()</div>
 <pre class="insert">
 
     <span class="t">LoxInstance</span> <span class="i">object</span> = (<span class="t">LoxInstance</span>)<span class="i">environment</span>.<span class="i">getAt</span>(
         <span class="i">distance</span> - <span class="n">1</span>, <span class="s">&quot;this&quot;</span>);
 </pre><pre class="insert-after">  }
 </pre></div>
-<div class="source-file-narrow"><em>lox/Interpreter.java</em>, in <em>visitSuperExpr</em>()</div>
+<div class="source-file-narrow"><em>lox/Interpreter.java</em>，在 <em>visitSuperExpr</em> ()</div>
 
-<p>Offsetting the distance by one looks up &ldquo;this&rdquo; in that inner environment. I
-admit this isn&rsquo;t the most <span name="elegant">elegant</span> code, but it
-works.</p>
+<p>将距离偏移 1 会在内部环境中查找“this”。我承认这不是最<span name="elegant">优雅</span>的代码，但它确实有效。</p>
 <aside name="elegant">
-<p>Writing a book that includes every single line of code for a program means I
-can&rsquo;t hide the hacks by leaving them as an &ldquo;exercise for the reader&rdquo;.</p>
+<p>书中包含程序的每一行代码，意味着我不能把取巧的实现留作“读者练习”，借此藏起来。</p>
 </aside>
-<p>Now we&rsquo;re ready to look up and bind the method, starting at the superclass.</p>
+<p>现在我们准备查找并绑定方法，从超类开始。</p>
 <div class="codehilite"><pre class="insert-before">    LoxInstance object = (LoxInstance)environment.getAt(
         distance - 1, &quot;this&quot;);
-</pre><div class="source-file"><em>lox/Interpreter.java</em><br>
-in <em>visitSuperExpr</em>()</div>
+</pre><div class="source-file"><em>lox/Interpreter.java</em> <br> 在 <em>visitSuperExpr</em> ()</div>
 <pre class="insert">
 
     <span class="t">LoxFunction</span> <span class="i">method</span> = <span class="i">superclass</span>.<span class="i">findMethod</span>(<span class="i">expr</span>.<span class="i">method</span>.<span class="i">lexeme</span>);
     <span class="k">return</span> <span class="i">method</span>.<span class="i">bind</span>(<span class="i">object</span>);
 </pre><pre class="insert-after">  }
 </pre></div>
-<div class="source-file-narrow"><em>lox/Interpreter.java</em>, in <em>visitSuperExpr</em>()</div>
+<div class="source-file-narrow"><em>lox/Interpreter.java</em>，在 <em>visitSuperExpr</em> ()</div>
 
-<p>This is almost exactly like the code for looking up a method of a get
-expression, except that we call <code>findMethod()</code> on the superclass instead of on
-the class of the current object.</p>
-<p>That&rsquo;s basically it. Except, of course, that we might <em>fail</em> to find the method.
-So we check for that too.</p>
+<p>这几乎与查找取值表达式的方法的代码完全相同，只是我们在超类而不是当前对象的类上调用 <code>findMethod()</code>。</p>
+<p>基本就这些。当然，也可能<em>找不到</em>方法，所以我们也会检查这种情况。</p>
 <div class="codehilite"><pre class="insert-before">
 
     LoxFunction method = superclass.findMethod(expr.method.lexeme);
-</pre><div class="source-file"><em>lox/Interpreter.java</em><br>
-in <em>visitSuperExpr</em>()</div>
+</pre><div class="source-file"><em>lox/Interpreter.java</em> <br> 在 <em>visitSuperExpr</em> ()</div>
 <pre class="insert">
 
     <span class="k">if</span> (<span class="i">method</span> == <span class="k">null</span>) {
@@ -710,15 +520,11 @@ in <em>visitSuperExpr</em>()</div>
 </pre><pre class="insert-after">    return method.bind(object);
   }
 </pre></div>
-<div class="source-file-narrow"><em>lox/Interpreter.java</em>, in <em>visitSuperExpr</em>()</div>
+<div class="source-file-narrow"><em>lox/Interpreter.java</em>，在 <em>visitSuperExpr</em> ()</div>
 
-<p>There you have it! Take that BostonCream example earlier and give it a try.
-Assuming you and I did everything right, it should fry it first, then stuff it
-with cream.</p>
-<h3><a href="#invalid-uses-of-super" id="invalid-uses-of-super"><small>13&#8202;.&#8202;3&#8202;.&#8202;3</small>Invalid uses of super</a></h3>
-<p>As with previous language features, our implementation does the right thing when
-the user writes correct code, but we haven&rsquo;t bulletproofed the intepreter
-against bad code. In particular, consider:</p>
+<p>给你了！以之前的 BostonCream 为例并尝试一下。假设你和我都做对了，应该先煎，然后塞上奶油。</p>
+<h3><a href="#invalid-uses-of-super" id="invalid-uses-of-super"><small>13&#8202;.&#8202;3&#8202;.&#8202;3</small>super 的无效用法</a></h3>
+<p>与以前的语言功能一样，当用户编写正确的代码时，我们的实现会做正确的事情，但我们还没有让解释器免受不良代码的影响。特别要考虑：</p>
 <div class="codehilite"><pre><span class="k">class</span> <span class="t">Eclair</span> {
   <span class="i">cook</span>() {
     <span class="k">super</span>.<span class="i">cook</span>();
@@ -726,51 +532,32 @@ against bad code. In particular, consider:</p>
   }
 }
 </pre></div>
-<p>This class has a <code>super</code> expression, but no superclass. At runtime, the code for
-evaluating <code>super</code> expressions assumes that &ldquo;super&rdquo; was successfully resolved
-and will be found in the environment. That&rsquo;s going to fail here because there is
-no surrounding environment for the superclass since there is no superclass. The
-JVM will throw an exception and bring our interpreter to its knees.</p>
-<p>Heck, there are even simpler broken uses of super:</p>
+<p>该类有 <code>super</code> 表达式，但没有超类。在运行时，用于求值 <code>super</code> 表达式的代码假设“super”已成功解析，并将在环境中找到。这里会失败，因为超类周围没有环境，因为没有超类。 JVM 将抛出异常并使我们的解释器屈服。</p>
+<p>哎呀，还有更简单的 super 错误用法：</p>
 <div class="codehilite"><pre><span class="k">super</span>.<span class="i">notEvenInAClass</span>();
 </pre></div>
-<p>We could handle errors like these at runtime by checking to see if the lookup
-of &ldquo;super&rdquo; succeeded. But we can tell statically<span class="em">&mdash;</span>just by looking at the
-source code<span class="em">&mdash;</span>that Eclair has no superclass and thus no <code>super</code> expression will
-work inside it. Likewise, in the second example, we know that the <code>super</code>
-expression is not even inside a method body.</p>
-<p>Even though Lox is dynamically typed, that doesn&rsquo;t mean we want to defer
-<em>everything</em> to runtime. If the user made a mistake, we&rsquo;d like to help them find
-it sooner rather than later. So we&rsquo;ll report these errors statically, in the
-resolver.</p>
-<p>First, we add a new case to the enum we use to keep track of what kind of class
-is surrounding the current code being visited.</p>
+<p>我们可以通过检查“super”的查找是否成功来处理运行时中的此类错误。但我们可以静态地<span class="em">——</span>通过查看源代码<span class="em">——</span>知道 Eclair 没有超类，因此 <code>super</code> 表达式无法在其中工作。同样，在第二个示例中，我们知道 <code>super</code> 表达式甚至不在方法体内。</p>
+<p>尽管 Lox 是动态类型的，但这并不意味着我们想要将<em>一切</em>推迟到运行时。如果用户犯了错误，我们希望帮助他们尽快找到它。因此，我们将在解析器中静态报告这些错误。</p>
+<p>首先，我们向枚举添加一个新的 case，我们用它来跟踪当前正在访问的代码周围的类的类型。</p>
 <div class="codehilite"><pre class="insert-before">    NONE,
 </pre><pre class="insert-before">    <span class="i">CLASS</span><span class="insert-comma">,</span>
-</pre><div class="source-file"><em>lox/Resolver.java</em><br>
-in enum <em>ClassType</em><br>
-add <em>&ldquo;,&rdquo;</em> to previous line</div>
+</pre><div class="source-file"><em>lox/Resolver.java</em><br> 在枚举 <em>ClassType</em><br> 添加 <em>“,”</em> 到上一行</div>
 <pre class="insert">    <span class="i">SUBCLASS</span>
 </pre><pre class="insert-after">  }
 </pre></div>
-<div class="source-file-narrow"><em>lox/Resolver.java</em>, in enum <em>ClassType</em>, add <em>&ldquo;,&rdquo;</em> to previous line</div>
+<div class="source-file-narrow"><em>lox/Resolver.java</em>，在枚举 <em>ClassType</em> 中，将 <em>“,”</em> 添加到上一行</div>
 
-<p>We&rsquo;ll use that to distinguish when we&rsquo;re inside a class that has a superclass
-versus one that doesn&rsquo;t. When we resolve a class declaration, we set that if the
-class is a subclass.</p>
+<p>我们将使用它来区分何时处于具有超类的类和不具有超类的类中。当我们解析类声明时，我们设置该类是否为子类。</p>
 <div class="codehilite"><pre class="insert-before">    if (stmt.superclass != null) {
-</pre><div class="source-file"><em>lox/Resolver.java</em><br>
-in <em>visitClassStmt</em>()</div>
+</pre><div class="source-file"><em>lox/Resolver.java</em> <br> 在 <em>visitClassStmt</em> ()</div>
 <pre class="insert">      <span class="i">currentClass</span> = <span class="t">ClassType</span>.<span class="i">SUBCLASS</span>;
 </pre><pre class="insert-after">      resolve(stmt.superclass);
 </pre></div>
-<div class="source-file-narrow"><em>lox/Resolver.java</em>, in <em>visitClassStmt</em>()</div>
+<div class="source-file-narrow"><em>lox/Resolver.java</em>，在 <em>visitClassStmt</em> ()</div>
 
-<p>Then, when we resolve a <code>super</code> expression, we check to see that we are
-currently inside a scope where that&rsquo;s allowed.</p>
+<p>然后，当我们解析 <code>super</code> 表达式时，我们检查当前是否位于允许的作用域内。</p>
 <div class="codehilite"><pre class="insert-before">  public Void visitSuperExpr(Expr.Super expr) {
-</pre><div class="source-file"><em>lox/Resolver.java</em><br>
-in <em>visitSuperExpr</em>()</div>
+</pre><div class="source-file"><em>lox/Resolver.java</em> <br> 在 <em>visitSuperExpr</em> ()</div>
 <pre class="insert">    <span class="k">if</span> (<span class="i">currentClass</span> == <span class="t">ClassType</span>.<span class="i">NONE</span>) {
       <span class="t">Lox</span>.<span class="i">error</span>(<span class="i">expr</span>.<span class="i">keyword</span>,
           <span class="s">&quot;Can&#39;t use &#39;super&#39; outside of a class.&quot;</span>);
@@ -781,85 +568,56 @@ in <em>visitSuperExpr</em>()</div>
 
 </pre><pre class="insert-after">    resolveLocal(expr, expr.keyword);
 </pre></div>
-<div class="source-file-narrow"><em>lox/Resolver.java</em>, in <em>visitSuperExpr</em>()</div>
+<div class="source-file-narrow"><em>lox/Resolver.java</em>，在 <em>visitSuperExpr</em> ()</div>
 
-<p>If not<span class="em">&mdash;</span>oopsie!<span class="em">&mdash;</span>the user made a mistake.</p>
-<h2><a href="#conclusion" id="conclusion"><small>13&#8202;.&#8202;4</small>Conclusion</a></h2>
-<p>We made it! That final bit of error handling is the last chunk of code needed to
-complete our Java implementation of Lox. This is a real <span
-name="superhero">accomplishment</span> and one you should be proud of. In the
-past dozen chapters and a thousand or so lines of code, we have learned and
-implemented<span class="ellipse">&thinsp;.&thinsp;.&thinsp;.&nbsp;</span></p>
+<p>如果不是<span class="em">——</span>哎呀！<span class="em">——</span>用户犯了一个错误。</p>
+<h2><a href="#conclusion" id="conclusion"><small>13&#8202;.&#8202;4</small>结语</a></h2>
+<p>我们成功了！最后一点错误处理是完成 Lox 的 Java 实现所需的最后块代码。这是一项真正的<span
+name="superhero">成就</span>，你应该为此感到自豪。在过去的十几章，一千多行代码中，我们已经学习并实现了<span class="ellipse"> …… </span></p>
 <ul>
-<li><a href="scanning.html">tokens and lexing</a>,</li>
-<li><a href="representing-code.html">abstract syntax trees</a>,</li>
-<li><a href="parsing-expressions.html">recursive descent parsing</a>,</li>
-<li>prefix and infix expressions,</li>
-<li>runtime representation of objects,</li>
-<li><a href="evaluating-expressions.html">interpreting code using the Visitor pattern</a>,</li>
-<li><a href="statements-and-state.html">lexical scope</a>,</li>
-<li>environment chains for storing variables,</li>
-<li><a href="control-flow.html">control flow</a>,</li>
-<li><a href="functions.html">functions with parameters</a>,</li>
-<li>closures,</li>
-<li><a href="resolving-and-binding.html">static variable resolution and error detection</a>,</li>
-<li><a href="classes.html">classes</a>,</li>
-<li>constructors,</li>
-<li>fields,</li>
-<li>methods, and finally,</li>
-<li>inheritance.</li>
+<li><a href="scanning.html">词法单元和词法分析</a>，</li>
+<li><a href="representing-code.html">抽象语法树</a>，</li>
+<li><a href="parsing-expressions.html">递归下降语法分析</a>,</li>
+<li>前缀和中缀表达式，</li>
+<li>运行时对象表示，</li>
+<li><a href="evaluating-expressions.html">使用访问者模式解释代码</a>，</li>
+<li><a href="statements-and-state.html">词法作用域</a>，</li>
+<li>环境用于存储变量的链，</li>
+<li><a href="control-flow.html">控制流</a>，</li>
+<li><a href="functions.html">函数与形参</a>，</li>
+<li>闭包,</li>
+<li><a href="resolving-and-binding.html">静态变量解析和错误检测</a>，</li>
+<li><a href="classes.html">类</a>，</li>
+<li>构造函数,</li>
+<li>字段,</li>
+<li>方法，最后，</li>
+<li>继承。</li>
 </ul>
-<aside name="superhero"><img src="image/inheritance/superhero.png" alt="You, being your bad self." />
+<aside name="superhero"><img src="image/inheritance/superhero.png" alt="你，尽显不羁本色。" />
 </aside>
-<p>We did all of that from scratch, with no external dependencies or magic tools.
-Just you and I, our respective text editors, a couple of collection classes in
-the Java standard library, and the JVM runtime.</p>
-<p>This marks the end of Part II, but not the end of the book. Take a break. Maybe
-write a few fun Lox programs and run them in your interpreter. (You may want to
-add a few more native methods for things like reading user input.) When you&rsquo;re
-refreshed and ready, we&rsquo;ll embark on our <a href="a-bytecode-virtual-machine.html">next adventure</a>.</p>
+<p>我们从头开始完成所有这些工作，没有外部依赖项或神奇工具。只有你和我，我们各自的文本编辑器，Java 标准库中的几个集合类，以及 JVM 运行时。</p>
+<p>第二部分到此结束，但全书还没有结束。休息一下吧，也许写几个有趣的 Lox 程序，用自己的解释器运行它们。（你可能会想添加一些原生方法，用来读取用户输入等。）等你恢复精神、准备好了，我们就踏上<a href="a-bytecode-virtual-machine.html">下一段冒险</a>。</p>
 <div class="challenges">
-<h2><a href="#challenges" id="challenges">Challenges</a></h2>
+<h2><a href="#challenges" id="challenges">练习</a></h2>
 <ol>
 <li>
-<p>Lox supports only <em>single inheritance</em><span class="em">&mdash;</span>a class may have a single
-superclass and that&rsquo;s the only way to reuse methods across classes. Other
-languages have explored a variety of ways to more freely reuse and share
-capabilities across classes: mixins, traits, multiple inheritance, virtual
-inheritance, extension methods, etc.</p>
-<p>If you were to add some feature along these lines to Lox, which would you
-pick and why? If you&rsquo;re feeling courageous (and you should be at this
-point), go ahead and add it.</p>
+<p>Lox 仅支持 <em>单继承</em><span class="em">——</span>一个类可能有一个超类，这是跨类重用方法的唯一方法。其他语言探索了多种更自由地跨类重用和共享功能的方法：mixins、trait、多重继承、虚拟继承、扩展方法等。</p>
+<p>如果你要向 Lox 添加一些类似的功能，你会选择哪个，为什么？如果你感到有勇气（此时你应该有勇气），请继续添加它。</p>
 </li>
 <li>
-<p>In Lox, as in most other object-oriented languages, when looking up a
-method, we start at the bottom of the class hierarchy and work our way up<span class="em">&mdash;</span>a subclass&rsquo;s method is preferred over a superclass&rsquo;s. In order to get to the
-superclass method from within an overriding method, you use <code>super</code>.</p>
-<p>The language <a href="https://beta.cs.au.dk/">BETA</a> takes the <a href="http://journal.stuffwithstuff.com/2012/12/19/the-impoliteness-of-overriding-methods/">opposite approach</a>. When you call a
-method, it starts at the <em>top</em> of the class hierarchy and works <em>down</em>. A
-superclass method wins over a subclass method. In order to get to the
-subclass method, the superclass method can call <code>inner</code>, which is sort of
-like the inverse of <code>super</code>. It chains to the next method down the
-hierarchy.</p>
-<p>The superclass method controls when and where the subclass is allowed to
-refine its behavior. If the superclass method doesn&rsquo;t call <code>inner</code> at all,
-then the subclass has no way of overriding or modifying the superclass&rsquo;s
-behavior.</p>
-<p>Take out Lox&rsquo;s current overriding and <code>super</code> behavior and replace it with
-BETA&rsquo;s semantics. In short:</p>
+<p>在 Lox 中，与大多数其他面向对象语言一样，当查找方法时，我们从类层次结构的底部开始，然后向上<span class="em">——</span>子类的方法优先于超类。为了从覆盖方法内部访问超类方法，你可以使用 <code>super</code>。</p>
+<p>语言<a href="https://beta.cs.au.dk/">BETA</a>采用<a href="http://journal.stuffwithstuff.com/2012/12/19/the-impoliteness-of-overriding-methods/">相反的方法</a>。当你调用方法时，它从类层次结构的<em>顶部</em>开始，并<em>向下</em>工作。 超类方法战胜了子类方法。为了到达子类方法，超类方法可以调用 <code>inner</code>，这有点像 <code>super</code> 的逆过程。它链接到层次结构中的下一个方法。</p>
+<p>超类方法控制允许子类何时何地改进其行为。如果超类方法根本不调用 <code>inner</code>，则子类无法覆盖或修改超类的行为。</p>
+<p>取出 Lox 当前的覆盖和 <code>super</code> 行为，并将其替换为 BETA 的语义。简而言之：</p>
 <ul>
 <li>
-<p>When calling a method on a class, prefer the method <em>highest</em> on the
-class&rsquo;s inheritance chain.</p>
+<p>在类上调用方法时，优先选择类的继承链上的方法 <em>最高</em>。</p>
 </li>
 <li>
-<p>Inside the body of a method, a call to <code>inner</code> looks for a method with
-the same name in the nearest subclass along the inheritance chain
-between the class containing the <code>inner</code> and the class of <code>this</code>. If
-there is no matching method, the <code>inner</code> call does nothing.</p>
+<p>在方法的主体内，对 <code>inner</code> 的调用会在包含 <code>inner</code> 的类和 <code>this</code> 的类之间的继承链上最近的子类中查找同名的方法。如果没有匹配的方法，则 <code>inner</code> 调用不执行任何操作。</p>
 </li>
 </ul>
-<p>For example:</p>
+<p>例如：</p>
 <div class="codehilite"><pre><span class="k">class</span> <span class="t">Doughnut</span> {
   <span class="i">cook</span>() {
     <span class="k">print</span> <span class="s">&quot;Fry until golden brown.&quot;</span>;
@@ -876,25 +634,20 @@ there is no matching method, the <code>inner</code> call does nothing.</p>
 
 <span class="t">BostonCream</span>().<span class="i">cook</span>();
 </pre></div>
-<p>This should print:</p>
+<p>这应该打印：</p>
 <div class="codehilite"><pre>Fry until golden brown.
 Pipe full of custard and coat with chocolate.
 Place in a nice box.
 </pre></div>
 </li>
 <li>
-<p>In the chapter where I introduced Lox, <a href="the-lox-language.html#challenges">I challenged you</a> to
-come up with a couple of features you think the language is missing. Now
-that you know how to build an interpreter, implement one of those features.</p>
+<p>在我介绍 Lox 的章节中，<a href="the-lox-language.html#challenges">我向你发起挑战</a>，要求你提出一些你认为该语言缺少的功能。现在你已了解如何构建解释器，请实现其中一项功能。</p>
 </li>
 </ol>
 </div>
 
 <footer>
-<a href="a-bytecode-virtual-machine.html" class="next">
-  Next Part: &ldquo;A Bytecode Virtual Machine&rdquo; &rarr;
-</a>
-Handcrafted by Robert Nystrom&ensp;&mdash;&ensp;<a href="https://github.com/munificent/craftinginterpreters/blob/master/LICENSE" target="_blank">&copy; 2015&hairsp;&ndash;&hairsp;2021</a>
+<a href="a-bytecode-virtual-machine.html" class="next">   下一部分： “字节码虚拟机” → </a> 由 Robert Nystrom 精心编写 — <a href="https://github.com/munificent/craftinginterpreters/blob/master/LICENSE" target="_blank">© 2015 – 2021</a>
 </footer>
 </article>
 

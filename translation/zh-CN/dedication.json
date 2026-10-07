@@ -1,0 +1,145 @@
+{
+  "version": 1,
+  "page": "dedication.html",
+  "source_revision": "4a840f70f69c6ddd17cfef4f6964f8e1bcd8c3d4",
+  "units": [
+    {
+      "source": "Dedication · Crafting Interpreters",
+      "translation": "献辞 · 手写解释器",
+      "placeholders": []
+    },
+    {
+      "source": "§0§Dedication",
+      "translation": "§0§献辞",
+      "placeholders": [
+        "<small></small>"
+      ]
+    },
+    {
+      "source": "§0§← Previous§1§     §2§↑ Up§3§     §4§Next →§5§",
+      "translation": "§0§← 上一页§1§ §2§↑ 目录§3§ §4§下一页 →§5§",
+      "placeholders": [
+        "<a href=\"index.html\" title=\"Crafting Interpreters\" class=\"left\">",
+        "</a>",
+        "<a href=\"contents.html\" title=\"Table of Contents\">",
+        "</a>",
+        "<a href=\"acknowledgements.html\" title=\"Acknowledgements\" class=\"right\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§Dedication",
+      "translation": "§0§献辞",
+      "placeholders": [
+        "<small></small>"
+      ]
+    },
+    {
+      "source": "§0§← Previous§1§     §2§↑ Up§3§     §4§Next →§5§",
+      "translation": "§0§← 上一页§1§ §2§↑ 目录§3§ §4§下一页 →§5§",
+      "placeholders": [
+        "<a href=\"index.html\" title=\"Crafting Interpreters\" class=\"left\">",
+        "</a>",
+        "<a href=\"contents.html\" title=\"Table of Contents\">",
+        "</a>",
+        "<a href=\"acknowledgements.html\" title=\"Acknowledgements\" class=\"right\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Dedication",
+      "translation": "献辞",
+      "placeholders": []
+    },
+    {
+      "source": "To Ginny, I miss your stupid face.",
+      "translation": "对金妮来说，我想念你那张愚蠢的脸。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§   Next Part: “Acknowledgements” → §1§ Handcrafted by Robert Nystrom — §2§© 2015 – 2021§3§",
+      "translation": "§0§   下一部分： “致谢” → §1§ 由 Robert Nystrom 精心编写 — §2§© 2015 – 2021§3§",
+      "placeholders": [
+        "<a href=\"acknowledgements.html\" class=\"next\">",
+        "</a>",
+        "<a href=\"https://github.com/munificent/craftinginterpreters/blob/master/LICENSE\" target=\"_blank\">",
+        "</a>"
+      ]
+    }
+  ],
+  "attributes": [
+    {
+      "tag": "img",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Table of Contents",
+      "translation": "目录"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Acknowledgements",
+      "translation": "致谢"
+    },
+    {
+      "tag": "img",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Acknowledgements",
+      "translation": "致谢"
+    },
+    {
+      "tag": "img",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Table of Contents",
+      "translation": "目录"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Acknowledgements",
+      "translation": "致谢"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "My beloved dog and her stupid face.",
+      "translation": "我心爱的狗狗，以及它傻乎乎的脸。"
+    }
+  ],
+  "code_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+}

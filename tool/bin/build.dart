@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:glob/glob.dart';
@@ -48,7 +49,9 @@ void _buildPages({bool skipUpToDate = false}) {
   DateTime dependenciesModified;
   if (skipUpToDate) {
     dependenciesModified = _mostRecentlyModified(
-        ["asset/mustache/*.html", "c/*.{c,h}", "java/**.java"]);
+        ["asset/mustache/*.html", "c/*.{c,h}", "java/**.java",
+         "translation/zh-CN/*.json", "tool/translation.py",
+         "tool/generate_language_data.py"]);
   }
 
   var proseWords = 0;
@@ -63,6 +66,22 @@ void _buildPages({bool skipUpToDate = false}) {
   }
 
   if (totalWords > 0) {
+    // Restore the reviewed Chinese text and refresh English after rebuilding.
+    // The Python generator validates all pages before writing any translation.
+    if (Directory("translation/zh-CN").existsSync()) {
+      var python = Platform.environment["PYTHON"] ??
+          (Platform.isWindows ? "python" : "python3");
+      var result = Process.runSync(python,
+          ["-X", "utf8", "tool/generate_language_data.py", "--rebuilt-site"],
+          stdoutEncoding: utf8, stderrEncoding: utf8);
+      stdout.write(result.stdout);
+      if (result.exitCode != 0) {
+        stderr.write(result.stderr);
+        throw StateError("Translation validation failed. Review the changed "
+            "English text in translation/zh-CN before rebuilding.");
+      }
+    }
+
     var seconds = (watch.elapsedMilliseconds / 1000).toStringAsFixed(2);
     print("Built ${term.green(proseWords.withCommas)} words and "
         "${term.cyan(codeLines.withCommas)} lines of code "

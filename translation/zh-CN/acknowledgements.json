@@ -1,0 +1,167 @@
+{
+  "version": 1,
+  "page": "acknowledgements.html",
+  "source_revision": "4a840f70f69c6ddd17cfef4f6964f8e1bcd8c3d4",
+  "units": [
+    {
+      "source": "Acknowledgements · Crafting Interpreters",
+      "translation": "致谢 · 手写解释器",
+      "placeholders": []
+    },
+    {
+      "source": "§0§Acknowledgements",
+      "translation": "§0§致谢",
+      "placeholders": [
+        "<small></small>"
+      ]
+    },
+    {
+      "source": "§0§← Previous§1§     §2§↑ Up§3§     §4§Next →§5§",
+      "translation": "§0§← 上一页§1§ §2§↑ 目录§3§ §4§下一页 →§5§",
+      "placeholders": [
+        "<a href=\"dedication.html\" title=\"Dedication\" class=\"left\">",
+        "</a>",
+        "<a href=\"contents.html\" title=\"Table of Contents\">",
+        "</a>",
+        "<a href=\"contents.html\" title=\"Table of Contents\" class=\"right\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§Acknowledgements",
+      "translation": "§0§致谢",
+      "placeholders": [
+        "<small></small>"
+      ]
+    },
+    {
+      "source": "§0§← Previous§1§     §2§↑ Up§3§     §4§Next →§5§",
+      "translation": "§0§← 上一页§1§ §2§↑ 目录§3§ §4§下一页 →§5§",
+      "placeholders": [
+        "<a href=\"dedication.html\" title=\"Dedication\" class=\"left\">",
+        "</a>",
+        "<a href=\"contents.html\" title=\"Table of Contents\">",
+        "</a>",
+        "<a href=\"contents.html\" title=\"Table of Contents\" class=\"right\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Acknowledgements",
+      "translation": "致谢",
+      "placeholders": []
+    },
+    {
+      "source": "When the first copy of “§0§Game Programming Patterns§1§” sold, I guess I had the right to call myself an author. But it took time to feel comfortable with that label. Thank you to everyone who bought copies of my first book, and to the publishers and translators who brought it to other languages. You gave me the confidence to believe I could tackle a project of this scope. Well, that, and massively underestimating what I was getting myself into, but that’s on me.",
+      "translation": "当第一本《§0§游戏编程模式§1§》售出时，我想我就有资格称自己为作家了。但要坦然接受这个称呼，还需要一段时间。感谢所有购买我第一本书的人，以及将它带到其他语言中的出版商和译者。你们给了我信心，让我相信自己能完成这样一个规模的项目。当然，另一个原因是我大大低估了自己要面对的工作，不过那就是我自己的问题了。",
+      "placeholders": [
+        "<a href=\"https://gameprogrammingpatterns.com/\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "A fear particular to technical writing is §0§getting stuff wrong§1§. Tests and static analysis only get you so far. Once the code and prose is in ink on paper, there’s no fixing it. I am deeply grateful to the many people who filed issues and pull requests on the §2§open source repo§3§ for the book. Special thanks go to cm1776, who filed 145 tactfully worded issues pointing out hundreds of code errors, typos, and unclear sentences. The book is more accurate and readable because of you all.",
+      "translation": "技术写作特有的恐惧是§0§出错§1§。测试和静态分析只能让你到目前为止。一旦代码和散文被写在纸上，就无法修复了。我非常感谢许多在本书的§2§开源存储库§3§上提出问题和拉取请求的人。特别感谢 cm1776，他提交了 145 个措辞巧妙的问题，指出了数百个代码错误、拼写错误和不清楚的句子。因为你们，这本书变得更加准确和可读。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<a href=\"https://github.com/munificent/craftinginterpreters\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "I’m grateful to my copy editor Kari Somerton who braved a heap of computer science jargon and an unfamilar workflow in order to fix my many grammar errors and stylistic inconsistencies.",
+      "translation": "感谢文字编辑 Kari Somerton。她克服了大量计算机科学术语和不熟悉的工作流程带来的困难，纠正了我许多语法错误和文风不一致的问题。",
+      "placeholders": []
+    },
+    {
+      "source": "When the pandemic turned everyone’s life upside down, a number of people reached out to tell me that my book provided a helpful distraction. This book that I spent six years writing forms a chapter in my own life’s story and I’m grateful to the readers who contacted me and made that chapter more meaningful.",
+      "translation": "当大流行使每个人的生活发生翻天覆地的变化时，许多人主动告诉我，我的书提供了有益的分散注意力的方法。我花了六年时间写的这本书构成了我自己人生故事的一个章节，我很感谢那些与我联系并让这一章变得更有意义的读者。",
+      "placeholders": []
+    },
+    {
+      "source": "Finally, the deepest thanks go to my wife Megan and my daughters Lily and Gretchen. You patiently endured the time I had to sink into the book, and my stress while writing it. There’s no one I’d rather be stuck at home with.",
+      "translation": "最后，最深的感谢要献给我的妻子 Megan，以及我的女儿 Lily 和 Gretchen。你们耐心地承受了我投入这本书的时间，以及写作时的压力。如果要困在家里，我最愿意和你们一起。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§   Next Part: “Table of Contents” → §1§ Handcrafted by Robert Nystrom — §2§© 2015 – 2021§3§",
+      "translation": "§0§   下一部分： “目录” → §1§ 由 Robert Nystrom 精心编写 — §2§© 2015 – 2021§3§",
+      "placeholders": [
+        "<a href=\"contents.html\" class=\"next\">",
+        "</a>",
+        "<a href=\"https://github.com/munificent/craftinginterpreters/blob/master/LICENSE\" target=\"_blank\">",
+        "</a>"
+      ]
+    }
+  ],
+  "attributes": [
+    {
+      "tag": "img",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Dedication",
+      "translation": "献辞"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Table of Contents",
+      "translation": "目录"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Table of Contents",
+      "translation": "目录"
+    },
+    {
+      "tag": "img",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Dedication",
+      "translation": "献辞"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Table of Contents",
+      "translation": "目录"
+    },
+    {
+      "tag": "img",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Dedication",
+      "translation": "献辞"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Table of Contents",
+      "translation": "目录"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Table of Contents",
+      "translation": "目录"
+    }
+  ],
+  "code_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+}

@@ -1,0 +1,1974 @@
+{
+  "version": 1,
+  "page": "representing-code.html",
+  "source_revision": "4a840f70f69c6ddd17cfef4f6964f8e1bcd8c3d4",
+  "units": [
+    {
+      "source": "Representing Code · Crafting Interpreters",
+      "translation": "表示代码 · 手写解释器",
+      "placeholders": []
+    },
+    {
+      "source": "§0§Representing Code§1§§2§",
+      "translation": "§0§表示代码§1§§2§",
+      "placeholders": [
+        "<a href=\"#top\">",
+        "<small>5</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Context-Free Grammars§2§",
+      "translation": "§0§§1§上下文无关文法§2§",
+      "placeholders": [
+        "<a href=\"#context-free-grammars\">",
+        "<small>5.1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Implementing Syntax Trees§2§",
+      "translation": "§0§§1§实现语法树§2§",
+      "placeholders": [
+        "<a href=\"#implementing-syntax-trees\">",
+        "<small>5.2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Working with Trees§2§",
+      "translation": "§0§§1§操作树§2§",
+      "placeholders": [
+        "<a href=\"#working-with-trees\">",
+        "<small>5.3</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ A (Not Very) Pretty Printer§2§",
+      "translation": "§0§§1§一个（不怎么）漂亮的格式化打印器§2§",
+      "placeholders": [
+        "<a href=\"#a-not-very-pretty-printer\">",
+        "<small>5.4</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§Challenges§1§",
+      "translation": "§0§练习§1§",
+      "placeholders": [
+        "<a href=\"#challenges\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§← Previous§1§     §2§↑ Up§3§     §4§Next →§5§",
+      "translation": "§0§← 上一页§1§ §2§↑ 返回上级§3§ §4§下一页 →§5§",
+      "placeholders": [
+        "<a href=\"scanning.html\" title=\"Scanning\" class=\"left\">",
+        "</a>",
+        "<a href=\"a-tree-walk-interpreter.html\" title=\"A Tree-Walk Interpreter\">",
+        "</a>",
+        "<a href=\"parsing-expressions.html\" title=\"Parsing Expressions\" class=\"right\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§Representing Code§1§§2§",
+      "translation": "§0§表示代码§1§§2§",
+      "placeholders": [
+        "<a href=\"#top\">",
+        "<small>5</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Context-Free Grammars§2§",
+      "translation": "§0§§1§上下文无关文法§2§",
+      "placeholders": [
+        "<a href=\"#context-free-grammars\">",
+        "<small>5.1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Implementing Syntax Trees§2§",
+      "translation": "§0§§1§实现语法树§2§",
+      "placeholders": [
+        "<a href=\"#implementing-syntax-trees\">",
+        "<small>5.2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Working with Trees§2§",
+      "translation": "§0§§1§操作树§2§",
+      "placeholders": [
+        "<a href=\"#working-with-trees\">",
+        "<small>5.3</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ A (Not Very) Pretty Printer§2§",
+      "translation": "§0§§1§一个（不怎么）漂亮的格式化打印器§2§",
+      "placeholders": [
+        "<a href=\"#a-not-very-pretty-printer\">",
+        "<small>5.4</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§Challenges§1§",
+      "translation": "§0§练习§1§",
+      "placeholders": [
+        "<a href=\"#challenges\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§← Previous§1§     §2§↑ Up§3§     §4§Next →§5§",
+      "translation": "§0§← 上一页§1§ §2§↑ 返回上级§3§ §4§下一页 →§5§",
+      "placeholders": [
+        "<a href=\"scanning.html\" title=\"Scanning\" class=\"left\">",
+        "</a>",
+        "<a href=\"a-tree-walk-interpreter.html\" title=\"A Tree-Walk Interpreter\">",
+        "</a>",
+        "<a href=\"parsing-expressions.html\" title=\"Parsing Expressions\" class=\"right\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Representing Code",
+      "translation": "表示代码",
+      "placeholders": []
+    },
+    {
+      "source": "To dwellers in a wood, almost every species of tree has its voice as well as its feature. §0§Thomas Hardy, §1§Under the Greenwood Tree§2§§3§",
+      "translation": "对于森林里的居民来说，几乎每一种树都有它的声音和特征。 §0§托马斯·哈代，§1§绿林树下§2§§3§",
+      "placeholders": [
+        "<cite>",
+        "<em>",
+        "</em>",
+        "</cite>"
+      ]
+    },
+    {
+      "source": "In the §0§last chapter§1§, we took the raw source code as a string and transformed it into a slightly higher-level representation: a series of tokens. The parser we’ll write in the §2§next chapter§3§ takes those tokens and transforms them yet again, into an even richer, more complex representation.",
+      "translation": "在§0§上一章§1§中，我们将原始源代码作为字符串，并将其转换为稍微高级的表示形式：一系列词法单元。我们将在§2§下一章§3§中编写的语法分析器会采用这些词法单元并将它们再次转换为更丰富、更复杂的表示形式。",
+      "placeholders": [
+        "<a href=\"scanning.html\">",
+        "</a>",
+        "<a href=\"parsing-expressions.html\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Before we can produce that representation, we need to define it. That’s the subject of this chapter. Along the way, we’ll §0§cover§1§ some theory around formal grammars, feel the difference between functional and object-oriented programming, go over a couple of design patterns, and do some metaprogramming.",
+      "translation": "在生成该表示之前，我们需要定义它。这就是本章的主题。在此过程中，我们将§0§介绍§1§一些有关形式化的文法的理论，感受函数式编程和面向对象编程之间的区别，回顾一些设计模式，并做一些元编程的工作。",
+      "placeholders": [
+        "<span name=\"boring\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "I was so worried about this being one of the most boring chapters in the book that I kept stuffing more fun ideas into it until I ran out of room.",
+      "translation": "我非常担心这是书中最无聊的章节之一，所以我不断地往里面塞进更多有趣的想法，直到我没有空间了。",
+      "placeholders": []
+    },
+    {
+      "source": "Before we do all that, let’s focus on the main goal§0§—§1§a representation for code. It should be simple for the parser to produce and easy for the interpreter to consume. If you haven’t written a parser or interpreter yet, those requirements aren’t exactly illuminating. Maybe your intuition can help. What is your brain doing when you play the part of a §2§human§3§ interpreter? How do you mentally evaluate an arithmetic expression like this:",
+      "translation": "在我们完成所有这些之前，让我们先关注主要目标§0§——§1§代码的表示。 语法分析器的生产应该很简单，解释器的消费也应该很容易。如果你还没有编写语法分析器或解释器，那么这些要求并不完全有启发性。也许你的直觉可以提供帮助。当你扮演§2§人类§3§ 解释器时，你的大脑在做什么？你如何在心里求值这样的算术表达式：",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Because you understand the order of operations§0§—§1§the old “§2§Please Excuse My Dear Aunt Sally§3§” stuff§4§—§5§you know that the multiplication is evaluated before the addition or subtraction. One way to visualize that precedence is using a tree. Leaf nodes are numbers, and interior nodes are operators with branches for each of their operands.",
+      "translation": "因为你了解运算顺序§0§——§1§旧的“§2§请原谅我亲爱的莎莉阿姨§3§”的东西§4§——§5§你知道乘法是在加法或减法之前计算的。可视化优先级的一种方法是使用树。叶节点是数字，内部节点是运算符，每个节点都有分支操作数。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<a href=\"https://en.wikipedia.org/wiki/Order_of_operations#Mnemonics\">",
+        "</a>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "In order to evaluate an arithmetic node, you need to know the numeric values of its subtrees, so you have to evaluate those first. That means working your way from the leaves up to the root§0§—§1§a §2§post-order§3§ traversal:",
+      "translation": "为了求值算术节点，你需要知道其子树的数值，因此必须首先求值它们。这意味着从叶子到根§0§——§1§§2§后序§3§遍历：",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "A. Starting with the full tree, evaluate the bottom-most operation, §0§.",
+      "translation": "A. 从完整的树开始，求值最底层的操作 §0§。",
+      "placeholders": [
+        "<code>2 * 3</code>"
+      ]
+    },
+    {
+      "source": "B. Now we can evaluate the §0§.",
+      "translation": "B. 现在我们可以求值 §0§。",
+      "placeholders": [
+        "<code>+</code>"
+      ]
+    },
+    {
+      "source": "C. Next, the §0§.",
+      "translation": "C。接下来是 §0§。",
+      "placeholders": [
+        "<code>-</code>"
+      ]
+    },
+    {
+      "source": "D. The final answer.",
+      "translation": "D、最终答案。",
+      "placeholders": []
+    },
+    {
+      "source": "If I gave you an arithmetic expression, you could draw one of these trees pretty easily. Given a tree, you can evaluate it without breaking a sweat. So it intuitively seems like a workable representation of our code is a §0§tree§1§ that matches the grammatical structure§2§—§3§the operator nesting§4§—§5§of the language.",
+      "translation": "如果我给你一个算术表达式，你可以很容易地画出其中一棵树。给定一棵树，你可以毫不费力地求值它。因此，直观上我们的代码的可行表示似乎是一个与语言的语法结构§0§（§1§运算符嵌套§2§——§3§）相匹配的§4§树§5§。",
+      "placeholders": [
+        "<span\nname=\"only\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "That’s not to say a tree is the §0§only§1§ possible representation of our code. In §2§Part III§3§, we’ll generate bytecode, another representation that isn’t as human friendly but is closer to the machine.",
+      "translation": "这并不是说树是我们代码的§0§唯一§1§可能的表示形式。在§2§部分 III§3§中，我们将生成字节码，这是另一种表示形式，虽然对人类不太友好，但更接近机器。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<a href=\"a-bytecode-virtual-machine.html\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "We need to get more precise about what that grammar is then. Like lexical grammars in the last chapter, there is a long ton of theory around syntactic grammars. We’re going into that theory a little more than we did when scanning because it turns out to be a useful tool throughout much of the interpreter. We start by moving one level up the §0§Chomsky hierarchy§1§§2§ . . . §3§",
+      "translation": "那么，我们需要更精确地描述这种文法。和上一章的词法文法一样，句法文法也有大量相关理论。这次我们会比词法分析时稍微深入一些，因为这些理论在解释器的许多部分都很有用。先从§0§乔姆斯基层次结构§1§向上移动一级开始§2§……§3§",
+      "placeholders": [
+        "<a href=\"https://en.wikipedia.org/wiki/Chomsky_hierarchy\">",
+        "</a>",
+        "<span class=\"ellipse\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "§0§§1§Context-Free Grammars§2§",
+      "translation": "§0§§1§上下文无关文法§2§",
+      "placeholders": [
+        "<a href=\"#context-free-grammars\" id=\"context-free-grammars\">",
+        "<small>5&#8202;.&#8202;1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "In the last chapter, the formalism we used for defining the lexical grammar§0§—§1§the rules for how characters get grouped into tokens§2§—§3§was called a §4§regular language§5§. That was fine for our scanner, which emits a flat sequence of tokens. But regular languages aren’t powerful enough to handle expressions which can nest arbitrarily deeply.",
+      "translation": "上一章中，我们定义词法文法所用的形式化体系§0§——§1§描述字符如何组成词法单元的规则§2§——§3§称为§4§正则语言§5§。它足以满足扫描器的需要，因为扫描器生成的是平铺的词法单元序列。但正则语言的表达能力不足以处理可以任意深地嵌套的表达式。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "We need a bigger hammer, and that hammer is a §0§context-free grammar§1§ (§2§CFG§3§). It’s the next heaviest tool in the toolbox of §4§§5§formal grammars§6§§7§. A formal grammar takes a set of atomic pieces it calls its “alphabet”. Then it defines a (usually infinite) set of “strings” that are “in” the grammar. Each string is a sequence of “letters” in the alphabet.",
+      "translation": "我们需要一把更大的锤子，这个锤子是 §0§上下文无关文法§1§ (§2§CFG§3§)。它是§4§§5§形式化的文法§6§§7§工具箱中第二重的工具。 形式化的文法采用一组被称为“字母表”的原子片段。然后它定义了文法“中”的一组（通常是无限的）“字符串”。每个字符串都是字母表中的一系列“字母”。",
+      "placeholders": [
+        "<strong>",
+        "</strong>",
+        "<strong>",
+        "</strong>",
+        "<strong>",
+        "<a href=\"https://en.wikipedia.org/wiki/Formal_grammar\">",
+        "</a>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "I’m using all those quotes because the terms get a little confusing as you move from lexical to syntactic grammars. In our scanner’s grammar, the alphabet consists of individual characters and the strings are the valid lexemes§0§—§1§roughly “words”. In the syntactic grammar we’re talking about now, we’re at a different level of granularity. Now each “letter” in the alphabet is an entire token and a “string” is a sequence of §2§tokens§3§§4§—§5§an entire expression.",
+      "translation": "我用了这么多引号，是因为从词法文法转向句法文法时，这些术语有点容易混淆。在扫描器的文法中，字母表由单个字符组成，字符串则是有效的词素§0§——§1§大致相当于“单词”。现在讨论句法文法时，我们处于不同的粒度层级：字母表中的每个“字母”都是一个完整的词法单元，而“字符串”是一串§2§词法单元§3§§4§——§5§也就是一个完整的表达式。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<em>",
+        "</em>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Oof. Maybe a table will help:",
+      "translation": "噢。也许一张表格会有所帮助：",
+      "placeholders": []
+    },
+    {
+      "source": "Terminology",
+      "translation": "术语",
+      "placeholders": []
+    },
+    {
+      "source": "Lexical grammar",
+      "translation": "词法文法",
+      "placeholders": []
+    },
+    {
+      "source": "Syntactic grammar",
+      "translation": "句法文法",
+      "placeholders": []
+    },
+    {
+      "source": "The “alphabet” is§0§ . . .§1§",
+      "translation": "“字母表”是§0§ ……§1§",
+      "placeholders": [
+        "<span class=\"ellipse\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Characters",
+      "translation": "字符",
+      "placeholders": []
+    },
+    {
+      "source": "Tokens",
+      "translation": "词法单元",
+      "placeholders": []
+    },
+    {
+      "source": "A “string” is§0§ . . .§1§",
+      "translation": "“字符串”是§0§ ……§1§",
+      "placeholders": [
+        "<span class=\"ellipse\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Lexeme or token",
+      "translation": "词素或词法单元",
+      "placeholders": []
+    },
+    {
+      "source": "Expression",
+      "translation": "表达式",
+      "placeholders": []
+    },
+    {
+      "source": "It’s implemented by the§0§ . . .§1§",
+      "translation": "它是由§0§ 实现的……§1§",
+      "placeholders": [
+        "<span class=\"ellipse\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Scanner",
+      "translation": "Scanner",
+      "placeholders": []
+    },
+    {
+      "source": "Parser",
+      "translation": "Parser",
+      "placeholders": []
+    },
+    {
+      "source": "A formal grammar’s job is to specify which strings are valid and which aren’t. If we were defining a grammar for English sentences, “eggs are tasty for breakfast” would be in the grammar, but “tasty breakfast for are eggs” would probably not.",
+      "translation": "形式文法的作用，是规定哪些字符串有效，哪些无效。如果我们为英语句子定义文法，“eggs are tasty for breakfast”会符合文法，而“tasty breakfast for are eggs”大概不会。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§Rules for grammars§2§",
+      "translation": "§0§§1§文法规则§2§",
+      "placeholders": [
+        "<a href=\"#rules-for-grammars\" id=\"rules-for-grammars\">",
+        "<small>5&#8202;.&#8202;1&#8202;.&#8202;1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "How do we write down a grammar that contains an infinite number of valid strings? We obviously can’t list them all out. Instead, we create a finite set of rules. You can think of them as a game that you can “play” in one of two directions.",
+      "translation": "我们如何写出包含无限多个有效字符串的文法？我们显然无法将它们全部列出。相反，我们创建一组有限的规则。你可以将它们视为一种可以在两个方向之一“玩”的游戏。",
+      "placeholders": []
+    },
+    {
+      "source": "If you start with the rules, you can use them to §0§generate§1§ strings that are in the grammar. Strings created this way are called §2§derivations§3§ because each is §4§derived§5§ from the rules of the grammar. In each step of the game, you pick a rule and follow what it tells you to do. Most of the lingo around formal grammars comes from playing them in this direction. Rules are called §6§productions§7§ because they §8§produce§9§ strings in the grammar.",
+      "translation": "从规则出发，就可以用它们§0§生成§1§属于该文法的字符串。这样得到的字符串称为§2§推导§3§，因为每一个都是从文法规则§4§推导§5§出来的。游戏的每一步，你都选择一条规则，按它的指示行事。形式文法的大部分术语，都来自按这个方向玩游戏。规则称为§6§产生式§7§，因为它们§8§产生§9§属于该文法的字符串。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<strong>",
+        "</strong>",
+        "<em>",
+        "</em>",
+        "<strong>",
+        "</strong>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Each production in a context-free grammar has a §0§head§1§§2§—§3§its §4§name§5§§6§—§7§and a §8§body§9§, which describes what it generates. In its pure form, the body is simply a list of symbols. Symbols come in two delectable flavors:",
+      "translation": "上下文无关文法中的每条产生式都有一个§0§头部§1§§2§——§3§也就是它的§4§名称§5§§6§——§7§以及一个§8§主体§9§，用于描述它生成的内容。在最纯粹的形式下，主体就是一个符号列表。符号有两种诱人的类别：",
+      "placeholders": [
+        "<strong>",
+        "</strong>",
+        "<span class=\"em\">",
+        "</span>",
+        "<span\nname=\"name\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>",
+        "<strong>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "Restricting heads to a single symbol is a defining feature of context-free grammars. More powerful formalisms like §0§§1§unrestricted grammars§2§§3§ allow a sequence of symbols in the head as well as in the body.",
+      "translation": "将头部限制为单个符号，是上下文无关文法的一个定义特征。§0§§1§无限制文法§2§§3§等表达能力更强的形式体系，允许头部和主体都包含一串符号。",
+      "placeholders": [
+        "<strong>",
+        "<a href=\"https://en.wikipedia.org/wiki/Unrestricted_grammar\">",
+        "</a>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "A §0§terminal§1§ is a letter from the grammar’s alphabet. You can think of it like a literal value. In the syntactic grammar we’re defining, the terminals are individual lexemes§2§—§3§tokens coming from the scanner like §4§ or §5§.",
+      "translation": "§0§终结符§1§是文法字母表中的一个字母。你可以把它看作字面量值。在我们定义的句法文法中，终结符是单个词素§2§——§3§也就是扫描器生成的词法单元，例如 §4§ 或 §5§。",
+      "placeholders": [
+        "<strong>",
+        "</strong>",
+        "<span class=\"em\">",
+        "</span>",
+        "<code>if</code>",
+        "<code>1234</code>"
+      ]
+    },
+    {
+      "source": "These are called “terminals”, in the sense of an “end point” because they don’t lead to any further “moves” in the game. You simply produce that one symbol.",
+      "translation": "这些被称为“终结符”，在“终点”的意义上，因为它们不会导致游戏中任何进一步的“移动”。你只需生成该符号即可。",
+      "placeholders": []
+    },
+    {
+      "source": "A §0§nonterminal§1§ is a named reference to another rule in the grammar. It means “play that rule and insert whatever it produces here”. In this way, the grammar composes.",
+      "translation": "§0§非终结符§1§是对文法中另一条规则的具名引用。它的意思是“按那条规则进行，把它产生的内容插入这里”。文法就是这样组合起来的。",
+      "placeholders": [
+        "<strong>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "There is one last refinement: you may have multiple rules with the same name. When you reach a nonterminal with that name, you are allowed to pick any of the rules for it, whichever floats your boat.",
+      "translation": "最后还有一项改进：你可以有多条同名规则。遇到该名称的非终结符时，可以任选其中一条规则，随你喜欢。",
+      "placeholders": []
+    },
+    {
+      "source": "To make this concrete, we need a §0§way§1§ to write down these production rules. People have been trying to crystallize grammar all the way back to Pāṇini’s §2§Ashtadhyayi§3§, which codified Sanskrit grammar a mere couple thousand years ago. Not much progress happened until John Backus and company needed a notation for specifying ALGOL 58 and came up with §4§§5§Backus-Naur form§6§§7§ (§8§BNF§9§). Since then, nearly everyone uses some flavor of BNF, tweaked to their own tastes.",
+      "translation": "要把这些想法具体表达出来，我们需要一种§0§方式§1§来写下产生式。人们尝试明确描述文法的历史，可追溯到 Pāṇini 的 §2§Ashtadhyayi§3§，它在区区几千年前就系统整理了梵语文法。此后进展不大，直到 John Backus 及其同事需要一种表示法来描述 ALGOL 58，提出了§4§§5§巴科斯–诺尔范式§6§§7§（§8§BNF§9§）。从那以后，几乎所有人都使用某种 BNF 变体，并根据各自偏好加以调整。",
+      "placeholders": [
+        "<span name=\"turtles\">",
+        "</span>",
+        "<em>",
+        "</em>",
+        "<a href=\"https://en.wikipedia.org/wiki/Backus%E2%80%93Naur_form\">",
+        "<strong>",
+        "</strong>",
+        "</a>",
+        "<strong>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "I tried to come up with something clean. Each rule is a name, followed by an arrow (§0§), followed by a sequence of symbols, and finally ending with a semicolon (§1§). Terminals are quoted strings, and nonterminals are lowercase words.",
+      "translation": "我试图想出一些干净的东西。每个规则都是一个名称，后跟一个箭头 (§0§)，然后是一系列符号，最后以分号 (§1§) 结尾。 终结符是带引号的字符串，非终结符是小写单词。",
+      "placeholders": [
+        "<code>→</code>",
+        "<code>;</code>"
+      ]
+    },
+    {
+      "source": "Yes, we need to define a syntax to use for the rules that define our syntax. Should we specify that §0§metasyntax§1§ too? What notation do we use for §2§it?§3§ It’s languages all the way down!",
+      "translation": "没错，我们需要先定义一种语法，用它来编写定义语法的规则。我们是否也应该规定这种§0§元语法§1§？又该用什么记法来描述§2§它§3§呢？往下每一层都是语言！",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Using that, here’s a grammar for §0§breakfast§1§ menus:",
+      "translation": "使用它，这是一个用于§0§早餐§1§菜单的文法：",
+      "placeholders": [
+        "<span name=\"breakfast\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Yes, I really am going to be using breakfast examples throughout this entire book. Sorry.",
+      "translation": "是的，我确实将在整本书中使用早餐示例。对不起。",
+      "placeholders": []
+    },
+    {
+      "source": "We can use this grammar to generate random breakfasts. Let’s play a round and see how it works. By age-old convention, the game starts with the first rule in the grammar, here §0§. There are three productions for that, and we randomly pick the first one. Our resulting string looks like:",
+      "translation": "我们可以用这套文法生成随机的早餐。来玩一轮，看看它如何运作。按照由来已久的惯例，游戏从文法的第一条规则开始，这里就是 §0§。它有三条产生式，我们随机选择第一条。得到的字符串是：",
+      "placeholders": [
+        "<code>breakfast</code>"
+      ]
+    },
+    {
+      "source": "We need to expand that first nonterminal, §0§, so we pick a production for that. Let’s pick:",
+      "translation": "我们需要展开第一个非终结符 §0§，因此为它选择一条产生式。就选：",
+      "placeholders": [
+        "<code>protein</code>"
+      ]
+    },
+    {
+      "source": "Next, we need a production for §0§, and so we pick §1§. That’s a terminal, so we add that. Now our string looks like:",
+      "translation": "接下来，需要选择 §0§ 的产生式，于是选用 §1§。它是终结符，直接添加即可。现在，字符串变成：",
+      "placeholders": [
+        "<code>cooked</code>",
+        "<code>\"poached\"</code>"
+      ]
+    },
+    {
+      "source": "The next non-terminal is §0§ again. The first §1§ production we chose recursively refers back to the §2§ rule. Recursion in the grammar is a good sign that the language being defined is context-free instead of regular. In particular, recursion where the recursive nonterminal has productions on §3§both§4§ sides implies that the language is not regular.",
+      "translation": "下一个非终结符又是 §0§。最初选用的 §1§ 产生式递归引用了 §2§ 规则。文法中出现递归，往往表明所定义的语言是上下文无关语言，而非正则语言。尤其是递归非终结符§3§两侧§4§都有产生式的递归形式，意味着这种语言不是正则语言。",
+      "placeholders": [
+        "<code>breakfast</code>",
+        "<code>breakfast</code>",
+        "<code>breakfast</code>",
+        "<span name=\"nest\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Imagine that we’ve recursively expanded the §0§ rule here several times, like “bacon with bacon with bacon with§1§ . . . §2§” In order to complete the string correctly, we need to add an §3§equal§4§ number of “on the side” bits to the end. Tracking the number of required trailing parts is beyond the capabilities of a regular grammar. Regular grammars can express §5§repetition§6§, but they can’t §7§keep count§8§ of how many repetitions there are, which is necessary to ensure that the string has the same number of §9§ and §10§ parts.",
+      "translation": "想象一下，我们在这里已经递归展开了 §0§ 规则多次，比如“bacon with bacon with bacon with§1§……§2§”。要正确补全这个字符串，就必须在末尾添加§3§数量相等§4§的“on the side”片段。跟踪所需尾部片段的数量，超出了正则文法的能力。正则文法能够表达§5§重复§6§，却无法§7§统计§8§重复了多少次，而这正是保证字符串中 §9§ 和 §10§ 片段数量相等所必需的。",
+      "placeholders": [
+        "<code>breakfast</code>",
+        "<span class=\"ellipse\">",
+        "</span>",
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>",
+        "<code>with</code>",
+        "<code>on the side</code>"
+      ]
+    },
+    {
+      "source": "We could keep picking the first production for §0§ over and over again yielding all manner of breakfasts like “bacon with sausage with scrambled eggs with bacon§1§ . . . §2§” We won’t though. This time we’ll pick §3§. There are three rules for that, each of which contains only a terminal. We’ll pick “English muffin”.",
+      "translation": "我们本可以不断选用 §0§ 的第一个产生式，生成各种早餐，比如“bacon with sausage with scrambled eggs with bacon§1§……§2§”。不过，这次不再如此，而是选择 §3§。它有三条规则，每条都只包含一个终结符。我们选择“English muffin”。",
+      "placeholders": [
+        "<code>breakfast</code>",
+        "<span class=\"ellipse\">",
+        "</span>",
+        "<code>bread</code>"
+      ]
+    },
+    {
+      "source": "With that, every nonterminal in the string has been expanded until it finally contains only terminals and we’re left with:",
+      "translation": "这样，字符串中的每个非终结符都被扩展，直到它最终只包含终结符，我们剩下：",
+      "placeholders": []
+    },
+    {
+      "source": "Throw in some ham and Hollandaise, and you’ve got eggs Benedict.",
+      "translation": "加入一些火腿和荷兰酱，你就得到了班尼迪克蛋。",
+      "placeholders": []
+    },
+    {
+      "source": "Any time we hit a rule that had multiple productions, we just picked one arbitrarily. It is this flexibility that allows a short number of grammar rules to encode a combinatorially larger set of strings. The fact that a rule can refer to itself§0§—§1§directly or indirectly§2§—§3§kicks it up even more, letting us pack an infinite number of strings into a finite grammar.",
+      "translation": "每当遇到有多条产生式的规则，我们都会任选一条。正是这种灵活性，使少量文法规则能够表示数量庞大的字符串组合。规则还能引用自身§0§——§1§直接或间接地§2§——§3§这进一步增强了它的能力，使有限的文法可以表示无限多个字符串。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "§0§§1§Enhancing our notation§2§",
+      "translation": "§0§§1§扩充记法§2§",
+      "placeholders": [
+        "<a href=\"#enhancing-our-notation\" id=\"enhancing-our-notation\">",
+        "<small>5&#8202;.&#8202;1&#8202;.&#8202;2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Stuffing an infinite set of strings in a handful of rules is pretty fantastic, but let’s take it further. Our notation works, but it’s tedious. So, like any good language designer, we’ll sprinkle a little syntactic sugar on top§0§—§1§some extra convenience notation. In addition to terminals and nonterminals, we’ll allow a few other kinds of expressions in the body of a rule:",
+      "translation": "将无限的字符串集合填充到少数规则中是非常奇妙的，但让我们更进一步。我们的符号可以工作，但是很乏味。因此，像任何优秀的语言设计师一样，我们会在上面撒上一些语法糖§0§——§1§一些额外的方便符号。除了终结符和非终结符之外，我们还允许在规则正文中使用其他几种表达式：",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Instead of repeating the rule name each time we want to add another production for it, we’ll allow a series of productions separated by a pipe (§0§).",
+      "translation": "我们将允许用竖线 (§0§) 分隔一系列的产生式，而不是每次要为其添加另一个产生式时都重复规则名称。",
+      "placeholders": [
+        "<code>|</code>"
+      ]
+    },
+    {
+      "source": "Further, we’ll allow parentheses for grouping and then allow §0§ within that to select one from a series of options within the middle of a production.",
+      "translation": "此外，我们允许用括号分组，并在组内使用 §0§，从产生式中间的一系列选项里选择一个。",
+      "placeholders": [
+        "<code>|</code>"
+      ]
+    },
+    {
+      "source": "Using recursion to support repeated sequences of symbols has a certain appealing §0§purity§1§, but it’s kind of a chore to make a separate named sub-rule each time we want to loop. So, we also use a postfix §2§ to allow the previous symbol or group to be repeated zero or more times.",
+      "translation": "使用递归来支持重复的符号序列具有一定吸引力的§0§纯度§1§，但是每次我们想要循环时创建一个单独的命名子规则有点麻烦。因此，我们还使用后缀 §2§ 来允许前一个符号或组重复零次或多次。",
+      "placeholders": [
+        "<span name=\"purity\">",
+        "</span>",
+        "<code>*</code>"
+      ]
+    },
+    {
+      "source": "This is how the Scheme programming language works. It has no built-in looping functionality at all. Instead, §0§all§1§ repetition is expressed in terms of recursion.",
+      "translation": "这就是 Scheme 编程语言的工作原理。它根本没有内置循环功能。相反，§0§所有§1§重复均以递归表示。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "A postfix §0§ is similar, but requires the preceding production to appear at least once.",
+      "translation": "后缀 §0§ 类似，但要求前面的产生式至少出现一次。",
+      "placeholders": [
+        "<code>+</code>"
+      ]
+    },
+    {
+      "source": "A postfix §0§ is for an optional production. The thing before it can appear zero or one time, but not more.",
+      "translation": "后缀 §0§ 表示可选的产生式。它前面的内容可以出现零次或一次，但不能更多。",
+      "placeholders": [
+        "<code>?</code>"
+      ]
+    },
+    {
+      "source": "With all of those syntactic niceties, our breakfast grammar condenses down to:",
+      "translation": "有了所有这些文法细节，我们的早餐文法可以浓缩为：",
+      "placeholders": []
+    },
+    {
+      "source": "Not too bad, I hope. If you’re used to grep or using §0§regular expressions§1§ in your text editor, most of the punctuation should be familiar. The main difference is that symbols here represent entire tokens, not single characters.",
+      "translation": "我希望还不错。如果你习惯在文本编辑器中使用 grep 或使用§0§正则表达式§1§，那么大多数标点符号应该很熟悉。主要区别在于，这里的符号代表整个词法单元，而不是单个字符。",
+      "placeholders": [
+        "<a href=\"https://en.wikipedia.org/wiki/Regular_expression#Standards\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "We’ll use this notation throughout the rest of the book to precisely describe Lox’s grammar. As you work on programming languages, you’ll find that context-free grammars (using this or §0§EBNF§1§ or some other notation) help you crystallize your informal syntax design ideas. They are also a handy medium for communicating with other language hackers about syntax.",
+      "translation": "我们将在本书的其余部分中使用这种符号来精确描述 Lox 的文法。当你使用编程语言时，你会发现上下文无关文法（使用此或 §0§EBNF§1§ 或其他符号）可以帮助你具体化非正式的语法设计思想。它们也是与其他语言黑客就语法进行交流的便捷媒介。",
+      "placeholders": [
+        "<a href=\"https://en.wikipedia.org/wiki/Extended_Backus%E2%80%93Naur_form\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "The rules and productions we define for Lox are also our guide to the tree data structure we’re going to implement to represent code in memory. Before we can do that, we need an actual grammar for Lox, or at least enough of one for us to get started.",
+      "translation": "我们为 Lox 定义的规则和产生式也是我们将要实现的用于表示内存中代码的树数据结构的指南。在此之前，我们需要一个用于 Lox 的实际文法，或者至少足够我们开始使用。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§A Grammar for Lox expressions§2§",
+      "translation": "§0§§1§Lox 表达式的文法§2§",
+      "placeholders": [
+        "<a href=\"#a-grammar-for-lox-expressions\" id=\"a-grammar-for-lox-expressions\">",
+        "<small>5&#8202;.&#8202;1&#8202;.&#8202;3</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "In the previous chapter, we did Lox’s entire lexical grammar in one fell swoop. Every keyword and bit of punctuation is there. The syntactic grammar is larger, and it would be a real bore to grind through the entire thing before we actually get our interpreter up and running.",
+      "translation": "上一章，我们一口气完成了 Lox 的整个词法文法，其中包含所有关键字和标点符号。句法文法更庞大；要是在解释器真正运行起来之前，先把它全部讲完，实在会很枯燥。",
+      "placeholders": []
+    },
+    {
+      "source": "Instead, we’ll crank through a subset of the language in the next couple of chapters. Once we have that mini-language represented, parsed, and interpreted, then later chapters will progressively add new features to it, including the new syntax. For now, we are going to worry about only a handful of expressions:",
+      "translation": "相反，我们将在接下来的几章中学习该语言的一个子集。一旦我们对迷你语言进行了表示、解析和解释，后面的章节将逐步为其添加新功能，包括新的语法。目前，我们只关心少数表达式：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§Literals.§1§ Numbers, strings, Booleans, and §2§.",
+      "translation": "§0§字面量。§1§数字、字符串、布尔值和 §2§。",
+      "placeholders": [
+        "<strong>",
+        "</strong>",
+        "<code>nil</code>"
+      ]
+    },
+    {
+      "source": "§0§Unary expressions.§1§ A prefix §2§ to perform a logical not, and §3§ to negate a number.",
+      "translation": "§0§一元表达式。§1§前缀 §2§ 执行逻辑非，§3§ 执行否定数字。",
+      "placeholders": [
+        "<strong>",
+        "</strong>",
+        "<code>!</code>",
+        "<code>-</code>"
+      ]
+    },
+    {
+      "source": "§0§Binary expressions.§1§ The infix arithmetic (§2§, §3§, §4§, §5§) and logic operators (§6§, §7§, §8§, §9§, §10§, §11§) we know and love.",
+      "translation": "§0§二元表达式。§1§中缀算术（§2§、§3§、§4§、§5§）和逻辑运算符（§6§、 §7§、§8§、§9§、§10§、§11§）我们了解并喜爱。",
+      "placeholders": [
+        "<strong>",
+        "</strong>",
+        "<code>+</code>",
+        "<code>-</code>",
+        "<code>*</code>",
+        "<code>/</code>",
+        "<code>==</code>",
+        "<code>!=</code>",
+        "<code>&lt;</code>",
+        "<code>&lt;=</code>",
+        "<code>&gt;</code>",
+        "<code>&gt;=</code>"
+      ]
+    },
+    {
+      "source": "§0§Parentheses.§1§ A pair of §2§ and §3§ wrapped around an expression.",
+      "translation": "§0§括号。§1§ 一对 §2§ 和 §3§ 包裹在表达式周围。",
+      "placeholders": [
+        "<strong>",
+        "</strong>",
+        "<code>(</code>",
+        "<code>)</code>"
+      ]
+    },
+    {
+      "source": "That gives us enough syntax for expressions like:",
+      "translation": "这为我们提供了足够的语法用于表达式，例如：",
+      "placeholders": []
+    },
+    {
+      "source": "Using our handy dandy new notation, here’s a grammar for those:",
+      "translation": "使用我们方便的新符号，这里有一个文法：",
+      "placeholders": []
+    },
+    {
+      "source": "There’s one bit of extra §0§metasyntax§1§ here. In addition to quoted strings for terminals that match exact lexemes, we §2§ terminals that are a single lexeme whose text representation may vary. §3§ is any number literal, and §4§ is any string literal. Later, we’ll do the same for §5§.",
+      "translation": "这里有一点额外的§0§元语法§1§。除了与词素完全匹配的终结符的带引号字符串外，我们的 §2§ 终结符是单个词素，其文本表示可能有所不同。 §3§ 是任意数字字面量，§4§ 是任意字符串字面量。稍后，我们将对 §5§ 执行相同的操作。",
+      "placeholders": [
+        "<span name=\"play\">",
+        "</span>",
+        "<code>CAPITALIZE</code>",
+        "<code>NUMBER</code>",
+        "<code>STRING</code>",
+        "<code>IDENTIFIER</code>"
+      ]
+    },
+    {
+      "source": "This grammar is actually ambiguous, which we’ll see when we get to parsing it. But it’s good enough for now.",
+      "translation": "这个文法实际上是不明确的，当我们到达语法分析时我们就会看到这一点。但目前来说已经足够了。",
+      "placeholders": []
+    },
+    {
+      "source": "If you’re so inclined, try using this grammar to generate a few expressions like we did with the breakfast grammar before. Do the resulting expressions look right to you? Can you make it generate anything wrong like §0§?",
+      "translation": "如果你愿意，请尝试使用此文法生成一些表达式，就像我们之前对早餐文法所做的那样。你觉得生成的表达式合适吗？你能让它产生像 §0§ 这样的错误吗？",
+      "placeholders": [
+        "<code>1 + / 3</code>"
+      ]
+    },
+    {
+      "source": "§0§§1§Implementing Syntax Trees§2§",
+      "translation": "§0§§1§实现语法树§2§",
+      "placeholders": [
+        "<a href=\"#implementing-syntax-trees\" id=\"implementing-syntax-trees\">",
+        "<small>5&#8202;.&#8202;2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Finally, we get to write some code. That little expression grammar is our skeleton. Since the grammar is recursive§0§—§1§note how §2§, §3§, and §4§ all refer back to §5§§6§—§7§our data structure will form a tree. Since this structure represents the syntax of our language, it’s called a §8§§9§syntax tree§10§§11§.",
+      "translation": "最后，我们开始编写一些代码。那个小表达式文法就是我们的骨架。由于文法是递归的§0§——§1§注意 §2§、§3§ 和 §4§ 都如何引用 §5§§6§——§7§我们的数据结构将形成一棵树。由于这个结构代表了我们语言的语法，所以它被称为 §8§§9§语法树§10§§11§。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<code>grouping</code>",
+        "<code>unary</code>",
+        "<code>binary</code>",
+        "<code>expression</code>",
+        "<span class=\"em\">",
+        "</span>",
+        "<span\nname=\"ast\">",
+        "<strong>",
+        "</strong>",
+        "</span>"
+      ]
+    },
+    {
+      "source": "In particular, we’re defining an §0§abstract syntax tree§1§ (§2§AST§3§). In a §4§parse tree§5§, every single grammar production becomes a node in the tree. An AST elides productions that aren’t needed by later phases.",
+      "translation": "具体来说，我们定义的是一棵§0§抽象语法树§1§（§2§AST§3§）。在§4§语法分析树§5§中，每条文法产生式都会成为树中的一个节点。AST 会省略后续阶段不需要的产生式。",
+      "placeholders": [
+        "<strong>",
+        "</strong>",
+        "<strong>",
+        "</strong>",
+        "<strong>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "Our scanner used a single Token class to represent all kinds of lexemes. To distinguish the different kinds§0§—§1§think the number §2§ versus the string §3§§4§—§5§we included a simple TokenType enum. Syntax trees are not so §6§homogeneous§7§. Unary expressions have a single operand, binary expressions have two, and literals have none.",
+      "translation": "我们的扫描器使用单个 Token 类来表示各种词素。为了区分不同的类型§0§——§1§认为数字 §2§ 与字符串 §3§§4§——§5§我们添加了一个简单的 TokenType 枚举。 语法树并不是那么§6§同质§7§。一元表达式有一个操作数，二元表达式有两个，而字面量没有。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<code>123</code>",
+        "<code>\"123\"</code>",
+        "<span class=\"em\">",
+        "</span>",
+        "<span\nname=\"token-data\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "We §0§could§1§ mush that all together into a single Expression class with an arbitrary list of children. Some compilers do. But I like getting the most out of Java’s type system. So we’ll define a base class for expressions. Then, for each kind of expression§2§—§3§each production under §4§§5§—§6§we create a subclass that has fields for the nonterminals specific to that rule. This way, we get a compile error if we, say, try to access the second operand of a unary expression.",
+      "translation": "我们§0§可以§1§把这些内容都塞进一个 Expression 类，用任意长度的子节点列表表示。有些编译器就是这样做的。但我喜欢充分利用 Java 的类型系统。因此，我们为表达式定义一个基类。随后，对于每一种表达式§2§——§3§也就是 §4§ 下的每条产生式§5§——§6§创建一个子类，并用字段表示该规则中特有的非终结符。这样，如果试图访问一元表达式的第二个操作数，就会产生编译错误。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<span class=\"em\">",
+        "</span>",
+        "<code>expression</code>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Tokens aren’t entirely homogeneous either. Tokens for literals store the value, but other kinds of lexemes don’t need that state. I have seen scanners that use different classes for literals and other kinds of lexemes, but I figured I’d keep things simpler.",
+      "translation": "词法单元也并不完全同质。字面量的词法单元保存值，但其他类型的词素不需要这种状态。我见过为字面量和其他词素使用不同类的扫描器，不过这里我想让实现保持简单。",
+      "placeholders": []
+    },
+    {
+      "source": "Something like this:",
+      "translation": "像这样的东西：",
+      "placeholders": []
+    },
+    {
+      "source": "I avoid abbreviations in my code because they trip up a reader who doesn’t know what they stand for. But in compilers I’ve looked at, “Expr” and “Stmt” are so ubiquitous that I may as well start getting you used to them now.",
+      "translation": "我避免在代码中使用缩写，因为不知道缩写含义的读者容易被绊住。但在我看过的编译器中，“Expr”和“Stmt”实在太常见了，不如现在就让你习惯它们。",
+      "placeholders": []
+    },
+    {
+      "source": "Expr is the base class that all expression classes inherit from. As you can see from §0§, the subclasses are nested inside of it. There’s no technical need for this, but it lets us cram all of the classes into a single Java file.",
+      "translation": "Expr 是所有表达式类继承的基类。从 §0§ 中可以看到，子类嵌套在其中。这没有技术上的需要，但它让我们可以将所有类塞进一个 Java 文件中。",
+      "placeholders": [
+        "<code>Binary</code>"
+      ]
+    },
+    {
+      "source": "§0§§1§Disoriented objects§2§",
+      "translation": "§0§§1§迷失方向的对象§2§",
+      "placeholders": [
+        "<a href=\"#disoriented-objects\" id=\"disoriented-objects\">",
+        "<small>5&#8202;.&#8202;2&#8202;.&#8202;1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "You’ll note that, much like the Token class, there aren’t any methods here. It’s a dumb structure. Nicely typed, but merely a bag of data. This feels strange in an object-oriented language like Java. Shouldn’t the class §0§do stuff§1§?",
+      "translation": "你会注意到，和 Token 类一样，这里没有任何方法。这只是一个没有行为的数据结构：类型标注明确，却不过是一包数据。在 Java 这样的面向对象语言中，这看起来有些奇怪。类难道不应该§0§做些什么§1§吗？",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The problem is that these tree classes aren’t owned by any single domain. Should they have methods for parsing since that’s where the trees are created? Or interpreting since that’s where they are consumed? Trees span the border between those territories, which means they are really owned by §0§neither§1§.",
+      "translation": "问题在于，这些树类并不属于某个单一领域。它们是在语法分析时创建的，是否该拥有语法分析方法？它们是在解释执行时使用的，是否该拥有解释方法？树横跨这些领域的边界，这意味着它们实际上§0§不属于其中任何一个§1§。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "In fact, these types exist to enable the parser and interpreter to §0§communicate§1§. That lends itself to types that are simply data with no associated behavior. This style is very natural in functional languages like Lisp and ML where §2§all§3§ data is separate from behavior, but it feels odd in Java.",
+      "translation": "事实上，这些类型的存在是为了使语法分析器和解释器能够§0§通信§1§。这适合于没有关联行为的简单数据类型。这种风格在 Lisp 和 ML 等函数式语言中非常自然，其中§2§所有§3§数据都与行为分离，但在 Java 中感觉很奇怪。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Functional programming aficionados right now are jumping up to exclaim “See! Object-oriented languages are a bad fit for an interpreter!” I won’t go that far. You’ll recall that the scanner itself was admirably suited to object-orientation. It had all of the mutable state to keep track of where it was in the source code, a well-defined set of public methods, and a handful of private helpers.",
+      "translation": "函数式编程爱好者这时会跳起来喊：“看！面向对象语言不适合实现解释器！”我不会得出这么极端的结论。你还记得，扫描器本身非常适合面向对象：它有跟踪源代码位置所需的全部可变状态，有一组定义明确的公共方法，还有少量私有辅助方法。",
+      "placeholders": []
+    },
+    {
+      "source": "My feeling is that each phase or part of the interpreter works fine in an object-oriented style. It is the data structures that flow between them that are stripped of behavior.",
+      "translation": "我的感觉是，解释器的每个阶段或部分都可以在面向对象的风格下正常工作。在它们之间流动的数据结构被剥夺了行为。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§Metaprogramming the trees§2§",
+      "translation": "§0§§1§用元编程生成树§2§",
+      "placeholders": [
+        "<a href=\"#metaprogramming-the-trees\" id=\"metaprogramming-the-trees\">",
+        "<small>5&#8202;.&#8202;2&#8202;.&#8202;2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Java can express behavior-less classes, but I wouldn’t say that it’s particularly great at it. Eleven lines of code to stuff three fields in an object is pretty tedious, and when we’re all done, we’re going to have 21 of these classes.",
+      "translation": "Java 可以表达无行为类，但我不会说它特别擅长。用 11 行代码将 3 个字段填充到一个对象中是相当乏味的，当我们全部完成后，我们将拥有 21 个这样的类。",
+      "placeholders": []
+    },
+    {
+      "source": "I don’t want to waste your time or my ink writing all that down. Really, what is the essence of each subclass? A name, and a list of typed fields. That’s it. We’re smart language hackers, right? Let’s §0§automate§1§.",
+      "translation": "我不想浪费你的时间或我的笔墨把这些写下来。真的，每个子类的本质是什么？一个名称，以及一个键入字段的列表。就是这样。我们是聪明的语言黑客，对吧？让我们§0§自动化§1§。",
+      "placeholders": [
+        "<span\nname=\"automate\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Picture me doing an awkward robot dance when you read that. “AU-TO-MATE.”",
+      "translation": "当你读到这篇文章时，想象一下我正在跳一场尴尬的机器人舞。 “AU-TO-MATE。”",
+      "placeholders": []
+    },
+    {
+      "source": "Instead of tediously handwriting each class definition, field declaration, constructor, and initializer, we’ll hack together a §0§script§1§ that does it for us. It has a description of each tree type§2§—§3§its name and fields§4§—§5§and it prints out the Java code needed to define a class with that name and state.",
+      "translation": "我们不需要繁琐地手写每个类定义、字段声明、构造函数和初始化器，而是编写一个为我们完成这些工作的§0§脚本§1§。它有每个树类型的描述§2§——§3§其名称和字段§4§——§5§，并打印出定义具有该名称和状态的类所需的 Java 代码。",
+      "placeholders": [
+        "<span\nname=\"python\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "This script is a tiny Java command-line app that generates a file named “Expr.java”:",
+      "translation": "该脚本是一个小型 Java 命令行应用程序，它生成一个名为“Expr.java”的文件：",
+      "placeholders": []
+    },
+    {
+      "source": "I got the idea of scripting the syntax tree classes from Jim Hugunin, creator of Jython and IronPython.",
+      "translation": "我从 Jython 和 IronPython 的创建者 Jim Hugunin 那里得到了编写语法树类脚本的想法。",
+      "placeholders": []
+    },
+    {
+      "source": "An actual scripting language would be a better fit for this than Java, but I’m trying not to throw too many languages at you.",
+      "translation": "实际的脚本语言比 Java 更适合这种情况，但我尽量不要向你提供太多语言。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§tool/GenerateAst.java§1§§2§ create new file",
+      "translation": "§0§tool/GenerateAst.java§1§ §2§创建新文件",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§tool/GenerateAst.java§1§, create new file",
+      "translation": "§0§tool/GenerateAst.java§1§，创建新文件",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Note that this file is in a different package, §0§ instead of §1§. This script isn’t part of the interpreter itself. It’s a tool §2§we§3§, the people hacking on the interpreter, run ourselves to generate the syntax tree classes. When it’s done, we treat “Expr.java” like any other file in the implementation. We are merely automating how that file gets authored.",
+      "translation": "注意，这个文件放在不同的包中，是 §0§，而不是 §1§。这个脚本不是解释器自身的一部分，而是由§2§我们§3§这些开发解释器的人自行运行、用来生成语法树类的工具。运行完以后，我们把“Expr.java”当作实现中的普通文件。我们只是把这个文件的编写过程自动化了。",
+      "placeholders": [
+        "<code>.tool</code>",
+        "<code>.lox</code>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "To generate the classes, it needs to have some description of each type and its fields.",
+      "translation": "要生成类，需要对每种类型及其字段有一些描述。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§tool/GenerateAst.java§1§§2§ in §3§main§4§()",
+      "translation": "§0§tool/GenerateAst.java§1§ §2§ 在 §3§main§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§tool/GenerateAst.java§1§, in §2§main§3§()",
+      "translation": "§0§tool/GenerateAst.java§1§，在 §2§main§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "For brevity’s sake, I jammed the descriptions of the expression types into strings. Each is the name of the class followed by §0§ and the list of fields, separated by commas. Each field has a type and a name.",
+      "translation": "为了简洁起见，我将表达式类型的描述塞进字符串中。每个都是类的名称，后跟 §0§ 和字段的列表，以逗号分隔。每个字段都有一个类型和名称。",
+      "placeholders": [
+        "<code>:</code>"
+      ]
+    },
+    {
+      "source": "The first thing §0§ needs to do is output the base Expr class.",
+      "translation": "§0§ 需要做的第一件事是输出 Expr 基类。",
+      "placeholders": [
+        "<code>defineAst()</code>"
+      ]
+    },
+    {
+      "source": "§0§tool/GenerateAst.java§1§§2§ add after §3§main§4§()",
+      "translation": "§0§tool/GenerateAst.java§1§ §2§在§3§main§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§tool/GenerateAst.java§1§, add after §2§main§3§()",
+      "translation": "§0§tool/GenerateAst.java§1§，添加在 §2§main§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "When we call this, §0§ is “Expr”, which is both the name of the class and the name of the file it outputs. We pass this as an argument instead of hardcoding the name because we’ll add a separate family of classes later for statements.",
+      "translation": "当我们调用它时，§0§ 是“Expr”，它既是类的名称，也是它输出的文件的名称。我们将其作为实参传递，而不是对名称进行硬编码，因为稍后我们将为语句添加一个单独的类系列。",
+      "placeholders": [
+        "<code>baseName</code>"
+      ]
+    },
+    {
+      "source": "Inside the base class, we define each subclass.",
+      "translation": "在基类内部，我们定义了每个子类。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§tool/GenerateAst.java§1§§2§ in §3§defineAst§4§()",
+      "translation": "§0§tool/GenerateAst.java§1§ §2§ 在 §3§defineAst§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§tool/GenerateAst.java§1§, in §2§defineAst§3§()",
+      "translation": "§0§tool/GenerateAst.java§1§，在 §2§defineAst§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "This isn’t the world’s most elegant string manipulation code, but that’s fine. It only runs on the exact set of class definitions we give it. Robustness ain’t a priority.",
+      "translation": "这不是世界上最优雅的字符串操作代码，但没关系。它仅在我们提供的一组确切的类定义上运行。稳健性不是优先考虑的事情。",
+      "placeholders": []
+    },
+    {
+      "source": "That code, in turn, calls:",
+      "translation": "该代码依次调用：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§tool/GenerateAst.java§1§§2§ add after §3§defineAst§4§()",
+      "translation": "§0§tool/GenerateAst.java§1§ §2§在§3§defineAst§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§tool/GenerateAst.java§1§, add after §2§defineAst§3§()",
+      "translation": "§0§tool/GenerateAst.java§1§，添加在 §2§defineAst§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "There we go. All of that glorious Java boilerplate is done. It declares each field in the class body. It defines a constructor for the class with parameters for each field and initializes them in the body.",
+      "translation": "好了，所有这些漂亮的 Java 样板代码都已完成。它在类体中声明每个字段，为类定义一个构造函数，每个字段都有对应的形参，并在构造函数体中初始化这些字段。",
+      "placeholders": []
+    },
+    {
+      "source": "Compile and run this Java program now and it §0§blasts§1§ out a new “.java” file containing a few dozen lines of code. That file’s about to get even longer.",
+      "translation": "现在编译并运行这个 Java 程序，它会§0§输出§1§一个包含几十行代码的新“.java”文件。这个文件马上还会变得更长。",
+      "placeholders": [
+        "<span name=\"longer\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "§0§Appendix II§1§ contains the code generated by this script once we’ve finished implementing jlox and defined all of its syntax tree nodes.",
+      "translation": "§0§附录 II§1§ 包含我们完成 jlox 实现并定义其所有语法树节点后由该脚本生成的代码。",
+      "placeholders": [
+        "<a href=\"appendix-ii.html\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Working with Trees§2§",
+      "translation": "§0§§1§操作树§2§",
+      "placeholders": [
+        "<a href=\"#working-with-trees\" id=\"working-with-trees\">",
+        "<small>5&#8202;.&#8202;3</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Put on your imagination hat for a moment. Even though we aren’t there yet, consider what the interpreter will do with the syntax trees. Each kind of expression in Lox behaves differently at runtime. That means the interpreter needs to select a different chunk of code to handle each expression type. With tokens, we can simply switch on the TokenType. But we don’t have a “type” enum for the syntax trees, just a separate Java class for each one.",
+      "translation": "暂时发挥一下想象力。虽然还没到那一步，先想想解释器会怎样处理语法树。Lox 中不同表达式的运行时行为不同，因此解释器需要选择不同的代码来处理每种表达式类型。对于词法单元，可以直接根据 TokenType 做 switch 分支判断。但语法树没有这样的“类型”枚举，而是每种节点对应一个独立的 Java 类。",
+      "placeholders": []
+    },
+    {
+      "source": "We could write a long chain of type tests:",
+      "translation": "我们可以编写一长串类型测试：",
+      "placeholders": []
+    },
+    {
+      "source": "But all of those sequential type tests are slow. Expression types whose names are alphabetically later would take longer to execute because they’d fall through more §0§ cases before finding the right type. That’s not my idea of an elegant solution.",
+      "translation": "但所有这些顺序类型测试都很慢。名称按字母顺序排列较晚的表达式类型将需要更长的时间来执行，因为它们在找到正确的类型之前会经历更多的 §0§ 情况。这不是我心目中的优雅解决方案。",
+      "placeholders": [
+        "<code>if</code>"
+      ]
+    },
+    {
+      "source": "We have a family of classes and we need to associate a chunk of behavior with each one. The natural solution in an object-oriented language like Java is to put those behaviors into methods on the classes themselves. We could add an abstract §0§§1§§2§ method on Expr which each subclass would then implement to interpret itself.",
+      "translation": "我们有一系列类，我们需要将块行为与每个类关联起来。像 Java 这样的面向对象语言的自然解决方案是将这些行为放入类本身的方法中。我们可以在 Expr 上添加一个抽象 §0§§1§§2§ 方法，然后每个子类都会实现它来解释自己。",
+      "placeholders": [
+        "<span name=\"interpreter-pattern\">",
+        "<code>interpret()</code>",
+        "</span>"
+      ]
+    },
+    {
+      "source": "This exact thing is literally called the §0§“Interpreter pattern”§1§ in §2§Design Patterns: Elements of Reusable Object-Oriented Software§3§, by Erich Gamma, et al.",
+      "translation": "这个做法就叫作§0§“解释器模式”§1§，这个名称出自 Erich Gamma 等人所著的§2§《设计模式：可复用面向对象软件的基础》§3§。",
+      "placeholders": [
+        "<a href=\"https://en.wikipedia.org/wiki/Interpreter_pattern\">",
+        "</a>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "This works alright for tiny projects, but it scales poorly. Like I noted before, these tree classes span a few domains. At the very least, both the parser and interpreter will mess with them. As §0§you’ll see later§1§, we need to do name resolution on them. If our language was statically typed, we’d have a type checking pass.",
+      "translation": "这对于小型项目来说没问题，但扩展性很差。正如我之前提到的，这些树类跨越了几个领域。至少，语法分析器和解释器都会搞乱它们。 §0§你稍后会看到§1§，我们需要对它们进行名称解析。如果我们的语言是静态类型的，我们就会通过类型检查。",
+      "placeholders": [
+        "<a href=\"resolving-and-binding.html\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "If we added instance methods to the expression classes for every one of those operations, that would smush a bunch of different domains together. That violates §0§separation of concerns§1§ and leads to hard-to-maintain code.",
+      "translation": "如果我们为每个操作将实例方法添加到表达式类中，那么就会将一堆不同的域混合在一起。这违反了§0§关注点分离§1§并导致代码难以维护。",
+      "placeholders": [
+        "<a href=\"https://en.wikipedia.org/wiki/Separation_of_concerns\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§The expression problem§2§",
+      "translation": "§0§§1§表达式问题§2§",
+      "placeholders": [
+        "<a href=\"#the-expression-problem\" id=\"the-expression-problem\">",
+        "<small>5&#8202;.&#8202;3&#8202;.&#8202;1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "This problem is more fundamental than it may seem at first. We have a handful of types, and a handful of high-level operations like “interpret”. For each pair of type and operation, we need a specific implementation. Picture a table:",
+      "translation": "这个问题比乍看起来更根本。我们有几种类型，也有几种“解释执行”这样的高层操作。每一对类型和操作，都需要一个具体实现。设想一张表格：",
+      "placeholders": []
+    },
+    {
+      "source": "Rows are types, and columns are operations. Each cell represents the unique piece of code to implement that operation on that type.",
+      "translation": "行是类型，列是操作。每个单元格代表在该类型上实现该操作的唯一代码段。",
+      "placeholders": []
+    },
+    {
+      "source": "An object-oriented language like Java assumes that all of the code in one row naturally hangs together. It figures all the things you do with a type are likely related to each other, and the language makes it easy to define them together as methods inside the same class.",
+      "translation": "像 Java 这样的面向对象语言假设一行中的所有代码自然地挂在一起。它认为你对类型所做的所有操作都可能彼此相关，并且该语言可以轻松地将它们一起定义为同一类中的方法。",
+      "placeholders": []
+    },
+    {
+      "source": "This makes it easy to extend the table by adding new rows. Simply define a new class. No existing code has to be touched. But imagine if you want to add a new §0§operation§1§§2§—§3§a new column. In Java, that means cracking open each of those existing classes and adding a method to it.",
+      "translation": "这使得通过添加新行来扩展表变得容易。只需定义一个新类即可。无需触及任何现有代码。但想象一下，如果你想添加一个新的§0§操作§1§§2§——§3§一个新列。在 Java 中，这意味着破解每个现有类并向其添加方法。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Functional paradigm languages in the §0§ML§1§ family flip that around. There, you don’t have classes with methods. Types and functions are totally distinct. To implement an operation for a number of different types, you define a single function. In the body of that function, you use §2§pattern matching§3§§4§—§5§sort of a type-based switch on steroids§6§—§7§to implement the operation for each type all in one place.",
+      "translation": "§0§ML§1§ 家族的函数式语言则把这个关系反了过来。在这些语言中，没有带方法的类。类型和函数完全分离。要为多种类型实现某个操作，你只需定义一个函数。在函数体内，用§2§模式匹配§3§§4§——§5§可以看成加强版的按类型分支的 switch§6§——§7§在同一个地方实现各类型对应的操作。",
+      "placeholders": [
+        "<span name=\"ml\">",
+        "</span>",
+        "<em>",
+        "</em>",
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "ML, short for “metalanguage” was created by Robin Milner and friends and forms one of the main branches in the great programming language family tree. Its children include SML, Caml, OCaml, Haskell, and F#. Even Scala, Rust, and Swift bear a strong resemblance.",
+      "translation": "ML 是“元语言”的缩写，由 Robin Milner 和朋友创建，构成了伟大的编程语言家族的主要分支之一。其子项包括 SML、Caml、OCaml、Haskell 和 F#。甚至 Scala、Rust 和 Swift 也有很强的相似之处。",
+      "placeholders": []
+    },
+    {
+      "source": "Much like Lisp, it is one of those languages that is so full of good ideas that language designers today are still rediscovering them over forty years later.",
+      "translation": "就像 Lisp 一样，它是一种充满了好想法的语言，以至于今天的语言设计者在四十多年后仍在重新发现它们。",
+      "placeholders": []
+    },
+    {
+      "source": "This makes it trivial to add new operations§0§—§1§simply define another function that pattern matches on all of the types.",
+      "translation": "这使得添加新操作变得很简单§0§——§1§只需定义另一个与所有类型模式匹配的函数即可。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "But, conversely, adding a new type is hard. You have to go back and add a new case to all of the pattern matches in all of the existing functions.",
+      "translation": "但相反，添加新类型却很困难。你必须返回并向所有现有函数中的所有模式匹配添加一个新案例。",
+      "placeholders": []
+    },
+    {
+      "source": "Each style has a certain “grain” to it. That’s what the paradigm name literally says§0§—§1§an object-oriented language wants you to §2§orient§3§ your code along the rows of types. A functional language instead encourages you to lump each column’s worth of code together into a §4§function§5§.",
+      "translation": "每种风格都有自己的“纹理”。范式的名称就已经说明了这一点§0§——§1§面向对象语言希望你沿着类型所在的行来§2§组织§3§代码，而函数式语言则鼓励你将每一列的代码集中在一个§4§函数§5§中。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "A bunch of smart language nerds noticed that neither style made it easy to add §0§both§1§ rows and columns to the §2§table§3§. They called this difficulty the “expression problem” because§4§—§5§like we are now§6§—§7§they first ran into it when they were trying to figure out the best way to model expression syntax tree nodes in a compiler.",
+      "translation": "一群聪明的语言迷注意到，这两种风格§0§都§1§无法轻松地将行和列添加到§2§表§3§中。他们将这个难题称为“表达式问题”，因为§4§——§5§就像我们现在一样§6§——§7§他们第一次遇到这个难题是在尝试找出对编译器中的表达式语法树节点进行建模的最佳方法时。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<span name=\"multi\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Languages with §0§multimethods§1§, like Common Lisp’s CLOS, Dylan, and Julia do support adding both new types and operations easily. What they typically sacrifice is either static type checking, or separate compilation.",
+      "translation": "具有§0§多方法§1§的语言，例如 Common Lisp 的 CLOS、Dylan 和 Julia 确实支持轻松添加新类型和操作。他们通常牺牲的是静态类型检查或单独编译。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "People have thrown all sorts of language features, design patterns, and programming tricks to try to knock that problem down but no perfect language has finished it off yet. In the meantime, the best we can do is try to pick a language whose orientation matches the natural architectural seams in the program we’re writing.",
+      "translation": "人们使用了各种语言特性、设计模式和编程技巧来试图解决这个问题，但还没有一种完美的语言能够解决这个问题。与此同时，我们能做的最好的事情就是尝试选择一种语言，其方向与我们正在编写的程序中的自然架构接缝相匹配。",
+      "placeholders": []
+    },
+    {
+      "source": "Object-orientation works fine for many parts of our interpreter, but these tree classes rub against the grain of Java. Fortunately, there’s a design pattern we can bring to bear on it.",
+      "translation": "面向对象对于解释器的许多部分都工作得很好，但是这些树类与 Java 的纹理相冲突。幸运的是，我们可以采用一种设计模式来实现它。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§The Visitor pattern§2§",
+      "translation": "§0§§1§访问者模式§2§",
+      "placeholders": [
+        "<a href=\"#the-visitor-pattern\" id=\"the-visitor-pattern\">",
+        "<small>5&#8202;.&#8202;3&#8202;.&#8202;2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "The §0§Visitor pattern§1§ is the most widely misunderstood pattern in all of §2§Design Patterns§3§, which is really saying something when you look at the software architecture excesses of the past couple of decades.",
+      "translation": "§0§访问者模式§1§ 是所有§2§设计模式§3§中被最广泛误解的模式，当你看看过去几十年的软件架构过剩情况时，它确实说明了一些问题。",
+      "placeholders": [
+        "<strong>",
+        "</strong>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The trouble starts with terminology. The pattern isn’t about “visiting”, and the “accept” method in it doesn’t conjure up any helpful imagery either. Many think the pattern has to do with traversing trees, which isn’t the case at all. We §0§are§1§ going to use it on a set of classes that are tree-like, but that’s a coincidence. As you’ll see, the pattern works as well on a single object.",
+      "translation": "问题始于术语。该模式与“访问”无关，并且其中的“接受”方法也不会让人联想到任何有用的图像。许多人认为这种模式与遍历树木有关，但事实并非如此。我们将在一组树状类上使用它，但这§0§是§1§一个巧合。正如你将看到的，该模式同样适用于单个对象。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The Visitor pattern is really about approximating the functional style within an OOP language. It lets us add new columns to that table easily. We can define all of the behavior for a new operation on a set of types in one place, without having to touch the types themselves. It does this the same way we solve almost every problem in computer science: by adding a layer of indirection.",
+      "translation": "访问者模式实际上是近似于 OOP 语言中的函数式风格。它使我们可以轻松地向该表添加新列。我们可以在一个地方定义一组类型上的新操作的所有行为，而不必触及类型本身。它的实现方式与我们解决计算机科学中几乎所有问题的方式相同：通过添加间接层。",
+      "placeholders": []
+    },
+    {
+      "source": "Before we apply it to our auto-generated Expr classes, let’s walk through a simpler example. Say we have two kinds of pastries: §0§beignets§1§ and crullers.",
+      "translation": "在将其应用到自动生成的 Expr 类之前，让我们先看一个更简单的示例。假设我们有两种糕点：§0§beignets§1§ 和油条。",
+      "placeholders": [
+        "<span\nname=\"beignet\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "A beignet (pronounced “ben-yay”, with equal emphasis on both syllables) is a deep-fried pastry in the same family as doughnuts. When the French colonized North America in the 1700s, they brought beignets with them. Today, in the US, they are most strongly associated with the cuisine of New Orleans.",
+      "translation": "贝奈特饼（读作“ben-yay”，两个音节重音相同）是一种与甜甜圈同属一类的油炸糕点。18 世纪法国人在北美殖民时，也把贝奈特饼带了过去。如今，在美国，它们最让人联想到新奥尔良的美食。",
+      "placeholders": []
+    },
+    {
+      "source": "My preferred way to consume them is fresh out of the fryer at Café du Monde, piled high in powdered sugar, and washed down with a cup of café au lait while I watch tourists staggering around trying to shake off their hangover from the previous night’s revelry.",
+      "translation": "我最喜欢的食用方式是在 Café du Monde 的油炸锅中新鲜出炉，里面堆满了糖粉，然后喝一杯牛奶咖啡，同时我看着游客摇摇晃晃地走来走去，试图摆脱前一晚狂欢的宿醉。",
+      "placeholders": []
+    },
+    {
+      "source": "We want to be able to define new pastry operations§0§—§1§cooking them, eating them, decorating them, etc.§2§—§3§without having to add a new method to each class every time. Here’s how we do it. First, we define a separate interface.",
+      "translation": "我们希望能够定义新的糕点操作§0§——§1§烹饪、食用、装饰等§2§——§3§而不必每次都向每个类添加新的方法。我们是这样做的。首先，我们定义一个单独的接口。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "In §0§Design Patterns§1§, both of these methods are confusingly named §2§, and they rely on overloading to distinguish them. This leads some readers to think that the correct visit method is chosen §3§at runtime§4§ based on its parameter type. That isn’t the case. Unlike over§5§riding§6§, over§7§loading§8§ is statically dispatched at compile time.",
+      "translation": "在§0§《设计模式》§1§中，这两个方法都被命名为 §2§，靠重载来区分，令人困惑。这使一些读者以为，正确的 visit 方法是在§3§运行时§4§根据参数类型选择的。事实并非如此。与§5§重写§6§不同，§7§重载§8§在编译时进行静态分派。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<code>visit()</code>",
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Using distinct names for each method makes the dispatch more obvious, and also shows you how to apply this pattern in languages that don’t support overloading.",
+      "translation": "为每个方法使用不同的名称使调度更加明显，并且还向你展示了如何在不支持重载的语言中应用此模式。",
+      "placeholders": []
+    },
+    {
+      "source": "Each operation that can be performed on pastries is a new class that implements that interface. It has a concrete method for each type of pastry. That keeps the code for the operation on both types all nestled snugly together in one class.",
+      "translation": "可以对糕点执行的每个操作都是一个实现该接口的新类。每种糕点都有一个具体的方法。这使得两种类型的操作代码都紧密地放在一个类中。",
+      "placeholders": []
+    },
+    {
+      "source": "Given some pastry, how do we route it to the correct method on the visitor based on its type? Polymorphism to the rescue! We add this method to Pastry:",
+      "translation": "给定一些糕点，我们如何根据其类型将其路由到访问者上正确的方法？ 多态来救援！我们将这个方法添加到 Pastry 中：",
+      "placeholders": []
+    },
+    {
+      "source": "Each subclass implements it.",
+      "translation": "每个子类都实现它。",
+      "placeholders": []
+    },
+    {
+      "source": "And:",
+      "translation": "并且：",
+      "placeholders": []
+    },
+    {
+      "source": "To perform an operation on a pastry, we call its §0§ method and pass in the visitor for the operation we want to execute. The pastry§1§—§2§the specific subclass’s overriding implementation of §3§§4§—§5§turns around and calls the appropriate visit method on the visitor and passes §6§itself§7§ to it.",
+      "translation": "要对糕点执行操作，我们将其称为 §0§ 方法并传入我们要执行的操作的访问者。 Pastry§1§——§2§特定的子类的 §3§§4§ 的重写实现——§5§转身并调用访问者的适当访问方法并将§6§自身§7§传递给它。",
+      "placeholders": [
+        "<code>accept()</code>",
+        "<span class=\"em\">",
+        "</span>",
+        "<code>accept()</code>",
+        "<span class=\"em\">",
+        "</span>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "That’s the heart of the trick right there. It lets us use polymorphic dispatch on the §0§pastry§1§ classes to select the appropriate method on the §2§visitor§3§ class. In the table, each pastry class is a row, but if you look at all of the methods for a single visitor, they form a §4§column§5§.",
+      "translation": "这就是技巧的核心。它允许我们在 §0§pastry§1§ 类上使用多态分派来在 §2§visitor§3§ 类上选择适当的方法。在表中，每个糕点类占一行，但如果你查看单个访问者的所有方法，它们会形成一个§4§列§5§。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "We added one §0§ method to each class, and we can use it for as many visitors as we want without ever having to touch the pastry classes again. It’s a clever pattern.",
+      "translation": "我们在每个类中添加了一个 §0§ 方法，我们可以为任意数量的访问者使用它，而无需再次接触糕点类。这是一个聪明的模式。",
+      "placeholders": [
+        "<code>accept()</code>"
+      ]
+    },
+    {
+      "source": "§0§§1§Visitors for expressions§2§",
+      "translation": "§0§§1§表达式的访问者§2§",
+      "placeholders": [
+        "<a href=\"#visitors-for-expressions\" id=\"visitors-for-expressions\">",
+        "<small>5&#8202;.&#8202;3&#8202;.&#8202;3</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "OK, let’s weave it into our expression classes. We’ll also §0§refine§1§ the pattern a little. In the pastry example, the visit and §2§ methods don’t return anything. In practice, visitors often want to define operations that produce values. But what return type should §3§ have? We can’t assume every visitor class wants to produce the same type, so we’ll use generics to let each implementation fill in a return type.",
+      "translation": "OK，让我们将其编织到我们的表达式类中。我们还将稍微§0§细化§1§该模式。在糕点示例中，访问和 §2§ 方法不会返回任何内容。在实践中，访问者通常希望定义产生值的操作。但是 §3§ 应该有什么返回类型呢？我们不能假设每个访问者类都想要生成相同的类型，因此我们将使用泛型来让每个实现填充一个返回类型。",
+      "placeholders": [
+        "<span\nname=\"context\">",
+        "</span>",
+        "<code>accept()</code>",
+        "<code>accept()</code>"
+      ]
+    },
+    {
+      "source": "Another common refinement is an additional “context” parameter that is passed to the visit methods and then sent back through as a parameter to §0§. That lets operations take an additional parameter. The visitors we’ll define in the book don’t need that, so I omitted it.",
+      "translation": "另一个常见的改进是额外的“上下文”形参，它被传递到访问方法，然后作为形参发送回 §0§。这使得操作可以使用额外的形参。我们将在书中定义的访问者不需要它，所以我省略了它。",
+      "placeholders": [
+        "<code>accept()</code>"
+      ]
+    },
+    {
+      "source": "First, we define the visitor interface. Again, we nest it inside the base class so that we can keep everything in one file.",
+      "translation": "首先定义访问者接口。同样，将它嵌套在基类中，这样所有内容都能放在一个文件里。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§tool/GenerateAst.java§1§§2§ in §3§defineAst§4§()",
+      "translation": "§0§tool/GenerateAst.java§1§ §2§ 在 §3§defineAst§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§tool/GenerateAst.java§1§, in §2§defineAst§3§()",
+      "translation": "§0§tool/GenerateAst.java§1§，在 §2§defineAst§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "That function generates the visitor interface.",
+      "translation": "这个函数生成访问者接口。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§tool/GenerateAst.java§1§§2§ add after §3§defineAst§4§()",
+      "translation": "§0§tool/GenerateAst.java§1§ §2§在§3§defineAst§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§tool/GenerateAst.java§1§, add after §2§defineAst§3§()",
+      "translation": "§0§tool/GenerateAst.java§1§，添加在 §2§defineAst§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Here, we iterate through all of the subclasses and declare a visit method for each one. When we define new expression types later, this will automatically include them.",
+      "translation": "在这里，我们迭代所有的子类并为每个方法声明一次访问。当我们稍后定义新的表达式类型时，这将自动包含它们。",
+      "placeholders": []
+    },
+    {
+      "source": "Inside the base class, we define the abstract §0§ method.",
+      "translation": "在基类内部，我们定义了抽象 §0§ 方法。",
+      "placeholders": [
+        "<code>accept()</code>"
+      ]
+    },
+    {
+      "source": "§0§tool/GenerateAst.java§1§§2§ in §3§defineAst§4§()",
+      "translation": "§0§tool/GenerateAst.java§1§ §2§ 在 §3§defineAst§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§tool/GenerateAst.java§1§, in §2§defineAst§3§()",
+      "translation": "§0§tool/GenerateAst.java§1§，在 §2§defineAst§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Finally, each subclass implements that and calls the right visit method for its own type.",
+      "translation": "最后，每个子类都实现它，并为其自己的类型调用正确的访问方法。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§tool/GenerateAst.java§1§§2§ in §3§defineType§4§()",
+      "translation": "§0§tool/GenerateAst.java§1§ §2§ 在 §3§defineType§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§tool/GenerateAst.java§1§, in §2§defineType§3§()",
+      "translation": "§0§tool/GenerateAst.java§1§，在 §2§defineType§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "There we go. Now we can define operations on expressions without having to muck with the classes or our generator script. Compile and run this generator script to output an updated “Expr.java” file. It contains a generated Visitor interface and a set of expression node classes that support the Visitor pattern using it.",
+      "translation": "我们开始吧。现在我们可以在表达式上定义操作，而不必破坏类或生成器脚本。编译并运行此生成器脚本以输出更新的“Expr.java”文件。它包含生成的访问者接口和一组支持使用它的访问者模式的表达式节点类。",
+      "placeholders": []
+    },
+    {
+      "source": "Before we end this rambling chapter, let’s implement that Visitor interface and see the pattern in action.",
+      "translation": "在结束这一杂乱的章节之前，让我们实现 Visitor 接口并看看该模式的实际应用。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§A (Not Very) Pretty Printer§2§",
+      "translation": "§0§§1§一个（不怎么）漂亮的格式化打印器§2§",
+      "placeholders": [
+        "<a href=\"#a-not-very-pretty-printer\" id=\"a-not-very-pretty-printer\">",
+        "<small>5&#8202;.&#8202;4</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "When we debug our parser and interpreter, it’s often useful to look at a parsed syntax tree and make sure it has the structure we expect. We could inspect it in the debugger, but that can be a chore.",
+      "translation": "当我们调试语法分析器和解释器时，查看解析的语法树并确保它具有我们期望的结构通常很有用。我们可以在调试器中检查它，但这可能是一件苦差事。",
+      "placeholders": []
+    },
+    {
+      "source": "Instead, we’d like some code that, given a syntax tree, produces an unambiguous string representation of it. Converting a tree to a string is sort of the opposite of a parser, and is often called “pretty printing” when the goal is to produce a string of text that is valid syntax in the source language.",
+      "translation": "我们想要的是一段这样的代码：给定一棵语法树，就生成一个没有歧义的字符串表示。将树转换成字符串，有点像语法分析器的逆过程。当目标是生成符合源语言语法的文本字符串时，这个过程通常叫作“美化打印”。",
+      "placeholders": []
+    },
+    {
+      "source": "That’s not our goal here. We want the string to very explicitly show the nesting structure of the tree. A printer that returned §0§ isn’t super helpful if what we’re trying to debug is whether operator precedence is handled correctly. We want to know if the §1§ or §2§ is at the top of the tree.",
+      "translation": "这不是我们的目标。我们希望字符串非常明确地显示树的嵌套结构。如果我们要调试的是运算符优先级是否被正确处理，那么返回 §0§ 的打印机并不是很有帮助。我们想知道 §1§ 或 §2§ 是否位于树的顶部。",
+      "placeholders": [
+        "<code>1 + 2 * 3</code>",
+        "<code>+</code>",
+        "<code>*</code>"
+      ]
+    },
+    {
+      "source": "To that end, the string representation we produce isn’t going to be Lox syntax. Instead, it will look a lot like, well, Lisp. Each expression is explicitly parenthesized, and all of its subexpressions and tokens are contained in that.",
+      "translation": "为此，我们生成的字符串表示形式不会是 Lox 语法。相反，它看起来很像 Lisp。每个表达式都显式地加括号，并且其所有子表达式和词法单元都包含在其中。",
+      "placeholders": []
+    },
+    {
+      "source": "Given a syntax tree like:",
+      "translation": "给定一个语法树，例如：",
+      "placeholders": []
+    },
+    {
+      "source": "It produces:",
+      "translation": "它生产：",
+      "placeholders": []
+    },
+    {
+      "source": "Not exactly “pretty”, but it does show the nesting and grouping explicitly. To implement this, we define a new class.",
+      "translation": "不完全“漂亮”，但它确实明确地显示了嵌套和分组。为了实现这一点，我们定义一个新类。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/AstPrinter.java§1§§2§ create new file",
+      "translation": "§0§lox/AstPrinter.java§1§ §2§创建新文件",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§lox/AstPrinter.java§1§, create new file",
+      "translation": "§0§lox/AstPrinter.java§1§，创建新文件",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "As you can see, it implements the visitor interface. That means we need visit methods for each of the expression types we have so far.",
+      "translation": "正如你所看到的，它实现了访问者接口。这意味着我们需要为迄今为止的每个表达式类型访问方法。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/AstPrinter.java§1§§2§ add after §3§print§4§()",
+      "translation": "§0§lox/AstPrinter.java§1§ §2§在§3§print§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/AstPrinter.java§1§, add after §2§print§3§()",
+      "translation": "§0§lox/AstPrinter.java§1§，添加在 §2§print§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Literal expressions are easy§0§—§1§they convert the value to a string with a little check to handle Java’s §2§ standing in for Lox’s §3§. The other expressions have subexpressions, so they use this §4§ helper method:",
+      "translation": "字面量表达式很简单§0§——§1§它们将值转换为字符串，并进行一些检查来处理 Java 的 §2§ 代替 Lox 的 §3§。其他表达式有子表达式，因此它们使用这个 §4§ 辅助方法：",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<code>null</code>",
+        "<code>nil</code>",
+        "<code>parenthesize()</code>"
+      ]
+    },
+    {
+      "source": "§0§lox/AstPrinter.java§1§§2§ add after §3§visitUnaryExpr§4§()",
+      "translation": "§0§lox/AstPrinter.java§1§ §2§在§3§visitUnaryExpr§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/AstPrinter.java§1§, add after §2§visitUnaryExpr§3§()",
+      "translation": "§0§lox/AstPrinter.java§1§，添加在 §2§visitUnaryExpr§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "It takes a name and a list of subexpressions and wraps them all up in parentheses, yielding a string like:",
+      "translation": "它需要一个名称和一个子表达式列表，并将它们全部括在括号中，生成一个如下字符串：",
+      "placeholders": []
+    },
+    {
+      "source": "Note that it calls §0§ on each subexpression and passes in itself. This is the §1§recursive§2§ step that lets us print an entire tree.",
+      "translation": "请注意，它对每个子表达式调用 §0§ 并传入其自身。这是 §1§递归的§2§ 步骤，让我们打印整个树。",
+      "placeholders": [
+        "<code>accept()</code>",
+        "<span name=\"tree\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "This recursion is also why people think the Visitor pattern itself has to do with trees.",
+      "translation": "这个递归也是为什么人们认为访问者模式本身与树有关。",
+      "placeholders": []
+    },
+    {
+      "source": "We don’t have a parser yet, so it’s hard to see this in action. For now, we’ll hack together a little §0§ method that manually instantiates a tree and prints it.",
+      "translation": "我们还没有语法分析器，所以很难看到它的实际效果。现在，我们将编写一些 §0§ 方法来手动实例化一棵树并打印它。",
+      "placeholders": [
+        "<code>main()</code>"
+      ]
+    },
+    {
+      "source": "§0§lox/AstPrinter.java§1§§2§ add after §3§parenthesize§4§()",
+      "translation": "§0§lox/AstPrinter.java§1§ §2§在§3§parenthesize§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/AstPrinter.java§1§, add after §2§parenthesize§3§()",
+      "translation": "§0§lox/AstPrinter.java§1§，添加在 §2§parenthesize§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "If we did everything right, it prints:",
+      "translation": "如果我们做的一切正确，它会打印：",
+      "placeholders": []
+    },
+    {
+      "source": "You can go ahead and delete this method. We won’t need it. Also, as we add new syntax tree types, I won’t bother showing the necessary visit methods for them in AstPrinter. If you want to (and you want the Java compiler to not yell at you), go ahead and add them yourself. It will come in handy in the next chapter when we start parsing Lox code into syntax trees. Or, if you don’t care to maintain AstPrinter, feel free to delete it. We won’t need it again.",
+      "translation": "你可以删除这个方法，我们不会再需要它了。另外，添加新的语法树类型时，我不会再展示 AstPrinter 中所需的对应 visit 方法。如果愿意（也想让 Java 编译器别冲你嚷嚷），就自行添加这些方法。下一章开始把 Lox 代码解析成语法树时，它会派上用场。如果不想继续维护 AstPrinter，也可以直接删除它，后面不再需要。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§Challenges§1§",
+      "translation": "§0§练习§1§",
+      "placeholders": [
+        "<a href=\"#challenges\" id=\"challenges\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Earlier, I said that the §0§, §1§, and §2§ forms we added to our grammar metasyntax were just syntactic sugar. Take this grammar:",
+      "translation": "之前，我说过我们添加到文法元文法中的 §0§、§1§ 和 §2§ 形式只是文法糖。拿这个文法：",
+      "placeholders": [
+        "<code>|</code>",
+        "<code>*</code>",
+        "<code>+</code>"
+      ]
+    },
+    {
+      "source": "Produce a grammar that matches the same language but does not use any of that notational sugar.",
+      "translation": "生成与相同语言匹配但不使用任何符号糖的文法。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§Bonus:§1§ What kind of expression does this bit of grammar encode?",
+      "translation": "§0§奖励§1§：文法的这一位编码什么样的表达式？",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The Visitor pattern lets you emulate the functional style in an object-oriented language. Devise a complementary pattern for a functional language. It should let you bundle all of the operations on one type together and let you define new types easily.",
+      "translation": "访问者模式可让你模拟面向对象语言的函数式风格。为函数式语言设计一种补充模式。它应该让你将一种类型上的所有操作捆绑在一起，并让你轻松定义新类型。",
+      "placeholders": []
+    },
+    {
+      "source": "(SML or Haskell would be ideal for this exercise, but Scheme or another Lisp works as well.)",
+      "translation": "（SML 或 Haskell 是这项练习的理想选择，但 Scheme 或其他 Lisp 也可以。）",
+      "placeholders": []
+    },
+    {
+      "source": "In §0§reverse Polish notation§1§ (RPN), the operands to an arithmetic operator are both placed before the operator, so §2§ becomes §3§. Evaluation proceeds from left to right. Numbers are pushed onto an implicit stack. An arithmetic operator pops the top two numbers, performs the operation, and pushes the result. Thus, this:",
+      "translation": "在§0§逆波兰表示法§1§（RPN）中，操作数到算术运算符都放在运算符之前，因此 §2§ 变为 §3§。 求值从左到右。数字被推送到隐式栈上。算术运算符弹出顶部两个数字，执行操作，然后推送结果。因此，这个：",
+      "placeholders": [
+        "<a href=\"https://en.wikipedia.org/wiki/Reverse_Polish_notation\">",
+        "</a>",
+        "<code>1 + 2</code>",
+        "<code>1 2 +</code>"
+      ]
+    },
+    {
+      "source": "in RPN becomes:",
+      "translation": "在 RPN 中变为：",
+      "placeholders": []
+    },
+    {
+      "source": "Define a visitor class for our syntax tree classes that takes an expression, converts it to RPN, and returns the resulting string.",
+      "translation": "为我们的语法树类定义一个访问者类，它接受表达式，将其转换为 RPN，并返回结果字符串。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§   Next Chapter: “Parsing Expressions” → §1§ Handcrafted by Robert Nystrom — §2§© 2015 – 2021§3§",
+      "translation": "§0§   下一章： “表达式的语法分析” → §1§ 由 Robert Nystrom 精心编写 — §2§© 2015 – 2021§3§",
+      "placeholders": [
+        "<a href=\"parsing-expressions.html\" class=\"next\">",
+        "</a>",
+        "<a href=\"https://github.com/munificent/craftinginterpreters/blob/master/LICENSE\" target=\"_blank\">",
+        "</a>"
+      ]
+    }
+  ],
+  "attributes": [
+    {
+      "tag": "img",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Scanning",
+      "translation": "词法分析"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "A Tree-Walk Interpreter",
+      "translation": "树遍历解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Parsing Expressions",
+      "translation": "表达式的语法分析"
+    },
+    {
+      "tag": "img",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Scanning",
+      "translation": "词法分析"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Parsing Expressions",
+      "translation": "表达式的语法分析"
+    },
+    {
+      "tag": "img",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Scanning",
+      "translation": "词法分析"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "A Tree-Walk Interpreter",
+      "translation": "树遍历解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Parsing Expressions",
+      "translation": "表达式的语法分析"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "Evaluating the tree from the bottom up.",
+      "translation": "从下到上对树求值。"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "\"Playing\" the grammar to generate a string.",
+      "translation": "“运行”文法以生成字符串。"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "A table where rows are labeled with expression classes, and columns are function names.",
+      "translation": "一张表，行标为表达式类，列标为函数名。"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "The table split into rows for each class.",
+      "translation": "将表按每个类拆成行。"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "The table split into columns for each function.",
+      "translation": "将表按每个函数拆成列。"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "Now all of the cells for one operation are part of the same class, the visitor.",
+      "translation": "现在，同一个操作的所有单元格都属于同一个类，即访问者。"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "An example syntax tree.",
+      "translation": "一棵示例语法树。"
+    }
+  ],
+  "code_sha256": "e0f004095dd5fca41282fcc762bcf028141fb8b9b0fceed8484e5f7b2d7732b7"
+}

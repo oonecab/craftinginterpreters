@@ -1,0 +1,2175 @@
+{
+  "version": 1,
+  "page": "strings.html",
+  "source_revision": "4a840f70f69c6ddd17cfef4f6964f8e1bcd8c3d4",
+  "units": [
+    {
+      "source": "Strings · Crafting Interpreters",
+      "translation": "字符串 · 手写解释器",
+      "placeholders": []
+    },
+    {
+      "source": "§0§Strings§1§§2§",
+      "translation": "§0§字符串§1§§2§",
+      "placeholders": [
+        "<a href=\"#top\">",
+        "<small>19</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Values and Objects§2§",
+      "translation": "§0§§1§值与对象§2§",
+      "placeholders": [
+        "<a href=\"#values-and-objects\">",
+        "<small>19.1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Struct Inheritance§2§",
+      "translation": "§0§§1§结构体继承§2§",
+      "placeholders": [
+        "<a href=\"#struct-inheritance\">",
+        "<small>19.2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Strings§2§",
+      "translation": "§0§§1§字符串§2§",
+      "placeholders": [
+        "<a href=\"#strings\">",
+        "<small>19.3</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Operations on Strings§2§",
+      "translation": "§0§§1§字符串操作§2§",
+      "placeholders": [
+        "<a href=\"#operations-on-strings\">",
+        "<small>19.4</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Freeing Objects§2§",
+      "translation": "§0§§1§释放对象§2§",
+      "placeholders": [
+        "<a href=\"#freeing-objects\">",
+        "<small>19.5</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§Challenges§1§",
+      "translation": "§0§练习§1§",
+      "placeholders": [
+        "<a href=\"#challenges\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§note§2§String Encoding§3§",
+      "translation": "§0§§1§札记§2§字符串编码§3§",
+      "placeholders": [
+        "<a href=\"#design-note\">",
+        "<small>",
+        "</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§← Previous§1§     §2§↑ Up§3§     §4§Next →§5§",
+      "translation": "§0§← 上一页§1§ §2§↑ 返回上级§3§ §4§下一页 →§5§",
+      "placeholders": [
+        "<a href=\"types-of-values.html\" title=\"Types of Values\" class=\"left\">",
+        "</a>",
+        "<a href=\"a-bytecode-virtual-machine.html\" title=\"A Bytecode Virtual Machine\">",
+        "</a>",
+        "<a href=\"hash-tables.html\" title=\"Hash Tables\" class=\"right\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§Strings§1§§2§",
+      "translation": "§0§字符串§1§§2§",
+      "placeholders": [
+        "<a href=\"#top\">",
+        "<small>19</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Values and Objects§2§",
+      "translation": "§0§§1§值与对象§2§",
+      "placeholders": [
+        "<a href=\"#values-and-objects\">",
+        "<small>19.1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Struct Inheritance§2§",
+      "translation": "§0§§1§结构体继承§2§",
+      "placeholders": [
+        "<a href=\"#struct-inheritance\">",
+        "<small>19.2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Strings§2§",
+      "translation": "§0§§1§字符串§2§",
+      "placeholders": [
+        "<a href=\"#strings\">",
+        "<small>19.3</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Operations on Strings§2§",
+      "translation": "§0§§1§字符串操作§2§",
+      "placeholders": [
+        "<a href=\"#operations-on-strings\">",
+        "<small>19.4</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Freeing Objects§2§",
+      "translation": "§0§§1§释放对象§2§",
+      "placeholders": [
+        "<a href=\"#freeing-objects\">",
+        "<small>19.5</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§Challenges§1§",
+      "translation": "§0§练习§1§",
+      "placeholders": [
+        "<a href=\"#challenges\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§note§2§String Encoding§3§",
+      "translation": "§0§§1§札记§2§字符串编码§3§",
+      "placeholders": [
+        "<a href=\"#design-note\">",
+        "<small>",
+        "</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§← Previous§1§     §2§↑ Up§3§     §4§Next →§5§",
+      "translation": "§0§← 上一页§1§ §2§↑ 返回上级§3§ §4§下一页 →§5§",
+      "placeholders": [
+        "<a href=\"types-of-values.html\" title=\"Types of Values\" class=\"left\">",
+        "</a>",
+        "<a href=\"a-bytecode-virtual-machine.html\" title=\"A Bytecode Virtual Machine\">",
+        "</a>",
+        "<a href=\"hash-tables.html\" title=\"Hash Tables\" class=\"right\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Strings",
+      "translation": "字符串",
+      "placeholders": []
+    },
+    {
+      "source": "“Ah? A small aversion to menial labor?” The doctor cocked an eyebrow. “Understandable, but misplaced. One should treasure those hum-drum tasks that keep the body occupied but leave the mind and heart unfettered.”",
+      "translation": "“啊？对粗活有一点厌恶？”医生挑起一边眉毛。 “可以理解，但错了。人们应该珍惜那些让身体忙碌但让思想和心灵不受束缚的单调任务。”",
+      "placeholders": []
+    },
+    {
+      "source": "§0§Tad Williams, §1§The Dragonbone Chair§2§§3§",
+      "translation": "§0§泰德·威廉姆斯，§1§龙骨椅§2§§3§",
+      "placeholders": [
+        "<cite>",
+        "<em>",
+        "</em>",
+        "</cite>"
+      ]
+    },
+    {
+      "source": "Our little VM can represent three types of values right now: numbers, Booleans, and §0§. Those types have two important things in common: they’re immutable and they’re small. Numbers are the largest, and they still fit into two 64-bit words. That’s a small enough price that we can afford to pay it for all values, even Booleans and nils which don’t need that much space.",
+      "translation": "我们的小虚拟机目前能表示三种类型的值：数字、布尔值和 §0§。这三种类型有两个重要的共同点：不可变，而且体积小。其中数字占用的空间最多，但仍然只需要两个 64 位的字。这点空间开销足够小，我们可以为每一个值都承担它，即使布尔值和空值其实不需要这么多空间。",
+      "placeholders": [
+        "<code>nil</code>"
+      ]
+    },
+    {
+      "source": "Strings, unfortunately, are not so petite. There’s no maximum length for a string. Even if we were to artificially cap it at some contrived limit like §0§255§1§ characters, that’s still too much memory to spend on every single value.",
+      "translation": "不幸的是，字符串就没那么小巧了。字符串没有最大长度。即使人为规定一个上限，比如 §0§255§1§ 个字符，让每个值都占用这么多内存也太浪费。",
+      "placeholders": [
+        "<span name=\"pascal\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "UCSD Pascal, one of the first implementations of Pascal, had this exact limit. Instead of using a terminating null byte to indicate the end of the string like C, Pascal strings started with a length value. Since UCSD used only a single byte to store the length, strings couldn’t be any longer than 255 characters.",
+      "translation": "UCSD Pascal 是 Pascal 的第一个实现之一，有这个确切的限制。 Pascal 字符串不是使用终止空字节来指示字符串的结尾（如 C），而是以长度值开头。由于 UCSD 仅使用单个字节来存储长度，因此字符串不能超过 255 个字符。",
+      "placeholders": []
+    },
+    {
+      "source": "We need a way to support values whose sizes vary, sometimes greatly. This is exactly what dynamic allocation on the heap is designed for. We can allocate as many bytes as we need. We get back a pointer that we’ll use to keep track of the value as it flows through the VM.",
+      "translation": "我们需要一种方法来支持大小变化（有时变化很大）的值。这正是堆动态分配的设计目的。我们可以根据需要分配尽可能多的字节。我们得到一个指针，我们将用它来跟踪流经 VM 的值。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§Values and Objects§2§",
+      "translation": "§0§§1§值与对象§2§",
+      "placeholders": [
+        "<a href=\"#values-and-objects\" id=\"values-and-objects\">",
+        "<small>19&#8202;.&#8202;1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Using the heap for larger, variable-sized values and the stack for smaller, atomic ones leads to a two-level representation. Every Lox value that you can store in a variable or return from an expression will be a Value. For small, fixed-size types like numbers, the payload is stored directly inside the Value struct itself.",
+      "translation": "使用堆表示较大的可变大小的值，使用栈表示较小的原子值会产生两级表示。你可以存储在变量中或从表达式返回的每个 Lox 值都将是 Value。对于数字等小型固定大小类型，有效负载直接存储在 Value 结构体内部。",
+      "placeholders": []
+    },
+    {
+      "source": "If the object is larger, its data lives on the heap. Then the Value’s payload is a §0§pointer§1§ to that blob of memory. We’ll eventually have a handful of heap-allocated types in clox: strings, instances, functions, you get the idea. Each type has its own unique data, but there is also state they all share that §2§our future garbage collector§3§ will use to manage their memory.",
+      "translation": "如果对象较大，则其数据位于堆上。那么 Value 的有效负载就是该内存块的 §0§指针§1§。我们最终将在 clox 中拥有一些堆分配的类型：字符串、实例、函数，你明白了。每种类型都有自己独特的数据，但它们也都有共享的状态，§2§我们未来的垃圾回收器§3§ 将使用这些状态来管理它们的内存。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<a href=\"garbage-collection.html\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "We’ll call this common representation §0§“Obj”§1§. Each Lox value whose state lives on the heap is an Obj. We can thus use a single new ValueType case to refer to all heap-allocated types.",
+      "translation": "我们把这种公共表示称为§0§“Obj”§1§。每个状态保存在堆上的 Lox 值都是一个 Obj，因此只需新增一个 ValueType 枚举项，就能表示所有在堆上分配的类型。",
+      "placeholders": [
+        "<span name=\"short\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "“Obj” is short for “object”, natch.",
+      "translation": "当然，“Obj”是“对象”的缩写。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§value.h§1§§2§ in enum §3§ValueType§4§",
+      "translation": "§0§value.h§1§ §2§ 枚举 §3§ValueType§4§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§value.h§1§, in enum §2§ValueType§3§",
+      "translation": "§0§value.h§1§，枚举 §2§ValueType§3§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "When a Value’s type is §0§, the payload is a pointer to the heap memory, so we add another case to the union for that.",
+      "translation": "当 Value 的类型是 §0§ 时，载荷是指向堆内存的指针，因此要在联合体中为它增加一个成员。",
+      "placeholders": [
+        "<code>VAL_OBJ</code>"
+      ]
+    },
+    {
+      "source": "§0§value.h§1§§2§ in struct §3§Value§4§",
+      "translation": "§0§value.h§1§ §2§ 结构体 §3§Value§4§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§value.h§1§, in struct §2§Value§3§",
+      "translation": "§0§value.h§1§，结构体 §2§Value§3§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "As we did with the other value types, we crank out a couple of helpful macros for working with Obj values.",
+      "translation": "正如我们对其他值类型所做的那样，我们编写了一些有用的宏来处理 Obj 值。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§value.h§1§§2§ add after struct §3§Value§4§",
+      "translation": "§0§value.h§1§ §2§ 在结构体 §3§Value§4§ 之后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§value.h§1§, add after struct §2§Value§3§",
+      "translation": "§0§value.h§1§，添加在 struct §2§Value§3§ 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "This evaluates to §0§ if the given Value is an Obj. If so, we can use this:",
+      "translation": "如果给定的 Value 是一个 Obj，则其计算结果为 §0§。如果是这样，我们可以使用这个：",
+      "placeholders": [
+        "<code>true</code>"
+      ]
+    },
+    {
+      "source": "§0§value.h§1§",
+      "translation": "§0§value.h§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§value.h§1§",
+      "translation": "§0§value.h§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "It extracts the Obj pointer from the value. We can also go the other way.",
+      "translation": "它从值中提取 Obj 指针。我们也可以走另一条路。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§value.h§1§",
+      "translation": "§0§value.h§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§value.h§1§",
+      "translation": "§0§value.h§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "This takes a bare Obj pointer and wraps it in a full Value.",
+      "translation": "这需要一个裸 Obj 指针并将其包装在完整的 Value 中。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§Struct Inheritance§2§",
+      "translation": "§0§§1§结构体继承§2§",
+      "placeholders": [
+        "<a href=\"#struct-inheritance\" id=\"struct-inheritance\">",
+        "<small>19&#8202;.&#8202;2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Every heap-allocated value is an Obj, but §0§Objs§1§ are not all the same. For strings, we need the array of characters. When we get to instances, they will need their data fields. A function object will need its chunk of bytecode. How do we handle different payloads and sizes? We can’t use another union like we did for Value since the sizes are all over the place.",
+      "translation": "每个在堆上分配的值都是 Obj，但§0§这些 Obj§1§并不相同。字符串需要字符数组，后面的实例需要数据字段，函数对象需要自己的字节码块。如何处理这些不同的载荷和大小？不能像 Value 那样再用一个联合体，因为它们的大小差别很大。",
+      "placeholders": [
+        "<span name=\"objs\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "No, I don’t know how to pronounce “objs” either. Feels like there should be a vowel in there somewhere.",
+      "translation": "不，我也不知道“objs”怎么发音。感觉那里应该有一个元音。",
+      "placeholders": []
+    },
+    {
+      "source": "Instead, we’ll use another technique. It’s been around for ages, to the point that the C specification carves out specific support for it, but I don’t know that it has a canonical name. It’s an example of §0§§1§type punning§2§§3§, but that term is too broad. In the absence of any better ideas, I’ll call it §4§struct inheritance§5§, because it relies on structs and roughly follows how single-inheritance of state works in object-oriented languages.",
+      "translation": "我们改用另一种技术。它已经存在很久，甚至 C 规范也专门为其提供了支持，但我不知道它有没有统一的名称。它属于§0§§1§类型双关§2§§3§的一种，不过这个术语太宽泛。没有更好的名称，我就称它为§4§结构体继承§5§，因为它依赖结构体，大致仿照面向对象语言中状态单继承的工作方式。",
+      "placeholders": [
+        "<a href=\"https://en.wikipedia.org/wiki/Type_punning\">",
+        "<em>",
+        "</em>",
+        "</a>",
+        "<strong>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "Like a tagged union, each Obj starts with a tag field that identifies what kind of object it is§0§—§1§string, instance, etc. Following that are the payload fields. Instead of a union with cases for each type, each type is its own separate struct. The tricky part is how to treat these structs uniformly since C has no concept of inheritance or polymorphism. I’ll explain that soon, but first lets get the preliminary stuff out of the way.",
+      "translation": "和带标签的联合体一样，每个 Obj 都以一个标签字段开头，标明对象的类型§0§——§1§字符串、实例等。后面则是载荷字段。我们不使用为每种类型都列出成员的联合体，而是让每种类型拥有独立的结构体。难点在于，C 没有继承或多态的概念，如何统一处理这些结构体？马上会解释，但先处理一些准备工作。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "The name “Obj” itself refers to a struct that contains the state shared across all object types. It’s sort of like the “base class” for objects. Because of some cyclic dependencies between values and objects, we forward-declare it in the “value” module.",
+      "translation": "名称“Obj”本身指的是包含所有对象类型共享的状态的结构。它有点像对象的“基类”。由于值和对象之间存在一些循环依赖关系，我们在“value”模块中前向声明它。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§value.h§1§",
+      "translation": "§0§value.h§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§value.h§1§",
+      "translation": "§0§value.h§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "And the actual definition is in a new module.",
+      "translation": "实际的定义在一个新模块中。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§object.h§1§§2§ create new file",
+      "translation": "§0§object.h§1§ §2§创建新文件",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§object.h§1§, create new file",
+      "translation": "§0§object.h§1§，创建新文件",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Right now, it contains only the type tag. Shortly, we’ll add some other bookkeeping information for memory management. The type enum is this:",
+      "translation": "现在，它仅包含类型标签。很快，我们将为内存管理添加一些其他簿记信息。类型枚举是这样的：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§object.h§1§",
+      "translation": "§0§object.h§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§object.h§1§",
+      "translation": "§0§object.h§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Obviously, that will be more useful in later chapters after we add more heap-allocated types. Since we’ll be accessing these tag types frequently, it’s worth making a little macro that extracts the object type tag from a given Value.",
+      "translation": "显然，在我们添加更多堆分配类型后，这在后面的章节中会更有用。由于我们将频繁访问这些标签类型，因此值得制作一个小宏来从给定的 Value 中提取对象类型标签。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§object.h§1§",
+      "translation": "§0§object.h§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§object.h§1§",
+      "translation": "§0§object.h§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "That’s our foundation.",
+      "translation": "这是我们的基础。",
+      "placeholders": []
+    },
+    {
+      "source": "Now, let’s build strings on top of it. The payload for strings is defined in a separate struct. Again, we need to forward-declare it.",
+      "translation": "现在，让我们在其上构建字符串。字符串的有效负载在单独的结构中定义。同样，我们需要前向声明它。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§value.h§1§",
+      "translation": "§0§value.h§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§value.h§1§",
+      "translation": "§0§value.h§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The definition lives alongside Obj.",
+      "translation": "该定义与 Obj 一起存在。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§object.h§1§§2§ add after struct §3§Obj§4§",
+      "translation": "§0§object.h§1§ §2§ 在结构体 §3§Obj§4§ 之后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§object.h§1§, add after struct §2§Obj§3§",
+      "translation": "§0§object.h§1§，添加在 struct §2§Obj§3§ 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "A string object contains an array of characters. Those are stored in a separate, heap-allocated array so that we set aside only as much room as needed for each string. We also store the number of bytes in the array. This isn’t strictly necessary but lets us tell how much memory is allocated for the string without walking the character array to find the null terminator.",
+      "translation": "字符串对象包含数组个字符。这些存储在一个单独的、由堆分配的数组中，以便我们只为每个字符串留出所需的空间。我们还将字节数存储在数组中。这并不是绝对必要的，但可以让我们知道为字符串分配了多少内存，而无需遍历字符数组来查找空终止符。",
+      "placeholders": []
+    },
+    {
+      "source": "Because ObjString is an Obj, it also needs the state all Objs share. It accomplishes that by having its first field be an Obj. C specifies that struct fields are arranged in memory in the order that they are declared. Also, when you nest structs, the inner struct’s fields are expanded right in place. So the memory for Obj and for ObjString looks like this:",
+      "translation": "因为 ObjString 是一个 Obj，所以它也需要所有 Obj 共享的状态。它通过使其第一个字段成为 Obj 来实现这一点。 C 指定结构体字段按照声明的顺序在内存中排列。此外，当你嵌套结构时，内部结构的字段会就地展开。因此 Obj 和 ObjString 的内存如下所示：",
+      "placeholders": []
+    },
+    {
+      "source": "Note how the first bytes of ObjString exactly line up with Obj. This is not a coincidence§0§—§1§C §2§mandates§3§ it. This is designed to enable a clever pattern: You can take a pointer to a struct and safely convert it to a pointer to its first field and back.",
+      "translation": "注意，ObjString 开头的字节与 Obj 完全对应。这并非巧合§0§——§1§C §2§强制要求§3§如此。这样的设计支持一种巧妙的用法：可以将结构体指针安全地转换为指向其第一个字段的指针，也可以再转换回来。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<span name=\"spec\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "The key part of the spec is:",
+      "translation": "规范的关键部分是：",
+      "placeholders": []
+    },
+    {
+      "source": "Within a structure object, the non-bit-field members and the units in which bit-fields reside have addresses that increase in the order in which they are declared. A pointer to a structure object, suitably converted, points to its initial member (or if that member is a bit-field, then to the unit in which it resides), and vice versa. There may be unnamed padding within a structure object, but not at its beginning.",
+      "translation": "在结构体对象中，非位字段成员和位字段所在的单元的地址按声明顺序递增。结构对象的指针经过适当转换后，指向其初始成员（或者如果该成员是位字段，则指向它所在的单元），反之亦然。结构对象内可能有未命名的填充，但不是在其开头。",
+      "placeholders": []
+    },
+    {
+      "source": "Given an §0§, you can safely cast it to §1§ and then access the §2§ field from it. Every ObjString “is” an Obj in the OOP sense of “is”. When we later add other object types, each struct will have an Obj as its first field. Any code that wants to work with all objects can treat them as base §3§ and ignore any other fields that may happen to follow.",
+      "translation": "给定 §0§，你可以安全地将其转换为 §1§，然后从中访问 §2§ 字段。每个 ObjString “是”OOP “是”意义上的一个 Obj。当我们稍后添加其他对象类型时，每个结构体都会有一个 Obj 作为其第一个字段。任何想要处理所有对象的代码都可以将它们视为基础 §3§ 并忽略可能出现的任何其他字段。",
+      "placeholders": [
+        "<code>ObjString*</code>",
+        "<code>Obj*</code>",
+        "<code>type</code>",
+        "<code>Obj*</code>"
+      ]
+    },
+    {
+      "source": "You can go in the other direction too. Given an §0§, you can “downcast” it to an §1§. Of course, you need to ensure that the §2§ pointer you have does point to the §3§ field of an actual ObjString. Otherwise, you are unsafely reinterpreting random bits of memory. To detect that such a cast is safe, we add another macro.",
+      "translation": "你也可以朝另一个方向走。给定 §0§，你可以将其“向下转换”为 §1§。当然，你需要确保你拥有的 §2§ 指针确实指向实际 ObjString 的 §3§ 字段。否则，你将不安全地重新解释内存的随机位。为了检测这样的强制转换是否安全，我们添加另一个宏。",
+      "placeholders": [
+        "<code>Obj*</code>",
+        "<code>ObjString*</code>",
+        "<code>Obj*</code>",
+        "<code>obj</code>"
+      ]
+    },
+    {
+      "source": "§0§object.h§1§",
+      "translation": "§0§object.h§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§object.h§1§",
+      "translation": "§0§object.h§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "It takes a Value, not a raw §0§ because most code in the VM works with Values. It relies on this inline function:",
+      "translation": "它需要 Value，而不是原始 §0§，因为 VM 中的大多数代码都适用于值。它依赖于这个内联函数：",
+      "placeholders": [
+        "<code>Obj*</code>"
+      ]
+    },
+    {
+      "source": "§0§object.h§1§§2§ add after struct §3§ObjString§4§",
+      "translation": "§0§object.h§1§ §2§ 在结构体 §3§ObjString§4§ 之后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§object.h§1§, add after struct §2§ObjString§3§",
+      "translation": "§0§object.h§1§，添加在 struct §2§ObjString§3§ 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Pop quiz: Why not just put the body of this function right in the macro? What’s different about this one compared to the others? Right, it’s because the body uses §0§ twice. A macro is expanded by inserting the argument §1§expression§2§ every place the parameter name appears in the body. If a macro uses a parameter more than once, that expression gets evaluated multiple times.",
+      "translation": "小测验：为什么不直接将函数的主体放在宏中？与其他相比，这个有什么不同？没错，是因为身体使用了两次 §0§。通过在主体中出现形参名称的每个位置插入实参 §1§表达式§2§ 来扩展宏。如果宏多次使用形参，则表达式会被多次求值。",
+      "placeholders": [
+        "<code>value</code>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "That’s bad if the expression has side effects. If we put the body of §0§ into the macro definition and then you did, say,",
+      "translation": "如果表达式有副作用那就糟糕了。如果我们将 §0§ 的主体放入宏定义中，然后你会说：",
+      "placeholders": [
+        "<code>isObjType()</code>"
+      ]
+    },
+    {
+      "source": "then it would pop two values off the stack! Using a function fixes that.",
+      "translation": "然后它会从栈中弹出两个值！使用函数可以解决这个问题。",
+      "placeholders": []
+    },
+    {
+      "source": "As long as we ensure that we set the type tag correctly whenever we create an Obj of some type, this macro will tell us when it’s safe to cast a value to a specific object type. We can do that using these:",
+      "translation": "只要我们确保在创建某种类型的 Obj 时正确设置类型标记，该宏就会告诉我们何时可以安全地将值强制转换为特定对象类型。我们可以使用这些来做到这一点：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§object.h§1§",
+      "translation": "§0§object.h§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§object.h§1§",
+      "translation": "§0§object.h§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "These two macros take a Value that is expected to contain a pointer to a valid ObjString on the heap. The first one returns the §0§ pointer. The second one steps through that to return the character array itself, since that’s often what we’ll end up needing.",
+      "translation": "这两个宏将预计包含指针的 Value 转换为堆上的有效 ObjString。第一个返回 §0§ 指针。第二个步骤将返回字符数组本身，因为这通常是我们最终需要的。",
+      "placeholders": [
+        "<code>ObjString*</code>"
+      ]
+    },
+    {
+      "source": "§0§§1§Strings§2§",
+      "translation": "§0§§1§字符串§2§",
+      "placeholders": [
+        "<a href=\"#strings\" id=\"strings\">",
+        "<small>19&#8202;.&#8202;3</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "OK, our VM can now represent string values. It’s time to add strings to the language itself. As usual, we begin in the front end. The lexer already tokenizes string literals, so it’s the parser’s turn.",
+      "translation": "OK，我们的 VM 现在可以表示字符串值。是时候向语言本身添加字符串了。像往常一样，我们从前端开始。词法分析器已经对字符串字面量进行了标记，所以现在轮到语法分析器了。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ replace 1 line",
+      "translation": "§0§compiler.c§1§§2§ 替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, replace 1 line",
+      "translation": "§0§compiler.c§1§，替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "When the parser hits a string token, it calls this parse function:",
+      "translation": "当语法分析器命中字符串词法单元时，它会调用此语法分析函数：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ add after §3§number§4§()",
+      "translation": "§0§compiler.c§1§ §2§在§3§number§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, add after §2§number§3§()",
+      "translation": "§0§compiler.c§1§，添加在 §2§number§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "This takes the string’s characters §0§directly§1§ from the lexeme. The §2§ and §3§ parts trim the leading and trailing quotation marks. It then creates a string object, wraps it in a Value, and stuffs it into the constant table.",
+      "translation": "这里§0§直接§1§从词素中获取字符串的字符。§2§ 和 §3§ 部分去掉开头和结尾的引号。然后，创建字符串对象，将其包装成 Value，并放入常量表。",
+      "placeholders": [
+        "<span name=\"escape\">",
+        "</span>",
+        "<code>+ 1</code>",
+        "<code>- 2</code>"
+      ]
+    },
+    {
+      "source": "If Lox supported string escape sequences like §0§, we’d translate those here. Since it doesn’t, we can take the characters as they are.",
+      "translation": "如果 Lox 支持像 §0§ 这样的字符串转义序列，我们会在这里翻译它们。既然没有，我们就可以按原样对待字符。",
+      "placeholders": [
+        "<code>\\n</code>"
+      ]
+    },
+    {
+      "source": "To create the string, we use §0§, which is declared in §1§.",
+      "translation": "为了创建字符串，我们使用 §0§，它在 §1§ 中声明。",
+      "placeholders": [
+        "<code>copyString()</code>",
+        "<code>object.h</code>"
+      ]
+    },
+    {
+      "source": "§0§object.h§1§§2§ add after struct §3§ObjString§4§",
+      "translation": "§0§object.h§1§ §2§ 在结构体 §3§ObjString§4§ 之后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§object.h§1§, add after struct §2§ObjString§3§",
+      "translation": "§0§object.h§1§，添加在 struct §2§ObjString§3§ 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The compiler module needs to include that.",
+      "translation": "编译器模块需要包含该内容。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§compiler.h§1§",
+      "translation": "§0§compiler.h§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§compiler.h§1§",
+      "translation": "§0§compiler.h§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Our “object” module gets an implementation file where we define the new function.",
+      "translation": "我们的“对象”模块获取一个实现文件，我们在其中定义新的函数。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§object.c§1§§2§ create new file",
+      "translation": "§0§object.c§1§ §2§创建新文件",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§object.c§1§, create new file",
+      "translation": "§0§object.c§1§，创建新文件",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "First, we allocate a new array on the heap, just big enough for the string’s characters and the trailing §0§terminator§1§, using this low-level macro that allocates an array with a given element type and count:",
+      "translation": "首先，我们在堆上分配一个新的数组，大小刚好足以容纳字符串的字符和尾随的 §0§终止符§1§，使用这个低级宏来分配具有给定元素类型和计数的数组：",
+      "placeholders": [
+        "<span name=\"terminator\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "§0§memory.h§1§",
+      "translation": "§0§memory.h§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§memory.h§1§",
+      "translation": "§0§memory.h§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Once we have the array, we copy over the characters from the lexeme and terminate it.",
+      "translation": "一旦我们有了数组，我们就复制词素中的字符并终止它。",
+      "placeholders": []
+    },
+    {
+      "source": "We need to terminate the string ourselves because the lexeme points at a range of characters inside the monolithic source string and isn’t terminated.",
+      "translation": "我们需要自己终止字符串，因为词素指向整体源字符串内的一系列字符并且不会终止。",
+      "placeholders": []
+    },
+    {
+      "source": "Since ObjString stores the length explicitly, we §0§could§1§ leave the character array unterminated, but slapping a terminator on the end costs us only a byte and lets us pass the character array to C standard library functions that expect a terminated string.",
+      "translation": "由于 ObjString 显式存储长度，因此我们§0§可以§1§将字符数组保留为未终止符，但在末尾添加终止符只需要一个字节，并且可以让我们将字符数组传递给需要终止字符串的 C 标准库函数。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "You might wonder why the ObjString can’t just point back to the original characters in the source string. Some ObjStrings will be created dynamically at runtime as a result of string operations like concatenation. Those strings obviously need to dynamically allocate memory for the characters, which means the string needs to §0§free§1§ that memory when it’s no longer needed.",
+      "translation": "你可能会问，为什么 ObjString 不能直接指向源字符串中的原始字符。有些 ObjString 会在运行时通过字符串拼接等操作动态创建。这些字符串显然需要为字符动态分配内存，因此当内存不再需要时，字符串必须§0§释放§1§它。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "If we had an ObjString for a string literal, and tried to free its character array that pointed into the original source code string, bad things would happen. So, for literals, we preemptively copy the characters over to the heap. This way, every ObjString reliably owns its character array and can free it.",
+      "translation": "如果我们有一个 ObjString 字符串字面量，并尝试释放其指向原始源代码字符串的字符数组，就会发生不好的事情。因此，对于字面量，我们抢先将字符复制到堆。这样，每个 ObjString 都可靠地拥有其字符数组并可以释放它。",
+      "placeholders": []
+    },
+    {
+      "source": "The real work of creating a string object happens in this function:",
+      "translation": "创建字符串对象的真正工作发生在这个函数中：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§object.c§1§",
+      "translation": "§0§object.c§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§object.c§1§",
+      "translation": "§0§object.c§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "It creates a new ObjString on the heap and then initializes its fields. It’s sort of like a constructor in an OOP language. As such, it first calls the “base class” constructor to initialize the Obj state, using a new macro.",
+      "translation": "它在堆上创建一个新的 ObjString，然后初始化其字段。它有点像 OOP 语言中的构造函数。因此，它首先使用新宏调用“基类”构造函数来初始化 Obj 状态。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§object.c§1§",
+      "translation": "§0§object.c§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§object.c§1§",
+      "translation": "§0§object.c§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§Like§1§ the previous macro, this exists mainly to avoid the need to redundantly cast a §2§ back to the desired type. The actual functionality is here:",
+      "translation": "§0§与§1§前面的宏一样，它的存在主要是为了避免需要将 §2§ 冗余地转换回所需的类型。实际功能在这里：",
+      "placeholders": [
+        "<span name=\"factored\">",
+        "</span>",
+        "<code>void*</code>"
+      ]
+    },
+    {
+      "source": "I admit this chapter has a sea of helper functions and macros to wade through. I try to keep the code nicely factored, but that leads to a scattering of tiny functions. They will pay off when we reuse them later.",
+      "translation": "我承认本章有大量的辅助函数和宏需要涉足。我尝试保持代码的良好分解，但这会导致微小的函数的分散。当我们以后重新使用它们时，它们就会得到回报。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§object.c§1§",
+      "translation": "§0§object.c§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§object.c§1§",
+      "translation": "§0§object.c§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "It allocates an object of the given size on the heap. Note that the size is §0§not§1§ just the size of Obj itself. The caller passes in the number of bytes so that there is room for the extra payload fields needed by the specific object type being created.",
+      "translation": "它在堆上分配给定大小的对象。请注意，大小§0§不仅仅是§1§ Obj 本身的大小。调用者传入字节数，以便有空间容纳正在创建的特定对象类型所需的额外负载字段。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Then it initializes the Obj state§0§—§1§right now, that’s just the type tag. This function returns to §2§, which finishes initializing the ObjString fields. §3§§4§Voilà§5§§6§, we can compile and execute string literals.",
+      "translation": "接着，它初始化 Obj 的状态§0§——§1§目前只有类型标签。这个函数返回到 §2§，后者完成 ObjString 字段的初始化。§3§§4§大功告成§5§§6§，我们已经可以编译并执行字符串字面量了。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<code>allocateString()</code>",
+        "<span name=\"viola\">",
+        "<em>",
+        "</em>",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Don’t get “voilà” confused with “viola”. One means “there it is” and the other is a string instrument, the middle child between a violin and a cello. Yes, I did spend two hours drawing a viola just to mention that.",
+      "translation": "不要将“voilà”与“viola”混淆。一个的意思是“它就在那里”，另一个是弦乐器，介于小提琴和大提琴之间。是的，我确实花了两个小时画了一把中提琴，只是为了提到这一点。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§Operations on Strings§2§",
+      "translation": "§0§§1§字符串操作§2§",
+      "placeholders": [
+        "<a href=\"#operations-on-strings\" id=\"operations-on-strings\">",
+        "<small>19&#8202;.&#8202;4</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Our fancy strings are there, but they don’t do much of anything yet. A good first step is to make the existing print code not barf on the new value type.",
+      "translation": "我们精美的字符串就在那里，但它们还没有做任何事情。好的第一步是使现有的打印代码不会对新的值类型产生排斥。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§value.c§1§§2§ in §3§printValue§4§()",
+      "translation": "§0§value.c§1§ §2§ 在 §3§printValue§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§value.c§1§, in §2§printValue§3§()",
+      "translation": "§0§value.c§1§，在 §2§printValue§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "If the value is a heap-allocated object, it defers to a helper function over in the “object” module.",
+      "translation": "如果该值是堆分配的对象，则它会遵循“对象”模块中的辅助函数。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§object.h§1§§2§ add after §3§copyString§4§()",
+      "translation": "§0§object.h§1§ §2§在§3§copyString§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§object.h§1§, add after §2§copyString§3§()",
+      "translation": "§0§object.h§1§，添加在 §2§copyString§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The implementation looks like this:",
+      "translation": "实现如下所示：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§object.c§1§§2§ add after §3§copyString§4§()",
+      "translation": "§0§object.c§1§ §2§在§3§copyString§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§object.c§1§, add after §2§copyString§3§()",
+      "translation": "§0§object.c§1§，添加在 §2§copyString§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "We have only a single object type now, but this function will sprout additional switch cases in later chapters. For string objects, it simply §0§prints§1§ the character array as a C string.",
+      "translation": "我们现在只有一个对象类型，但是这个函数将在后面的章节中出现更多的开关案例。对于字符串对象，它只是将字符数组作为 C 字符串§0§打印§1§。",
+      "placeholders": [
+        "<span\nname=\"term-2\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "I told you terminating the string would come in handy.",
+      "translation": "我告诉过你终止字符串会派上用场。",
+      "placeholders": []
+    },
+    {
+      "source": "The equality operators also need to gracefully handle strings. Consider:",
+      "translation": "等式运算符也需要优雅地处理字符串。考虑：",
+      "placeholders": []
+    },
+    {
+      "source": "These are two separate string literals. The compiler will make two separate calls to §0§, create two distinct ObjString objects and store them as two constants in the chunk. They are different objects in the heap. But our users (and thus we) expect strings to have value equality. The above expression should evaluate to §1§. That requires a little special support.",
+      "translation": "这是两个单独的字符串字面量。 编译器将对 §0§ 进行两次单独的调用，创建两个不同的 ObjString 对象并将它们作为两个常量存储在字节码块中。它们是堆中的不同对象。但我们的用户（因此我们）希望字符串具有相等的值。上述表达式应求值为 §1§。这需要一点特殊的支持。",
+      "placeholders": [
+        "<code>copyString()</code>",
+        "<code>true</code>"
+      ]
+    },
+    {
+      "source": "§0§value.c§1§§2§ in §3§valuesEqual§4§()",
+      "translation": "§0§value.c§1§ §2§ 在 §3§valuesEqual§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§value.c§1§, in §2§valuesEqual§3§()",
+      "translation": "§0§value.c§1§，在 §2§valuesEqual§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "If the two values are both strings, then they are equal if their character arrays contain the same characters, regardless of whether they are two separate objects or the exact same one. This does mean that string equality is slower than equality on other types since it has to walk the whole string. We’ll revise that §0§later§1§, but this gives us the right semantics for now.",
+      "translation": "如果两个值都是字符串，那么如果它们的字符数组包含相同的字符，则它们相等，无论它们是两个单独的对象还是完全相同的对象。这确实意味着字符串相等比其他类型上的相等慢，因为它必须遍历整个字符串。我们将§0§稍后§1§修改该内容，但这为我们提供了目前正确的语义。",
+      "placeholders": [
+        "<a href=\"hash-tables.html\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Finally, in order to use §0§ and the new stuff in the “object” module, we need a couple of includes. Here:",
+      "translation": "最后，为了使用 §0§ 和“object”模块中的新内容，我们需要一些包含。这里：",
+      "placeholders": [
+        "<code>memcmp()</code>"
+      ]
+    },
+    {
+      "source": "§0§value.c§1§",
+      "translation": "§0§value.c§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§value.c§1§",
+      "translation": "§0§value.c§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "And here:",
+      "translation": "这里：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§value.c§1§",
+      "translation": "§0§value.c§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§value.c§1§",
+      "translation": "§0§value.c§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§§1§Concatenation§2§",
+      "translation": "§0§§1§拼接§2§",
+      "placeholders": [
+        "<a href=\"#concatenation\" id=\"concatenation\">",
+        "<small>19&#8202;.&#8202;4&#8202;.&#8202;1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Full-grown languages provide lots of operations for working with strings§0§—§1§access to individual characters, the string’s length, changing case, splitting, joining, searching, etc. When you implement your language, you’ll likely want all that. But for this book, we keep things §2§very§3§ minimal.",
+      "translation": "成熟的语言提供了许多字符串操作§0§——§1§访问单个字符、获取字符串长度、转换大小写、拆分、连接、搜索等等。实现自己的语言时，你很可能会希望拥有这些功能。不过，在本书中，我们把功能控制得§2§非常§3§精简。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The only interesting operation we support on strings is §0§. If you use that operator on two string objects, it produces a new string that’s a concatenation of the two operands. Since Lox is dynamically typed, we can’t tell which behavior is needed at compile time because we don’t know the types of the operands until runtime. Thus, the §1§ instruction dynamically inspects the operands and chooses the right operation.",
+      "translation": "字符串目前支持的唯一有趣运算是 §0§。对两个字符串对象使用它，会产生由两个操作数拼接而成的新字符串。Lox 是动态类型语言，直到运行时才知道操作数类型，因此编译时无法决定需要哪种行为。于是，§1§ 指令会动态检查操作数，选择正确的操作。",
+      "placeholders": [
+        "<code>+</code>",
+        "<code>OP_ADD</code>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§§2§ in §3§run§4§()§5§ replace 1 line",
+      "translation": "§0§vm.c§1§§2§中的§3§run§4§()§5§替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§, in §2§run§3§(), replace 1 line",
+      "translation": "§0§vm.c§1§，在§2§run§3§()中，替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "If both operands are strings, it concatenates. If they’re both numbers, it adds them. Any other §0§combination§1§ of operand types is a runtime error.",
+      "translation": "如果两个操作数都是字符串，则连接起来。如果它们都是数字，则会将它们相加。 操作数类型的任何其他§0§组合§1§都是运行时错误。",
+      "placeholders": [
+        "<span name=\"convert\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "This is more conservative than most languages. In other languages, if one operand is a string, the other can be any type and it will be implicitly converted to a string before concatenating the two.",
+      "translation": "这比大多数语言更加保守。在其他语言中，如果一个操作数是字符串，则另一个可以是任何类型，并且在连接两者之前它将隐式转换为字符串。",
+      "placeholders": []
+    },
+    {
+      "source": "I think that’s a fine feature, but would require writing tedious “convert to string” code for each type, so I left it out of Lox.",
+      "translation": "我认为这是一个很好的功能，但需要为每种类型编写繁琐的“转换为字符串”代码，因此我将其排除在 Lox 之外。",
+      "placeholders": []
+    },
+    {
+      "source": "To concatenate strings, we define a new function.",
+      "translation": "为了连接字符串，我们定义了一个新的函数。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§vm.c§1§§2§ add after §3§isFalsey§4§()",
+      "translation": "§0§vm.c§1§ §2§在§3§isFalsey§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§, add after §2§isFalsey§3§()",
+      "translation": "§0§vm.c§1§，添加在 §2§isFalsey§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "It’s pretty verbose, as C code that works with strings tends to be. First, we calculate the length of the result string based on the lengths of the operands. We allocate a character array for the result and then copy the two halves in. As always, we carefully ensure the string is terminated.",
+      "translation": "它非常冗长，就像处理字符串的 C 代码一样。首先，我们根据操作数的长度计算结果字符串的长度。我们为结果分配一个字符数组，然后复制两半。一如既往，我们小心地确保字符串终止。",
+      "placeholders": []
+    },
+    {
+      "source": "In order to call §0§, the VM needs an include.",
+      "translation": "为了调用 §0§，VM 需要包含。",
+      "placeholders": [
+        "<code>memcpy()</code>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§",
+      "translation": "§0§vm.c§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§",
+      "translation": "§0§vm.c§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Finally, we produce an ObjString to contain those characters. This time we use a new function, §0§.",
+      "translation": "最后，我们生成一个 ObjString 来包含这些字符。这次我们使用的是新的函数，§0§。",
+      "placeholders": [
+        "<code>takeString()</code>"
+      ]
+    },
+    {
+      "source": "§0§object.h§1§§2§ add after struct §3§ObjString§4§",
+      "translation": "§0§object.h§1§ §2§ 在结构体 §3§ObjString§4§ 之后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§object.h§1§, add after struct §2§ObjString§3§",
+      "translation": "§0§object.h§1§，添加在 struct §2§ObjString§3§ 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The implementation looks like this:",
+      "translation": "实现如下所示：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§object.c§1§§2§ add after §3§allocateString§4§()",
+      "translation": "§0§object.c§1§ §2§在§3§allocateString§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§object.c§1§, add after §2§allocateString§3§()",
+      "translation": "§0§object.c§1§，添加在 §2§allocateString§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The previous §0§ function assumes it §1§cannot§2§ take ownership of the characters you pass in. Instead, it conservatively creates a copy of the characters on the heap that the ObjString can own. That’s the right thing for string literals where the passed-in characters are in the middle of the source string.",
+      "translation": "前面的 §0§ 函数假定它§1§不能§2§取得你传入的字符的所有权。相反，它会保守地在堆上创建 ObjString 可以拥有的字符的副本。对于字符串字面量来说这是正确的，其中传入的字符位于源字符串的中间。",
+      "placeholders": [
+        "<code>copyString()</code>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "But, for concatenation, we’ve already dynamically allocated a character array on the heap. Making another copy of that would be redundant (and would mean §0§ has to remember to free its copy). Instead, this function claims ownership of the string you give it.",
+      "translation": "但是，对于拼接，我们已经在堆上动态分配了一个字符数组。制作另一个副本是多余的（并且意味着 §0§ 必须记住释放其副本）。相反，此函数声明你提供的字符串的所有权。",
+      "placeholders": [
+        "<code>concatenate()</code>"
+      ]
+    },
+    {
+      "source": "As usual, stitching this functionality together requires a couple of includes.",
+      "translation": "与往常一样，将此功能拼接在一起需要几个包含内容。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§vm.c§1§",
+      "translation": "§0§vm.c§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§",
+      "translation": "§0§vm.c§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§§1§Freeing Objects§2§",
+      "translation": "§0§§1§释放对象§2§",
+      "placeholders": [
+        "<a href=\"#freeing-objects\" id=\"freeing-objects\">",
+        "<small>19&#8202;.&#8202;5</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Behold this innocuous-seeming expression:",
+      "translation": "看看这个看似无害的表达式：",
+      "placeholders": []
+    },
+    {
+      "source": "When the compiler chews through this, it allocates an ObjString for each of those three string literals and stores them in the chunk’s constant table and generates this §0§bytecode§1§:",
+      "translation": "当编译器仔细研究这个问题时，它会为这三个字符串字面量中的每一个分配一个 ObjString 并将它们存储在字节码块的常量表中，并生成以下 §0§字节码§1§：",
+      "placeholders": [
+        "<span name=\"stack\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Here’s what the stack looks like after each instruction:",
+      "translation": "以下是每条指令后栈的样子：",
+      "placeholders": []
+    },
+    {
+      "source": "The first two instructions push §0§ and §1§ onto the stack. Then the §2§ pops those and concatenates them. That dynamically allocates a new §3§ string on the heap. The VM pushes that and then pushes the §4§ constant. The last §5§ pops §6§ and §7§, concatenates them, and pushes the result: §8§. Great, that’s what we expect.",
+      "translation": "前两条指令将 §0§ 和 §1§ 推送到栈上。然后 §2§ 弹出这些并将它们连接起来。这会在堆上动态分配一个新的 §3§ 字符串。 VM 推动该常数，然后推动 §4§ 常数。最后一个 §5§ 弹出 §6§ 和 §7§，将它们连接起来，然后推送结果：§8§。太好了，这正是我们所期望的。",
+      "placeholders": [
+        "<code>\"st\"</code>",
+        "<code>\"ri\"</code>",
+        "<code>OP_ADD</code>",
+        "<code>\"stri\"</code>",
+        "<code>\"ng\"</code>",
+        "<code>OP_ADD</code>",
+        "<code>\"stri\"</code>",
+        "<code>\"ng\"</code>",
+        "<code>\"string\"</code>"
+      ]
+    },
+    {
+      "source": "But, wait. What happened to that §0§ string? We dynamically allocated it, then the VM discarded it after concatenating it with §1§. We popped it from the stack and no longer have a reference to it, but we never freed its memory. We’ve got ourselves a classic memory leak.",
+      "translation": "但是，等等。 §0§ 字符串发生了什么？我们动态分配它，然后 VM 在将其与 §1§ 连接后将其丢弃。我们从栈中弹出它，不再有对它的引用，但我们从未释放它的内存。我们为自己准备了一款经典的内存泄漏。",
+      "placeholders": [
+        "<code>\"stri\"</code>",
+        "<code>\"ng\"</code>"
+      ]
+    },
+    {
+      "source": "Of course, it’s perfectly fine for the §0§Lox program§1§ to forget about intermediate strings and not worry about freeing them. Lox automatically manages memory on the user’s behalf. The responsibility to manage memory doesn’t §2§disappear§3§. Instead, it falls on our shoulders as VM implementers.",
+      "translation": "当然，§0§Lox 程序§1§完全可以忘掉中间字符串，无须操心释放它们。Lox 会替用户自动管理内存。管理内存的责任并没有§2§消失§3§，而是落在了我们这些虚拟机实现者的肩上。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The full §0§solution§1§ is a §2§garbage collector§3§ that reclaims unused memory while the program is running. We’ve got some other stuff to get in place before we’re ready to tackle that project. Until then, we are living on borrowed time. The longer we wait to add the collector, the harder it is to do.",
+      "translation": "完整的§0§解决方案§1§是§2§垃圾回收器§3§，它在程序运行时回收未使用的内存。在准备好处理该项目之前，我们还需要准备一些其他的东西。在那之前，我们的生活都是借来的。我们等待添加回收器的时间越长，就越难做到。",
+      "placeholders": [
+        "<span name=\"borrowed\">",
+        "</span>",
+        "<a href=\"garbage-collection.html\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "I’ve seen a number of people implement large swathes of their language before trying to start on the GC. For the kind of toy programs you typically run while a language is being developed, you actually don’t run out of memory before reaching the end of the program, so this gets you surprisingly far.",
+      "translation": "我见过很多人在尝试开始使用 GC 之前已经实现了大量的语言。对于开发语言时通常运行的玩具程序，实际上在到达程序末尾之前不会耗尽内存，因此这会让你出人意料地走得更远。",
+      "placeholders": []
+    },
+    {
+      "source": "But that underestimates how §0§hard§1§ it is to add a garbage collector later. The collector §2§must§3§ ensure it can find every bit of memory that §4§is§5§ still being used so that it doesn’t collect live data. There are hundreds of places a language implementation can squirrel away a reference to some object. If you don’t find all of them, you get nightmarish bugs.",
+      "translation": "但这低估了以后再添加垃圾回收器的§0§难度§1§。回收器§2§必须§3§确保能找到所有§4§仍在§5§使用的内存，才不会回收存活的数据。语言实现中可能有数百个地方藏着对某个对象的引用。只要没找全，就会出现噩梦般的错误。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "I’ve seen language implementations die because it was too hard to get the GC in later. If your language needs GC, get it working as soon as you can. It’s a crosscutting concern that touches the entire codebase.",
+      "translation": "我见过一些语言实现因为后期太难加入 GC 而夭折。如果你的语言需要 GC，就尽早把它实现。它是一项贯穿整个代码库的横切关注点。",
+      "placeholders": []
+    },
+    {
+      "source": "Today, we should at least do the bare minimum: avoid §0§leaking§1§ memory by making sure the VM can still find every allocated object even if the Lox program itself no longer references them. There are many sophisticated techniques that advanced memory managers use to allocate and track memory for objects. We’re going to take the simplest practical approach.",
+      "translation": "今天，我们至少要做到最基本的一点：确保虚拟机仍然能找到每个已分配的对象，即使 Lox 程序本身不再引用它们，从而避免内存§0§泄漏§1§。高级内存管理器有许多复杂的技术，用来为对象分配内存并跟踪对象。我们将采用最简单而实用的办法。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "We’ll create a linked list that stores every Obj. The VM can traverse that list to find every single object that has been allocated on the heap, whether or not the user’s program or the VM’s stack still has a reference to it.",
+      "translation": "我们将创建一个链表来存储每个 Obj。 VM 可以遍历该列表以查找已在堆上分配的每个对象，无论用户的程序或 VM 的栈是否仍具有对其的引用。",
+      "placeholders": []
+    },
+    {
+      "source": "We could define a separate linked list node struct but then we’d have to allocate those too. Instead, we’ll use an §0§intrusive list§1§§2§—§3§the Obj struct itself will be the linked list node. Each Obj gets a pointer to the next Obj in the chain.",
+      "translation": "我们可以定义一个单向链表节点结构，但我们也必须分配它们。相反，我们将使用§0§侵入式列表§1§§2§——§3§Obj 结构本身将是链表节点。每个 Obj 都会获得一个指针到链中的下一个 Obj。",
+      "placeholders": [
+        "<strong>",
+        "</strong>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "§0§object.h§1§§2§ in struct §3§Obj§4§",
+      "translation": "§0§object.h§1§ §2§ 结构体 §3§Obj§4§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§object.h§1§, in struct §2§Obj§3§",
+      "translation": "§0§object.h§1§，结构体 §2§Obj§3§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The VM stores a pointer to the head of the list.",
+      "translation": "VM 将指针存储到列表的头部。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§vm.h§1§§2§ in struct §3§VM§4§",
+      "translation": "§0§vm.h§1§ §2§ 结构体 §3§VM§4§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§vm.h§1§, in struct §2§VM§3§",
+      "translation": "§0§vm.h§1§，结构体 §2§VM§3§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "When we first initialize the VM, there are no allocated objects.",
+      "translation": "当我们第一次初始化 VM 时，没有分配的对象。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§vm.c§1§§2§ in §3§initVM§4§()",
+      "translation": "§0§vm.c§1§ §2§ 在 §3§initVM§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§, in §2§initVM§3§()",
+      "translation": "§0§vm.c§1§，在 §2§initVM§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Every time we allocate an Obj, we insert it in the list.",
+      "translation": "每次我们分配一个 Obj 时，我们都会将其插入列表中。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§object.c§1§§2§ in §3§allocateObject§4§()",
+      "translation": "§0§object.c§1§ §2§ 在 §3§allocateObject§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§object.c§1§, in §2§allocateObject§3§()",
+      "translation": "§0§object.c§1§，在 §2§allocateObject§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Since this is a singly linked list, the easiest place to insert it is as the head. That way, we don’t need to also store a pointer to the tail and keep it updated.",
+      "translation": "由于这是一个单向链表，因此最容易插入的位置是头部。这样，我们就不需要将指针存储到尾部并保持更新。",
+      "placeholders": []
+    },
+    {
+      "source": "The “object” module is directly using the global §0§ variable from the “vm” module, so we need to expose that externally.",
+      "translation": "“object”模块直接使用“vm”模块中的全局 §0§ 变量，因此我们需要将其公开到外部。",
+      "placeholders": [
+        "<code>vm</code>"
+      ]
+    },
+    {
+      "source": "§0§vm.h§1§§2§ add after enum §3§InterpretResult§4§",
+      "translation": "§0§vm.h§1§§2§ 在枚举 §3§InterpretResult§4§ 之后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§vm.h§1§, add after enum §2§InterpretResult§3§",
+      "translation": "§0§vm.h§1§，在枚举§2§InterpretResult§3§后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Eventually, the garbage collector will free memory while the VM is still running. But, even then, there will usually be unused objects still lingering in memory when the user’s program completes. The VM should free those too.",
+      "translation": "最终，垃圾回收器将在 VM 仍在运行时释放内存。但是，即使如此，当用户的程序完成时，通常还会有未使用的对象仍然残留在内存中。 VM 也应该释放它们。",
+      "placeholders": []
+    },
+    {
+      "source": "There’s no sophisticated logic for that. Once the program is done, we can free §0§every§1§ object. We can and should implement that now.",
+      "translation": "这没有复杂的逻辑。程序完成后，我们可以释放§0§每个§1§对象。我们现在就可以而且应该实施这一点。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§§2§ in §3§freeVM§4§()",
+      "translation": "§0§vm.c§1§ §2§ 在 §3§freeVM§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§, in §2§freeVM§3§()",
+      "translation": "§0§vm.c§1§，在 §2§freeVM§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "That empty function we defined §0§way back when§1§ finally does something! It calls this:",
+      "translation": "我们定义的空函数 §0§很久以前§1§终于做了一些事情！它称之为：",
+      "placeholders": [
+        "<a href=\"a-virtual-machine.html#an-instruction-execution-machine\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§memory.h§1§§2§ add after §3§reallocate§4§()",
+      "translation": "§0§memory.h§1§ §2§在§3§reallocate§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§memory.h§1§, add after §2§reallocate§3§()",
+      "translation": "§0§memory.h§1§，添加在 §2§reallocate§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Here’s how we free the objects:",
+      "translation": "以下是我们释放对象的方法：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§memory.c§1§§2§ add after §3§reallocate§4§()",
+      "translation": "§0§memory.c§1§ §2§在§3§reallocate§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§memory.c§1§, add after §2§reallocate§3§()",
+      "translation": "§0§memory.c§1§，添加在 §2§reallocate§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "This is a CS 101 textbook implementation of walking a linked list and freeing its nodes. For each node, we call:",
+      "translation": "这是 CS 101 教科书实现，用于遍历链表并释放其节点。对于每个节点，我们调用：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§memory.c§1§§2§ add after §3§reallocate§4§()",
+      "translation": "§0§memory.c§1§ §2§在§3§reallocate§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§memory.c§1§, add after §2§reallocate§3§()",
+      "translation": "§0§memory.c§1§，添加在 §2§reallocate§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "We aren’t only freeing the Obj itself. Since some object types also allocate other memory that they own, we also need a little type-specific code to handle each object type’s special needs. Here, that means we free the character array and then free the ObjString. Those both use one last memory management macro.",
+      "translation": "我们不仅释放了 Obj 本身。由于某些对象类型还分配它们拥有的其他内存，因此我们还需要一些特定于类型的代码来处理每个对象类型的特殊需求。在这里，这意味着我们释放字符数组，然后释放 ObjString。它们都使用最后一个内存管理宏。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§memory.h§1§",
+      "translation": "§0§memory.h§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§memory.h§1§",
+      "translation": "§0§memory.h§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "It’s a tiny §0§wrapper§1§ around §2§ that “resizes” an allocation down to zero bytes.",
+      "translation": "它是一个小型§0§包装器§1§，包装了 §2§，将已分配内存的大小“调整”为零字节。",
+      "placeholders": [
+        "<span name=\"free\">",
+        "</span>",
+        "<code>reallocate()</code>"
+      ]
+    },
+    {
+      "source": "Using §0§ to free memory might seem pointless. Why not just call §1§? Later, this will help the VM track how much memory is still being used. If all allocation and freeing goes through §2§, it’s easy to keep a running count of the number of bytes of allocated memory.",
+      "translation": "使用 §0§ 释放内存似乎毫无意义。为什么不直接调用 §1§ 呢？稍后，这将帮助 VM 跟踪仍在使用的内存量。如果所有分配和释放都经过 §2§，则很容易保持已分配内存字节数的运行计数。",
+      "placeholders": [
+        "<code>reallocate()</code>",
+        "<code>free()</code>",
+        "<code>reallocate()</code>"
+      ]
+    },
+    {
+      "source": "As usual, we need an include to wire everything together.",
+      "translation": "像往常一样，我们需要一个包含将所有内容连接在一起。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§memory.h§1§",
+      "translation": "§0§memory.h§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§memory.h§1§",
+      "translation": "§0§memory.h§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Then in the implementation file:",
+      "translation": "然后在实现文件中：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§memory.c§1§",
+      "translation": "§0§memory.c§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§memory.c§1§",
+      "translation": "§0§memory.c§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "With this, our VM no longer leaks memory. Like a good C program, it cleans up its mess before exiting. But it doesn’t free any objects while the VM is running. Later, when it’s possible to write longer-running Lox programs, the VM will eat more and more memory as it goes, not relinquishing a single byte until the entire program is done.",
+      "translation": "这样，我们的 VM 就不再泄漏内存了。就像一个好的 C 程序一样，它会在退出之前清理掉乱七八糟的东西。但在 VM 运行时它不会释放任何对象。稍后，当可以编写运行时间较长的 Lox 程序时，VM 将消耗越来越多的内存，直到整个程序完成为止不会放弃单个字节。",
+      "placeholders": []
+    },
+    {
+      "source": "We won’t address that until we’ve added §0§a real garbage collector§1§, but this is a big step. We now have the infrastructure to support a variety of different kinds of dynamically allocated objects. And we’ve used that to add strings to clox, one of the most used types in most programming languages. Strings in turn enable us to build another fundamental data type, especially in dynamic languages: the venerable §2§hash table§3§. But that’s for the next chapter§4§ . . . §5§",
+      "translation": "在添加§0§真正的垃圾回收器§1§ 之前，我们不会解决这个问题，但这是迈出的一大步。我们现在拥有支持各种不同类型的动态分配对象的基础设施。我们用它来将字符串添加到 clox，这是大多数编程语言中最常用的类型之一。反过来，字符串使我们能够构建另一种基本数据类型，尤其是在动态语言中：古老的§2§哈希表§3§。但这是下一章的内容§4§ …… §5§",
+      "placeholders": [
+        "<a href=\"garbage-collection.html\">",
+        "</a>",
+        "<a href=\"hash-tables.html\">",
+        "</a>",
+        "<span class=\"ellipse\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "§0§Challenges§1§",
+      "translation": "§0§练习§1§",
+      "placeholders": [
+        "<a href=\"#challenges\" id=\"challenges\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Each string requires two separate dynamic allocations§0§—§1§one for the ObjString and a second for the character array. Accessing the characters from a value requires two pointer indirections, which can be bad for performance. A more efficient solution relies on a technique called §2§§3§flexible array members§4§§5§. Use that to store the ObjString and its character array in a single contiguous allocation.",
+      "translation": "每个字符串都需要两次单独的动态分配§0§——§1§一个用于 ObjString，另一个用于字符数组。从值访问字符需要两个指针间接寻址，这可能会降低性能。更高效的解决方案依赖于一种称为§2§§3§灵活数组成员§4§§5§的技术。使用它将 ObjString 及其字符数组存储在单个连续分配中。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<strong>",
+        "<a href=\"https://en.wikipedia.org/wiki/Flexible_array_member\">",
+        "</a>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "When we create the ObjString for each string literal, we copy the characters onto the heap. That way, when the string is later freed, we know it is safe to free the characters too.",
+      "translation": "当我们为每个字符串字面量创建 ObjString 时，我们将字符复制到堆上。这样，当稍后释放字符串时，我们知道释放字符也是安全的。",
+      "placeholders": []
+    },
+    {
+      "source": "This is a simpler approach but wastes some memory, which might be a problem on very constrained devices. Instead, we could keep track of which ObjStrings own their character array and which are “constant strings” that just point back to the original source string or some other non-freeable location. Add support for this.",
+      "translation": "这是一种更简单的方法，但会浪费一些内存，这在非常有限的设备上可能会出现问题。相反，我们可以跟踪哪些 ObjStrings 拥有其字符数组以及哪些是“常量字符串”，仅指向原始源字符串或其他一些不可释放的位置。添加对此的支持。",
+      "placeholders": []
+    },
+    {
+      "source": "If Lox was your language, what would you have it do when a user tries to use §0§ with one string operand and the other some other type? Justify your choice. What do other languages do?",
+      "translation": "如果 Lox 是你的语言，当用户尝试将 §0§ 与一个字符串操作数和另一个其他类型一起使用时，你会让它做什么？证明你的选择合理。其他语言做什么？",
+      "placeholders": [
+        "<code>+</code>"
+      ]
+    },
+    {
+      "source": "§0§Design Note: String Encoding§1§",
+      "translation": "§0§设计札记：字符串编码§1§",
+      "placeholders": [
+        "<a href=\"#design-note\" id=\"design-note\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "In this book, I try not to shy away from the gnarly problems you’ll run into in a real language implementation. We might not always use the most §0§sophisticated§1§ solution§2§—§3§it’s an intro book after all§4§—§5§but I don’t think it’s honest to pretend the problem doesn’t exist at all. However, I did skirt around one really nasty conundrum: deciding how to represent strings.",
+      "translation": "在本书中，我尽量不回避实际语言实现会遇到的棘手问题。我们未必总是采用最§0§复杂精巧§1§的解决方案§2§——§3§毕竟这是一本入门书§4§——§5§但我认为，假装问题根本不存在是不诚实的。不过，我确实绕过了一个非常棘手的难题：决定如何表示字符串。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "There are two facets to a string encoding:",
+      "translation": "字符串编码有两个方面：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§What is a single “character” in a string?§1§ How many different values are there and what do they represent? The first widely adopted standard answer to this was §2§ASCII§3§. It gave you 127 different character values and specified what they were. It was great§4§ . . . §5§if you only ever cared about English. While it has weird, mostly forgotten characters like “record separator” and “synchronous idle”, it doesn’t have a single umlaut, acute, or grave. It can’t represent “jalapeño”, “naïve”, §6§“Gruyère”§7§, or “Mötley Crüe”.",
+      "translation": "§0§字符串中的一个“字符”究竟是什么？§1§它有多少种不同的取值，这些取值又代表什么？第一个广泛采用的标准答案是 §2§ASCII§3§。它提供了 127 种不同的字符值，并规定了每种值的含义。它很好用§4§……§5§前提是你只关心英语。虽然它包含“记录分隔符”和“同步空闲”之类古怪而且大多已被遗忘的字符，却没有任何分音符、尖音符或重音符。它无法表示“jalapeño”、“naïve”、§6§“Gruyère”§7§或“Mötley Crüe”。",
+      "placeholders": [
+        "<strong>",
+        "</strong>",
+        "<a href=\"https://en.wikipedia.org/wiki/ASCII\">",
+        "</a>",
+        "<span class=\"ellipse\">",
+        "</span>",
+        "<span\nname=\"gruyere\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "It goes without saying that a language that does not let one discuss Gruyère or Mötley Crüe is a language not worth using.",
+      "translation": "不言而喻，一种不允许人们讨论 Gruyère 或 Mötley Crüe 的语言是一种不值得使用的语言。",
+      "placeholders": []
+    },
+    {
+      "source": "Next came §0§Unicode§1§. Initially, it supported 16,384 different characters (§2§code points§3§), which fit nicely in 16 bits with a couple of bits to spare. Later that grew and grew, and now there are well over 100,000 different code points including such vital instruments of human communication as 💩 (Unicode Character ‘PILE OF POO’, §4§).",
+      "translation": "接下来是§0§Unicode§1§。最初，它支持 16,384 个不同的字符（§2§码点§3§），这些字符非常适合 16 位，还有一些备用位。后来它不断发展壮大，现在有超过 100,000 个不同的码点，包括人类交流的重要工具💩（Unicode 字符“PILE OF POO”、§4§）。",
+      "placeholders": [
+        "<a href=\"https://en.wikipedia.org/wiki/Unicode\">",
+        "</a>",
+        "<strong>",
+        "</strong>",
+        "<code>U+1F4A9</code>"
+      ]
+    },
+    {
+      "source": "Even that long list of code points is not enough to represent each possible visible glyph a language might support. To handle that, Unicode also has §0§combining characters§1§ that modify a preceding code point. For example, “a” followed by the combining character “¨” gives you “ä”. (To make things more confusing Unicode §2§also§3§ has a single code point that looks like “ä”.)",
+      "translation": "即便有这么长的码点列表，也不足以表示某种语言可能支持的每个可见字形。为此，Unicode 还提供了§0§组合字符§1§，用于修改前一个码点。例如，“a”后面跟着组合字符“¨”，就会得到“ä”。（更令人困惑的是，Unicode §2§还§3§有一个外观为“ä”的单独码点。）",
+      "placeholders": [
+        "<strong>",
+        "</strong>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "If a user accesses the fourth “character” in “naïve”, do they expect to get back “v” or “¨”? The former means they are thinking of each code point and its combining character as a single unit§0§—§1§what Unicode calls an §2§extended grapheme cluster§3§§4§—§5§the latter means they are thinking in individual code points. Which do your users expect?",
+      "translation": "如果用户访问“naïve”的第四个“字符”，期望得到“v”还是“¨”？前者意味着，他们把每个码点及其组合字符视为一个单元§0§——§1§Unicode 称之为§2§扩展字素簇§3§§4§——§5§后者则意味着，他们按单个码点理解字符。你的用户期望哪一种？",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<strong>",
+        "</strong>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "§0§How is a single unit represented in memory?§1§ Most systems using ASCII gave a single byte to each character and left the high bit unused. Unicode has a handful of common encodings. UTF-16 packs most code points into 16 bits. That was great when every code point fit in that size. When that overflowed, they added §2§surrogate pairs§3§ that use multiple 16-bit code units to represent a single code point. UTF-32 is the next evolution of UTF-16§4§—§5§it gives a full 32 bits to each and every code point.",
+      "translation": "§0§单个单位在内存中如何表示？§1§大多数使用 ASCII 的系统为每个字符分配一个字节，并让最高位闲置。Unicode 有几种常见的编码。UTF-16 用 16 位表示大多数码点。当每个码点都能装进这个大小时，这很好。后来码点超出这个范围，就加入了§2§代理对§3§，使用多个 16 位代码单元表示一个码点。UTF-32 是 UTF-16 的下一步演变§4§——§5§它为每个码点都分配完整的 32 位。",
+      "placeholders": [
+        "<strong>",
+        "</strong>",
+        "<em>",
+        "</em>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "UTF-8 is more complex than either of those. It uses a variable number of bytes to encode a code point. Lower-valued code points fit in fewer bytes. Since each character may occupy a different number of bytes, you can’t directly index into the string to find a specific code point. If you want, say, the 10th code point, you don’t know how many bytes into the string that is without walking and decoding all of the preceding ones.",
+      "translation": "UTF-8 比其中任何一个都更复杂。它使用可变数量的字节来编码码点。较低值的码点适合较少的字节。由于每个字符可能占用不同的字节数，因此你无法直接索引字符串来查找特定的码点。例如，如果你想要第 10 个码点，则在不遍历和解码所有前面的字节的情况下，你不知道字符串中有多少字节。",
+      "placeholders": []
+    },
+    {
+      "source": "Choosing a character representation and encoding involves fundamental trade-offs. Like many things in engineering, there’s no §0§perfect§1§ solution:",
+      "translation": "选择字符表示和编码涉及基本的权衡。就像工程中的许多事情一样，不存在§0§完美的§1§解决方案：",
+      "placeholders": [
+        "<span\nname=\"python\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "An example of how difficult this problem is comes from Python. The achingly long transition from Python 2 to 3 is painful mostly because of its changes around string encoding.",
+      "translation": "Python 给出了这个问题有多困难的一个例子。从 Python 2 到 3 的漫长过渡令人痛苦，主要是因为它围绕字符串编码进行了更改。",
+      "placeholders": []
+    },
+    {
+      "source": "ASCII is memory efficient and fast, but it kicks non-Latin languages to the side.",
+      "translation": "ASCII 内存效率高且速度快，但它将非拉丁语言踢到一边。",
+      "placeholders": []
+    },
+    {
+      "source": "UTF-32 is fast and supports the whole Unicode range, but wastes a lot of memory given that most code points do tend to be in the lower range of values, where a full 32 bits aren’t needed.",
+      "translation": "UTF-32 速度快，支持整个 Unicode 范围，但会浪费大量内存，因为大多数码点往往位于较低的值范围内，不需要完整的 32 位。",
+      "placeholders": []
+    },
+    {
+      "source": "UTF-8 is memory efficient and supports the whole Unicode range, but its variable-length encoding makes it slow to access arbitrary code points.",
+      "translation": "UTF-8 内存效率高，支持整个 Unicode 范围，但其可变长度编码使其访问任意码点的速度变慢。",
+      "placeholders": []
+    },
+    {
+      "source": "UTF-16 is worse than all of them§0§—§1§an ugly consequence of Unicode outgrowing its earlier 16-bit range. It’s less memory efficient than UTF-8 but is still a variable-length encoding thanks to surrogate pairs. Avoid it if you can. Alas, if your language needs to run on or interoperate with the browser, the JVM, or the CLR, you might be stuck with it, since those all use UTF-16 for their strings and you don’t want to have to convert every time you pass a string to the underlying system.",
+      "translation": "UTF-16 比所有这些都更糟糕§0§——§1§这是 Unicode 超出其早期 16 位范围的丑陋后果。它的内存效率低于 UTF-8，但由于代理对，它仍然是一种可变长度编码。如果可以的话避免它。唉，如果你的语言需要在浏览器、JVM 或 CLR 上运行或与之互操作，你可能会陷入困境，因为它们都使用 UTF-16 作为其字符串，并且你不希望每次将字符串传递到底层系统时都进行转换。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "One option is to take the maximal approach and do the “rightest” thing. Support all the Unicode code points. Internally, select an encoding for each string based on its contents§0§—§1§use ASCII if every code point fits in a byte, UTF-16 if there are no surrogate pairs, etc. Provide APIs to let users iterate over both code points and extended grapheme clusters.",
+      "translation": "一种选择是采取最大限度的方法，做“最正确”的事情。支持所有 Unicode 码点。在内部，根据每个字符串的内容选择编码§0§——§1§如果每个码点都适合一个字节，则使用 ASCII；如果没有代理项对，则使用 UTF-16，等等。提供 APIs 让用户迭代码点和扩展字素簇。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "This covers all your bases but is really complex. It’s a lot to implement, debug, and optimize. When serializing strings or interoperating with other systems, you have to deal with all of the encodings. Users need to understand the two indexing APIs and know which to use when. This is the approach that newer, big languages tend to take§0§—§1§like Raku and Swift.",
+      "translation": "这种做法覆盖了所有需求，却相当复杂。实现、调试和优化都需要很多工作。序列化字符串或与其他系统交互时，必须处理所有编码。用户需要理解两套索引 API，知道何时该用哪一套。这是较新的大型语言往往采用的做法§0§——§1§比如 Raku 和 Swift。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "A simpler compromise is to always encode using UTF-8 and only expose an API that works with code points. For users that want to work with grapheme clusters, let them use a third-party library for that. This is less Latin-centric than ASCII but not much more complex. You lose fast direct indexing by code point, but you can usually live without that or afford to make it §0§O(n)§1§ instead of §2§O(1)§3§.",
+      "translation": "一个更简单的折衷方案是始终使用 UTF-8 进行编码，并且仅公开与码点一起使用的 API。对于想要使用字素集群的用户，让他们使用第三方库。这不像 ASCII 那样以拉丁语为中心，但也复杂不了多少。你会失去按码点进行快速直接索引的功能，但通常没有它也可以生存，或者可以将其设为 §0§O(n)§1§ 而不是 §2§O(1)§3§。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "If I were designing a big workhorse language for people writing large applications, I’d probably go with the maximal approach. For my little embedded scripting language §0§Wren§1§, I went with UTF-8 and code points.",
+      "translation": "如果我要为编写大型应用程序的人设计一种大型主力语言，我可能会采用最大方法。对于我的小型嵌入式脚本语言 §0§Wren§1§，我使用了 UTF-8 和码点。",
+      "placeholders": [
+        "<a href=\"http://wren.io\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§   Next Chapter: “Hash Tables” → §1§ Handcrafted by Robert Nystrom — §2§© 2015 – 2021§3§",
+      "translation": "§0§   下一章： “哈希表” → §1§ 由 Robert Nystrom 精心编写 — §2§© 2015 – 2021§3§",
+      "placeholders": [
+        "<a href=\"hash-tables.html\" class=\"next\">",
+        "</a>",
+        "<a href=\"https://github.com/munificent/craftinginterpreters/blob/master/LICENSE\" target=\"_blank\">",
+        "</a>"
+      ]
+    }
+  ],
+  "attributes": [
+    {
+      "tag": "img",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Types of Values",
+      "translation": "值的类型"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "A Bytecode Virtual Machine",
+      "translation": "字节码虚拟机"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Hash Tables",
+      "translation": "哈希表"
+    },
+    {
+      "tag": "img",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Types of Values",
+      "translation": "值的类型"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Hash Tables",
+      "translation": "哈希表"
+    },
+    {
+      "tag": "img",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Types of Values",
+      "translation": "值的类型"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "A Bytecode Virtual Machine",
+      "translation": "字节码虚拟机"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Hash Tables",
+      "translation": "哈希表"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "The Pascal string 'hello' with a length byte of 5 preceding it.",
+      "translation": "Pascal 字符串“hello”，前面有一个值为 5 的长度字节。"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "Field layout of number and obj values.",
+      "translation": "数字值和 obj 值的字段布局。"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "The memory layout for the fields in Obj and ObjString.",
+      "translation": "Obj 和 ObjString 中各字段的内存布局。"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "A viola.",
+      "translation": "一把中提琴。"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "The state of the stack at each instruction.",
+      "translation": "执行每条指令时栈的状态。"
+    }
+  ],
+  "code_sha256": "c1c229ddcaa0d00906067e7597e8c307da19b2de3e2c51f22b6b82eb10366bf6"
+}

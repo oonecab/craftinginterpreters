@@ -1,0 +1,132 @@
+English,Chinese,Context
+interpreter,解释器,执行程序的语言实现
+compiler,编译器,将程序转为另一种表示的语言实现
+bytecode,字节码,虚拟机指令表示
+opcode,操作码,指令的种类编码
+instruction,指令,虚拟机或处理器执行的操作
+chunk,字节码块,clox 的 Chunk；普通一段代码或内存按上下文翻译
+block,代码块,语法中的语句块；内存块仍译为内存块
+scanner,扫描器,扫描源字符生成词法单元
+lexer,词法分析器,与 scanner 是同一阶段的另一名称
+scanning,词法分析,本书章节名称与扫描过程
+lexical analysis,词法分析,字符到词法单元的阶段
+lexeme,词素,源代码中实际出现的字符序列
+maximal munch,最长匹配,两条词法规则均可匹配时选择匹配字符最多的规则
+token,词法单元,包含类别与词素等信息的对象
+parser,语法分析器,依据文法识别程序结构
+parsing,语法分析,根据文法构造程序表示
+parse function,语法分析函数,分析一条规则的函数
+recursive descent,递归下降,语法分析算法
+Pratt parser,Pratt 语法分析器,按优先级分析表达式
+resolver,解析器,解析变量引用与声明的绑定关系
+resolving,解析,变量绑定分析；与 parsing 区分
+binding,绑定,引用与声明或名称与值的关联
+grammar,文法,形式化规则体系
+syntax,语法,语言表面结构
+lexical grammar,词法文法,字符如何组成词素
+syntactic grammar,句法文法,词法单元如何组成表达式和语句
+context-free grammar,上下文无关文法,CFG
+regular language,正则语言,词法阶段采用的形式体系
+production,产生式,文法规则；不译为产品或作品
+terminal,终结符,文法符号；命令行终端按上下文另译
+nonterminal,非终结符,文法中对规则的引用
+derivation,推导,从文法规则生成字符串
+abstract syntax tree,抽象语法树,AST
+concrete syntax tree,具体语法树,保留更多句法细节的树
+expression,表达式,求值得到值的结构
+statement,语句,执行操作的结构
+declaration,声明,引入名称的结构
+assignment,赋值,改变变量或属性的值
+allocation,分配,分配内存；与赋值区分
+literal,字面量,在源代码中直接写出的值
+identifier,标识符,名称的词法类别
+keyword,关键字,具有固定语法含义的名称
+operand,操作数,运算符或指令操作的对象
+operator,运算符,表达式中的操作
+precedence,优先级,运算符结合次序
+associativity,结合性,相同优先级运算符的分组方向
+equality,相等,相等比较层级；函数名 equality 保持英文
+term,项,表达式文法的加减层级
+factor,因子,表达式文法的乘除层级
+unary,一元,一元运算或表达式
+primary expression,基本表达式,字面量和分组等文法层级
+left recursion,左递归,产生式左端首先引用自身
+scope,作用域,名称可见范围；项目 scope 译为规模或范围
+block scope,块作用域,由代码块界定的作用域
+lexical scope,词法作用域,由源代码结构界定的作用域
+dynamic scope,动态作用域,按运行时调用关系确定的作用域
+shadowing,遮蔽,同名声明遮蔽外层声明
+environment,环境,运行时名称到值的映射
+map,映射,关联数据结构；地理图按地图翻译
+argument,实参,调用时传入的值；论证中的 argument 译为论点或理由
+parameter,形参,声明中接受实参的名称
+arity,元数,函数接受的实参数量
+caller,调用方,发起调用的代码
+callee,被调用方,接受调用的函数
+native function,原生函数,由宿主语言实现的函数
+native code,原生代码,目标硬件执行的机器代码
+closure,闭包,函数与其捕获的变量
+close over,捕获,闭包捕获外围变量
+upvalue,上值,clox 闭包保存被捕获变量的表示
+call frame,调用帧,正在执行的一次函数调用
+call stack,调用栈,嵌套的函数调用
+stack trace,栈跟踪,错误发生时的调用位置
+stack slot,栈槽,值栈中的位置
+stack effect,栈效应,指令对栈高度的净影响
+return address,返回地址,调用结束后继续执行的位置
+instruction pointer,指令指针,下一条要执行的指令位置
+heap,堆,动态分配对象的内存区域
+garbage collection,垃圾回收,回收不可达对象
+collector,回收器,执行垃圾回收的组件
+reference counting,引用计数,记录对象的引用数量
+mark-and-sweep,标记清除,先标记可达对象再清除其余对象
+root,根,垃圾回收可达性遍历的起点
+reachable,可达,可从根沿引用到达
+live object,存活对象,仍可达而应保留的对象
+live set,存活对象集合,当前仍需保留的对象集合
+weak reference,弱引用,不使目标对象保持存活的引用
+strong reference,强引用,使目标对象保持存活的引用
+tricolor invariant,三色不变量,黑色对象不指向白色对象
+worklist,工作列表,已发现但尚待处理的节点
+gray stack,灰色栈,待追踪对象的栈
+hash table,哈希表,按哈希值查找条目
+hash function,哈希函数,计算键的哈希值
+bucket,桶,哈希表的存储位置
+collision,冲突,多个键映射到相同位置
+load factor,负载因子,条目数量与桶数量的比值
+open addressing,开放寻址,冲突后在同一数组中探测其他位置
+separate chaining,链地址法,为桶保存一组冲突条目
+linear probing,线性探测,依次检查后续桶
+tombstone,墓碑标记,开放寻址中表示删除过的桶
+string interning,字符串驻留,共享内容相同的字符串表示
+concatenation,拼接,合并字符串
+pigeonhole principle,鸽巢原理,哈希冲突的数学讨论
+trie,字典树,本书将其说明为树的一种特例
+tree,树,节点与分支组成的数据结构
+class,类,面向对象类型；课或阶层按语境另译
+instance,实例,类的对象
+field,字段,对象的数据成员
+property,属性,对象上可访问的名称
+method,方法,与对象关联的函数
+initializer,初始化器,初始化实例的方法
+constructor,构造函数,创建或初始化对象的函数
+superclass,超类,被继承的类
+subclass,子类,继承其他类的类
+method dispatch,方法分派,选择需要执行的方法
+visitor,访问者,访问者模式中的操作对象
+interface,接口,类型或组件约定；用户界面按语境另译
+union,联合体,C 数据表示；集合论中的 union 为并集
+tagged union,带标签的联合体,用类型标签区分载荷
+casting,类型转换,改变值的类型表示
+dereference,解引用,通过指针访问其指向的值
+single-pass compiler,单遍编译器,遍历源代码一次生成代码
+pass,遍历,分析或编译的一遍处理；其他含义依上下文判断
+helper function,辅助函数,供其他实现步骤调用的函数
+short-circuit evaluation,短路求值,按左操作数决定是否计算右操作数
+fallthrough,分支贯穿,case 执行后继续进入下一分支；普通流程也可译继续向下执行
+NaN boxing,NaN 装箱,利用浮点 NaN 位模式表示其他值
+type punning,类型双关,以不同类型解释同一段存储
+inclusive time,累计耗时,包括被调用函数的耗时
+profiling,性能分析,测量程序运行开销
+throughput,吞吐量,单位时间内完成的工作
+latency,延迟,一次操作或停顿的持续时间

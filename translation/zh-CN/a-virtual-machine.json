@@ -1,0 +1,2288 @@
+{
+  "version": 1,
+  "page": "a-virtual-machine.html",
+  "source_revision": "4a840f70f69c6ddd17cfef4f6964f8e1bcd8c3d4",
+  "units": [
+    {
+      "source": "A Virtual Machine · Crafting Interpreters",
+      "translation": "虚拟机 · 手写解释器",
+      "placeholders": []
+    },
+    {
+      "source": "§0§A Virtual Machine§1§§2§",
+      "translation": "§0§虚拟机§1§§2§",
+      "placeholders": [
+        "<a href=\"#top\">",
+        "<small>15</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ An Instruction Execution Machine§2§",
+      "translation": "§0§§1§指令执行机§2§",
+      "placeholders": [
+        "<a href=\"#an-instruction-execution-machine\">",
+        "<small>15.1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ A Value Stack Manipulator§2§",
+      "translation": "§0§§1§值栈操作器§2§",
+      "placeholders": [
+        "<a href=\"#a-value-stack-manipulator\">",
+        "<small>15.2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ An Arithmetic Calculator§2§",
+      "translation": "§0§§1§算术计算器§2§",
+      "placeholders": [
+        "<a href=\"#an-arithmetic-calculator\">",
+        "<small>15.3</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§Challenges§1§",
+      "translation": "§0§练习§1§",
+      "placeholders": [
+        "<a href=\"#challenges\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§note§2§Register-Based Bytecode§3§",
+      "translation": "§0§§1§札记§2§基于寄存器的字节码§3§",
+      "placeholders": [
+        "<a href=\"#design-note\">",
+        "<small>",
+        "</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§← Previous§1§     §2§↑ Up§3§     §4§Next →§5§",
+      "translation": "§0§← 上一页§1§ §2§↑ 返回上级§3§ §4§下一页 →§5§",
+      "placeholders": [
+        "<a href=\"chunks-of-bytecode.html\" title=\"Chunks of Bytecode\" class=\"left\">",
+        "</a>",
+        "<a href=\"a-bytecode-virtual-machine.html\" title=\"A Bytecode Virtual Machine\">",
+        "</a>",
+        "<a href=\"scanning-on-demand.html\" title=\"Scanning on Demand\" class=\"right\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§A Virtual Machine§1§§2§",
+      "translation": "§0§虚拟机§1§§2§",
+      "placeholders": [
+        "<a href=\"#top\">",
+        "<small>15</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ An Instruction Execution Machine§2§",
+      "translation": "§0§§1§指令执行机§2§",
+      "placeholders": [
+        "<a href=\"#an-instruction-execution-machine\">",
+        "<small>15.1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ A Value Stack Manipulator§2§",
+      "translation": "§0§§1§值栈操作器§2§",
+      "placeholders": [
+        "<a href=\"#a-value-stack-manipulator\">",
+        "<small>15.2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ An Arithmetic Calculator§2§",
+      "translation": "§0§§1§算术计算器§2§",
+      "placeholders": [
+        "<a href=\"#an-arithmetic-calculator\">",
+        "<small>15.3</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§Challenges§1§",
+      "translation": "§0§练习§1§",
+      "placeholders": [
+        "<a href=\"#challenges\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§note§2§Register-Based Bytecode§3§",
+      "translation": "§0§§1§札记§2§基于寄存器的字节码§3§",
+      "placeholders": [
+        "<a href=\"#design-note\">",
+        "<small>",
+        "</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§← Previous§1§     §2§↑ Up§3§     §4§Next →§5§",
+      "translation": "§0§← 上一页§1§ §2§↑ 返回上级§3§ §4§下一页 →§5§",
+      "placeholders": [
+        "<a href=\"chunks-of-bytecode.html\" title=\"Chunks of Bytecode\" class=\"left\">",
+        "</a>",
+        "<a href=\"a-bytecode-virtual-machine.html\" title=\"A Bytecode Virtual Machine\">",
+        "</a>",
+        "<a href=\"scanning-on-demand.html\" title=\"Scanning on Demand\" class=\"right\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "A Virtual Machine",
+      "translation": "虚拟机",
+      "placeholders": []
+    },
+    {
+      "source": "Magicians protect their secrets not because the secrets are large and important, but because they are so small and trivial. The wonderful effects created on stage are often the result of a secret so absurd that the magician would be embarrassed to admit that that was how it was done.",
+      "translation": "魔术师保护他们的秘密，不是因为这些秘密大而重要，而是因为它们是如此小而微不足道。舞台上创造的奇妙效果往往是由于一个荒谬的秘密而产生的，以至于魔术师都不好意思承认事情就是这样做的。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§Christopher Priest, §1§The Prestige§2§§3§",
+      "translation": "§0§克里斯托弗·普里斯特，§1§The Prestige§2§§3§",
+      "placeholders": [
+        "<cite>",
+        "<em>",
+        "</em>",
+        "</cite>"
+      ]
+    },
+    {
+      "source": "We’ve spent a lot of time talking about how to represent a program as a sequence of bytecode instructions, but it feels like learning biology using only stuffed, dead animals. We know what instructions are in theory, but we’ve never seen them in action, so it’s hard to really understand what they §0§do§1§. It would be hard to write a compiler that outputs bytecode when we don’t have a good understanding of how that bytecode behaves.",
+      "translation": "我们花了不少时间讨论如何把程序表示为字节码指令序列，但这就像只靠动物标本学习生物学。我们在理论上知道指令是什么，却从未见过它们实际运行，因此很难真正理解它们§0§做什么§1§。如果没有充分理解字节码的行为，就很难编写生成字节码的编译器。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "So, before we go and build the front end of our new interpreter, we will begin with the back end§0§—§1§the virtual machine that executes instructions. It breathes life into the bytecode. Watching the instructions prance around gives us a clearer picture of how a compiler might translate the user’s source code into a series of them.",
+      "translation": "因此，在构建新解释器的前端之前，我们先从后端入手§0§——§1§也就是执行指令的虚拟机。它让字节码真正运行起来。看着这些指令活跃地执行，我们就能更清楚地理解，编译器如何将用户的源代码转化为一系列指令。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "§0§§1§An Instruction Execution Machine§2§",
+      "translation": "§0§§1§指令执行机§2§",
+      "placeholders": [
+        "<a href=\"#an-instruction-execution-machine\" id=\"an-instruction-execution-machine\">",
+        "<small>15&#8202;.&#8202;1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "The virtual machine is one part of our interpreter’s internal architecture. You hand it a chunk of code§0§—§1§literally a Chunk§2§—§3§and it runs it. The code and data structures for the VM reside in a new module.",
+      "translation": "虚拟机是解释器内部架构的一部分。你交给它一个代码块§0§——§1§确切地说，就是一个 Chunk§2§——§3§它便执行其中的代码。VM 的代码和数据结构放在一个新模字节码块中。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "§0§vm.h§1§§2§ create new file",
+      "translation": "§0§vm.h§1§ §2§创建新文件",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§vm.h§1§, create new file",
+      "translation": "§0§vm.h§1§，创建新文件",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "As usual, we start simple. The VM will gradually acquire a whole pile of state it needs to keep track of, so we define a struct now to stuff that all in. Currently, all we store is the chunk that it executes.",
+      "translation": "像往常一样，我们从简单开始。 VM 将逐渐获取它需要跟踪的一大堆状态，因此我们现在定义一个结构体来填充所有内容。目前，我们存储的只是它执行的字节码块。",
+      "placeholders": []
+    },
+    {
+      "source": "Like we do with most of the data structures we create, we also define functions to create and tear down a VM. Here’s the implementation:",
+      "translation": "就像我们对创建的大多数数据结构所做的那样，我们还定义函数来创建和拆除 VM。这是实现：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§vm.c§1§§2§ create new file",
+      "translation": "§0§vm.c§1§ §2§创建新文件",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§, create new file",
+      "translation": "§0§vm.c§1§，创建新文件",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "OK, calling those functions “implementations” is a stretch. We don’t have any interesting state to initialize or free yet, so the functions are empty. Trust me, we’ll get there.",
+      "translation": "OK，将这些函数称为“实现”有点夸张。我们还没有任何需要初始化或释放的有趣状态，因此函数是空的。相信我，我们会到达那里。",
+      "placeholders": []
+    },
+    {
+      "source": "The slightly more interesting line here is that declaration of §0§. This module is eventually going to have a slew of functions and it would be a chore to pass around a pointer to the VM to all of them. Instead, we declare a single global VM object. We need only one anyway, and this keeps the code in the book a little lighter on the page.",
+      "translation": "这里稍微有趣的一行是 §0§ 的声明。该模块最终将拥有大量函数，将指针传递给 VM 给所有模块将是一件苦差事。相反，我们声明一个全局 VM 对象。无论如何，我们只需要一个，这使得书中的代码在页面上显得更简洁。",
+      "placeholders": [
+        "<code>vm</code>"
+      ]
+    },
+    {
+      "source": "The choice to have a static VM instance is a concession for the book, but not necessarily a sound engineering choice for a real language implementation. If you’re building a VM that’s designed to be embedded in other host applications, it gives the host more flexibility if you §0§do§1§ explicitly take a VM pointer and pass it around.",
+      "translation": "选择静态 VM 实例是本书的让步，但对于真正的语言实现来说不一定是合理的工程选择。如果你正在构建一个设计为嵌入到其他主机应用程序中的 VM，那么如果你 §0§ 执行 §1§ 显式获取 VM 指针并将其传递，它会给主机带来更大的灵活性。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "That way, the host app can control when and where memory for the VM is allocated, run multiple VMs in parallel, etc.",
+      "translation": "这样，主机应用程序可以控制 VM 的内存分配时间和位置，并行运行多个 VM 等。",
+      "placeholders": []
+    },
+    {
+      "source": "What I’m doing here is a global variable, and §0§everything bad you’ve heard about global variables§1§ is still true when programming in the large. But when keeping things small for a book§2§ . . . §3§",
+      "translation": "我在这里做的是全局变量，§0§你听说过的关于全局变量的所有不好的事情§1§在大规模编程时仍然是正确的。但是当把书的内容保持得较小时§2§。。。 §3§",
+      "placeholders": [
+        "<a href=\"http://gameprogrammingpatterns.com/singleton.html\">",
+        "</a>",
+        "<span class=\"ellipse\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Before we start pumping fun code into our VM, let’s go ahead and wire it up to the interpreter’s main entrypoint.",
+      "translation": "在我们开始将有趣的代码注入 VM 之前，让我们继续将其连接到解释器的主入口点。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§main.c§1§§2§ in §3§main§4§()",
+      "translation": "§0§main.c§1§ §2§ 在 §3§main§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§main.c§1§, in §2§main§3§()",
+      "translation": "§0§main.c§1§，在 §2§main§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "We spin up the VM when the interpreter first starts. Then when we’re about to exit, we wind it down.",
+      "translation": "解释器首次启动时，我们初始化 VM；准备退出时，再关闭它。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§main.c§1§§2§ in §3§main§4§()",
+      "translation": "§0§main.c§1§ §2§ 在 §3§main§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§main.c§1§, in §2§main§3§()",
+      "translation": "§0§main.c§1§，在 §2§main§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "One last ceremonial obligation:",
+      "translation": "最后一项礼仪义务：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§main.c§1§",
+      "translation": "§0§main.c§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§main.c§1§",
+      "translation": "§0§main.c§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Now when you run clox, it starts up the VM before it creates that hand-authored chunk from the §0§last chapter§1§. The VM is ready and waiting, so let’s teach it to do something.",
+      "translation": "现在，当你运行 clox 时，它会启动 VM，然后再创建§0§上一章§1§中的手工编写的字节码块。 VM 已准备就绪并正在等待，所以让我们教它做一些事情。",
+      "placeholders": [
+        "<a href=\"chunks-of-bytecode.html#disassembling-chunks\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Executing instructions§2§",
+      "translation": "§0§§1§执行指令§2§",
+      "placeholders": [
+        "<a href=\"#executing-instructions\" id=\"executing-instructions\">",
+        "<small>15&#8202;.&#8202;1&#8202;.&#8202;1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "The VM springs into action when we command it to interpret a chunk of bytecode.",
+      "translation": "当我们让虚拟机解释执行一个字节码块时，它便开始工作。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§main.c§1§§2§ in §3§main§4§()",
+      "translation": "§0§main.c§1§ §2§ 在 §3§main§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§main.c§1§, in §2§main§3§()",
+      "translation": "§0§main.c§1§，在 §2§main§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "This function is the main entrypoint into the VM. It’s declared like so:",
+      "translation": "该函数是 VM 的主要入口点。它的声明如下：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§vm.h§1§§2§ add after §3§freeVM§4§()",
+      "translation": "§0§vm.h§1§ §2§在§3§freeVM§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§vm.h§1§, add after §2§freeVM§3§()",
+      "translation": "§0§vm.h§1§，添加在 §2§freeVM§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The VM runs the chunk and then responds with a value from this enum:",
+      "translation": "VM 运行字节码块，然后使用此枚举中的值进行响应：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§vm.h§1§§2§ add after struct §3§VM§4§",
+      "translation": "§0§vm.h§1§ §2§ 在结构体 §3§VM§4§ 之后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§vm.h§1§, add after struct §2§VM§3§",
+      "translation": "§0§vm.h§1§，添加在 struct §2§VM§3§ 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "We aren’t using the result yet, but when we have a compiler that reports static errors and a VM that detects runtime errors, the interpreter will use this to know how to set the exit code of the process.",
+      "translation": "我们还没有使用结果，但是当我们有一个报告静态错误的编译器和一个检测运行时错误的 VM 时，解释器将使用它来知道如何设置进程的退出代码。",
+      "placeholders": []
+    },
+    {
+      "source": "We’re inching towards some actual implementation.",
+      "translation": "我们正在逐步实现一些实际的实施。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§vm.c§1§§2§ add after §3§freeVM§4§()",
+      "translation": "§0§vm.c§1§ §2§在§3§freeVM§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§, add after §2§freeVM§3§()",
+      "translation": "§0§vm.c§1§，添加在 §2§freeVM§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "First, we store the chunk being executed in the VM. Then we call §0§, an internal helper function that actually runs the bytecode instructions. Between those two parts is an intriguing line. What is this §1§ business?",
+      "translation": "首先，我们将正在执行的字节码块存储在 VM 中。然后我们调用 §0§，一个内部辅助函数，它实际运行字节码指令。在这两个部分之间有一条有趣的线。这 §1§ 是什么生意？",
+      "placeholders": [
+        "<code>run()</code>",
+        "<code>ip</code>"
+      ]
+    },
+    {
+      "source": "As the VM works its way through the bytecode, it keeps track of where it is§0§—§1§the location of the instruction currently being executed. We don’t use a §2§local§3§ variable inside §4§ for this because eventually other functions will need to access it. Instead, we store it as a field in VM.",
+      "translation": "虚拟机沿字节码执行时，需要记录当前的位置§0§——§1§即正在执行的指令所在的位置。这里不用§2§局部§3§变量，即 §4§ 内部的变量，因为以后其他函数也需要访问它。因此，将其保存为 VM 的字段。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<span\nname=\"local\">",
+        "</span>",
+        "<code>run()</code>"
+      ]
+    },
+    {
+      "source": "If we were trying to squeeze every ounce of speed out of our bytecode interpreter, we would store §0§ in a local variable. It gets modified so often during execution that we want the C compiler to keep it in a register.",
+      "translation": "如果我们试图从字节码解释器中榨取每一盎司的速度，我们会将 §0§ 存储在局部变量中。它在执行过程中被频繁修改，因此我们希望 C 编译器将其保存在寄存器中。",
+      "placeholders": [
+        "<code>ip</code>"
+      ]
+    },
+    {
+      "source": "§0§vm.h§1§§2§ in struct §3§VM§4§",
+      "translation": "§0§vm.h§1§ §2§ 结构体 §3§VM§4§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§vm.h§1§, in struct §2§VM§3§",
+      "translation": "§0§vm.h§1§，结构体 §2§VM§3§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Its type is a byte pointer. We use an actual real C pointer pointing right into the middle of the bytecode array instead of something like an integer index because it’s faster to dereference a pointer than look up an element in an array by index.",
+      "translation": "它的类型是字节指针。我们使用实际的 C 指针直接指向字节码数组的中间，而不是像整数索引之类的东西，因为解引用指针比通过索引查找数组中的元素更快。",
+      "placeholders": []
+    },
+    {
+      "source": "The name “IP” is traditional, and§0§—§1§unlike many traditional names in CS§2§—§3§actually makes sense: it’s an §4§§5§instruction pointer§6§§7§. Almost every instruction set in the §8§world§9§, real and virtual, has a register or variable like this.",
+      "translation": "“IP”是沿用已久的名称§0§——§1§与计算机科学中许多传统名称不同§2§——§3§它确实名副其实，表示一个§4§§5§指令指针§6§§7§。几乎§8§所有§9§真实或虚拟的指令集，都有类似的寄存器或变量。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>",
+        "<strong>",
+        "<a href=\"https://en.wikipedia.org/wiki/Program_counter\">",
+        "</a>",
+        "</strong>",
+        "<span name=\"ip\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "x86, x64, and the CLR call it “IP”. 68k, PowerPC, ARM, p-code, and the JVM call it “PC”, for §0§program counter§1§.",
+      "translation": "x86、x64 和 CLR 称之为“IP”。 68k、PowerPC、ARM、p 代码和 JVM 称之为“PC”，表示§0§程序计数器§1§。",
+      "placeholders": [
+        "<strong>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "We initialize §0§ by pointing it at the first byte of code in the chunk. We haven’t executed that instruction yet, so §1§ points to the instruction §2§about to be executed§3§. This will be true during the entire time the VM is running: the IP always points to the next instruction, not the one currently being handled.",
+      "translation": "我们通过将 §0§ 指向字节码块中代码的第一个字节来初始化它。我们还没有执行该指令，因此 §1§ 指向§2§即将执行的指令§3§。在 VM 运行的整个时间内都是如此：IP 始终指向下一条指令，而不是当前正在处理的指令。",
+      "placeholders": [
+        "<code>ip</code>",
+        "<code>ip</code>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The real fun happens in §0§().",
+      "translation": "真正的乐趣发生在 §0§()中。",
+      "placeholders": [
+        "<code>run</code>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§§2§ add after §3§freeVM§4§()",
+      "translation": "§0§vm.c§1§ §2§在§3§freeVM§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§, add after §2§freeVM§3§()",
+      "translation": "§0§vm.c§1§，添加在 §2§freeVM§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "This is the single most §0§important§1§ function in all of clox, by far. When the interpreter executes a user’s program, it will spend something like 90% of its time inside §2§. It is the beating heart of the VM.",
+      "translation": "到目前为止，这是所有 clox 中最§0§重要§1§的函数。当解释器执行用户的程序时，它将花费大约 90% 的时间在 §2§ 中。它是 VM 的核心。",
+      "placeholders": [
+        "<span name=\"important\">",
+        "</span>",
+        "<code>run()</code>"
+      ]
+    },
+    {
+      "source": "Or, at least, it §0§will§1§ be in a few chapters when it has enough content to be useful. Right now, it’s not exactly a wonder of software wizardry.",
+      "translation": "至少再过几章，等功能足够丰富、能够派上用场时，它§0§会§1§成为这样一个程序。现在，它还称不上软件魔法的奇迹。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Despite that dramatic intro, it’s conceptually pretty simple. We have an outer loop that goes and goes. Each turn through that loop, we read and execute a single bytecode instruction.",
+      "translation": "尽管有这个戏剧性的介绍，但它在概念上非常简单。我们有一个不断循环的外循环。每一轮循环，我们都会读取并执行一条字节码指令。",
+      "placeholders": []
+    },
+    {
+      "source": "To process an instruction, we first figure out what kind of instruction we’re dealing with. The §0§ macro reads the byte currently pointed at by §1§ and then §2§advances§3§ the instruction pointer. The first byte of any instruction is the opcode. Given a numeric opcode, we need to get to the right C code that implements that instruction’s semantics. This process is called §4§decoding§5§ or §6§dispatching§7§ the instruction.",
+      "translation": "为了处理一条指令，我们首先要弄清楚我们正在处理什么样的指令。 §0§ 宏读取 §1§ 当前指向的字节，然后§2§前进§3§ 指令指针。任何指令的第一个字节都是操作码。给定一个数字操作码，我们需要获得实现该指令的语义的正确 C 代码。此过程称为§4§解码§5§或§6§分派§7§指令。",
+      "placeholders": [
+        "<code>READ_BYTE</code>",
+        "<code>ip</code>",
+        "<span name=\"next\">",
+        "</span>",
+        "<strong>",
+        "</strong>",
+        "<strong>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "Note that §0§ advances as soon as we read the opcode, before we’ve actually started executing the instruction. So, again, §1§ points to the §2§next§3§ byte of code to be used.",
+      "translation": "请注意，在我们实际开始执行指令之前，一旦我们读取了操作码，§0§ 就会前进。因此，§1§ 再次指向要使用的 §2§ 下一个 §3§ 字节代码。",
+      "placeholders": [
+        "<code>ip</code>",
+        "<code>ip</code>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "We do that process for every single instruction, every single time one is executed, so this is the most performance critical part of the entire virtual machine. Programming language lore is filled with §0§clever§1§ techniques to do bytecode dispatch efficiently, going all the way back to the early days of computers.",
+      "translation": "我们对每条指令、每次执行指令时都会执行该过程，因此这是整个虚拟机性能最关键的部分。编程语言知识充满了有效执行字节码调度的§0§聪明§1§技术，可以追溯到计算机的早期。",
+      "placeholders": [
+        "<span\nname=\"dispatch\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "If you want to learn some of these techniques, look up “direct threaded code”, “jump table”, and “computed goto”.",
+      "translation": "如果你想学习其中一些技术，请查找“直接线程代码”、“跳转表”和“计算转到”。",
+      "placeholders": []
+    },
+    {
+      "source": "Alas, the fastest solutions require either non-standard extensions to C, or handwritten assembly code. For clox, we’ll keep it simple. Just like our disassembler, we have a single giant §0§ statement with a case for each opcode. The body of each case implements that opcode’s behavior.",
+      "translation": "可惜，最快的方案要么需要 C 的非标准扩展，要么需要手写汇编。clox 保持简单：和反汇编器一样，使用一个大的 §0§ 语句，每个操作码对应一个分支，各分支的主体实现相应操作码的行为。",
+      "placeholders": [
+        "<code>switch</code>"
+      ]
+    },
+    {
+      "source": "So far, we handle only a single instruction, §0§, and the only thing it does is exit the loop entirely. Eventually, that instruction will be used to return from the current Lox function, but we don’t have functions yet, so we’ll repurpose it temporarily to end the execution.",
+      "translation": "到目前为止，我们只处理一条指令 §0§，它唯一做的就是完全退出循环。最终，该指令将用于从当前的 Lox 函数返回，但我们还没有函数，因此我们将暂时重新调整它的用途以结束执行。",
+      "placeholders": [
+        "<code>OP_RETURN</code>"
+      ]
+    },
+    {
+      "source": "Let’s go ahead and support our one other instruction.",
+      "translation": "让我们继续支持我们的另一项指令。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§vm.c§1§§2§ in §3§run§4§()",
+      "translation": "§0§vm.c§1§ §2§ 在 §3§run§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§, in §2§run§3§()",
+      "translation": "§0§vm.c§1§，在 §2§run§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "We don’t have enough machinery in place yet to do anything useful with a constant. For now, we’ll just print it out so we interpreter hackers can see what’s going on inside our VM. That call to §0§ necessitates an include.",
+      "translation": "我们还没有足够的机制来对常量做任何有用的事情。现在，我们只需将其打印出来，这样我们解释器黑客就可以看到 VM 内部发生了什么。对 §0§ 的调用需要包含。",
+      "placeholders": [
+        "<code>printf()</code>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§§2§ add to top of file",
+      "translation": "§0§vm.c§1§ §2§ 添加到文件顶部",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§, add to top of file",
+      "translation": "§0§vm.c§1§，添加到文件顶部",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "We also have a new macro to define.",
+      "translation": "我们还需要定义一个新的宏。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§vm.c§1§§2§ in §3§run§4§()",
+      "translation": "§0§vm.c§1§ §2§ 在 §3§run§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§, in §2§run§3§()",
+      "translation": "§0§vm.c§1§，在 §2§run§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§ reads the next byte from the bytecode, treats the resulting number as an index, and looks up the corresponding Value in the chunk’s constant table. In later chapters, we’ll add a few more instructions with operands that refer to constants, so we’re setting up this helper macro now.",
+      "translation": "§0§ 从字节码中读取下一个字节，将结果数字视为索引，并在字节码块的常量表中查找相应的 Value。在后面的章节中，我们将添加更多带有操作数的指令来引用常量，因此我们现在正在设置这个辅助宏。",
+      "placeholders": [
+        "<code>READ_CONSTANT()</code>"
+      ]
+    },
+    {
+      "source": "Like the previous §0§ macro, §1§ is only used inside §2§. To make that scoping more explicit, the macro definitions themselves are confined to that function. We §3§define§4§ them at the beginning and§5§—§6§because we care§7§—§8§undefine them at the end.",
+      "translation": "与之前的 §0§ 宏一样， §1§ 仅在 §2§ 内部使用。为了使范围更加明确，宏定义本身仅限于函数。我们在开始时§3§定义§4§它们，并且§5§——§6§因为我们关心§7§——§8§在最后取消它们的定义。",
+      "placeholders": [
+        "<code>READ_BYTE</code>",
+        "<code>READ_CONSTANT</code>",
+        "<code>run()</code>",
+        "<span name=\"macro\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§§2§ in §3§run§4§()",
+      "translation": "§0§vm.c§1§ §2§ 在 §3§run§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§, in §2§run§3§()",
+      "translation": "§0§vm.c§1§，在 §2§run§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Undefining these macros explicitly might seem needlessly fastidious, but C tends to punish sloppy users, and the C preprocessor doubly so.",
+      "translation": "明确地取消定义这些宏可能看起来不必要地挑剔，但 C 往往会惩罚马虎的用户，而 C 预处理器则加倍如此。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§Execution tracing§2§",
+      "translation": "§0§§1§执行跟踪§2§",
+      "placeholders": [
+        "<a href=\"#execution-tracing\" id=\"execution-tracing\">",
+        "<small>15&#8202;.&#8202;1&#8202;.&#8202;2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "If you run clox now, it executes the chunk we hand-authored in the last chapter and spits out §0§ to your terminal. We can see that it’s working, but that’s only because our implementation of §1§ has temporary code to log the value. Once that instruction is doing what it’s supposed to do and plumbing that constant along to other operations that want to consume it, the VM will become a black box. That makes our lives as VM implementers harder.",
+      "translation": "如果你现在运行 clox，它会执行我们在上一章中手工编写的字节码块并将 §0§ 输出到你的终端。我们可以看到它正在工作，但这只是因为我们的 §1§ 实现有临时代码来记录该值。一旦该指令完成了它应该做的事情，并将该常量与其他想要使用它的操作连接起来，VM 将成为一个黑匣子。这让我们作为 VM 实施者的生活变得更加困难。",
+      "placeholders": [
+        "<code>1.2</code>",
+        "<code>OP_CONSTANT</code>"
+      ]
+    },
+    {
+      "source": "To help ourselves out, now is a good time to add some diagnostic logging to the VM like we did with chunks themselves. In fact, we’ll even reuse the same code. We don’t want this logging enabled all the time§0§—§1§it’s just for us VM hackers, not Lox users§2§—§3§so first we create a flag to hide it behind.",
+      "translation": "为了帮助我们自己，现在是向 VM 添加一些诊断日志记录的好时机，就像我们对字节码块本身所做的那样。事实上，我们甚至会重用相同的代码。我们不希望一直启用此日志记录§0§——§1§它只是针对我们 VM 黑客，而不是 Lox 用户§2§——§3§所以首先我们创建一个标志来隐藏它。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "§0§common.h§1§",
+      "translation": "§0§common.h§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§common.h§1§",
+      "translation": "§0§common.h§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "When this flag is defined, the VM disassembles and prints each instruction right before executing it. Where our previous disassembler walked an entire chunk once, statically, this disassembles instructions dynamically, on the fly.",
+      "translation": "定义此标志后，VM 在执行之前反汇编并打印每条指令。我们之前的反汇编器静态地遍历了整个字节码块一次，而这会动态地动态反汇编指令。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§vm.c§1§§2§ in §3§run§4§()",
+      "translation": "§0§vm.c§1§ §2§ 在 §3§run§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§, in §2§run§3§()",
+      "translation": "§0§vm.c§1§，在 §2§run§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Since §0§ takes an integer byte §1§offset§2§ and we store the current instruction reference as a direct pointer, we first do a little pointer math to convert §3§ back to a relative offset from the beginning of the bytecode. Then we disassemble the instruction that begins at that byte.",
+      "translation": "由于 §0§ 采用整数字节 §1§ 偏移量 §2§ 并且我们将当前指令引用存储为直接指针，因此我们首先进行一些指针数学运算，将 §3§ 转换回相对于指令开头的相对偏移量。 字节码。然后我们反汇编从该字节开始的指令。",
+      "placeholders": [
+        "<code>disassembleInstruction()</code>",
+        "<em>",
+        "</em>",
+        "<code>ip</code>"
+      ]
+    },
+    {
+      "source": "As ever, we need to bring in the declaration of the function before we can call it.",
+      "translation": "与以往一样，我们需要先引入函数的声明，然后才能调用它。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§vm.c§1§",
+      "translation": "§0§vm.c§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§",
+      "translation": "§0§vm.c§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "I know this code isn’t super impressive so far§0§—§1§it’s literally a switch statement wrapped in a §2§ loop but, believe it or not, this is one of the two major components of our VM. With this, we can imperatively execute instructions. Its simplicity is a virtue§3§—§4§the less work it does, the faster it can do it. Contrast this with all of the complexity and overhead we had in jlox with the Visitor pattern for walking the AST.",
+      "translation": "我知道到目前为止这段代码并不是非常令人印象深刻§0§——§1§它实际上是一个包裹在 §2§ 循环中的 switch 语句，但是，不管你相信与否，这是我们的 VM 的两个主要组件之一。有了这个，我们就可以强制执行指令了。它的简单性是一种美德§3§——§4§它所做的工作越少，速度就越快。将此与我们在 jlox 和访问者模式中遍历 AST 的所有复杂性和开销进行对比。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<code>for</code>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "§0§§1§A Value Stack Manipulator§2§",
+      "translation": "§0§§1§值栈操作器§2§",
+      "placeholders": [
+        "<a href=\"#a-value-stack-manipulator\" id=\"a-value-stack-manipulator\">",
+        "<small>15&#8202;.&#8202;2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "In addition to imperative side effects, Lox has expressions that produce, modify, and consume values. Thus, our compiled bytecode needs a way to shuttle values around between the different instructions that need them. For example:",
+      "translation": "除了命令式副作用之外，Lox 还具有生成、修改和消耗值的表达式。因此，我们编译的字节码需要一种在需要它们的不同指令之间传递值的方法。例如：",
+      "placeholders": []
+    },
+    {
+      "source": "We obviously need instructions for the constants 3 and 2, the §0§ statement, and the subtraction. But how does the subtraction instruction know that 3 is the §1§minuend§2§ and 2 is the subtrahend? How does the print instruction know to print the result of that?",
+      "translation": "显然，我们需要常数 3 和 2、§0§ 语句以及减法的指令。但减法指令如何知道 3 是§1§被减数§2§而 2 是减数呢？打印指令如何知道打印结果？",
+      "placeholders": [
+        "<code>print</code>",
+        "<span name=\"word\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Yes, I did have to look up “subtrahend” and “minuend” in a dictionary. But aren’t they delightful words? “Minuend” sounds like a kind of Elizabethan dance and “subtrahend” might be some sort of underground Paleolithic monument.",
+      "translation": "是的，我确实必须在字典中查找“减数”和“被减数”。但这不是令人愉快的话语吗？ “Minuend”听起来像是一种伊丽莎白时代的舞蹈，而“subtrahend”可能是某种地下旧石器时代的纪念碑。",
+      "placeholders": []
+    },
+    {
+      "source": "To put a finer point on it, look at this thing right here:",
+      "translation": "为了更好地说明这一点，请看这里：",
+      "placeholders": []
+    },
+    {
+      "source": "I wrapped each subexpression in a call to §0§ that prints and returns its argument. That side effect means we can see the exact order of operations.",
+      "translation": "我将每个子表达式包装在对 §0§ 的调用中，该调用打印并返回其实参。这种副作用意味着我们可以看到确切的操作顺序。",
+      "placeholders": [
+        "<code>echo()</code>"
+      ]
+    },
+    {
+      "source": "Don’t worry about the VM for a minute. Think about just the semantics of Lox itself. The operands to an arithmetic operator obviously need to be evaluated before we can perform the operation itself. (It’s pretty hard to add §0§ if you don’t know what §1§ and §2§ are.) Also, when we implemented expressions in jlox, we §3§decided§4§ that the left operand must be evaluated before the right.",
+      "translation": "先暂时放下虚拟机，只考虑 Lox 本身的语义。显然，要执行算术运算，必须先对操作数求值。（要计算 §0§，却不知道 §1§ 和 §2§ 是什么，可就太难了。）另外，在 jlox 中实现表达式时，我们已经§3§决定§4§，左操作数必须在右操作数之前求值。",
+      "placeholders": [
+        "<code>a + b</code>",
+        "<code>a</code>",
+        "<code>b</code>",
+        "<span name=\"undefined\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "We could have left evaluation order unspecified and let each implementation decide. That leaves the door open for optimizing compilers to reorder arithmetic expressions for efficiency, even in cases where the operands have visible side effects. C and Scheme leave evaluation order unspecified. Java specifies left-to-right evaluation like we do for Lox.",
+      "translation": "我们可以不指定求值顺序，并让每个实现来决定。这为优化编译器以重新排序算法表达式以提高效率打开了大门，即使在操作数具有明显副作用的情况下也是如此。 C 和方案未指定求值顺序。 Java 指定从左到右的求值，就像我们对 Lox 所做的那样。",
+      "placeholders": []
+    },
+    {
+      "source": "I think nailing down stuff like this is generally better for users. When expressions are not evaluated in the order users intuit§0§—§1§possibly in different orders across different implementations!§2§—§3§it can be a burning hellscape of pain to figure out what’s going on.",
+      "translation": "我认为确定这样的事情通常对用户来说更好。当表达式没有按照用户直觉的顺序进行求值时§0§——§1§可能在不同的实现中以不同的顺序！§2§——§3§弄清楚发生了什么可能是一个痛苦的地狱。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Here is the syntax tree for the §0§ statement:",
+      "translation": "这是 §0§ 语句的语法树：",
+      "placeholders": [
+        "<code>print</code>"
+      ]
+    },
+    {
+      "source": "Given left-to-right evaluation, and the way the expressions are nested, any correct Lox implementation §0§must§1§ print these numbers in this order:",
+      "translation": "给定从左到右的求值以及表达式的嵌套方式，任何正确的 Lox 实现 §0§ 都必须 §1§ 按以下顺序打印这些数字：",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Our old jlox interpreter accomplishes this by recursively traversing the AST. It does a postorder traversal. First it recurses down the left operand branch, then the right operand, then finally it evaluates the node itself.",
+      "translation": "我们的旧 jlox 解释器通过递归遍历 AST 来完成此操作。它进行后序遍历。首先，它向下递归左侧操作数分支，然后递归右侧操作数，最后求值节点本身。",
+      "placeholders": []
+    },
+    {
+      "source": "After evaluating the left operand, jlox needs to store that result somewhere temporarily while it’s busy traversing down through the right operand tree. We use a local variable in Java for that. Our recursive tree-walk interpreter creates a unique Java call frame for each node being evaluated, so we could have as many of these local variables as we needed.",
+      "translation": "在求值左侧的操作数后，jlox 需要在忙于向下遍历右侧的操作数树时暂时将该结果存储在某处。为此，我们在 Java 中使用局部变量。我们的递归的树遍历解释器为每个正在求值的节点创建一个唯一的 Java 调用帧，因此我们可以根据需要拥有尽可能多的局部变量。",
+      "placeholders": []
+    },
+    {
+      "source": "In clox, our §0§ function is not recursive§1§—§2§the nested expression tree is flattened out into a linear series of instructions. We don’t have the luxury of using C local variables, so how and where should we store these temporary values? You can probably §3§guess§4§ already, but I want to really drill into this because it’s an aspect of programming that we take for granted, but we rarely learn §5§why§6§ computers are architected this way.",
+      "translation": "在 clox 中，我们的 §0§ 函数不是递归的§1§——§2§嵌套的表达式树被展平为一系列线性指令。我们没有使用 C 局部变量的奢侈，那么我们应该如何以及在哪里存储这些临时值呢？你可能已经§3§猜§4§了，但我想真正深入研究这一点，因为这是我们认为理所当然的编程方面，但我们很少了解§5§为什么§6§计算机是这样构建的。",
+      "placeholders": [
+        "<code>run()</code>",
+        "<span class=\"em\">",
+        "</span>",
+        "<span name=\"guess\">",
+        "</span>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Hint: it’s in the name of this section, and it’s how Java and C manage recursive calls to functions.",
+      "translation": "提示：这在本节的名称中，它是 Java 和 C 如何管理递归的对函数的调用。",
+      "placeholders": []
+    },
+    {
+      "source": "Let’s do a weird exercise. We’ll walk through the execution of the above program a step at a time:",
+      "translation": "让我们来做一个奇怪的练习。我们将一步一步地执行上述程序：",
+      "placeholders": []
+    },
+    {
+      "source": "On the left are the steps of code. On the right are the values we’re tracking. Each bar represents a number. It starts when the value is first produced§0§—§1§either a constant or the result of an addition. The length of the bar tracks when a previously produced value needs to be kept around, and it ends when that value finally gets consumed by an operation.",
+      "translation": "左边是代码步骤。右侧是我们正在跟踪的值。每个条代表一个数字。它在第一次产生值时开始 §0§——§1§ 可以是常量或加法的结果。当需要保留先前生成的值时，条形的长度会跟踪，并在该值最终被操作消耗时结束。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "As you step through, you see values appear and then later get eaten. The longest-lived ones are the values produced from the left-hand side of an addition. Those stick around while we work through the right-hand operand expression.",
+      "translation": "当你逐步通过时，你会看到值出现，然后被吃掉。寿命最长的值是从加法左侧产生的值。当我们处理右手操作数表达式时，这些会一直存在。",
+      "placeholders": []
+    },
+    {
+      "source": "In the above diagram, I gave each unique number its own visual column. Let’s be a little more parsimonious. Once a number is consumed, we allow its column to be reused for another later value. In other words, we take all of those gaps up there and fill them in, pushing in numbers from the right:",
+      "translation": "在上图中，我为每个唯一的数字赋予了自己的视觉列。我们要节俭一点。一旦消耗了一个数字，我们就允许将其列重新用于另一个后续值。换句话说，我们将所有这些空白都放在上面并填充它们，从右侧推入数字：",
+      "placeholders": []
+    },
+    {
+      "source": "There’s some interesting stuff going on here. When we shift everything over, each number still manages to stay in a single column for its entire life. Also, there are no gaps left. In other words, whenever a number appears earlier than another, then it will live at least as long as that second one. The first number to appear is the last to be consumed. Hmm§0§ . . . §1§last-in, first-out§2§ . . . §3§why, that’s a §4§stack§5§!",
+      "translation": "这里发生了一些有趣的事情。当我们将所有内容都翻转过来时，每个数字仍然设法在其整个生命周期中保留在一列中。而且，没有任何间隙。换句话说，只要一个数字早于另一个数字出现，那么它的寿命至少与第二个数字一样长。第一个出现的数字是最后被消耗的。嗯§0§ …… §1§后进先出§2§ …… §3§为什么，那是§4§栈§5§！",
+      "placeholders": [
+        "<span class=\"ellipse\">",
+        "</span>",
+        "<span class=\"ellipse\">",
+        "</span>",
+        "<span name=\"pancakes\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "This is also a stack:",
+      "translation": "这也是栈：",
+      "placeholders": []
+    },
+    {
+      "source": "In the second diagram, each time we introduce a number, we push it onto the stack from the right. When numbers are consumed, they are always popped off from rightmost to left.",
+      "translation": "在第二张图中，每次引入一个数字时，我们都会将其从右侧推入栈上。当数字被消耗时，它们总是从最右到左弹出。",
+      "placeholders": []
+    },
+    {
+      "source": "Since the temporary values we need to track naturally have stack-like behavior, our VM will use a stack to manage them. When an instruction “produces” a value, it pushes it onto the stack. When it needs to consume one or more values, it gets them by popping them off the stack.",
+      "translation": "由于我们需要跟踪的临时值自然具有类似栈的行为，因此我们的 VM 将使用栈来管理它们。当指令“产生”一个值时，它会将其推送到栈上。当它需要消耗一个或多个值时，它通过将它们从栈中弹出来获取它们。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§The VM’s Stack§2§",
+      "translation": "§0§§1§虚拟机的栈§2§",
+      "placeholders": [
+        "<a href=\"#the-vms-stack\" id=\"the-vms-stack\">",
+        "<small>15&#8202;.&#8202;2&#8202;.&#8202;1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Maybe this doesn’t seem like a revelation, but I §0§love§1§ stack-based VMs. When you first see a magic trick, it feels like something actually magical. But then you learn how it works§2§—§3§usually some mechanical gimmick or misdirection§4§—§5§and the sense of wonder evaporates. There are a §6§couple§7§ of ideas in computer science where even after I pulled them apart and learned all the ins and outs, some of the initial sparkle remained. Stack-based VMs are one of those.",
+      "translation": "这也许算不上什么惊人的发现，但我§0§特别喜欢§1§基于栈的虚拟机。第一次看魔术时，你会觉得其中真的有什么魔力；可一旦知道了原理§2§——§3§通常是某种机械机关或注意力误导§4§——§5§那份惊奇便消失了。计算机科学中有§6§少数§7§概念，即便被我拆开，摸清了所有细节，仍保留着最初的光彩。基于栈的虚拟机就是其中之一。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>",
+        "<span name=\"wonder\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Heaps§0§—§1§§2§the data structure§3§, not §4§the memory management thing§5§§6§—§7§are another. And Vaughan Pratt’s top-down operator precedence parsing scheme, which we’ll learn about §8§in due time§9§.",
+      "translation": "堆§0§——§1§§2§数据结构§3§，而不是§4§内存管理§5§§6§——§7§是另一个。还有 Vaughan Pratt 的自上而下的运算符优先级语法分析方案，我们将§8§在适当的时候§9§了解该方案。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<a href=\"https://en.wikipedia.org/wiki/Heap_(data_structure)\">",
+        "</a>",
+        "<a href=\"https://en.wikipedia.org/wiki/Memory_management#HEAP\">",
+        "</a>",
+        "<span class=\"em\">",
+        "</span>",
+        "<a href=\"compiling-expressions.html\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "As you’ll see in this chapter, executing instructions in a stack-based VM is dead §0§simple§1§. In later chapters, you’ll also discover that compiling a source language to a stack-based instruction set is a piece of cake. And yet, this architecture is fast enough to be used by production language implementations. It almost feels like cheating at the programming language game.",
+      "translation": "正如你将在本章中看到的，在基于栈的 VM 中执行指令非常§0§简单§1§。在后面的章节中，你还会发现将源语言编译为基于栈的指令集是小菜一碟。然而，这种架构的速度足够快，可供生产语言实现使用。这几乎感觉就像在编程语言游戏中作弊一样。",
+      "placeholders": [
+        "<span name=\"cheat\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "To take a bit of the sheen off: stack-based interpreters aren’t a silver bullet. They’re often §0§adequate§1§, but modern implementations of the JVM, the CLR, and JavaScript all use sophisticated §2§just-in-time compilation§3§ pipelines to generate §4§much§5§ faster native code on the fly.",
+      "translation": "稍微削弱一点：基于栈的解释器并不是灵丹妙药。它们通常§0§足够§1§，但 JVM、CLR 和 JavaScript 的现代实现都使用复杂的§2§即时编译§3§管道来动态生成§4§更快§5§的原生代码。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<a href=\"https://en.wikipedia.org/wiki/Just-in-time_compilation\">",
+        "</a>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Alrighty, it’s codin’ time! Here’s the stack:",
+      "translation": "好吧，现在是编码时间！这是栈：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§vm.h§1§§2§ in struct §3§VM§4§",
+      "translation": "§0§vm.h§1§ §2§ 结构体 §3§VM§4§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§vm.h§1§, in struct §2§VM§3§",
+      "translation": "§0§vm.h§1§，结构体 §2§VM§3§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "We implement the stack semantics ourselves on top of a raw C array. The bottom of the stack§0§—§1§the first value pushed and the last to be popped§2§—§3§is at element zero in the array, and later pushed values follow it. If we push the letters of “crepe”§4§—§5§my favorite stackable breakfast item§6§—§7§onto the stack, in order, the resulting C array looks like this:",
+      "translation": "我们在原始 C 数组之上自行实现栈的语义。栈底§0§——§1§第一个压入、最后一个弹出的值§2§——§3§位于数组的第零个元素，之后压入的值依次排在它后面。如果将“crepe”的字母§4§——§5§这是我最喜欢的、可以叠起来的早餐薄饼§6§——§7§依次压入栈，得到的 C 数组如下：",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Since the stack grows and shrinks as values are pushed and popped, we need to track where the top of the stack is in the array. As with §0§, we use a direct pointer instead of an integer index since it’s faster to dereference the pointer than calculate the offset from the index each time we need it.",
+      "translation": "由于栈随着值的压入和弹出而增大和缩小，因此我们需要跟踪栈的顶部在数组中的位置。与 §0§ 一样，我们使用直接的指针而不是整数索引，因为解引用指针比每次需要时计算索引的偏移量更快。",
+      "placeholders": [
+        "<code>ip</code>"
+      ]
+    },
+    {
+      "source": "The pointer points at the array element just §0§past§1§ the element containing the top value on the stack. That seems a little odd, but almost every implementation does this. It means we can indicate that the stack is empty by pointing at element zero in the array.",
+      "translation": "这个指针指向数组中保存栈顶值的元素§0§之后§1§紧接着的那个元素。看起来有点奇怪，但几乎所有实现都这么做。这样，当指针指向数组的第零个元素时，就能表示栈为空。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "If we pointed to the top element, then for an empty stack we’d need to point at element -1. That’s §0§undefined§1§ in C. As we push values onto the stack§2§ . . . §3§",
+      "translation": "如果我们指向顶部元素，那么对于空的栈，我们需要指向元素 -1。这在 C 中是§0§未定义§1§。当我们将值推送到栈§2§ 时。。。 §3§",
+      "placeholders": [
+        "<span name=\"defined\">",
+        "</span>",
+        "<span class=\"ellipse\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "What about when the stack is §0§full§1§, you ask, Clever Reader? The C standard is one step ahead of you. It §2§is§3§ allowed and well-specified to have an array pointer that points just past the end of an array.",
+      "translation": "聪明的读者，你也许会问：栈§0§满了§1§怎么办？C 标准已经考虑到了这一点：数组指针指向数组末尾之后紧邻的位置，是§2§允许的§3§，其行为也有明确规定。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§ . . . §1§§2§ always points just past the last item.",
+      "translation": "§0§ ……  §1§ §2§ 始终指向最后一项的后面。",
+      "placeholders": [
+        "<span class=\"ellipse\">",
+        "</span>",
+        "<code>stackTop</code>"
+      ]
+    },
+    {
+      "source": "I remember it like this: §0§ points to where the next value to be pushed will go. The maximum number of values we can store on the stack (for now, at least) is:",
+      "translation": "我记得是这样的：§0§ 指向下一个要推送的值将去往的位置。我们可以在栈上存储的最大值数（至少目前）是：",
+      "placeholders": [
+        "<code>stackTop</code>"
+      ]
+    },
+    {
+      "source": "§0§vm.h§1§",
+      "translation": "§0§vm.h§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§vm.h§1§",
+      "translation": "§0§vm.h§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Giving our VM a fixed stack size means it’s possible for some sequence of instructions to push too many values and run out of stack space§0§—§1§the classic “stack overflow”. We could grow the stack dynamically as needed, but for now we’ll keep it simple. Since VM uses Value, we need to include its declaration.",
+      "translation": "给我们的 VM 一个固定的栈大小意味着某些指令序列可能会推送太多值并耗尽栈空间§0§——§1§经典的“栈溢出”。我们可以根据需要动态增长栈，但现在我们将保持简单。由于 VM 使用 Value，因此我们需要包含其声明。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "§0§vm.h§1§",
+      "translation": "§0§vm.h§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§vm.h§1§",
+      "translation": "§0§vm.h§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Now that VM has some interesting state, we get to initialize it.",
+      "translation": "现在 VM 有一些有趣的状态，我们开始初始化它。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§vm.c§1§§2§ in §3§initVM§4§()",
+      "translation": "§0§vm.c§1§ §2§ 在 §3§initVM§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§, in §2§initVM§3§()",
+      "translation": "§0§vm.c§1§，在 §2§initVM§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "That uses this helper function:",
+      "translation": "使用这个辅助函数：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§vm.c§1§§2§ add after variable §3§vm§4§",
+      "translation": "§0§vm.c§1§ §2§在变量§3§vm§4§后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§, add after variable §2§vm§3§",
+      "translation": "§0§vm.c§1§，在变量 §2§vm§3§ 之后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Since the stack array is declared directly inline in the VM struct, we don’t need to allocate it. We don’t even need to clear the unused cells in the array§0§—§1§we simply won’t access them until after values have been stored in them. The only initialization we need is to set §2§ to point to the beginning of the array to indicate that the stack is empty.",
+      "translation": "由于栈数组直接在 VM 结构中内联声明，因此我们不需要分配它。我们甚至不需要清除数组§0§ 中未使用的单元格 -§1§ 在值存储在其中之前我们不会访问它们。我们唯一需要的初始化是将 §2§ 设置为指向数组的开头，以指示栈为空。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<code>stackTop</code>"
+      ]
+    },
+    {
+      "source": "The stack protocol supports two operations:",
+      "translation": "栈协议支持两种操作：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§vm.h§1§§2§ add after §3§interpret§4§()",
+      "translation": "§0§vm.h§1§ §2§在§3§interpret§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§vm.h§1§, add after §2§interpret§3§()",
+      "translation": "§0§vm.h§1§，添加在 §2§interpret§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "You can push a new value onto the top of the stack, and you can pop the most recently pushed value back off. Here’s the first function:",
+      "translation": "你可以将新值推送到栈的顶部，并且可以将最近推送的值弹出。这是第一个函数：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§vm.c§1§§2§ add after §3§freeVM§4§()",
+      "translation": "§0§vm.c§1§ §2§在§3§freeVM§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§, add after §2§freeVM§3§()",
+      "translation": "§0§vm.c§1§，添加在 §2§freeVM§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "If you’re rusty on your C pointer syntax and operations, this is a good warm-up. The first line stores §0§ in the array element at the top of the stack. Remember, §1§ points just §2§past§3§ the last used element, at the next available one. This stores the value in that slot. Then we increment the pointer itself to point to the next unused slot in the array now that the previous slot is occupied.",
+      "translation": "如果你对 C 指针的语法和操作有些生疏，这正好可以热身。第一行把 §0§ 存入栈顶的数组元素。记住，§1§ 指向最后一个已使用元素§2§之后§3§的位置，也就是下一个可用元素。值会存入这个槽位。随后，原来的槽位已被占用，我们就递增指针本身，让它指向数组中下一个未使用的槽位。",
+      "placeholders": [
+        "<code>value</code>",
+        "<code>stackTop</code>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Popping is the mirror image.",
+      "translation": "弹出则是与之相反的操作。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§vm.c§1§§2§ add after §3§push§4§()",
+      "translation": "§0§vm.c§1§ §2§在§3§push§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§, add after §2§push§3§()",
+      "translation": "§0§vm.c§1§，添加在 §2§push§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "First, we move the stack pointer §0§back§1§ to get to the most recent used slot in the array. Then we look up the value at that index and return it. We don’t need to explicitly “remove” it from the array§2§—§3§moving §4§ down is enough to mark that slot as no longer in use.",
+      "translation": "首先，我们将栈指针 §0§ 移回 §1§，以到达数组中最近使用的插槽。然后我们查找该索引处的值并返回它。我们不需要显式地从数组 §2§ 中“删除”它 - §3§ 向下移动 §4§ 足以将该插槽标记为不再使用。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<span class=\"em\">",
+        "</span>",
+        "<code>stackTop</code>"
+      ]
+    },
+    {
+      "source": "§0§§1§Stack tracing§2§",
+      "translation": "§0§§1§栈跟踪§2§",
+      "placeholders": [
+        "<a href=\"#stack-tracing\" id=\"stack-tracing\">",
+        "<small>15&#8202;.&#8202;2&#8202;.&#8202;2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "We have a working stack, but it’s hard to §0§see§1§ that it’s working. When we start implementing more complex instructions and compiling and running larger pieces of code, we’ll end up with a lot of values crammed into that array. It would make our lives as VM hackers easier if we had some visibility into the stack.",
+      "translation": "我们有一个工作的栈，但很难§0§看到§1§它正在工作。当我们开始实现更复杂的指令并编译和运行更大的代码时，我们最终会在数组中塞入大量值。如果我们对栈有一定的了解，这将使我们作为 VM 黑客的生活变得更轻松。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "To that end, whenever we’re tracing execution, we’ll also show the current contents of the stack before we interpret each instruction.",
+      "translation": "为此，每当我们跟踪执行时，我们还会在解释每条指令之前显示栈的当前内容。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§vm.c§1§§2§ in §3§run§4§()",
+      "translation": "§0§vm.c§1§ §2§ 在 §3§run§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§, in §2§run§3§()",
+      "translation": "§0§vm.c§1§，在 §2§run§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "We loop, printing each value in the array, starting at the first (bottom of the stack) and ending when we reach the top. This lets us observe the effect of each instruction on the stack. The output is pretty verbose, but it’s useful when we’re surgically extracting a nasty bug from the bowels of the interpreter.",
+      "translation": "我们循环打印数组中的每个值，从第一个值（栈的底部）开始，并在到达顶部时结束。这让我们可以观察每条指令对栈的影响。输出相当冗长，但当我们通过手术从解释器的肠道中取出讨厌的虫子时，它很有用。",
+      "placeholders": []
+    },
+    {
+      "source": "Stack in hand, let’s revisit our two instructions. First up:",
+      "translation": "栈在手，我们再回顾一下我们的两条指令。首先：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§vm.c§1§§2§ in §3§run§4§()§5§ replace 2 lines",
+      "translation": "§0§vm.c§1§ §2§中的§3§run§4§()§5§替换 2 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§, in §2§run§3§(), replace 2 lines",
+      "translation": "§0§vm.c§1§，在§2§run§3§()中，替换 2 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "In the last chapter, I was hand-wavey about how the §0§ instruction “loads” a constant. Now that we have a stack you know what it means to actually produce a value: it gets pushed onto the stack.",
+      "translation": "在上一章中，我对 §0§ 指令如何“加载”常量进行了详细介绍。现在我们有了栈，你知道实际生成值意味着什么：它被推送到栈上。",
+      "placeholders": [
+        "<code>OP_CONSTANT</code>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§§2§ in §3§run§4§()",
+      "translation": "§0§vm.c§1§ §2§ 在 §3§run§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§, in §2§run§3§()",
+      "translation": "§0§vm.c§1§，在 §2§run§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Then we make §0§ pop the stack and print the top value before exiting. When we add support for real functions to clox, we’ll change this code. But, for now, it gives us a way to get the VM executing simple instruction sequences and displaying the result.",
+      "translation": "然后我们让 §0§ 弹出栈并在退出之前打印顶部值。当我们向 clox 添加对真实函数的支持时，我们将更改此代码。但是，目前，它为我们提供了一种让 VM 执行简单指令序列并显示结果的方法。",
+      "placeholders": [
+        "<code>OP_RETURN</code>"
+      ]
+    },
+    {
+      "source": "§0§§1§An Arithmetic Calculator§2§",
+      "translation": "§0§§1§算术计算器§2§",
+      "placeholders": [
+        "<a href=\"#an-arithmetic-calculator\" id=\"an-arithmetic-calculator\">",
+        "<small>15&#8202;.&#8202;3</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "The heart and soul of our VM are in place now. The bytecode loop dispatches and executes instructions. The stack grows and shrinks as values flow through it. The two halves work, but it’s hard to get a feel for how cleverly they interact with only the two rudimentary instructions we have so far. So let’s teach our interpreter to do arithmetic.",
+      "translation": "虚拟机的核心与灵魂如今都已就位。字节码循环分派并执行指令。值在栈中流动，栈随之增长或收缩。这两部分都能工作，但仅靠目前这两条最基本的指令，很难体会它们如何巧妙配合。因此，我们来教解释器做算术。",
+      "placeholders": []
+    },
+    {
+      "source": "We’ll start with the simplest arithmetic operation, unary negation.",
+      "translation": "我们将从最简单的算术运算——一元求反开始。",
+      "placeholders": []
+    },
+    {
+      "source": "The prefix §0§ operator takes one operand, the value to negate. It produces a single result. We aren’t fussing with a parser yet, but we can add the bytecode instruction that the above syntax will compile to.",
+      "translation": "前缀 §0§ 运算符接受一个操作数，也就是要取负的值，并产生一个结果。我们还没有着手处理语法分析器，但已经可以加入上述语法将被编译成的字节码指令。",
+      "placeholders": [
+        "<code>-</code>"
+      ]
+    },
+    {
+      "source": "§0§chunk.h§1§§2§ in enum §3§OpCode§4§",
+      "translation": "§0§chunk.h§1§ §2§ 枚举 §3§OpCode§4§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§chunk.h§1§, in enum §2§OpCode§3§",
+      "translation": "§0§chunk.h§1§，枚举 §2§OpCode§3§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "We execute it like so:",
+      "translation": "我们像这样执行它：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§vm.c§1§§2§ in §3§run§4§()",
+      "translation": "§0§vm.c§1§ §2§ 在 §3§run§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§, in §2§run§3§()",
+      "translation": "§0§vm.c§1§，在 §2§run§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The instruction needs a value to operate on, which it gets by popping from the stack. It negates that, then pushes the result back on for later instructions to use. Doesn’t get much easier than that. We can disassemble it too.",
+      "translation": "该指令需要一个值来进行操作，该值是通过从栈弹出来获得的。它会否定该结果，然后将结果推回以供以后的指令使用。没有比这更容易的了。我们也可以反汇编。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§debug.c§1§§2§ in §3§disassembleInstruction§4§()",
+      "translation": "§0§debug.c§1§ §2§ 在 §3§disassembleInstruction§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§debug.c§1§, in §2§disassembleInstruction§3§()",
+      "translation": "§0§debug.c§1§，在 §2§disassembleInstruction§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "And we can try it out in our test chunk.",
+      "translation": "我们可以在我们的测试字节码块中尝试一下。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§main.c§1§§2§ in §3§main§4§()",
+      "translation": "§0§main.c§1§ §2§ 在 §3§main§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§main.c§1§, in §2§main§3§()",
+      "translation": "§0§main.c§1§，在 §2§main§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "After loading the constant, but before returning, we execute the negate instruction. That replaces the constant on the stack with its negation. Then the return instruction prints that out:",
+      "translation": "加载常量后、返回之前，我们执行取负指令。这会将栈上的常量替换为其否定值。然后返回指令打印出来：",
+      "placeholders": []
+    },
+    {
+      "source": "Magical!",
+      "translation": "神奇！",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§Binary operators§2§",
+      "translation": "§0§§1§二元运算符§2§",
+      "placeholders": [
+        "<a href=\"#binary-operators\" id=\"binary-operators\">",
+        "<small>15&#8202;.&#8202;3&#8202;.&#8202;1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "OK, unary operators aren’t §0§that§1§ impressive. We still only ever have a single value on the stack. To really see some depth, we need binary operators. Lox has four binary §2§arithmetic§3§ operators: addition, subtraction, multiplication, and division. We’ll go ahead and implement them all at the same time.",
+      "translation": "好吧，一元运算符还没§0§那么§1§令人惊叹，栈上始终只有一个值。要真正看出深度，需要二元运算符。Lox 有四个二元§2§算术§3§运算符：加、减、乘、除。我们把它们一起实现。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<span name=\"ops\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Lox has some other binary operators§0§—§1§comparison and equality§2§—§3§but those don’t produce numbers as a result, so we aren’t ready for them yet.",
+      "translation": "Lox 还有一些其他二元运算符§0§——§1§比较和相等§2§——§3§，但这些不会产生数字结果，所以我们还没有准备好。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "§0§chunk.h§1§§2§ in enum §3§OpCode§4§",
+      "translation": "§0§chunk.h§1§ §2§ 枚举 §3§OpCode§4§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§chunk.h§1§, in enum §2§OpCode§3§",
+      "translation": "§0§chunk.h§1§，枚举 §2§OpCode§3§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Back in the bytecode loop, they are executed like this:",
+      "translation": "回到字节码循环，它们的执行方式如下：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§vm.c§1§§2§ in §3§run§4§()",
+      "translation": "§0§vm.c§1§ §2§ 在 §3§run§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§, in §2§run§3§()",
+      "translation": "§0§vm.c§1§，在 §2§run§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The only difference between these four instructions is which underlying C operator they ultimately use to combine the two operands. Surrounding that core arithmetic expression is some boilerplate code to pull values off the stack and push the result. When we later add dynamic typing, that boilerplate will grow. To avoid repeating that code four times, I wrapped it up in a macro.",
+      "translation": "这四个指令之间的唯一区别在于它们最终使用哪个底层 C 运算符来组合两个操作数。围绕核心算术表达式的是一些样板代码，用于从栈中提取值并推送结果。当我们稍后添加动态类型时，该样板将会增长。为了避免重复该代码四次，我将其包装在一个宏中。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§vm.c§1§§2§ in §3§run§4§()",
+      "translation": "§0§vm.c§1§ §2§ 在 §3§run§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§, in §2§run§3§()",
+      "translation": "§0§vm.c§1§，在 §2§run§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "I admit this is a fairly §0§adventurous§1§ use of the C preprocessor. I hesitated to do this, but you’ll be glad in later chapters when we need to add the type checking for each operand and stuff. It would be a chore to walk you through the same code four times.",
+      "translation": "我承认这是对 C 预处理器的一次相当§0§冒险§1§的使用。我犹豫是否要这样做，但在后面的章节中，当我们需要为每个操作数等添加类型检查时，你会很高兴。引导你执行相同的代码四次将是一件苦差事。",
+      "placeholders": [
+        "<span name=\"operator\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Did you even know you can pass an §0§operator§1§ as an argument to a macro? Now you do. The preprocessor doesn’t care that operators aren’t first class in C. As far as it’s concerned, it’s all just text tokens.",
+      "translation": "你是否知道可以将 §0§运算符§1§ 作为实参传递给宏？现在你做到了。预处理器并不关心运算符不是 C 中的第一类。就其而言，这只是文本词法单元。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "I know, you can just §0§feel§1§ the temptation to abuse this, can’t you?",
+      "translation": "我知道，你可能会§0§感受到§1§滥用此功能的诱惑，不是吗？",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "If you aren’t familiar with the trick already, that outer §0§ loop probably looks really weird. This macro needs to expand to a series of statements. To be careful macro authors, we want to ensure those statements all end up in the same scope when the macro is expanded. Imagine if you defined:",
+      "translation": "如果你还不熟悉这个技巧，那么外部 §0§ 循环可能看起来非常奇怪。该宏需要扩展为一系列语句。为了小心宏作者，我们希望确保当宏展开时，这些语句都最终位于同一个作用域中。想象一下，如果你定义：",
+      "placeholders": [
+        "<code>do while</code>"
+      ]
+    },
+    {
+      "source": "And then used it like:",
+      "translation": "然后像这样使用它：",
+      "placeholders": []
+    },
+    {
+      "source": "The intent is to execute both statements of the macro body only if §0§ is true. But it expands to:",
+      "translation": "目的是仅当 §0§ 为 true 时才执行宏体的语句。但它扩展到：",
+      "placeholders": [
+        "<code>morning</code>"
+      ]
+    },
+    {
+      "source": "Oops. The §0§ attaches only to the §1§first§2§ statement. You might think you could fix this using a block.",
+      "translation": "哎呀。 §0§ 仅连接到§1§第一个§2§ 语句。你可能认为可以使用块来解决此问题。",
+      "placeholders": [
+        "<code>if</code>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "That’s better, but you still risk:",
+      "translation": "这样更好，但你仍然面临以下风险：",
+      "placeholders": []
+    },
+    {
+      "source": "Now you get a compile error on the §0§ because of that trailing §1§ after the macro’s block. Using a §2§ loop in the macro looks funny, but it gives you a way to contain multiple statements inside a block that §3§also§4§ permits a semicolon at the end.",
+      "translation": "现在，§0§ 会引发编译错误，原因是宏的块后面多出了那个 §1§。在宏里使用 §2§ 循环看起来很奇怪，但这样既能把多条语句放进块里，§3§也§4§允许末尾出现分号。",
+      "placeholders": [
+        "<code>else</code>",
+        "<code>;</code>",
+        "<code>do while</code>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Where were we? Right, so what the body of that macro does is straightforward. A binary operator takes two operands, so it pops twice. It performs the operation on those two values and then pushes the result.",
+      "translation": "我们在哪里？是的，所以该宏的主体所做的事情很简单。二元运算符需要两个操作数，因此它会弹出两次。它对这两个值执行运算，然后推送结果。",
+      "placeholders": []
+    },
+    {
+      "source": "Pay close attention to the §0§order§1§ of the two pops. Note that we assign the first popped operand to §2§, not §3§. It looks backwards. When the operands themselves are calculated, the left is evaluated first, then the right. That means the left operand gets pushed before the right operand. So the right operand will be on top of the stack. Thus, the first value we pop is §4§.",
+      "translation": "仔细注意两次弹出的§0§顺序§1§：第一个弹出的操作数赋给 §2§，而不是 §3§。看起来是反的。计算操作数时，先求值左侧，再求值右侧，因此左侧操作数先入栈，右侧后入栈。右侧操作数位于栈顶，所以先弹出的值是 §4§。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<code>b</code>",
+        "<code>a</code>",
+        "<code>b</code>"
+      ]
+    },
+    {
+      "source": "For example, if we compile §0§, the data flow between the instructions looks like so:",
+      "translation": "例如，如果我们编译 §0§，指令之间的数据流如下所示：",
+      "placeholders": [
+        "<code>3 - 1</code>"
+      ]
+    },
+    {
+      "source": "As we did with the other macros inside §0§, we clean up after ourselves at the end of the function.",
+      "translation": "正如我们对 §0§ 中的其他宏所做的那样，我们在函数末尾进行清理。",
+      "placeholders": [
+        "<code>run()</code>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§§2§ in §3§run§4§()",
+      "translation": "§0§vm.c§1§ §2§ 在 §3§run§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§, in §2§run§3§()",
+      "translation": "§0§vm.c§1§，在 §2§run§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Last is disassembler support.",
+      "translation": "最后是反汇编器支持。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§debug.c§1§§2§ in §3§disassembleInstruction§4§()",
+      "translation": "§0§debug.c§1§ §2§ 在 §3§disassembleInstruction§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§debug.c§1§, in §2§disassembleInstruction§3§()",
+      "translation": "§0§debug.c§1§，在 §2§disassembleInstruction§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The arithmetic instruction formats are simple, like §0§. Even though the arithmetic §1§operators§2§ take operands§3§—§4§which are found on the stack§5§—§6§the arithmetic §7§bytecode instructions§8§ do not.",
+      "translation": "算术指令的格式很简单，与 §0§ 类似。虽然算术§1§运算符§2§需要操作数§3§——§4§操作数位于栈上§5§——§6§但算术§7§字节码指令§8§本身并不带操作数。",
+      "placeholders": [
+        "<code>OP_RETURN</code>",
+        "<em>",
+        "</em>",
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Let’s put some of our new instructions through their paces by evaluating a larger expression:",
+      "translation": "让我们通过求值更大的表达式来测试我们的一些新指令：",
+      "placeholders": []
+    },
+    {
+      "source": "Building on our existing example chunk, here’s the additional instructions we need to hand-compile that AST to bytecode.",
+      "translation": "在我们现有的示例字节码块的基础上，以下是我们需要将 AST 手动编译为字节码的附加指令。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§main.c§1§§2§ in §3§main§4§()",
+      "translation": "§0§main.c§1§ §2§ 在 §3§main§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§main.c§1§, in §2§main§3§()",
+      "translation": "§0§main.c§1§，在 §2§main§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The addition goes first. The instruction for the left constant, 1.2, is already there, so we add another for 3.4. Then we add those two using §0§, leaving it on the stack. That covers the left side of the division. Next we push the 5.6, and divide the result of the addition by it. Finally, we negate the result of that.",
+      "translation": "先做加法。左侧常量 1.2 的指令已经存在，再添加加载 3.4 的指令。然后用 §0§ 将它们相加，并把结果留在栈上。除法表达式的左侧就处理完了。接下来压入 5.6，用加法结果除以它，最后对所得结果取负。",
+      "placeholders": [
+        "<code>OP_ADD</code>"
+      ]
+    },
+    {
+      "source": "Note how the output of the §0§ implicitly flows into being an operand of §1§ without either instruction being directly coupled to each other. That’s the magic of the stack. It lets us freely compose instructions without them needing any complexity or awareness of the data flow. The stack acts like a shared workspace that they all read from and write to.",
+      "translation": "请注意，§0§ 的输出如何隐式流入 §1§ 的操作数，而无需任何指令直接相互耦合。这就是栈的魔力。它让我们可以自由地编写指令，而不需要任何复杂性或了解数据流。 栈就像一个共享工作区，它们都可以从中读取和写入。",
+      "placeholders": [
+        "<code>OP_ADD</code>",
+        "<code>OP_DIVIDE</code>"
+      ]
+    },
+    {
+      "source": "In this tiny example chunk, the stack still only gets two values tall, but when we start compiling Lox source to bytecode, we’ll have chunks that use much more of the stack. In the meantime, try playing around with this hand-authored chunk to calculate different nested arithmetic expressions and see how values flow through the instructions and stack.",
+      "translation": "在这个小例子字节码块中，栈仍然只获得两个值高，但是当我们开始将 Lox 源编译为字节码时，我们将得到使用更多栈的字节码块。同时，尝试使用这个手工编写的字节码块来计算不同的嵌套算术表达式并查看值如何流经指令和栈。",
+      "placeholders": []
+    },
+    {
+      "source": "You may as well get it out of your system now. This is the last chunk we’ll build by hand. When we next revisit bytecode, we will be writing a compiler to generate it for us.",
+      "translation": "趁现在过足手写字节码的瘾吧。这是最后一个手工构建的代码块。下次再处理字节码时，我们会编写一个编译器来生成它。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§Challenges§1§",
+      "translation": "§0§练习§1§",
+      "placeholders": [
+        "<a href=\"#challenges\" id=\"challenges\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "What bytecode instruction sequences would you generate for the following expressions:",
+      "translation": "你将为以下表达式生成什么字节码指令序列：",
+      "placeholders": []
+    },
+    {
+      "source": "(Remember that Lox does not have a syntax for negative number literals, so the §0§ is negating the number 5.)",
+      "translation": "（请记住，Lox 没有用于负数字面量的语法，因此 §0§ 对数字 5 求反。）",
+      "placeholders": [
+        "<code>-5</code>"
+      ]
+    },
+    {
+      "source": "If we really wanted a minimal instruction set, we could eliminate either §0§ or §1§. Show the bytecode instruction sequence you would generate for:",
+      "translation": "如果我们真的想要一个最小的指令集，我们可以消除 §0§ 或 §1§。显示你将为以下内容生成的字节码指令序列：",
+      "placeholders": [
+        "<code>OP_NEGATE</code>",
+        "<code>OP_SUBTRACT</code>"
+      ]
+    },
+    {
+      "source": "First, without using §0§. Then, without using §1§.",
+      "translation": "首先，不使用 §0§。然后，不使用 §1§。",
+      "placeholders": [
+        "<code>OP_NEGATE</code>",
+        "<code>OP_SUBTRACT</code>"
+      ]
+    },
+    {
+      "source": "Given the above, do you think it makes sense to have both instructions? Why or why not? Are there any other redundant instructions you would consider including?",
+      "translation": "鉴于上述情况，你认为同时拥有这两条指令是否有意义？为什么或为什么不呢？你是否会考虑包括其他多余的说明？",
+      "placeholders": []
+    },
+    {
+      "source": "Our VM’s stack has a fixed size, and we don’t check if pushing a value overflows it. This means the wrong series of instructions could cause our interpreter to crash or go into undefined behavior. Avoid that by dynamically growing the stack as needed.",
+      "translation": "我们的 VM 的栈有固定的大小，我们不检查压入的值是否溢出。这意味着错误的指令系列可能会导致我们的解释器崩溃或进入未定义行为。通过根据需要动态增长堆栈来避免这种情况。",
+      "placeholders": []
+    },
+    {
+      "source": "What are the costs and benefits of doing so?",
+      "translation": "这样做的成本和好处是什么？",
+      "placeholders": []
+    },
+    {
+      "source": "To interpret §0§, we pop the operand, negate the value, and then push the result. That’s a simple implementation, but it increments and decrements §1§ unnecessarily, since the stack ends up the same height in the end. It might be faster to simply negate the value in place on the stack and leave §2§ alone. Try that and see if you can measure a performance difference.",
+      "translation": "为了解释 §0§，我们弹出操作数，对值取负，然后压入结果。这是一个简单的实现，但它不必要地递增和递减 §1§，因为栈最终的高度相同。简单地否定栈上的值并保留 §2§ 可能会更快。尝试一下，看看是否可以衡量性能差异。",
+      "placeholders": [
+        "<code>OP_NEGATE</code>",
+        "<code>stackTop</code>",
+        "<code>stackTop</code>"
+      ]
+    },
+    {
+      "source": "Are there other instructions where you can do a similar optimization?",
+      "translation": "还有哪些指令可以采用类似的优化？",
+      "placeholders": []
+    },
+    {
+      "source": "§0§Design Note: Register-Based Bytecode§1§",
+      "translation": "§0§设计札记：基于寄存器的字节码§1§",
+      "placeholders": [
+        "<a href=\"#design-note\" id=\"design-note\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "For the remainder of this book, we’ll meticulously implement an interpreter around a stack-based bytecode instruction set. There’s another family of bytecode architectures out there§0§—§1§§2§register-based§3§. Despite the name, these bytecode instructions aren’t quite as difficult to work with as the registers in an actual chip like §4§x64§5§. With real hardware registers, you usually have only a handful for the entire program, so you spend a lot of effort §6§trying to use them efficiently and shuttling stuff in and out of them§7§.",
+      "translation": "在本书余下的部分，我们将围绕基于栈的字节码指令集，细致地实现一个解释器。字节码架构还有另一类§0§——§1§§2§基于寄存器的架构§3§。虽然名称中有“寄存器”，这些字节码指令却没有 §4§x64§5§ 等真实芯片中的寄存器那么难用。真正的硬件寄存器通常只有少数几个，整个程序都要共用它们，因此你需要花费大量精力，§6§设法高效地使用这些寄存器，并在寄存器与内存之间来回搬运数据§7§。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<em>",
+        "</em>",
+        "<span name=\"x64\">",
+        "</span>",
+        "<a href=\"https://en.wikipedia.org/wiki/Register_allocation\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Register-based bytecode is a little closer to the §0§§1§register windows§2§§3§ supported by SPARC chips.",
+      "translation": "基于寄存器的字节码更接近于 SPARC 芯片支持的§0§§1§寄存器窗口§2§§3§。",
+      "placeholders": [
+        "<a href=\"https://en.wikipedia.org/wiki/Register_window\">",
+        "<em>",
+        "</em>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "In a register-based VM, you still have a stack. Temporary values still get pushed onto it and popped when no longer needed. The main difference is that instructions can read their inputs from anywhere in the stack and can store their outputs into specific stack slots.",
+      "translation": "在基于寄存器的 VM 中，你仍然有一个栈。临时值仍然会被推入其中，并在不再需要时弹出。主要区别在于指令可以从栈中的任何位置读取其输入，并且可以将其输出存储到特定的栈槽中。",
+      "placeholders": []
+    },
+    {
+      "source": "Take this little Lox script:",
+      "translation": "以这个 Lox 小脚本为例：",
+      "placeholders": []
+    },
+    {
+      "source": "In our stack-based VM, the last statement will get compiled to something like:",
+      "translation": "在我们基于栈的 VM 中，最后一个语句将被编译为如下内容：",
+      "placeholders": []
+    },
+    {
+      "source": "(Don’t worry if you don’t fully understand the load and store instructions yet. We’ll go over them in much greater detail §0§when we implement variables§1§.) We have four separate instructions. That means four times through the bytecode interpret loop, four instructions to decode and dispatch. It’s at least seven bytes of code§2§—§3§four for the opcodes and another three for the operands identifying which locals to load and store. Three pushes and three pops. A lot of work!",
+      "translation": "（如果你还没有完全理解加载和存储指令，请不要担心。§0§当我们实现变量§1§时，我们将更详细地讨论它们。）我们有四个单独的指令。这意味着通过字节码解释循环四次，解码和分派四条指令。它至少有七个字节的代码§2§——§3§四个字节用于操作码，另外三个字节用于操作数，用于标识要加载和存储的局部变量。三推三弹出。很多工作！",
+      "placeholders": [
+        "<a href=\"global-variables.html\">",
+        "</a>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "In a register-based instruction set, instructions can read from and store directly into local variables. The bytecode for the last statement above looks like:",
+      "translation": "在基于寄存器的指令集中，指令可以直接读取和存储到局部变量。上面最后一个语句的字节码如下所示：",
+      "placeholders": []
+    },
+    {
+      "source": "The add instruction is bigger§0§—§1§it has three instruction operands that define where in the stack it reads its inputs from and writes the result to. But since local variables live on the stack, it can read directly from §2§ and §3§ and then store the result right into §4§.",
+      "translation": "add 指令更大§0§——§1§它具有三个指令操作数，定义了从栈中读取输入并将结果写入的位置。但由于局部变量存在于栈上，因此它可以直接从 §2§ 和 §3§ 读取，然后将结果直接存储到 §4§ 中。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<code>a</code>",
+        "<code>b</code>",
+        "<code>c</code>"
+      ]
+    },
+    {
+      "source": "There’s only a single instruction to decode and dispatch, and the whole thing fits in four bytes. Decoding is more complex because of the additional operands, but it’s still a net win. There’s no pushing and popping or other stack manipulation.",
+      "translation": "只有一条指令需要解码和分派，整个指令只有四个字节。由于额外的操作数，解码变得更加复杂，但这仍然是一个净胜。没有推入和弹出或其他栈操作。",
+      "placeholders": []
+    },
+    {
+      "source": "The main implementation of Lua used to be stack-based. For §0§Lua 5.0§1§, the implementers switched to a register instruction set and noted a speed improvement. The amount of improvement, naturally, depends heavily on the details of the language semantics, specific instruction set, and compiler sophistication, but that should get your attention.",
+      "translation": "Lua 的主要实现曾经是基于栈的。对于§0§Lua 5.0§1§，实施者切换到寄存器指令集并注意到速度的提高。当然，改进的程度在很大程度上取决于语言语义的细节、特定指令集和编译器的复杂程度，但这应该引起你的注意。",
+      "placeholders": [
+        "<span name=\"lua\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "The Lua dev team§0§—§1§Roberto Ierusalimschy, Waldemar Celes, and Luiz Henrique de Figueiredo§2§—§3§wrote a §4§fantastic§5§ paper on this, one of my all time favorite computer science papers, “§6§The Implementation of Lua 5.0§7§” (PDF).",
+      "translation": "Lua 开发团队§0§——§1§Roberto Ierusalimschy、Waldemar Celes 和 Luiz Henrique de Figueiredo§2§——§3§就此撰写了一篇§4§精彩§5§论文，这是我一直以来最喜欢的计算机科学论文之一，“§6§Lua 5.0 的实现§7§” （PDF）。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>",
+        "<em>",
+        "</em>",
+        "<a href=\"https://www.lua.org/doc/jucs05.pdf\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "That raises the obvious question of why I’m going to spend the rest of the book doing a stack-based bytecode. Register VMs are neat, but they are quite a bit harder to write a compiler for. For what is likely to be your very first compiler, I wanted to stick with an instruction set that’s easy to generate and easy to execute. Stack-based bytecode is marvelously simple.",
+      "translation": "这就提出了一个明显的问题：为什么我要花本书的其余部分来做一个基于栈的字节码。寄存器 VM 很简洁，但编写编译器却相当困难。对于可能是你的第一个编译器，我想坚持使用易于生成且易于执行的指令集。基于栈的字节码非常简单。",
+      "placeholders": []
+    },
+    {
+      "source": "It’s also §0§much§1§ better known in the literature and the community. Even though you may eventually move to something more advanced, it’s a good common ground to share with the rest of your language hacker peers.",
+      "translation": "它在文献和社区中也§0§更加§1§广为人知。尽管你最终可能会转向更高级的东西，但这是与其他语言黑客同行分享的良好共同点。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§   Next Chapter: “Scanning on Demand” → §1§ Handcrafted by Robert Nystrom — §2§© 2015 – 2021§3§",
+      "translation": "§0§   下一章： “按需词法分析” → §1§ 由 Robert Nystrom 精心编写 — §2§© 2015 – 2021§3§",
+      "placeholders": [
+        "<a href=\"scanning-on-demand.html\" class=\"next\">",
+        "</a>",
+        "<a href=\"https://github.com/munificent/craftinginterpreters/blob/master/LICENSE\" target=\"_blank\">",
+        "</a>"
+      ]
+    }
+  ],
+  "attributes": [
+    {
+      "tag": "img",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Chunks of Bytecode",
+      "translation": "字节码块"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "A Bytecode Virtual Machine",
+      "translation": "字节码虚拟机"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Scanning on Demand",
+      "translation": "按需词法分析"
+    },
+    {
+      "tag": "img",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Chunks of Bytecode",
+      "translation": "字节码块"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Scanning on Demand",
+      "translation": "按需词法分析"
+    },
+    {
+      "tag": "img",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Chunks of Bytecode",
+      "translation": "字节码块"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "A Bytecode Virtual Machine",
+      "translation": "字节码虚拟机"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Scanning on Demand",
+      "translation": "按需词法分析"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "The AST for the example\nstatement, with numbers marking the order that the nodes are evaluated.",
+      "translation": "示例语句的 AST，数字标出了节点的求值顺序。"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "The series of instructions with\nbars showing which numbers need to be preserved across which instructions.",
+      "translation": "一系列指令，条形标记显示哪些数字需要跨越哪些指令保留。"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "Like the previous\ndiagram, but with number bars pushed to the left, forming a stack.",
+      "translation": "与前图类似，但数字条向左移，形成一个栈。"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "A stack... of pancakes.",
+      "translation": "一叠……煎饼。"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "An array containing the\nletters in 'crepe' in order starting at element 0.",
+      "translation": "一个数组，从第 0 个元素开始，依次保存“crepe”的字母。"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "An empty array with\nstackTop pointing at the first element.",
+      "translation": "一个空数组，stackTop 指向第一个元素。"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "An array with 'c' at element\nzero.",
+      "translation": "一个数组，第零个元素为“c”。"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "An array with 'c', 'r',\n'e', 'p', and 'e' in the first five elements.",
+      "translation": "一个数组，前五个元素依次为“c”、“r”、“e”、“p”和“e”。"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "A sequence of instructions\nwith the stack for each showing how pushing and then popping values reverses\ntheir order.",
+      "translation": "一系列指令及其对应的栈，显示先压入再弹出值如何使顺序反转。"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "The expression being\nevaluated: -((1.2 + 3.4) / 5.6)",
+      "translation": "正在求值的表达式：-((1.2 + 3.4) / 5.6)"
+    }
+  ],
+  "code_sha256": "ef69377ec6093a87629ba8e23d15c626192e99ce0d890c81155d9632f2fb339e"
+}

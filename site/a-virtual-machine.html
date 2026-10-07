@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-CN">
 <head>
 <meta http-equiv="Content-type" content="text/html;charset=UTF-8" />
-<title>A Virtual Machine &middot; Crafting Interpreters</title>
+<title>虚拟机 · 手写解释器</title>
 
 <!-- Tell mobile browsers we're optimized for them and they don't need to crop
      the viewport. -->
@@ -27,59 +27,58 @@
   ga('send', 'pageview');
 </script>
 
+<link rel="stylesheet" href="language.css" />
+<script src="language-data/a-virtual-machine.js" defer></script>
+<script src="language.js" defer></script>
 </head>
 <body id="top">
 
 <!-- <div class="scrim"></div> -->
 <nav class="wide">
-  <a href="/"><img src="image/logotype.png" title="Crafting Interpreters"></a>
+  <a href="/"><img src="image/logotype.png" title="手写解释器"></a>
   <div class="contents">
-<h3><a href="#top">A Virtual Machine<small>15</small></a></h3>
+<h3><a href="#top">虚拟机<small>15</small></a></h3>
 
 <ul>
-    <li><a href="#an-instruction-execution-machine"><small>15.1</small> An Instruction Execution Machine</a></li>
-    <li><a href="#a-value-stack-manipulator"><small>15.2</small> A Value Stack Manipulator</a></li>
-    <li><a href="#an-arithmetic-calculator"><small>15.3</small> An Arithmetic Calculator</a></li>
+    <li><a href="#an-instruction-execution-machine"><small>15.1</small>指令执行机</a></li>
+    <li><a href="#a-value-stack-manipulator"><small>15.2</small>值栈操作器</a></li>
+    <li><a href="#an-arithmetic-calculator"><small>15.3</small>算术计算器</a></li>
     <li class="divider"></li>
-    <li class="end-part"><a href="#challenges">Challenges</a></li>
-    <li class="end-part"><a href="#design-note"><small>note</small>Register-Based Bytecode</a></li>
+    <li class="end-part"><a href="#challenges">练习</a></li>
+    <li class="end-part"><a href="#design-note"><small>札记</small>基于寄存器的字节码</a></li>
 </ul>
 
 
 <div class="prev-next">
-    <a href="chunks-of-bytecode.html" title="Chunks of Bytecode" class="left">&larr;&nbsp;Previous</a>
-    <a href="a-bytecode-virtual-machine.html" title="A Bytecode Virtual Machine">&uarr;&nbsp;Up</a>
-    <a href="scanning-on-demand.html" title="Scanning on Demand" class="right">Next&nbsp;&rarr;</a>
+    <a href="chunks-of-bytecode.html" title="字节码块" class="left">← 上一页</a> <a href="a-bytecode-virtual-machine.html" title="字节码虚拟机">↑ 返回上级</a> <a href="scanning-on-demand.html" title="按需词法分析" class="right">下一页 →</a>
 </div>  </div>
 </nav>
 
 <nav class="narrow">
-<a href="/"><img src="image/logotype.png" title="Crafting Interpreters"></a>
-<a href="chunks-of-bytecode.html" title="Chunks of Bytecode" class="prev">←</a>
-<a href="scanning-on-demand.html" title="Scanning on Demand" class="next">→</a>
+<a href="/"><img src="image/logotype.png" title="手写解释器"></a>
+<a href="chunks-of-bytecode.html" title="字节码块" class="prev">←</a>
+<a href="scanning-on-demand.html" title="按需词法分析" class="next">→</a>
 </nav>
 
 <div class="page">
 <div class="nav-wrapper">
 <nav class="floating">
-  <a href="/"><img src="image/logotype.png" title="Crafting Interpreters"></a>
+  <a href="/"><img src="image/logotype.png" title="手写解释器"></a>
   <div class="expandable">
-<h3><a href="#top">A Virtual Machine<small>15</small></a></h3>
+<h3><a href="#top">虚拟机<small>15</small></a></h3>
 
 <ul>
-    <li><a href="#an-instruction-execution-machine"><small>15.1</small> An Instruction Execution Machine</a></li>
-    <li><a href="#a-value-stack-manipulator"><small>15.2</small> A Value Stack Manipulator</a></li>
-    <li><a href="#an-arithmetic-calculator"><small>15.3</small> An Arithmetic Calculator</a></li>
+    <li><a href="#an-instruction-execution-machine"><small>15.1</small>指令执行机</a></li>
+    <li><a href="#a-value-stack-manipulator"><small>15.2</small>值栈操作器</a></li>
+    <li><a href="#an-arithmetic-calculator"><small>15.3</small>算术计算器</a></li>
     <li class="divider"></li>
-    <li class="end-part"><a href="#challenges">Challenges</a></li>
-    <li class="end-part"><a href="#design-note"><small>note</small>Register-Based Bytecode</a></li>
+    <li class="end-part"><a href="#challenges">练习</a></li>
+    <li class="end-part"><a href="#design-note"><small>札记</small>基于寄存器的字节码</a></li>
 </ul>
 
 
 <div class="prev-next">
-    <a href="chunks-of-bytecode.html" title="Chunks of Bytecode" class="left">&larr;&nbsp;Previous</a>
-    <a href="a-bytecode-virtual-machine.html" title="A Bytecode Virtual Machine">&uarr;&nbsp;Up</a>
-    <a href="scanning-on-demand.html" title="Scanning on Demand" class="right">Next&nbsp;&rarr;</a>
+    <a href="chunks-of-bytecode.html" title="字节码块" class="left">← 上一页</a> <a href="a-bytecode-virtual-machine.html" title="字节码虚拟机">↑ 返回上级</a> <a href="scanning-on-demand.html" title="按需词法分析" class="right">下一页 →</a>
 </div>  </div>
   <a id="expand-nav">≡</a>
 </nav>
@@ -88,32 +87,17 @@
 <article class="chapter">
 
   <div class="number">15</div>
-  <h1>A Virtual Machine</h1>
+  <h1>虚拟机</h1>
 
 <blockquote>
-<p>Magicians protect their secrets not because the secrets are large and
-important, but because they are so small and trivial. The wonderful effects
-created on stage are often the result of a secret so absurd that the magician
-would be embarrassed to admit that that was how it was done.</p>
-<p><cite>Christopher Priest, <em>The Prestige</em></cite></p>
+<p>魔术师保护他们的秘密，不是因为这些秘密大而重要，而是因为它们是如此小而微不足道。舞台上创造的奇妙效果往往是由于一个荒谬的秘密而产生的，以至于魔术师都不好意思承认事情就是这样做的。</p>
+<p><cite>克里斯托弗·普里斯特，<em>The Prestige</em></cite></p>
 </blockquote>
-<p>We&rsquo;ve spent a lot of time talking about how to represent a program as a sequence
-of bytecode instructions, but it feels like learning biology using only stuffed,
-dead animals. We know what instructions are in theory, but we&rsquo;ve never seen them
-in action, so it&rsquo;s hard to really understand what they <em>do</em>. It would be hard to
-write a compiler that outputs bytecode when we don&rsquo;t have a good understanding
-of how that bytecode behaves.</p>
-<p>So, before we go and build the front end of our new interpreter, we will begin
-with the back end<span class="em">&mdash;</span>the virtual machine that executes instructions. It breathes
-life into the bytecode. Watching the instructions prance around gives us a
-clearer picture of how a compiler might translate the user&rsquo;s source code into a
-series of them.</p>
-<h2><a href="#an-instruction-execution-machine" id="an-instruction-execution-machine"><small>15&#8202;.&#8202;1</small>An Instruction Execution Machine</a></h2>
-<p>The virtual machine is one part of our interpreter&rsquo;s internal architecture. You
-hand it a chunk of code<span class="em">&mdash;</span>literally a Chunk<span class="em">&mdash;</span>and it runs it. The code and
-data structures for the VM reside in a new module.</p>
-<div class="codehilite"><div class="source-file"><em>vm.h</em><br>
-create new file</div>
+<p>我们花了不少时间讨论如何把程序表示为字节码指令序列，但这就像只靠动物标本学习生物学。我们在理论上知道指令是什么，却从未见过它们实际运行，因此很难真正理解它们<em>做什么</em>。如果没有充分理解字节码的行为，就很难编写生成字节码的编译器。</p>
+<p>因此，在构建新解释器的前端之前，我们先从后端入手<span class="em">——</span>也就是执行指令的虚拟机。它让字节码真正运行起来。看着这些指令活跃地执行，我们就能更清楚地理解，编译器如何将用户的源代码转化为一系列指令。</p>
+<h2><a href="#an-instruction-execution-machine" id="an-instruction-execution-machine"><small>15&#8202;.&#8202;1</small>指令执行机</a></h2>
+<p>虚拟机是解释器内部架构的一部分。你交给它一个代码块<span class="em">——</span>确切地说，就是一个 Chunk<span class="em">——</span>它便执行其中的代码。VM 的代码和数据结构放在一个新模字节码块中。</p>
+<div class="codehilite"><div class="source-file"><em>vm.h</em> <br>创建新文件</div>
 <pre><span class="a">#ifndef clox_vm_h</span>
 <span class="a">#define clox_vm_h</span>
 
@@ -128,15 +112,11 @@ create new file</div>
 
 <span class="a">#endif</span>
 </pre></div>
-<div class="source-file-narrow"><em>vm.h</em>, create new file</div>
+<div class="source-file-narrow"><em>vm.h</em>，创建新文件</div>
 
-<p>As usual, we start simple. The VM will gradually acquire a whole pile of state
-it needs to keep track of, so we define a struct now to stuff that all in.
-Currently, all we store is the chunk that it executes.</p>
-<p>Like we do with most of the data structures we create, we also define functions
-to create and tear down a VM. Here&rsquo;s the implementation:</p>
-<div class="codehilite"><div class="source-file"><em>vm.c</em><br>
-create new file</div>
+<p>像往常一样，我们从简单开始。 VM 将逐渐获取它需要跟踪的一大堆状态，因此我们现在定义一个结构体来填充所有内容。目前，我们存储的只是它执行的字节码块。</p>
+<p>就像我们对创建的大多数数据结构所做的那样，我们还定义函数来创建和拆除 VM。这是实现：</p>
+<div class="codehilite"><div class="source-file"><em>vm.c</em> <br>创建新文件</div>
 <pre><span class="a">#include &quot;common.h&quot;</span>
 <span class="a">#include &quot;vm.h&quot;</span>
 
@@ -148,50 +128,33 @@ create new file</div>
 <span class="t">void</span> <span class="i">freeVM</span>() {
 }
 </pre></div>
-<div class="source-file-narrow"><em>vm.c</em>, create new file</div>
+<div class="source-file-narrow"><em>vm.c</em>，创建新文件</div>
 
-<p>OK, calling those functions &ldquo;implementations&rdquo; is a stretch. We don&rsquo;t have any
-interesting state to initialize or free yet, so the functions are empty. Trust
-me, we&rsquo;ll get there.</p>
-<p>The slightly more interesting line here is that declaration of <code>vm</code>. This module
-is eventually going to have a slew of functions and it would be a chore to pass
-around a pointer to the VM to all of them. Instead, we declare a single global
-VM object. We need only one anyway, and this keeps the code in the book a little
-lighter on the page.</p>
+<p>OK，将这些函数称为“实现”有点夸张。我们还没有任何需要初始化或释放的有趣状态，因此函数是空的。相信我，我们会到达那里。</p>
+<p>这里稍微有趣的一行是 <code>vm</code> 的声明。该模块最终将拥有大量函数，将指针传递给 VM 给所有模块将是一件苦差事。相反，我们声明一个全局 VM 对象。无论如何，我们只需要一个，这使得书中的代码在页面上显得更简洁。</p>
 <aside name="one">
-<p>The choice to have a static VM instance is a concession for the book, but not
-necessarily a sound engineering choice for a real language implementation. If
-you&rsquo;re building a VM that&rsquo;s designed to be embedded in other host applications,
-it gives the host more flexibility if you <em>do</em> explicitly take a VM pointer
-and pass it around.</p>
-<p>That way, the host app can control when and where memory for the VM is
-allocated, run multiple VMs in parallel, etc.</p>
-<p>What I&rsquo;m doing here is a global variable, and <a href="http://gameprogrammingpatterns.com/singleton.html">everything bad you&rsquo;ve heard about
-global variables</a> is still true when programming in the large. But when
-keeping things small for a book<span class="ellipse">&thinsp;.&thinsp;.&thinsp;.&nbsp;</span></p>
+<p>选择静态 VM 实例是本书的让步，但对于真正的语言实现来说不一定是合理的工程选择。如果你正在构建一个设计为嵌入到其他主机应用程序中的 VM，那么如果你 <em> 执行 </em> 显式获取 VM 指针并将其传递，它会给主机带来更大的灵活性。</p>
+<p>这样，主机应用程序可以控制 VM 的内存分配时间和位置，并行运行多个 VM 等。</p>
+<p>我在这里做的是全局变量，<a href="http://gameprogrammingpatterns.com/singleton.html">你听说过的关于全局变量的所有不好的事情</a>在大规模编程时仍然是正确的。但是当把书的内容保持得较小时<span class="ellipse">。。。 </span></p>
 </aside>
-<p>Before we start pumping fun code into our VM, let&rsquo;s go ahead and wire it up to
-the interpreter&rsquo;s main entrypoint.</p>
+<p>在我们开始将有趣的代码注入 VM 之前，让我们继续将其连接到解释器的主入口点。</p>
 <div class="codehilite"><pre class="insert-before">int main(int argc, const char* argv[]) {
-</pre><div class="source-file"><em>main.c</em><br>
-in <em>main</em>()</div>
+</pre><div class="source-file"><em>main.c</em> <br> 在 <em>main</em> ()</div>
 <pre class="insert">  <span class="i">initVM</span>();
 
 </pre><pre class="insert-after">  Chunk chunk;
 </pre></div>
-<div class="source-file-narrow"><em>main.c</em>, in <em>main</em>()</div>
+<div class="source-file-narrow"><em>main.c</em>，在 <em>main</em> ()</div>
 
-<p>We spin up the VM when the interpreter first starts. Then when we&rsquo;re about to
-exit, we wind it down.</p>
+<p>解释器首次启动时，我们初始化 VM；准备退出时，再关闭它。</p>
 <div class="codehilite"><pre class="insert-before">  disassembleChunk(&amp;chunk, &quot;test chunk&quot;);
-</pre><div class="source-file"><em>main.c</em><br>
-in <em>main</em>()</div>
+</pre><div class="source-file"><em>main.c</em> <br> 在 <em>main</em> ()</div>
 <pre class="insert">  <span class="i">freeVM</span>();
 </pre><pre class="insert-after">  freeChunk(&amp;chunk);
 </pre></div>
-<div class="source-file-narrow"><em>main.c</em>, in <em>main</em>()</div>
+<div class="source-file-narrow"><em>main.c</em>，在 <em>main</em> ()</div>
 
-<p>One last ceremonial obligation:</p>
+<p>最后一项礼仪义务：</p>
 <div class="codehilite"><pre class="insert-before">#include &quot;debug.h&quot;
 </pre><div class="source-file"><em>main.c</em></div>
 <pre class="insert"><span class="a">#include &quot;vm.h&quot;</span>
@@ -201,35 +164,30 @@ int main(int argc, const char* argv[]) {
 </pre></div>
 <div class="source-file-narrow"><em>main.c</em></div>
 
-<p>Now when you run clox, it starts up the VM before it creates that hand-authored
-chunk from the <a href="chunks-of-bytecode.html#disassembling-chunks">last chapter</a>. The VM is ready and waiting, so let&rsquo;s teach it
-to do something.</p>
-<h3><a href="#executing-instructions" id="executing-instructions"><small>15&#8202;.&#8202;1&#8202;.&#8202;1</small>Executing instructions</a></h3>
-<p>The VM springs into action when we command it to interpret a chunk of bytecode.</p>
+<p>现在，当你运行 clox 时，它会启动 VM，然后再创建<a href="chunks-of-bytecode.html#disassembling-chunks">上一章</a>中的手工编写的字节码块。 VM 已准备就绪并正在等待，所以让我们教它做一些事情。</p>
+<h3><a href="#executing-instructions" id="executing-instructions"><small>15&#8202;.&#8202;1&#8202;.&#8202;1</small>执行指令</a></h3>
+<p>当我们让虚拟机解释执行一个字节码块时，它便开始工作。</p>
 <div class="codehilite"><pre class="insert-before">  disassembleChunk(&amp;chunk, &quot;test chunk&quot;);
-</pre><div class="source-file"><em>main.c</em><br>
-in <em>main</em>()</div>
+</pre><div class="source-file"><em>main.c</em> <br> 在 <em>main</em> ()</div>
 <pre class="insert">  <span class="i">interpret</span>(&amp;<span class="i">chunk</span>);
 </pre><pre class="insert-after">  freeVM();
 </pre></div>
-<div class="source-file-narrow"><em>main.c</em>, in <em>main</em>()</div>
+<div class="source-file-narrow"><em>main.c</em>，在 <em>main</em> ()</div>
 
-<p>This function is the main entrypoint into the VM. It&rsquo;s declared like so:</p>
+<p>该函数是 VM 的主要入口点。它的声明如下：</p>
 <div class="codehilite"><pre class="insert-before">void freeVM();
-</pre><div class="source-file"><em>vm.h</em><br>
-add after <em>freeVM</em>()</div>
+</pre><div class="source-file"><em>vm.h</em> <br>在<em>freeVM</em> ()后添加</div>
 <pre class="insert"><span class="t">InterpretResult</span> <span class="i">interpret</span>(<span class="t">Chunk</span>* <span class="i">chunk</span>);
 </pre><pre class="insert-after">
 
 #endif
 </pre></div>
-<div class="source-file-narrow"><em>vm.h</em>, add after <em>freeVM</em>()</div>
+<div class="source-file-narrow"><em>vm.h</em>，添加在 <em>freeVM</em> () 之后</div>
 
-<p>The VM runs the chunk and then responds with a value from this enum:</p>
+<p>VM 运行字节码块，然后使用此枚举中的值进行响应：</p>
 <div class="codehilite"><pre class="insert-before">} VM;
 
-</pre><div class="source-file"><em>vm.h</em><br>
-add after struct <em>VM</em></div>
+</pre><div class="source-file"><em>vm.h</em> <br> 在结构体 <em>VM</em> 之后添加</div>
 <pre class="insert"><span class="k">typedef</span> <span class="k">enum</span> {
   <span class="a">INTERPRET_OK</span>,
   <span class="a">INTERPRET_COMPILE_ERROR</span>,
@@ -239,60 +197,41 @@ add after struct <em>VM</em></div>
 </pre><pre class="insert-after">void initVM();
 void freeVM();
 </pre></div>
-<div class="source-file-narrow"><em>vm.h</em>, add after struct <em>VM</em></div>
+<div class="source-file-narrow"><em>vm.h</em>，添加在 struct <em>VM</em> 之后</div>
 
-<p>We aren&rsquo;t using the result yet, but when we have a compiler that reports static
-errors and a VM that detects runtime errors, the interpreter will use this to
-know how to set the exit code of the process.</p>
-<p>We&rsquo;re inching towards some actual implementation.</p>
-<div class="codehilite"><div class="source-file"><em>vm.c</em><br>
-add after <em>freeVM</em>()</div>
+<p>我们还没有使用结果，但是当我们有一个报告静态错误的编译器和一个检测运行时错误的 VM 时，解释器将使用它来知道如何设置进程的退出代码。</p>
+<p>我们正在逐步实现一些实际的实施。</p>
+<div class="codehilite"><div class="source-file"><em>vm.c</em> <br>在<em>freeVM</em> ()后添加</div>
 <pre><span class="t">InterpretResult</span> <span class="i">interpret</span>(<span class="t">Chunk</span>* <span class="i">chunk</span>) {
   <span class="i">vm</span>.<span class="i">chunk</span> = <span class="i">chunk</span>;
   <span class="i">vm</span>.<span class="i">ip</span> = <span class="i">vm</span>.<span class="i">chunk</span>-&gt;<span class="i">code</span>;
   <span class="k">return</span> <span class="i">run</span>();
 }
 </pre></div>
-<div class="source-file-narrow"><em>vm.c</em>, add after <em>freeVM</em>()</div>
+<div class="source-file-narrow"><em>vm.c</em>，添加在 <em>freeVM</em> () 之后</div>
 
-<p>First, we store the chunk being executed in the VM. Then we call <code>run()</code>, an
-internal helper function that actually runs the bytecode instructions. Between
-those two parts is an intriguing line. What is this <code>ip</code> business?</p>
-<p>As the VM works its way through the bytecode, it keeps track of where it is<span class="em">&mdash;</span>the location of the instruction currently being executed. We don&rsquo;t use a <span
-name="local">local</span> variable inside <code>run()</code> for this because eventually
-other functions will need to access it. Instead, we store it as a field in VM.</p>
+<p>首先，我们将正在执行的字节码块存储在 VM 中。然后我们调用 <code>run()</code>，一个内部辅助函数，它实际运行字节码指令。在这两个部分之间有一条有趣的线。这 <code>ip</code> 是什么生意？</p>
+<p>虚拟机沿字节码执行时，需要记录当前的位置<span class="em">——</span>即正在执行的指令所在的位置。这里不用<span
+name="local">局部</span>变量，即 <code>run()</code> 内部的变量，因为以后其他函数也需要访问它。因此，将其保存为 VM 的字段。</p>
 <aside name="local">
-<p>If we were trying to squeeze every ounce of speed out of our bytecode
-interpreter, we would store <code>ip</code> in a local variable. It gets modified so often
-during execution that we want the C compiler to keep it in a register.</p>
+<p>如果我们试图从字节码解释器中榨取每一盎司的速度，我们会将 <code>ip</code> 存储在局部变量中。它在执行过程中被频繁修改，因此我们希望 C 编译器将其保存在寄存器中。</p>
 </aside>
 <div class="codehilite"><pre class="insert-before">typedef struct {
   Chunk* chunk;
-</pre><div class="source-file"><em>vm.h</em><br>
-in struct <em>VM</em></div>
+</pre><div class="source-file"><em>vm.h</em> <br> 结构体 <em>VM</em></div>
 <pre class="insert">  <span class="t">uint8_t</span>* <span class="i">ip</span>;
 </pre><pre class="insert-after">} VM;
 </pre></div>
-<div class="source-file-narrow"><em>vm.h</em>, in struct <em>VM</em></div>
+<div class="source-file-narrow"><em>vm.h</em>，结构体 <em>VM</em></div>
 
-<p>Its type is a byte pointer. We use an actual real C pointer pointing right into
-the middle of the bytecode array instead of something like an integer index
-because it&rsquo;s faster to dereference a pointer than look up an element in an array
-by index.</p>
-<p>The name &ldquo;IP&rdquo; is traditional, and<span class="em">&mdash;</span>unlike many traditional names in CS<span class="em">&mdash;</span>actually makes sense: it&rsquo;s an <strong><a href="https://en.wikipedia.org/wiki/Program_counter">instruction pointer</a></strong>. Almost every
-instruction set in the <span name="ip">world</span>, real and virtual, has a
-register or variable like this.</p>
+<p>它的类型是字节指针。我们使用实际的 C 指针直接指向字节码数组的中间，而不是像整数索引之类的东西，因为解引用指针比通过索引查找数组中的元素更快。</p>
+<p>“IP”是沿用已久的名称<span class="em">——</span>与计算机科学中许多传统名称不同<span class="em">——</span>它确实名副其实，表示一个<strong><a href="https://en.wikipedia.org/wiki/Program_counter">指令指针</a></strong>。几乎<span name="ip">所有</span>真实或虚拟的指令集，都有类似的寄存器或变量。</p>
 <aside name="ip">
-<p>x86, x64, and the CLR call it &ldquo;IP&rdquo;. 68k, PowerPC, ARM, p-code, and the JVM call
-it &ldquo;PC&rdquo;, for <strong>program counter</strong>.</p>
+<p>x86、x64 和 CLR 称之为“IP”。 68k、PowerPC、ARM、p 代码和 JVM 称之为“PC”，表示<strong>程序计数器</strong>。</p>
 </aside>
-<p>We initialize <code>ip</code> by pointing it at the first byte of code in the chunk. We
-haven&rsquo;t executed that instruction yet, so <code>ip</code> points to the instruction <em>about
-to be executed</em>. This will be true during the entire time the VM is running: the
-IP always points to the next instruction, not the one currently being handled.</p>
-<p>The real fun happens in <code>run</code>().</p>
-<div class="codehilite"><div class="source-file"><em>vm.c</em><br>
-add after <em>freeVM</em>()</div>
+<p>我们通过将 <code>ip</code> 指向字节码块中代码的第一个字节来初始化它。我们还没有执行该指令，因此 <code>ip</code> 指向<em>即将执行的指令</em>。在 VM 运行的整个时间内都是如此：IP 始终指向下一条指令，而不是当前正在处理的指令。</p>
+<p>真正的乐趣发生在 <code>run</code>()中。</p>
+<div class="codehilite"><div class="source-file"><em>vm.c</em> <br>在<em>freeVM</em> ()后添加</div>
 <pre><span class="k">static</span> <span class="t">InterpretResult</span> <span class="i">run</span>() {
 <span class="a">#define READ_BYTE() (*vm.ip++)</span>
 
@@ -308,51 +247,27 @@ add after <em>freeVM</em>()</div>
 <span class="a">#undef READ_BYTE</span>
 }
 </pre></div>
-<div class="source-file-narrow"><em>vm.c</em>, add after <em>freeVM</em>()</div>
+<div class="source-file-narrow"><em>vm.c</em>，添加在 <em>freeVM</em> () 之后</div>
 
-<p>This is the single most <span name="important">important</span> function in all
-of clox, by far. When the interpreter executes a user&rsquo;s program, it will spend
-something like 90% of its time inside <code>run()</code>. It is the beating heart of the
-VM.</p>
+<p>到目前为止，这是所有 clox 中最<span name="important">重要</span>的函数。当解释器执行用户的程序时，它将花费大约 90% 的时间在 <code>run()</code> 中。它是 VM 的核心。</p>
 <aside name="important">
-<p>Or, at least, it <em>will</em> be in a few chapters when it has enough content to be
-useful. Right now, it&rsquo;s not exactly a wonder of software wizardry.</p>
+<p>至少再过几章，等功能足够丰富、能够派上用场时，它<em>会</em>成为这样一个程序。现在，它还称不上软件魔法的奇迹。</p>
 </aside>
-<p>Despite that dramatic intro, it&rsquo;s conceptually pretty simple. We have an outer
-loop that goes and goes. Each turn through that loop, we read and execute a
-single bytecode instruction.</p>
-<p>To process an instruction, we first figure out what kind of instruction we&rsquo;re
-dealing with. The <code>READ_BYTE</code> macro reads the byte currently pointed at by <code>ip</code>
-and then <span name="next">advances</span> the instruction pointer. The first
-byte of any instruction is the opcode. Given a numeric opcode, we need to get to
-the right C code that implements that instruction&rsquo;s semantics. This process is
-called <strong>decoding</strong> or <strong>dispatching</strong> the instruction.</p>
+<p>尽管有这个戏剧性的介绍，但它在概念上非常简单。我们有一个不断循环的外循环。每一轮循环，我们都会读取并执行一条字节码指令。</p>
+<p>为了处理一条指令，我们首先要弄清楚我们正在处理什么样的指令。 <code>READ_BYTE</code> 宏读取 <code>ip</code> 当前指向的字节，然后<span name="next">前进</span> 指令指针。任何指令的第一个字节都是操作码。给定一个数字操作码，我们需要获得实现该指令的语义的正确 C 代码。此过程称为<strong>解码</strong>或<strong>分派</strong>指令。</p>
 <aside name="next">
-<p>Note that <code>ip</code> advances as soon as we read the opcode, before we&rsquo;ve actually
-started executing the instruction. So, again, <code>ip</code> points to the <em>next</em>
-byte of code to be used.</p>
+<p>请注意，在我们实际开始执行指令之前，一旦我们读取了操作码，<code>ip</code> 就会前进。因此，<code>ip</code> 再次指向要使用的 <em> 下一个 </em> 字节代码。</p>
 </aside>
-<p>We do that process for every single instruction, every single time one is
-executed, so this is the most performance critical part of the entire virtual
-machine. Programming language lore is filled with <span
-name="dispatch">clever</span> techniques to do bytecode dispatch efficiently,
-going all the way back to the early days of computers.</p>
+<p>我们对每条指令、每次执行指令时都会执行该过程，因此这是整个虚拟机性能最关键的部分。编程语言知识充满了有效执行字节码调度的<span
+name="dispatch">聪明</span>技术，可以追溯到计算机的早期。</p>
 <aside name="dispatch">
-<p>If you want to learn some of these techniques, look up &ldquo;direct threaded code&rdquo;,
-&ldquo;jump table&rdquo;, and &ldquo;computed goto&rdquo;.</p>
+<p>如果你想学习其中一些技术，请查找“直接线程代码”、“跳转表”和“计算转到”。</p>
 </aside>
-<p>Alas, the fastest solutions require either non-standard extensions to C, or
-handwritten assembly code. For clox, we&rsquo;ll keep it simple. Just like our
-disassembler, we have a single giant <code>switch</code> statement with a case for each
-opcode. The body of each case implements that opcode&rsquo;s behavior.</p>
-<p>So far, we handle only a single instruction, <code>OP_RETURN</code>, and the only thing it
-does is exit the loop entirely. Eventually, that instruction will be used to
-return from the current Lox function, but we don&rsquo;t have functions yet, so we&rsquo;ll
-repurpose it temporarily to end the execution.</p>
-<p>Let&rsquo;s go ahead and support our one other instruction.</p>
+<p>可惜，最快的方案要么需要 C 的非标准扩展，要么需要手写汇编。clox 保持简单：和反汇编器一样，使用一个大的 <code>switch</code> 语句，每个操作码对应一个分支，各分支的主体实现相应操作码的行为。</p>
+<p>到目前为止，我们只处理一条指令 <code>OP_RETURN</code>，它唯一做的就是完全退出循环。最终，该指令将用于从当前的 Lox 函数返回，但我们还没有函数，因此我们将暂时重新调整它的用途以结束执行。</p>
+<p>让我们继续支持我们的另一项指令。</p>
 <div class="codehilite"><pre class="insert-before">    switch (instruction = READ_BYTE()) {
-</pre><div class="source-file"><em>vm.c</em><br>
-in <em>run</em>()</div>
+</pre><div class="source-file"><em>vm.c</em> <br> 在 <em>run</em> ()</div>
 <pre class="insert">      <span class="k">case</span> <span class="a">OP_CONSTANT</span>: {
         <span class="t">Value</span> <span class="i">constant</span> = <span class="a">READ_CONSTANT</span>();
         <span class="i">printValue</span>(<span class="i">constant</span>);
@@ -361,61 +276,41 @@ in <em>run</em>()</div>
       }
 </pre><pre class="insert-after">      case OP_RETURN: {
 </pre></div>
-<div class="source-file-narrow"><em>vm.c</em>, in <em>run</em>()</div>
+<div class="source-file-narrow"><em>vm.c</em>，在 <em>run</em> ()</div>
 
-<p>We don&rsquo;t have enough machinery in place yet to do anything useful with a
-constant. For now, we&rsquo;ll just print it out so we interpreter hackers can see
-what&rsquo;s going on inside our VM. That call to <code>printf()</code> necessitates an include.</p>
-<div class="codehilite"><div class="source-file"><em>vm.c</em><br>
-add to top of file</div>
+<p>我们还没有足够的机制来对常量做任何有用的事情。现在，我们只需将其打印出来，这样我们解释器黑客就可以看到 VM 内部发生了什么。对 <code>printf()</code> 的调用需要包含。</p>
+<div class="codehilite"><div class="source-file"><em>vm.c</em> <br> 添加到文件顶部</div>
 <pre class="insert"><span class="a">#include &lt;stdio.h&gt;</span>
 
 </pre><pre class="insert-after">#include &quot;common.h&quot;
 </pre></div>
-<div class="source-file-narrow"><em>vm.c</em>, add to top of file</div>
+<div class="source-file-narrow"><em>vm.c</em>，添加到文件顶部</div>
 
-<p>We also have a new macro to define.</p>
+<p>我们还需要定义一个新的宏。</p>
 <div class="codehilite"><pre class="insert-before">#define READ_BYTE() (*vm.ip++)
-</pre><div class="source-file"><em>vm.c</em><br>
-in <em>run</em>()</div>
+</pre><div class="source-file"><em>vm.c</em> <br> 在 <em>run</em> ()</div>
 <pre class="insert"><span class="a">#define READ_CONSTANT() (vm.chunk-&gt;constants.values[READ_BYTE()])</span>
 </pre><pre class="insert-after">
 
   for (;;) {
 </pre></div>
-<div class="source-file-narrow"><em>vm.c</em>, in <em>run</em>()</div>
+<div class="source-file-narrow"><em>vm.c</em>，在 <em>run</em> ()</div>
 
-<p><code>READ_CONSTANT()</code> reads the next byte from the bytecode, treats the resulting
-number as an index, and looks up the corresponding Value in the chunk&rsquo;s constant
-table. In later chapters, we&rsquo;ll add a few more instructions with operands that
-refer to constants, so we&rsquo;re setting up this helper macro now.</p>
-<p>Like the previous <code>READ_BYTE</code> macro, <code>READ_CONSTANT</code> is only used inside
-<code>run()</code>. To make that scoping more explicit, the macro definitions themselves
-are confined to that function. We <span name="macro">define</span> them at the
-beginning and<span class="em">&mdash;</span>because we care<span class="em">&mdash;</span>undefine them at the end.</p>
+<p><code>READ_CONSTANT()</code> 从字节码中读取下一个字节，将结果数字视为索引，并在字节码块的常量表中查找相应的 Value。在后面的章节中，我们将添加更多带有操作数的指令来引用常量，因此我们现在正在设置这个辅助宏。</p>
+<p>与之前的 <code>READ_BYTE</code> 宏一样， <code>READ_CONSTANT</code> 仅在 <code>run()</code> 内部使用。为了使范围更加明确，宏定义本身仅限于函数。我们在开始时<span name="macro">定义</span>它们，并且<span class="em">——</span>因为我们关心<span class="em">——</span>在最后取消它们的定义。</p>
 <div class="codehilite"><pre class="insert-before">#undef READ_BYTE
-</pre><div class="source-file"><em>vm.c</em><br>
-in <em>run</em>()</div>
+</pre><div class="source-file"><em>vm.c</em> <br> 在 <em>run</em> ()</div>
 <pre class="insert"><span class="a">#undef READ_CONSTANT</span>
 </pre><pre class="insert-after">}
 </pre></div>
-<div class="source-file-narrow"><em>vm.c</em>, in <em>run</em>()</div>
+<div class="source-file-narrow"><em>vm.c</em>，在 <em>run</em> ()</div>
 
 <aside name="macro">
-<p>Undefining these macros explicitly might seem needlessly fastidious, but C tends
-to punish sloppy users, and the C preprocessor doubly so.</p>
+<p>明确地取消定义这些宏可能看起来不必要地挑剔，但 C 往往会惩罚马虎的用户，而 C 预处理器则加倍如此。</p>
 </aside>
-<h3><a href="#execution-tracing" id="execution-tracing"><small>15&#8202;.&#8202;1&#8202;.&#8202;2</small>Execution tracing</a></h3>
-<p>If you run clox now, it executes the chunk we hand-authored in the last chapter
-and spits out <code>1.2</code> to your terminal. We can see that it&rsquo;s working, but that&rsquo;s
-only because our implementation of <code>OP_CONSTANT</code> has temporary code to log the
-value. Once that instruction is doing what it&rsquo;s supposed to do and plumbing that
-constant along to other operations that want to consume it, the VM will become a
-black box. That makes our lives as VM implementers harder.</p>
-<p>To help ourselves out, now is a good time to add some diagnostic logging to the
-VM like we did with chunks themselves. In fact, we&rsquo;ll even reuse the same code.
-We don&rsquo;t want this logging enabled all the time<span class="em">&mdash;</span>it&rsquo;s just for us VM hackers,
-not Lox users<span class="em">&mdash;</span>so first we create a flag to hide it behind.</p>
+<h3><a href="#execution-tracing" id="execution-tracing"><small>15&#8202;.&#8202;1&#8202;.&#8202;2</small>执行跟踪</a></h3>
+<p>如果你现在运行 clox，它会执行我们在上一章中手工编写的字节码块并将 <code>1.2</code> 输出到你的终端。我们可以看到它正在工作，但这只是因为我们的 <code>OP_CONSTANT</code> 实现有临时代码来记录该值。一旦该指令完成了它应该做的事情，并将该常量与其他想要使用它的操作连接起来，VM 将成为一个黑匣子。这让我们作为 VM 实施者的生活变得更加困难。</p>
+<p>为了帮助我们自己，现在是向 VM 添加一些诊断日志记录的好时机，就像我们对字节码块本身所做的那样。事实上，我们甚至会重用相同的代码。我们不希望一直启用此日志记录<span class="em">——</span>它只是针对我们 VM 黑客，而不是 Lox 用户<span class="em">——</span>所以首先我们创建一个标志来隐藏它。</p>
 <div class="codehilite"><pre class="insert-before">#include &lt;stdint.h&gt;
 </pre><div class="source-file"><em>common.h</em></div>
 <pre class="insert">
@@ -427,12 +322,9 @@ not Lox users<span class="em">&mdash;</span>so first we create a flag to hide it
 </pre></div>
 <div class="source-file-narrow"><em>common.h</em></div>
 
-<p>When this flag is defined, the VM disassembles and prints each instruction right
-before executing it. Where our previous disassembler walked an entire chunk
-once, statically, this disassembles instructions dynamically, on the fly.</p>
+<p>定义此标志后，VM 在执行之前反汇编并打印每条指令。我们之前的反汇编器静态地遍历了整个字节码块一次，而这会动态地动态反汇编指令。</p>
 <div class="codehilite"><pre class="insert-before">  for (;;) {
-</pre><div class="source-file"><em>vm.c</em><br>
-in <em>run</em>()</div>
+</pre><div class="source-file"><em>vm.c</em> <br> 在 <em>run</em> ()</div>
 <pre class="insert"><span class="a">#ifdef DEBUG_TRACE_EXECUTION</span>
     <span class="i">disassembleInstruction</span>(<span class="i">vm</span>.<span class="i">chunk</span>,
                            (<span class="t">int</span>)(<span class="i">vm</span>.<span class="i">ip</span> - <span class="i">vm</span>.<span class="i">chunk</span>-&gt;<span class="i">code</span>));
@@ -440,14 +332,10 @@ in <em>run</em>()</div>
 
 </pre><pre class="insert-after">    uint8_t instruction;
 </pre></div>
-<div class="source-file-narrow"><em>vm.c</em>, in <em>run</em>()</div>
+<div class="source-file-narrow"><em>vm.c</em>，在 <em>run</em> ()</div>
 
-<p>Since <code>disassembleInstruction()</code> takes an integer byte <em>offset</em> and we store the
-current instruction reference as a direct pointer, we first do a little pointer
-math to convert <code>ip</code> back to a relative offset from the beginning of the
-bytecode. Then we disassemble the instruction that begins at that byte.</p>
-<p>As ever, we need to bring in the declaration of the function before we can call
-it.</p>
+<p>由于 <code>disassembleInstruction()</code> 采用整数字节 <em> 偏移量 </em> 并且我们将当前指令引用存储为直接指针，因此我们首先进行一些指针数学运算，将 <code>ip</code> 转换回相对于指令开头的相对偏移量。 字节码。然后我们反汇编从该字节开始的指令。</p>
+<p>与以往一样，我们需要先引入函数的声明，然后才能调用它。</p>
 <div class="codehilite"><pre class="insert-before">#include &quot;common.h&quot;
 </pre><div class="source-file"><em>vm.c</em></div>
 <pre class="insert"><span class="a">#include &quot;debug.h&quot;</span>
@@ -455,28 +343,16 @@ it.</p>
 </pre></div>
 <div class="source-file-narrow"><em>vm.c</em></div>
 
-<p>I know this code isn&rsquo;t super impressive so far<span class="em">&mdash;</span>it&rsquo;s literally a switch
-statement wrapped in a <code>for</code> loop but, believe it or not, this is one of the two
-major components of our VM. With this, we can imperatively execute instructions.
-Its simplicity is a virtue<span class="em">&mdash;</span>the less work it does, the faster it can do it.
-Contrast this with all of the complexity and overhead we had in jlox with the
-Visitor pattern for walking the AST.</p>
-<h2><a href="#a-value-stack-manipulator" id="a-value-stack-manipulator"><small>15&#8202;.&#8202;2</small>A Value Stack Manipulator</a></h2>
-<p>In addition to imperative side effects, Lox has expressions that produce,
-modify, and consume values. Thus, our compiled bytecode needs a way to shuttle
-values around between the different instructions that need them. For example:</p>
+<p>我知道到目前为止这段代码并不是非常令人印象深刻<span class="em">——</span>它实际上是一个包裹在 <code>for</code> 循环中的 switch 语句，但是，不管你相信与否，这是我们的 VM 的两个主要组件之一。有了这个，我们就可以强制执行指令了。它的简单性是一种美德<span class="em">——</span>它所做的工作越少，速度就越快。将此与我们在 jlox 和访问者模式中遍历 AST 的所有复杂性和开销进行对比。</p>
+<h2><a href="#a-value-stack-manipulator" id="a-value-stack-manipulator"><small>15&#8202;.&#8202;2</small>值栈操作器</a></h2>
+<p>除了命令式副作用之外，Lox 还具有生成、修改和消耗值的表达式。因此，我们编译的字节码需要一种在需要它们的不同指令之间传递值的方法。例如：</p>
 <div class="codehilite"><pre><span class="k">print</span> <span class="n">3</span> - <span class="n">2</span>;
 </pre></div>
-<p>We obviously need instructions for the constants 3 and 2, the <code>print</code> statement,
-and the subtraction. But how does the subtraction instruction know that 3 is
-the <span name="word">minuend</span> and 2 is the subtrahend? How does the print
-instruction know to print the result of that?</p>
+<p>显然，我们需要常数 3 和 2、<code>print</code> 语句以及减法的指令。但减法指令如何知道 3 是<span name="word">被减数</span>而 2 是减数呢？打印指令如何知道打印结果？</p>
 <aside name="word">
-<p>Yes, I did have to look up &ldquo;subtrahend&rdquo; and &ldquo;minuend&rdquo; in a dictionary. But
-aren&rsquo;t they delightful words? &ldquo;Minuend&rdquo; sounds like a kind of Elizabethan dance
-and &ldquo;subtrahend&rdquo; might be some sort of underground Paleolithic monument.</p>
+<p>是的，我确实必须在字典中查找“减数”和“被减数”。但这不是令人愉快的话语吗？ “Minuend”听起来像是一种伊丽莎白时代的舞蹈，而“subtrahend”可能是某种地下旧石器时代的纪念碑。</p>
 </aside>
-<p>To put a finer point on it, look at this thing right here:</p>
+<p>为了更好地说明这一点，请看这里：</p>
 <div class="codehilite"><pre><span class="k">fun</span> <span class="i">echo</span>(<span class="i">n</span>) {
   <span class="k">print</span> <span class="i">n</span>;
   <span class="k">return</span> <span class="i">n</span>;
@@ -484,30 +360,15 @@ and &ldquo;subtrahend&rdquo; might be some sort of underground Paleolithic monum
 
 <span class="k">print</span> <span class="i">echo</span>(<span class="i">echo</span>(<span class="n">1</span>) + <span class="i">echo</span>(<span class="n">2</span>)) + <span class="i">echo</span>(<span class="i">echo</span>(<span class="n">4</span>) + <span class="i">echo</span>(<span class="n">5</span>));
 </pre></div>
-<p>I wrapped each subexpression in a call to <code>echo()</code> that prints and returns its
-argument. That side effect means we can see the exact order of operations.</p>
-<p>Don&rsquo;t worry about the VM for a minute. Think about just the semantics of Lox
-itself. The operands to an arithmetic operator obviously need to be evaluated
-before we can perform the operation itself. (It&rsquo;s pretty hard to add <code>a + b</code> if
-you don&rsquo;t know what <code>a</code> and <code>b</code> are.) Also, when we implemented expressions in
-jlox, we <span name="undefined">decided</span> that the left operand must be
-evaluated before the right.</p>
+<p>我将每个子表达式包装在对 <code>echo()</code> 的调用中，该调用打印并返回其实参。这种副作用意味着我们可以看到确切的操作顺序。</p>
+<p>先暂时放下虚拟机，只考虑 Lox 本身的语义。显然，要执行算术运算，必须先对操作数求值。（要计算 <code>a + b</code>，却不知道 <code>a</code> 和 <code>b</code> 是什么，可就太难了。）另外，在 jlox 中实现表达式时，我们已经<span name="undefined">决定</span>，左操作数必须在右操作数之前求值。</p>
 <aside name="undefined">
-<p>We could have left evaluation order unspecified and let each implementation
-decide. That leaves the door open for optimizing compilers to reorder arithmetic
-expressions for efficiency, even in cases where the operands have visible side
-effects. C and Scheme leave evaluation order unspecified. Java specifies
-left-to-right evaluation like we do for Lox.</p>
-<p>I think nailing down stuff like this is generally better for users. When
-expressions are not evaluated in the order users intuit<span class="em">&mdash;</span>possibly in different
-orders across different implementations!<span class="em">&mdash;</span>it can be a burning hellscape of
-pain to figure out what&rsquo;s going on.</p>
+<p>我们可以不指定求值顺序，并让每个实现来决定。这为优化编译器以重新排序算法表达式以提高效率打开了大门，即使在操作数具有明显副作用的情况下也是如此。 C 和方案未指定求值顺序。 Java 指定从左到右的求值，就像我们对 Lox 所做的那样。</p>
+<p>我认为确定这样的事情通常对用户来说更好。当表达式没有按照用户直觉的顺序进行求值时<span class="em">——</span>可能在不同的实现中以不同的顺序！<span class="em">——</span>弄清楚发生了什么可能是一个痛苦的地狱。</p>
 </aside>
-<p>Here is the syntax tree for the <code>print</code> statement:</p>
-<p><img src="image/a-virtual-machine/ast.png" alt="The AST for the example
-statement, with numbers marking the order that the nodes are evaluated." /></p>
-<p>Given left-to-right evaluation, and the way the expressions are nested, any
-correct Lox implementation <em>must</em> print these numbers in this order:</p>
+<p>这是 <code>print</code> 语句的语法树：</p>
+<p><img src="image/a-virtual-machine/ast.png" alt="示例语句的 AST，数字标出了节点的求值顺序。" /></p>
+<p>给定从左到右的求值以及表达式的嵌套方式，任何正确的 Lox 实现 <em> 都必须 </em> 按以下顺序打印这些数字：</p>
 <div class="codehilite"><pre>1  // from echo(1)
 2  // from echo(2)
 3  // from echo(1 + 2)
@@ -516,127 +377,57 @@ correct Lox implementation <em>must</em> print these numbers in this order:</p>
 9  // from echo(4 + 5)
 12 // from print 3 + 9
 </pre></div>
-<p>Our old jlox interpreter accomplishes this by recursively traversing the AST. It
-does a postorder traversal. First it recurses down the left operand branch,
-then the right operand, then finally it evaluates the node itself.</p>
-<p>After evaluating the left operand, jlox needs to store that result somewhere
-temporarily while it&rsquo;s busy traversing down through the right operand tree. We
-use a local variable in Java for that. Our recursive tree-walk interpreter
-creates a unique Java call frame for each node being evaluated, so we could have
-as many of these local variables as we needed.</p>
-<p>In clox, our <code>run()</code> function is not recursive<span class="em">&mdash;</span>the nested expression tree is
-flattened out into a linear series of instructions. We don&rsquo;t have the luxury of
-using C local variables, so how and where should we store these temporary
-values? You can probably <span name="guess">guess</span> already, but I want to
-really drill into this because it&rsquo;s an aspect of programming that we take for
-granted, but we rarely learn <em>why</em> computers are architected this way.</p>
+<p>我们的旧 jlox 解释器通过递归遍历 AST 来完成此操作。它进行后序遍历。首先，它向下递归左侧操作数分支，然后递归右侧操作数，最后求值节点本身。</p>
+<p>在求值左侧的操作数后，jlox 需要在忙于向下遍历右侧的操作数树时暂时将该结果存储在某处。为此，我们在 Java 中使用局部变量。我们的递归的树遍历解释器为每个正在求值的节点创建一个唯一的 Java 调用帧，因此我们可以根据需要拥有尽可能多的局部变量。</p>
+<p>在 clox 中，我们的 <code>run()</code> 函数不是递归的<span class="em">——</span>嵌套的表达式树被展平为一系列线性指令。我们没有使用 C 局部变量的奢侈，那么我们应该如何以及在哪里存储这些临时值呢？你可能已经<span name="guess">猜</span>了，但我想真正深入研究这一点，因为这是我们认为理所当然的编程方面，但我们很少了解<em>为什么</em>计算机是这样构建的。</p>
 <aside name="guess">
-<p>Hint: it&rsquo;s in the name of this section, and it&rsquo;s how Java and C manage recursive
-calls to functions.</p>
+<p>提示：这在本节的名称中，它是 Java 和 C 如何管理递归的对函数的调用。</p>
 </aside>
-<p>Let&rsquo;s do a weird exercise. We&rsquo;ll walk through the execution of the above program
-a step at a time:</p>
-<p><img src="image/a-virtual-machine/bars.png" alt="The series of instructions with
-bars showing which numbers need to be preserved across which instructions." /></p>
-<p>On the left are the steps of code. On the right are the values we&rsquo;re tracking.
-Each bar represents a number. It starts when the value is first produced<span class="em">&mdash;</span>either a constant or the result of an addition. The length of the bar tracks
-when a previously produced value needs to be kept around, and it ends when that
-value finally gets consumed by an operation.</p>
-<p>As you step through, you see values appear and then later get eaten. The
-longest-lived ones are the values produced from the left-hand side of an
-addition. Those stick around while we work through the right-hand operand
-expression.</p>
-<p>In the above diagram, I gave each unique number its own visual column. Let&rsquo;s be
-a little more parsimonious. Once a number is consumed, we allow its column to be
-reused for another later value. In other words, we take all of those gaps
-up there and fill them in, pushing in numbers from the right:</p>
-<p><img src="image/a-virtual-machine/bars-stacked.png" alt="Like the previous
-diagram, but with number bars pushed to the left, forming a stack." /></p>
-<p>There&rsquo;s some interesting stuff going on here. When we shift everything over,
-each number still manages to stay in a single column for its entire life. Also,
-there are no gaps left. In other words, whenever a number appears earlier than
-another, then it will live at least as long as that second one. The first number
-to appear is the last to be consumed. Hmm<span class="ellipse">&thinsp;.&thinsp;.&thinsp;.&nbsp;</span>last-in, first-out<span class="ellipse">&thinsp;.&thinsp;.&thinsp;.&nbsp;</span>why, that&rsquo;s a
-<span name="pancakes">stack</span>!</p>
+<p>让我们来做一个奇怪的练习。我们将一步一步地执行上述程序：</p>
+<p><img src="image/a-virtual-machine/bars.png" alt="一系列指令，条形标记显示哪些数字需要跨越哪些指令保留。" /></p>
+<p>左边是代码步骤。右侧是我们正在跟踪的值。每个条代表一个数字。它在第一次产生值时开始 <span class="em">——</span> 可以是常量或加法的结果。当需要保留先前生成的值时，条形的长度会跟踪，并在该值最终被操作消耗时结束。</p>
+<p>当你逐步通过时，你会看到值出现，然后被吃掉。寿命最长的值是从加法左侧产生的值。当我们处理右手操作数表达式时，这些会一直存在。</p>
+<p>在上图中，我为每个唯一的数字赋予了自己的视觉列。我们要节俭一点。一旦消耗了一个数字，我们就允许将其列重新用于另一个后续值。换句话说，我们将所有这些空白都放在上面并填充它们，从右侧推入数字：</p>
+<p><img src="image/a-virtual-machine/bars-stacked.png" alt="与前图类似，但数字条向左移，形成一个栈。" /></p>
+<p>这里发生了一些有趣的事情。当我们将所有内容都翻转过来时，每个数字仍然设法在其整个生命周期中保留在一列中。而且，没有任何间隙。换句话说，只要一个数字早于另一个数字出现，那么它的寿命至少与第二个数字一样长。第一个出现的数字是最后被消耗的。嗯<span class="ellipse"> …… </span>后进先出<span class="ellipse"> …… </span>为什么，那是<span name="pancakes">栈</span>！</p>
 <aside name="pancakes">
-<p>This is also a stack:</p><img src="image/a-virtual-machine/pancakes.png" alt="A stack... of pancakes." />
+<p>这也是栈：</p><img src="image/a-virtual-machine/pancakes.png" alt="一叠……煎饼。" />
 </aside>
-<p>In the second diagram, each time we introduce a number, we push it onto the
-stack from the right. When numbers are consumed, they are always popped off from
-rightmost to left.</p>
-<p>Since the temporary values we need to track naturally have stack-like behavior,
-our VM will use a stack to manage them. When an instruction &ldquo;produces&rdquo; a value,
-it pushes it onto the stack. When it needs to consume one or more values, it
-gets them by popping them off the stack.</p>
-<h3><a href="#the-vms-stack" id="the-vms-stack"><small>15&#8202;.&#8202;2&#8202;.&#8202;1</small>The VM&rsquo;s Stack</a></h3>
-<p>Maybe this doesn&rsquo;t seem like a revelation, but I <em>love</em> stack-based VMs. When
-you first see a magic trick, it feels like something actually magical. But then
-you learn how it works<span class="em">&mdash;</span>usually some mechanical gimmick or misdirection<span class="em">&mdash;</span>and
-the sense of wonder evaporates. There are a <span name="wonder">couple</span> of
-ideas in computer science where even after I pulled them apart and learned all
-the ins and outs, some of the initial sparkle remained. Stack-based VMs are one
-of those.</p>
+<p>在第二张图中，每次引入一个数字时，我们都会将其从右侧推入栈上。当数字被消耗时，它们总是从最右到左弹出。</p>
+<p>由于我们需要跟踪的临时值自然具有类似栈的行为，因此我们的 VM 将使用栈来管理它们。当指令“产生”一个值时，它会将其推送到栈上。当它需要消耗一个或多个值时，它通过将它们从栈中弹出来获取它们。</p>
+<h3><a href="#the-vms-stack" id="the-vms-stack"><small>15&#8202;.&#8202;2&#8202;.&#8202;1</small>虚拟机的栈</a></h3>
+<p>这也许算不上什么惊人的发现，但我<em>特别喜欢</em>基于栈的虚拟机。第一次看魔术时，你会觉得其中真的有什么魔力；可一旦知道了原理<span class="em">——</span>通常是某种机械机关或注意力误导<span class="em">——</span>那份惊奇便消失了。计算机科学中有<span name="wonder">少数</span>概念，即便被我拆开，摸清了所有细节，仍保留着最初的光彩。基于栈的虚拟机就是其中之一。</p>
 <aside name="wonder">
-<p>Heaps<span class="em">&mdash;</span><a href="https://en.wikipedia.org/wiki/Heap_(data_structure)">the data structure</a>, not <a href="https://en.wikipedia.org/wiki/Memory_management#HEAP">the memory management thing</a><span class="em">&mdash;</span>are another. And Vaughan Pratt&rsquo;s top-down operator precedence parsing scheme,
-which we&rsquo;ll learn about <a href="compiling-expressions.html">in due time</a>.</p>
+<p>堆<span class="em">——</span><a href="https://en.wikipedia.org/wiki/Heap_(data_structure)">数据结构</a>，而不是<a href="https://en.wikipedia.org/wiki/Memory_management#HEAP">内存管理</a><span class="em">——</span>是另一个。还有 Vaughan Pratt 的自上而下的运算符优先级语法分析方案，我们将<a href="compiling-expressions.html">在适当的时候</a>了解该方案。</p>
 </aside>
-<p>As you&rsquo;ll see in this chapter, executing instructions in a stack-based VM is
-dead <span name="cheat">simple</span>. In later chapters, you&rsquo;ll also discover
-that compiling a source language to a stack-based instruction set is a piece of
-cake. And yet, this architecture is fast enough to be used by production
-language implementations. It almost feels like cheating at the programming
-language game.</p>
+<p>正如你将在本章中看到的，在基于栈的 VM 中执行指令非常<span name="cheat">简单</span>。在后面的章节中，你还会发现将源语言编译为基于栈的指令集是小菜一碟。然而，这种架构的速度足够快，可供生产语言实现使用。这几乎感觉就像在编程语言游戏中作弊一样。</p>
 <aside name="cheat">
-<p>To take a bit of the sheen off: stack-based interpreters aren&rsquo;t a silver bullet.
-They&rsquo;re often <em>adequate</em>, but modern implementations of the JVM, the CLR, and
-JavaScript all use sophisticated <a href="https://en.wikipedia.org/wiki/Just-in-time_compilation">just-in-time compilation</a> pipelines to
-generate <em>much</em> faster native code on the fly.</p>
+<p>稍微削弱一点：基于栈的解释器并不是灵丹妙药。它们通常<em>足够</em>，但 JVM、CLR 和 JavaScript 的现代实现都使用复杂的<a href="https://en.wikipedia.org/wiki/Just-in-time_compilation">即时编译</a>管道来动态生成<em>更快</em>的原生代码。</p>
 </aside>
-<p>Alrighty, it&rsquo;s codin&rsquo; time! Here&rsquo;s the stack:</p>
+<p>好吧，现在是编码时间！这是栈：</p>
 <div class="codehilite"><pre class="insert-before">typedef struct {
   Chunk* chunk;
   uint8_t* ip;
-</pre><div class="source-file"><em>vm.h</em><br>
-in struct <em>VM</em></div>
+</pre><div class="source-file"><em>vm.h</em> <br> 结构体 <em>VM</em></div>
 <pre class="insert">  <span class="t">Value</span> <span class="i">stack</span>[<span class="a">STACK_MAX</span>];
   <span class="t">Value</span>* <span class="i">stackTop</span>;
 </pre><pre class="insert-after">} VM;
 </pre></div>
-<div class="source-file-narrow"><em>vm.h</em>, in struct <em>VM</em></div>
+<div class="source-file-narrow"><em>vm.h</em>，结构体 <em>VM</em></div>
 
-<p>We implement the stack semantics ourselves on top of a raw C array. The bottom
-of the stack<span class="em">&mdash;</span>the first value pushed and the last to be popped<span class="em">&mdash;</span>is at
-element zero in the array, and later pushed values follow it. If we push the
-letters of &ldquo;crepe&rdquo;<span class="em">&mdash;</span>my favorite stackable breakfast item<span class="em">&mdash;</span>onto the stack, in
-order, the resulting C array looks like this:</p>
-<p><img src="image/a-virtual-machine/array.png" alt="An array containing the
-letters in 'crepe' in order starting at element 0." /></p>
-<p>Since the stack grows and shrinks as values are pushed and popped, we need to
-track where the top of the stack is in the array. As with <code>ip</code>, we use a direct
-pointer instead of an integer index since it&rsquo;s faster to dereference the pointer
-than calculate the offset from the index each time we need it.</p>
-<p>The pointer points at the array element just <em>past</em> the element containing the
-top value on the stack. That seems a little odd, but almost every implementation
-does this. It means we can indicate that the stack is empty by pointing at
-element zero in the array.</p>
-<p><img src="image/a-virtual-machine/stack-empty.png" alt="An empty array with
-stackTop pointing at the first element." /></p>
-<p>If we pointed to the top element, then for an empty stack we&rsquo;d need to point at
-element -1. That&rsquo;s <span name="defined">undefined</span> in C. As we push values
-onto the stack<span class="ellipse">&thinsp;.&thinsp;.&thinsp;.&nbsp;</span></p>
+<p>我们在原始 C 数组之上自行实现栈的语义。栈底<span class="em">——</span>第一个压入、最后一个弹出的值<span class="em">——</span>位于数组的第零个元素，之后压入的值依次排在它后面。如果将“crepe”的字母<span class="em">——</span>这是我最喜欢的、可以叠起来的早餐薄饼<span class="em">——</span>依次压入栈，得到的 C 数组如下：</p>
+<p><img src="image/a-virtual-machine/array.png" alt="一个数组，从第 0 个元素开始，依次保存“crepe”的字母。" /></p>
+<p>由于栈随着值的压入和弹出而增大和缩小，因此我们需要跟踪栈的顶部在数组中的位置。与 <code>ip</code> 一样，我们使用直接的指针而不是整数索引，因为解引用指针比每次需要时计算索引的偏移量更快。</p>
+<p>这个指针指向数组中保存栈顶值的元素<em>之后</em>紧接着的那个元素。看起来有点奇怪，但几乎所有实现都这么做。这样，当指针指向数组的第零个元素时，就能表示栈为空。</p>
+<p><img src="image/a-virtual-machine/stack-empty.png" alt="一个空数组，stackTop 指向第一个元素。" /></p>
+<p>如果我们指向顶部元素，那么对于空的栈，我们需要指向元素 -1。这在 C 中是<span name="defined">未定义</span>。当我们将值推送到栈<span class="ellipse"> 时。。。 </span></p>
 <aside name="defined">
-<p>What about when the stack is <em>full</em>, you ask, Clever Reader? The C standard is
-one step ahead of you. It <em>is</em> allowed and well-specified to have an array
-pointer that points just past the end of an array.</p>
+<p>聪明的读者，你也许会问：栈<em>满了</em>怎么办？C 标准已经考虑到了这一点：数组指针指向数组末尾之后紧邻的位置，是<em>允许的</em>，其行为也有明确规定。</p>
 </aside>
-<p><img src="image/a-virtual-machine/stack-c.png" alt="An array with 'c' at element
-zero." /></p>
-<p><span class="ellipse">&thinsp;.&thinsp;.&thinsp;.&nbsp;</span><code>stackTop</code> always points just past the last item.</p>
-<p><img src="image/a-virtual-machine/stack-crepe.png" alt="An array with 'c', 'r',
-'e', 'p', and 'e' in the first five elements." /></p>
-<p>I remember it like this: <code>stackTop</code> points to where the next value to be pushed
-will go. The maximum number of values we can store on the stack (for now, at
-least) is:</p>
+<p><img src="image/a-virtual-machine/stack-c.png" alt="一个数组，第零个元素为“c”。" /></p>
+<p><span class="ellipse"> ……  </span> <code>stackTop</code> 始终指向最后一项的后面。</p>
+<p><img src="image/a-virtual-machine/stack-crepe.png" alt="一个数组，前五个元素依次为“c”、“r”、“e”、“p”和“e”。" /></p>
+<p>我记得是这样的：<code>stackTop</code> 指向下一个要推送的值将去往的位置。我们可以在栈上存储的最大值数（至少目前）是：</p>
 <div class="codehilite"><pre class="insert-before">#include &quot;chunk.h&quot;
 </pre><div class="source-file"><em>vm.h</em></div>
 <pre class="insert">
@@ -648,10 +439,7 @@ typedef struct {
 </pre></div>
 <div class="source-file-narrow"><em>vm.h</em></div>
 
-<p>Giving our VM a fixed stack size means it&rsquo;s possible for some sequence of
-instructions to push too many values and run out of stack space<span class="em">&mdash;</span>the classic
-&ldquo;stack overflow&rdquo;. We could grow the stack dynamically as needed, but for now
-we&rsquo;ll keep it simple. Since VM uses Value, we need to include its declaration.</p>
+<p>给我们的 VM 一个固定的栈大小意味着某些指令序列可能会推送太多值并耗尽栈空间<span class="em">——</span>经典的“栈溢出”。我们可以根据需要动态增长栈，但现在我们将保持简单。由于 VM 使用 Value，因此我们需要包含其声明。</p>
 <div class="codehilite"><pre class="insert-before">#include &quot;chunk.h&quot;
 </pre><div class="source-file"><em>vm.h</em></div>
 <pre class="insert"><span class="a">#include &quot;value.h&quot;</span>
@@ -661,82 +449,59 @@ we&rsquo;ll keep it simple. Since VM uses Value, we need to include its declarat
 </pre></div>
 <div class="source-file-narrow"><em>vm.h</em></div>
 
-<p>Now that VM has some interesting state, we get to initialize it.</p>
+<p>现在 VM 有一些有趣的状态，我们开始初始化它。</p>
 <div class="codehilite"><pre class="insert-before">void initVM() {
-</pre><div class="source-file"><em>vm.c</em><br>
-in <em>initVM</em>()</div>
+</pre><div class="source-file"><em>vm.c</em> <br> 在 <em>initVM</em> ()</div>
 <pre class="insert">  <span class="i">resetStack</span>();
 </pre><pre class="insert-after">}
 </pre></div>
-<div class="source-file-narrow"><em>vm.c</em>, in <em>initVM</em>()</div>
+<div class="source-file-narrow"><em>vm.c</em>，在 <em>initVM</em> ()</div>
 
-<p>That uses this helper function:</p>
-<div class="codehilite"><div class="source-file"><em>vm.c</em><br>
-add after variable <em>vm</em></div>
+<p>使用这个辅助函数：</p>
+<div class="codehilite"><div class="source-file"><em>vm.c</em> <br>在变量<em>vm</em>后添加</div>
 <pre><span class="k">static</span> <span class="t">void</span> <span class="i">resetStack</span>() {
   <span class="i">vm</span>.<span class="i">stackTop</span> = <span class="i">vm</span>.<span class="i">stack</span>;
 }
 </pre></div>
-<div class="source-file-narrow"><em>vm.c</em>, add after variable <em>vm</em></div>
+<div class="source-file-narrow"><em>vm.c</em>，在变量 <em>vm</em> 之后添加</div>
 
-<p>Since the stack array is declared directly inline in the VM struct, we don&rsquo;t
-need to allocate it. We don&rsquo;t even need to clear the unused cells in the
-array<span class="em">&mdash;</span>we simply won&rsquo;t access them until after values have been stored in
-them. The only initialization we need is to set <code>stackTop</code> to point to the
-beginning of the array to indicate that the stack is empty.</p>
-<p>The stack protocol supports two operations:</p>
+<p>由于栈数组直接在 VM 结构中内联声明，因此我们不需要分配它。我们甚至不需要清除数组<span class="em"> 中未使用的单元格 -</span> 在值存储在其中之前我们不会访问它们。我们唯一需要的初始化是将 <code>stackTop</code> 设置为指向数组的开头，以指示栈为空。</p>
+<p>栈协议支持两种操作：</p>
 <div class="codehilite"><pre class="insert-before">InterpretResult interpret(Chunk* chunk);
-</pre><div class="source-file"><em>vm.h</em><br>
-add after <em>interpret</em>()</div>
+</pre><div class="source-file"><em>vm.h</em> <br>在<em>interpret</em> ()后添加</div>
 <pre class="insert"><span class="t">void</span> <span class="i">push</span>(<span class="t">Value</span> <span class="i">value</span>);
 <span class="t">Value</span> <span class="i">pop</span>();
 </pre><pre class="insert-after">
 
 #endif
 </pre></div>
-<div class="source-file-narrow"><em>vm.h</em>, add after <em>interpret</em>()</div>
+<div class="source-file-narrow"><em>vm.h</em>，添加在 <em>interpret</em> () 之后</div>
 
-<p>You can push a new value onto the top of the stack, and you can pop the most
-recently pushed value back off. Here&rsquo;s the first function:</p>
-<div class="codehilite"><div class="source-file"><em>vm.c</em><br>
-add after <em>freeVM</em>()</div>
+<p>你可以将新值推送到栈的顶部，并且可以将最近推送的值弹出。这是第一个函数：</p>
+<div class="codehilite"><div class="source-file"><em>vm.c</em> <br>在<em>freeVM</em> ()后添加</div>
 <pre><span class="t">void</span> <span class="i">push</span>(<span class="t">Value</span> <span class="i">value</span>) {
   *<span class="i">vm</span>.<span class="i">stackTop</span> = <span class="i">value</span>;
   <span class="i">vm</span>.<span class="i">stackTop</span>++;
 }
 </pre></div>
-<div class="source-file-narrow"><em>vm.c</em>, add after <em>freeVM</em>()</div>
+<div class="source-file-narrow"><em>vm.c</em>，添加在 <em>freeVM</em> () 之后</div>
 
-<p>If you&rsquo;re rusty on your C pointer syntax and operations, this is a good warm-up.
-The first line stores <code>value</code> in the array element at the top of the stack.
-Remember, <code>stackTop</code> points just <em>past</em> the last used element, at the next
-available one. This stores the value in that slot. Then we increment the pointer
-itself to point to the next unused slot in the array now that the previous slot
-is occupied.</p>
-<p>Popping is the mirror image.</p>
-<div class="codehilite"><div class="source-file"><em>vm.c</em><br>
-add after <em>push</em>()</div>
+<p>如果你对 C 指针的语法和操作有些生疏，这正好可以热身。第一行把 <code>value</code> 存入栈顶的数组元素。记住，<code>stackTop</code> 指向最后一个已使用元素<em>之后</em>的位置，也就是下一个可用元素。值会存入这个槽位。随后，原来的槽位已被占用，我们就递增指针本身，让它指向数组中下一个未使用的槽位。</p>
+<p>弹出则是与之相反的操作。</p>
+<div class="codehilite"><div class="source-file"><em>vm.c</em> <br>在<em>push</em> ()后添加</div>
 <pre><span class="t">Value</span> <span class="i">pop</span>() {
   <span class="i">vm</span>.<span class="i">stackTop</span>--;
   <span class="k">return</span> *<span class="i">vm</span>.<span class="i">stackTop</span>;
 }
 </pre></div>
-<div class="source-file-narrow"><em>vm.c</em>, add after <em>push</em>()</div>
+<div class="source-file-narrow"><em>vm.c</em>，添加在 <em>push</em> () 之后</div>
 
-<p>First, we move the stack pointer <em>back</em> to get to the most recent used slot in
-the array. Then we look up the value at that index and return it. We don&rsquo;t need
-to explicitly &ldquo;remove&rdquo; it from the array<span class="em">&mdash;</span>moving <code>stackTop</code> down is enough to
-mark that slot as no longer in use.</p>
-<h3><a href="#stack-tracing" id="stack-tracing"><small>15&#8202;.&#8202;2&#8202;.&#8202;2</small>Stack tracing</a></h3>
-<p>We have a working stack, but it&rsquo;s hard to <em>see</em> that it&rsquo;s working. When we start
-implementing more complex instructions and compiling and running larger pieces
-of code, we&rsquo;ll end up with a lot of values crammed into that array. It would
-make our lives as VM hackers easier if we had some visibility into the stack.</p>
-<p>To that end, whenever we&rsquo;re tracing execution, we&rsquo;ll also show the current
-contents of the stack before we interpret each instruction.</p>
+<p>首先，我们将栈指针 <em> 移回 </em>，以到达数组中最近使用的插槽。然后我们查找该索引处的值并返回它。我们不需要显式地从数组 <span class="em"> 中“删除”它 - </span> 向下移动 <code>stackTop</code> 足以将该插槽标记为不再使用。</p>
+<h3><a href="#stack-tracing" id="stack-tracing"><small>15&#8202;.&#8202;2&#8202;.&#8202;2</small>栈跟踪</a></h3>
+<p>我们有一个工作的栈，但很难<em>看到</em>它正在工作。当我们开始实现更复杂的指令并编译和运行更大的代码时，我们最终会在数组中塞入大量值。如果我们对栈有一定的了解，这将使我们作为 VM 黑客的生活变得更轻松。</p>
+<p>为此，每当我们跟踪执行时，我们还会在解释每条指令之前显示栈的当前内容。</p>
 <div class="codehilite"><pre class="insert-before">#ifdef DEBUG_TRACE_EXECUTION
-</pre><div class="source-file"><em>vm.c</em><br>
-in <em>run</em>()</div>
+</pre><div class="source-file"><em>vm.c</em> <br> 在 <em>run</em> ()</div>
 <pre class="insert">    <span class="i">printf</span>(<span class="s">&quot;          &quot;</span>);
     <span class="k">for</span> (<span class="t">Value</span>* <span class="i">slot</span> = <span class="i">vm</span>.<span class="i">stack</span>; <span class="i">slot</span> &lt; <span class="i">vm</span>.<span class="i">stackTop</span>; <span class="i">slot</span>++) {
       <span class="i">printf</span>(<span class="s">&quot;[ &quot;</span>);
@@ -746,140 +511,103 @@ in <em>run</em>()</div>
     <span class="i">printf</span>(<span class="s">&quot;</span><span class="e">\n</span><span class="s">&quot;</span>);
 </pre><pre class="insert-after">    disassembleInstruction(vm.chunk,
 </pre></div>
-<div class="source-file-narrow"><em>vm.c</em>, in <em>run</em>()</div>
+<div class="source-file-narrow"><em>vm.c</em>，在 <em>run</em> ()</div>
 
-<p>We loop, printing each value in the array, starting at the first (bottom of the
-stack) and ending when we reach the top. This lets us observe the effect of each
-instruction on the stack. The output is pretty verbose, but it&rsquo;s useful when
-we&rsquo;re surgically extracting a nasty bug from the bowels of the interpreter.</p>
-<p>Stack in hand, let&rsquo;s revisit our two instructions. First up:</p>
+<p>我们循环打印数组中的每个值，从第一个值（栈的底部）开始，并在到达顶部时结束。这让我们可以观察每条指令对栈的影响。输出相当冗长，但当我们通过手术从解释器的肠道中取出讨厌的虫子时，它很有用。</p>
+<p>栈在手，我们再回顾一下我们的两条指令。首先：</p>
 <div class="codehilite"><pre class="insert-before">      case OP_CONSTANT: {
         Value constant = READ_CONSTANT();
-</pre><div class="source-file"><em>vm.c</em><br>
-in <em>run</em>()<br>
-replace 2 lines</div>
+</pre><div class="source-file"><em>vm.c</em> <br>中的<em>run</em>()<br>替换 2 行</div>
 <pre class="insert">        <span class="i">push</span>(<span class="i">constant</span>);
 </pre><pre class="insert-after">        break;
 </pre></div>
-<div class="source-file-narrow"><em>vm.c</em>, in <em>run</em>(), replace 2 lines</div>
+<div class="source-file-narrow"><em>vm.c</em>，在<em>run</em>()中，替换 2 行</div>
 
-<p>In the last chapter, I was hand-wavey about how the <code>OP_CONSTANT</code> instruction
-&ldquo;loads&rdquo; a constant. Now that we have a stack you know what it means to actually
-produce a value: it gets pushed onto the stack.</p>
+<p>在上一章中，我对 <code>OP_CONSTANT</code> 指令如何“加载”常量进行了详细介绍。现在我们有了栈，你知道实际生成值意味着什么：它被推送到栈上。</p>
 <div class="codehilite"><pre class="insert-before">      case OP_RETURN: {
-</pre><div class="source-file"><em>vm.c</em><br>
-in <em>run</em>()</div>
+</pre><div class="source-file"><em>vm.c</em> <br> 在 <em>run</em> ()</div>
 <pre class="insert">        <span class="i">printValue</span>(<span class="i">pop</span>());
         <span class="i">printf</span>(<span class="s">&quot;</span><span class="e">\n</span><span class="s">&quot;</span>);
 </pre><pre class="insert-after">        return INTERPRET_OK;
 </pre></div>
-<div class="source-file-narrow"><em>vm.c</em>, in <em>run</em>()</div>
+<div class="source-file-narrow"><em>vm.c</em>，在 <em>run</em> ()</div>
 
-<p>Then we make <code>OP_RETURN</code> pop the stack and print the top value before exiting.
-When we add support for real functions to clox, we&rsquo;ll change this code. But, for
-now, it gives us a way to get the VM executing simple instruction sequences and
-displaying the result.</p>
-<h2><a href="#an-arithmetic-calculator" id="an-arithmetic-calculator"><small>15&#8202;.&#8202;3</small>An Arithmetic Calculator</a></h2>
-<p>The heart and soul of our VM are in place now. The bytecode loop dispatches and
-executes instructions. The stack grows and shrinks as values flow through it.
-The two halves work, but it&rsquo;s hard to get a feel for how cleverly they interact
-with only the two rudimentary instructions we have so far. So let&rsquo;s teach our
-interpreter to do arithmetic.</p>
-<p>We&rsquo;ll start with the simplest arithmetic operation, unary negation.</p>
+<p>然后我们让 <code>OP_RETURN</code> 弹出栈并在退出之前打印顶部值。当我们向 clox 添加对真实函数的支持时，我们将更改此代码。但是，目前，它为我们提供了一种让 VM 执行简单指令序列并显示结果的方法。</p>
+<h2><a href="#an-arithmetic-calculator" id="an-arithmetic-calculator"><small>15&#8202;.&#8202;3</small>算术计算器</a></h2>
+<p>虚拟机的核心与灵魂如今都已就位。字节码循环分派并执行指令。值在栈中流动，栈随之增长或收缩。这两部分都能工作，但仅靠目前这两条最基本的指令，很难体会它们如何巧妙配合。因此，我们来教解释器做算术。</p>
+<p>我们将从最简单的算术运算——一元求反开始。</p>
 <div class="codehilite"><pre><span class="k">var</span> <span class="i">a</span> = <span class="n">1.2</span>;
 <span class="k">print</span> -<span class="i">a</span>; <span class="c">// -1.2.</span>
 </pre></div>
-<p>The prefix <code>-</code> operator takes one operand, the value to negate. It produces a
-single result. We aren&rsquo;t fussing with a parser yet, but we can add the
-bytecode instruction that the above syntax will compile to.</p>
+<p>前缀 <code>-</code> 运算符接受一个操作数，也就是要取负的值，并产生一个结果。我们还没有着手处理语法分析器，但已经可以加入上述语法将被编译成的字节码指令。</p>
 <div class="codehilite"><pre class="insert-before">  OP_CONSTANT,
-</pre><div class="source-file"><em>chunk.h</em><br>
-in enum <em>OpCode</em></div>
+</pre><div class="source-file"><em>chunk.h</em> <br> 枚举 <em>OpCode</em></div>
 <pre class="insert">  <span class="a">OP_NEGATE</span>,
 </pre><pre class="insert-after">  OP_RETURN,
 </pre></div>
-<div class="source-file-narrow"><em>chunk.h</em>, in enum <em>OpCode</em></div>
+<div class="source-file-narrow"><em>chunk.h</em>，枚举 <em>OpCode</em></div>
 
-<p>We execute it like so:</p>
+<p>我们像这样执行它：</p>
 <div class="codehilite"><pre class="insert-before">      }
-</pre><div class="source-file"><em>vm.c</em><br>
-in <em>run</em>()</div>
+</pre><div class="source-file"><em>vm.c</em> <br> 在 <em>run</em> ()</div>
 <pre class="insert">      <span class="k">case</span> <span class="a">OP_NEGATE</span>:   <span class="i">push</span>(-<span class="i">pop</span>()); <span class="k">break</span>;
 </pre><pre class="insert-after">      case OP_RETURN: {
 </pre></div>
-<div class="source-file-narrow"><em>vm.c</em>, in <em>run</em>()</div>
+<div class="source-file-narrow"><em>vm.c</em>，在 <em>run</em> ()</div>
 
-<p>The instruction needs a value to operate on, which it gets by popping from the
-stack. It negates that, then pushes the result back on for later instructions to
-use. Doesn&rsquo;t get much easier than that. We can disassemble it too.</p>
+<p>该指令需要一个值来进行操作，该值是通过从栈弹出来获得的。它会否定该结果，然后将结果推回以供以后的指令使用。没有比这更容易的了。我们也可以反汇编。</p>
 <div class="codehilite"><pre class="insert-before">    case OP_CONSTANT:
       return constantInstruction(&quot;OP_CONSTANT&quot;, chunk, offset);
-</pre><div class="source-file"><em>debug.c</em><br>
-in <em>disassembleInstruction</em>()</div>
+</pre><div class="source-file"><em>debug.c</em> <br> 在 <em>disassembleInstruction</em> ()</div>
 <pre class="insert">    <span class="k">case</span> <span class="a">OP_NEGATE</span>:
       <span class="k">return</span> <span class="i">simpleInstruction</span>(<span class="s">&quot;OP_NEGATE&quot;</span>, <span class="i">offset</span>);
 </pre><pre class="insert-after">    case OP_RETURN:
 </pre></div>
-<div class="source-file-narrow"><em>debug.c</em>, in <em>disassembleInstruction</em>()</div>
+<div class="source-file-narrow"><em>debug.c</em>，在 <em>disassembleInstruction</em> ()</div>
 
-<p>And we can try it out in our test chunk.</p>
+<p>我们可以在我们的测试字节码块中尝试一下。</p>
 <div class="codehilite"><pre class="insert-before">  writeChunk(&amp;chunk, constant, 123);
-</pre><div class="source-file"><em>main.c</em><br>
-in <em>main</em>()</div>
+</pre><div class="source-file"><em>main.c</em> <br> 在 <em>main</em> ()</div>
 <pre class="insert">  <span class="i">writeChunk</span>(&amp;<span class="i">chunk</span>, <span class="a">OP_NEGATE</span>, <span class="n">123</span>);
 </pre><pre class="insert-after">
 
   writeChunk(&amp;chunk, OP_RETURN, 123);
 </pre></div>
-<div class="source-file-narrow"><em>main.c</em>, in <em>main</em>()</div>
+<div class="source-file-narrow"><em>main.c</em>，在 <em>main</em> ()</div>
 
-<p>After loading the constant, but before returning, we execute the negate
-instruction. That replaces the constant on the stack with its negation. Then the
-return instruction prints that out:</p>
+<p>加载常量后、返回之前，我们执行取负指令。这会将栈上的常量替换为其否定值。然后返回指令打印出来：</p>
 <div class="codehilite"><pre>-1.2
 </pre></div>
-<p>Magical!</p>
-<h3><a href="#binary-operators" id="binary-operators"><small>15&#8202;.&#8202;3&#8202;.&#8202;1</small>Binary operators</a></h3>
-<p>OK, unary operators aren&rsquo;t <em>that</em> impressive. We still only ever have a single
-value on the stack. To really see some depth, we need binary operators. Lox has
-four binary <span name="ops">arithmetic</span> operators: addition, subtraction,
-multiplication, and division. We&rsquo;ll go ahead and implement them all at the same
-time.</p>
+<p>神奇！</p>
+<h3><a href="#binary-operators" id="binary-operators"><small>15&#8202;.&#8202;3&#8202;.&#8202;1</small>二元运算符</a></h3>
+<p>好吧，一元运算符还没<em>那么</em>令人惊叹，栈上始终只有一个值。要真正看出深度，需要二元运算符。Lox 有四个二元<span name="ops">算术</span>运算符：加、减、乘、除。我们把它们一起实现。</p>
 <aside name="ops">
-<p>Lox has some other binary operators<span class="em">&mdash;</span>comparison and equality<span class="em">&mdash;</span>but those
-don&rsquo;t produce numbers as a result, so we aren&rsquo;t ready for them yet.</p>
+<p>Lox 还有一些其他二元运算符<span class="em">——</span>比较和相等<span class="em">——</span>，但这些不会产生数字结果，所以我们还没有准备好。</p>
 </aside>
 <div class="codehilite"><pre class="insert-before">  OP_CONSTANT,
-</pre><div class="source-file"><em>chunk.h</em><br>
-in enum <em>OpCode</em></div>
+</pre><div class="source-file"><em>chunk.h</em> <br> 枚举 <em>OpCode</em></div>
 <pre class="insert">  <span class="a">OP_ADD</span>,
   <span class="a">OP_SUBTRACT</span>,
   <span class="a">OP_MULTIPLY</span>,
   <span class="a">OP_DIVIDE</span>,
 </pre><pre class="insert-after">  OP_NEGATE,
 </pre></div>
-<div class="source-file-narrow"><em>chunk.h</em>, in enum <em>OpCode</em></div>
+<div class="source-file-narrow"><em>chunk.h</em>，枚举 <em>OpCode</em></div>
 
-<p>Back in the bytecode loop, they are executed like this:</p>
+<p>回到字节码循环，它们的执行方式如下：</p>
 <div class="codehilite"><pre class="insert-before">      }
-</pre><div class="source-file"><em>vm.c</em><br>
-in <em>run</em>()</div>
+</pre><div class="source-file"><em>vm.c</em> <br> 在 <em>run</em> ()</div>
 <pre class="insert">      <span class="k">case</span> <span class="a">OP_ADD</span>:      <span class="a">BINARY_OP</span>(+); <span class="k">break</span>;
       <span class="k">case</span> <span class="a">OP_SUBTRACT</span>: <span class="a">BINARY_OP</span>(-); <span class="k">break</span>;
       <span class="k">case</span> <span class="a">OP_MULTIPLY</span>: <span class="a">BINARY_OP</span>(*); <span class="k">break</span>;
       <span class="k">case</span> <span class="a">OP_DIVIDE</span>:   <span class="a">BINARY_OP</span>(/); <span class="k">break</span>;
 </pre><pre class="insert-after">      case OP_NEGATE:   push(-pop()); break;
 </pre></div>
-<div class="source-file-narrow"><em>vm.c</em>, in <em>run</em>()</div>
+<div class="source-file-narrow"><em>vm.c</em>，在 <em>run</em> ()</div>
 
-<p>The only difference between these four instructions is which underlying C
-operator they ultimately use to combine the two operands. Surrounding that core
-arithmetic expression is some boilerplate code to pull values off the stack and
-push the result. When we later add dynamic typing, that boilerplate will grow.
-To avoid repeating that code four times, I wrapped it up in a macro.</p>
+<p>这四个指令之间的唯一区别在于它们最终使用哪个底层 C 运算符来组合两个操作数。围绕核心算术表达式的是一些样板代码，用于从栈中提取值并推送结果。当我们稍后添加动态类型时，该样板将会增长。为了避免重复该代码四次，我将其包装在一个宏中。</p>
 <div class="codehilite"><pre class="insert-before">#define READ_CONSTANT() (vm.chunk-&gt;constants.values[READ_BYTE()])
-</pre><div class="source-file"><em>vm.c</em><br>
-in <em>run</em>()</div>
+</pre><div class="source-file"><em>vm.c</em> <br> 在 <em>run</em> ()</div>
 <pre class="insert"><span class="a">#define BINARY_OP(op) \</span>
 <span class="a">    do { \</span>
 <span class="a">      double b = pop(); \</span>
@@ -890,73 +618,48 @@ in <em>run</em>()</div>
 
   for (;;) {
 </pre></div>
-<div class="source-file-narrow"><em>vm.c</em>, in <em>run</em>()</div>
+<div class="source-file-narrow"><em>vm.c</em>，在 <em>run</em> ()</div>
 
-<p>I admit this is a fairly <span name="operator">adventurous</span> use of the C
-preprocessor. I hesitated to do this, but you&rsquo;ll be glad in later chapters when
-we need to add the type checking for each operand and stuff. It would be a chore
-to walk you through the same code four times.</p>
+<p>我承认这是对 C 预处理器的一次相当<span name="operator">冒险</span>的使用。我犹豫是否要这样做，但在后面的章节中，当我们需要为每个操作数等添加类型检查时，你会很高兴。引导你执行相同的代码四次将是一件苦差事。</p>
 <aside name="operator">
-<p>Did you even know you can pass an <em>operator</em> as an argument to a macro? Now you
-do. The preprocessor doesn&rsquo;t care that operators aren&rsquo;t first class in C. As far
-as it&rsquo;s concerned, it&rsquo;s all just text tokens.</p>
-<p>I know, you can just <em>feel</em> the temptation to abuse this, can&rsquo;t you?</p>
+<p>你是否知道可以将 <em>运算符</em> 作为实参传递给宏？现在你做到了。预处理器并不关心运算符不是 C 中的第一类。就其而言，这只是文本词法单元。</p>
+<p>我知道，你可能会<em>感受到</em>滥用此功能的诱惑，不是吗？</p>
 </aside>
-<p>If you aren&rsquo;t familiar with the trick already, that outer <code>do while</code> loop
-probably looks really weird. This macro needs to expand to a series of
-statements. To be careful macro authors, we want to ensure those statements all
-end up in the same scope when the macro is expanded. Imagine if you defined:</p>
+<p>如果你还不熟悉这个技巧，那么外部 <code>do while</code> 循环可能看起来非常奇怪。该宏需要扩展为一系列语句。为了小心宏作者，我们希望确保当宏展开时，这些语句都最终位于同一个作用域中。想象一下，如果你定义：</p>
 <div class="codehilite"><pre><span class="a">#define WAKE_UP() makeCoffee(); drinkCoffee();</span>
 </pre></div>
-<p>And then used it like:</p>
+<p>然后像这样使用它：</p>
 <div class="codehilite"><pre><span class="k">if</span> (<span class="i">morning</span>) <span class="a">WAKE_UP</span>();
 </pre></div>
-<p>The intent is to execute both statements of the macro body only if <code>morning</code> is
-true. But it expands to:</p>
+<p>目的是仅当 <code>morning</code> 为 true 时才执行宏体的语句。但它扩展到：</p>
 <div class="codehilite"><pre><span class="k">if</span> (<span class="i">morning</span>) <span class="i">makeCoffee</span>(); <span class="i">drinkCoffee</span>();;
 </pre></div>
-<p>Oops. The <code>if</code> attaches only to the <em>first</em> statement. You might think you could
-fix this using a block.</p>
+<p>哎呀。 <code>if</code> 仅连接到<em>第一个</em> 语句。你可能认为可以使用块来解决此问题。</p>
 <div class="codehilite"><pre><span class="a">#define WAKE_UP() { makeCoffee(); drinkCoffee(); }</span>
 </pre></div>
-<p>That&rsquo;s better, but you still risk:</p>
+<p>这样更好，但你仍然面临以下风险：</p>
 <div class="codehilite"><pre><span class="k">if</span> (<span class="i">morning</span>)
   <span class="a">WAKE_UP</span>();
 <span class="k">else</span>
   <span class="i">sleepIn</span>();
 </pre></div>
-<p>Now you get a compile error on the <code>else</code> because of that trailing <code>;</code> after the
-macro&rsquo;s block. Using a <code>do while</code> loop in the macro looks funny, but it gives
-you a way to contain multiple statements inside a block that <em>also</em> permits a
-semicolon at the end.</p>
-<p>Where were we? Right, so what the body of that macro does is straightforward. A
-binary operator takes two operands, so it pops twice. It performs the operation
-on those two values and then pushes the result.</p>
-<p>Pay close attention to the <em>order</em> of the two pops. Note that we assign the
-first popped operand to <code>b</code>, not <code>a</code>. It looks backwards. When the operands
-themselves are calculated, the left is evaluated first, then the right. That
-means the left operand gets pushed before the right operand. So the right
-operand will be on top of the stack. Thus, the first value we pop is <code>b</code>.</p>
-<p>For example, if we compile <code>3 - 1</code>, the data flow between the instructions looks
-like so:</p>
-<p><img src="image/a-virtual-machine/reverse.png" alt="A sequence of instructions
-with the stack for each showing how pushing and then popping values reverses
-their order." /></p>
-<p>As we did with the other macros inside <code>run()</code>, we clean up after ourselves at
-the end of the function.</p>
+<p>现在，<code>else</code> 会引发编译错误，原因是宏的块后面多出了那个 <code>;</code>。在宏里使用 <code>do while</code> 循环看起来很奇怪，但这样既能把多条语句放进块里，<em>也</em>允许末尾出现分号。</p>
+<p>我们在哪里？是的，所以该宏的主体所做的事情很简单。二元运算符需要两个操作数，因此它会弹出两次。它对这两个值执行运算，然后推送结果。</p>
+<p>仔细注意两次弹出的<em>顺序</em>：第一个弹出的操作数赋给 <code>b</code>，而不是 <code>a</code>。看起来是反的。计算操作数时，先求值左侧，再求值右侧，因此左侧操作数先入栈，右侧后入栈。右侧操作数位于栈顶，所以先弹出的值是 <code>b</code>。</p>
+<p>例如，如果我们编译 <code>3 - 1</code>，指令之间的数据流如下所示：</p>
+<p><img src="image/a-virtual-machine/reverse.png" alt="一系列指令及其对应的栈，显示先压入再弹出值如何使顺序反转。" /></p>
+<p>正如我们对 <code>run()</code> 中的其他宏所做的那样，我们在函数末尾进行清理。</p>
 <div class="codehilite"><pre class="insert-before">#undef READ_CONSTANT
-</pre><div class="source-file"><em>vm.c</em><br>
-in <em>run</em>()</div>
+</pre><div class="source-file"><em>vm.c</em> <br> 在 <em>run</em> ()</div>
 <pre class="insert"><span class="a">#undef BINARY_OP</span>
 </pre><pre class="insert-after">}
 </pre></div>
-<div class="source-file-narrow"><em>vm.c</em>, in <em>run</em>()</div>
+<div class="source-file-narrow"><em>vm.c</em>，在 <em>run</em> ()</div>
 
-<p>Last is disassembler support.</p>
+<p>最后是反汇编器支持。</p>
 <div class="codehilite"><pre class="insert-before">    case OP_CONSTANT:
       return constantInstruction(&quot;OP_CONSTANT&quot;, chunk, offset);
-</pre><div class="source-file"><em>debug.c</em><br>
-in <em>disassembleInstruction</em>()</div>
+</pre><div class="source-file"><em>debug.c</em> <br> 在 <em>disassembleInstruction</em> ()</div>
 <pre class="insert">    <span class="k">case</span> <span class="a">OP_ADD</span>:
       <span class="k">return</span> <span class="i">simpleInstruction</span>(<span class="s">&quot;OP_ADD&quot;</span>, <span class="i">offset</span>);
     <span class="k">case</span> <span class="a">OP_SUBTRACT</span>:
@@ -967,22 +670,16 @@ in <em>disassembleInstruction</em>()</div>
       <span class="k">return</span> <span class="i">simpleInstruction</span>(<span class="s">&quot;OP_DIVIDE&quot;</span>, <span class="i">offset</span>);
 </pre><pre class="insert-after">    case OP_NEGATE:
 </pre></div>
-<div class="source-file-narrow"><em>debug.c</em>, in <em>disassembleInstruction</em>()</div>
+<div class="source-file-narrow"><em>debug.c</em>，在 <em>disassembleInstruction</em> ()</div>
 
-<p>The arithmetic instruction formats are simple, like <code>OP_RETURN</code>. Even though the
-arithmetic <em>operators</em> take operands<span class="em">&mdash;</span>which are found on the stack<span class="em">&mdash;</span>the
-arithmetic <em>bytecode instructions</em> do not.</p>
-<p>Let&rsquo;s put some of our new instructions through their paces by evaluating a
-larger expression:</p>
-<p><img src="image/a-virtual-machine/chunk.png" alt="The expression being
-evaluated: -((1.2 + 3.4) / 5.6)" /></p>
-<p>Building on our existing example chunk, here&rsquo;s the additional instructions we
-need to hand-compile that AST to bytecode.</p>
+<p>算术指令的格式很简单，与 <code>OP_RETURN</code> 类似。虽然算术<em>运算符</em>需要操作数<span class="em">——</span>操作数位于栈上<span class="em">——</span>但算术<em>字节码指令</em>本身并不带操作数。</p>
+<p>让我们通过求值更大的表达式来测试我们的一些新指令：</p>
+<p><img src="image/a-virtual-machine/chunk.png" alt="正在求值的表达式：-((1.2 + 3.4) / 5.6)" /></p>
+<p>在我们现有的示例字节码块的基础上，以下是我们需要将 AST 手动编译为字节码的附加指令。</p>
 <div class="codehilite"><pre class="insert-before">  int constant = addConstant(&amp;chunk, 1.2);
   writeChunk(&amp;chunk, OP_CONSTANT, 123);
   writeChunk(&amp;chunk, constant, 123);
-</pre><div class="source-file"><em>main.c</em><br>
-in <em>main</em>()</div>
+</pre><div class="source-file"><em>main.c</em> <br> 在 <em>main</em> ()</div>
 <pre class="insert">
 
   <span class="i">constant</span> = <span class="i">addConstant</span>(&amp;<span class="i">chunk</span>, <span class="n">3.4</span>);
@@ -1000,143 +697,75 @@ in <em>main</em>()</div>
 
   writeChunk(&amp;chunk, OP_RETURN, 123);
 </pre></div>
-<div class="source-file-narrow"><em>main.c</em>, in <em>main</em>()</div>
+<div class="source-file-narrow"><em>main.c</em>，在 <em>main</em> ()</div>
 
-<p>The addition goes first. The instruction for the left constant, 1.2, is already
-there, so we add another for 3.4. Then we add those two using <code>OP_ADD</code>, leaving
-it on the stack. That covers the left side of the division. Next we push the
-5.6, and divide the result of the addition by it. Finally, we negate the result
-of that.</p>
-<p>Note how the output of the <code>OP_ADD</code> implicitly flows into being an operand of
-<code>OP_DIVIDE</code> without either instruction being directly coupled to each other.
-That&rsquo;s the magic of the stack. It lets us freely compose instructions without
-them needing any complexity or awareness of the data flow. The stack acts like a
-shared workspace that they all read from and write to.</p>
-<p>In this tiny example chunk, the stack still only gets two values tall, but when
-we start compiling Lox source to bytecode, we&rsquo;ll have chunks that use much more
-of the stack. In the meantime, try playing around with this hand-authored chunk
-to calculate different nested arithmetic expressions and see how values flow
-through the instructions and stack.</p>
-<p>You may as well get it out of your system now. This is the last chunk we&rsquo;ll
-build by hand. When we next revisit bytecode, we will be writing a compiler to
-generate it for us.</p>
+<p>先做加法。左侧常量 1.2 的指令已经存在，再添加加载 3.4 的指令。然后用 <code>OP_ADD</code> 将它们相加，并把结果留在栈上。除法表达式的左侧就处理完了。接下来压入 5.6，用加法结果除以它，最后对所得结果取负。</p>
+<p>请注意，<code>OP_ADD</code> 的输出如何隐式流入 <code>OP_DIVIDE</code> 的操作数，而无需任何指令直接相互耦合。这就是栈的魔力。它让我们可以自由地编写指令，而不需要任何复杂性或了解数据流。 栈就像一个共享工作区，它们都可以从中读取和写入。</p>
+<p>在这个小例子字节码块中，栈仍然只获得两个值高，但是当我们开始将 Lox 源编译为字节码时，我们将得到使用更多栈的字节码块。同时，尝试使用这个手工编写的字节码块来计算不同的嵌套算术表达式并查看值如何流经指令和栈。</p>
+<p>趁现在过足手写字节码的瘾吧。这是最后一个手工构建的代码块。下次再处理字节码时，我们会编写一个编译器来生成它。</p>
 <div class="challenges">
-<h2><a href="#challenges" id="challenges">Challenges</a></h2>
+<h2><a href="#challenges" id="challenges">练习</a></h2>
 <ol>
 <li>
-<p>What bytecode instruction sequences would you generate for the following
-expressions:</p>
+<p>你将为以下表达式生成什么字节码指令序列：</p>
 <div class="codehilite"><pre><span class="n">1</span> * <span class="n">2</span> + <span class="n">3</span>
 <span class="n">1</span> + <span class="n">2</span> * <span class="n">3</span>
 <span class="n">3</span> - <span class="n">2</span> - <span class="n">1</span>
 <span class="n">1</span> + <span class="n">2</span> * <span class="n">3</span> - <span class="n">4</span> / -<span class="n">5</span>
 </pre></div>
-<p>(Remember that Lox does not have a syntax for negative number literals, so
-the <code>-5</code> is negating the number 5.)</p>
+<p>（请记住，Lox 没有用于负数字面量的语法，因此 <code>-5</code> 对数字 5 求反。）</p>
 </li>
 <li>
-<p>If we really wanted a minimal instruction set, we could eliminate either
-<code>OP_NEGATE</code> or <code>OP_SUBTRACT</code>. Show the bytecode instruction sequence you
-would generate for:</p>
+<p>如果我们真的想要一个最小的指令集，我们可以消除 <code>OP_NEGATE</code> 或 <code>OP_SUBTRACT</code>。显示你将为以下内容生成的字节码指令序列：</p>
 <div class="codehilite"><pre><span class="n">4</span> - <span class="n">3</span> * -<span class="n">2</span>
 </pre></div>
-<p>First, without using <code>OP_NEGATE</code>. Then, without using <code>OP_SUBTRACT</code>.</p>
-<p>Given the above, do you think it makes sense to have both instructions? Why
-or why not? Are there any other redundant instructions you would consider
-including?</p>
+<p>首先，不使用 <code>OP_NEGATE</code>。然后，不使用 <code>OP_SUBTRACT</code>。</p>
+<p>鉴于上述情况，你认为同时拥有这两条指令是否有意义？为什么或为什么不呢？你是否会考虑包括其他多余的说明？</p>
 </li>
 <li>
-<p>Our VM&rsquo;s stack has a fixed size, and we don&rsquo;t check if pushing a value
-overflows it. This means the wrong series of instructions could cause our
-interpreter to crash or go into undefined behavior. Avoid that by
-dynamically growing the stack as needed.</p>
-<p>What are the costs and benefits of doing so?</p>
+<p>我们的 VM 的栈有固定的大小，我们不检查压入的值是否溢出。这意味着错误的指令系列可能会导致我们的解释器崩溃或进入未定义行为。通过根据需要动态增长堆栈来避免这种情况。</p>
+<p>这样做的成本和好处是什么？</p>
 </li>
 <li>
-<p>To interpret <code>OP_NEGATE</code>, we pop the operand, negate the value, and then
-push the result. That&rsquo;s a simple implementation, but it increments and
-decrements <code>stackTop</code> unnecessarily, since the stack ends up the same height
-in the end. It might be faster to simply negate the value in place on the
-stack and leave <code>stackTop</code> alone. Try that and see if you can measure a
-performance difference.</p>
-<p>Are there other instructions where you can do a similar optimization?</p>
+<p>为了解释 <code>OP_NEGATE</code>，我们弹出操作数，对值取负，然后压入结果。这是一个简单的实现，但它不必要地递增和递减 <code>stackTop</code>，因为栈最终的高度相同。简单地否定栈上的值并保留 <code>stackTop</code> 可能会更快。尝试一下，看看是否可以衡量性能差异。</p>
+<p>还有哪些指令可以采用类似的优化？</p>
 </li>
 </ol>
 </div>
 <div class="design-note">
-<h2><a href="#design-note" id="design-note">Design Note: Register-Based Bytecode</a></h2>
-<p>For the remainder of this book, we&rsquo;ll meticulously implement an interpreter
-around a stack-based bytecode instruction set. There&rsquo;s another family of
-bytecode architectures out there<span class="em">&mdash;</span><em>register-based</em>. Despite the name, these
-bytecode instructions aren&rsquo;t quite as difficult to work with as the registers in
-an actual chip like <span name="x64">x64</span>. With real hardware registers,
-you usually have only a handful for the entire program, so you spend a lot of
-effort <a href="https://en.wikipedia.org/wiki/Register_allocation">trying to use them efficiently and shuttling stuff in and out of
-them</a>.</p>
+<h2><a href="#design-note" id="design-note">设计札记：基于寄存器的字节码</a></h2>
+<p>在本书余下的部分，我们将围绕基于栈的字节码指令集，细致地实现一个解释器。字节码架构还有另一类<span class="em">——</span><em>基于寄存器的架构</em>。虽然名称中有“寄存器”，这些字节码指令却没有 <span name="x64">x64</span> 等真实芯片中的寄存器那么难用。真正的硬件寄存器通常只有少数几个，整个程序都要共用它们，因此你需要花费大量精力，<a href="https://en.wikipedia.org/wiki/Register_allocation">设法高效地使用这些寄存器，并在寄存器与内存之间来回搬运数据</a>。</p>
 <aside name="x64">
-<p>Register-based bytecode is a little closer to the <a href="https://en.wikipedia.org/wiki/Register_window"><em>register windows</em></a>
-supported by SPARC chips.</p>
+<p>基于寄存器的字节码更接近于 SPARC 芯片支持的<a href="https://en.wikipedia.org/wiki/Register_window"><em>寄存器窗口</em></a>。</p>
 </aside>
-<p>In a register-based VM, you still have a stack. Temporary values still get
-pushed onto it and popped when no longer needed. The main difference is that
-instructions can read their inputs from anywhere in the stack and can store
-their outputs into specific stack slots.</p>
-<p>Take this little Lox script:</p>
+<p>在基于寄存器的 VM 中，你仍然有一个栈。临时值仍然会被推入其中，并在不再需要时弹出。主要区别在于指令可以从栈中的任何位置读取其输入，并且可以将其输出存储到特定的栈槽中。</p>
+<p>以这个 Lox 小脚本为例：</p>
 <div class="codehilite"><pre><span class="k">var</span> <span class="i">a</span> = <span class="n">1</span>;
 <span class="k">var</span> <span class="i">b</span> = <span class="n">2</span>;
 <span class="k">var</span> <span class="i">c</span> = <span class="i">a</span> + <span class="i">b</span>;
 </pre></div>
-<p>In our stack-based VM, the last statement will get compiled to something like:</p>
+<p>在我们基于栈的 VM 中，最后一个语句将被编译为如下内容：</p>
 <div class="codehilite"><pre><span class="i">load</span> &lt;<span class="i">a</span>&gt;  <span class="c">// Read local variable a and push onto stack.</span>
 <span class="i">load</span> &lt;<span class="i">b</span>&gt;  <span class="c">// Read local variable b and push onto stack.</span>
 <span class="i">add</span>       <span class="c">// Pop two values, add, push result.</span>
 <span class="i">store</span> &lt;<span class="i">c</span>&gt; <span class="c">// Pop value and store in local variable c.</span>
 </pre></div>
-<p>(Don&rsquo;t worry if you don&rsquo;t fully understand the load and store instructions yet.
-We&rsquo;ll go over them in much greater detail <a href="global-variables.html">when we implement
-variables</a>.) We have four separate instructions. That means four
-times through the bytecode interpret loop, four instructions to decode and
-dispatch. It&rsquo;s at least seven bytes of code<span class="em">&mdash;</span>four for the opcodes and another
-three for the operands identifying which locals to load and store. Three pushes
-and three pops. A lot of work!</p>
-<p>In a register-based instruction set, instructions can read from and store
-directly into local variables. The bytecode for the last statement above looks
-like:</p>
+<p>（如果你还没有完全理解加载和存储指令，请不要担心。<a href="global-variables.html">当我们实现变量</a>时，我们将更详细地讨论它们。）我们有四个单独的指令。这意味着通过字节码解释循环四次，解码和分派四条指令。它至少有七个字节的代码<span class="em">——</span>四个字节用于操作码，另外三个字节用于操作数，用于标识要加载和存储的局部变量。三推三弹出。很多工作！</p>
+<p>在基于寄存器的指令集中，指令可以直接读取和存储到局部变量。上面最后一个语句的字节码如下所示：</p>
 <div class="codehilite"><pre><span class="i">add</span> &lt;<span class="i">a</span>&gt; &lt;<span class="i">b</span>&gt; &lt;<span class="i">c</span>&gt; <span class="c">// Read values from a and b, add, store in c.</span>
 </pre></div>
-<p>The add instruction is bigger<span class="em">&mdash;</span>it has three instruction operands that define
-where in the stack it reads its inputs from and writes the result to. But since
-local variables live on the stack, it can read directly from <code>a</code> and <code>b</code> and
-then store the result right into <code>c</code>.</p>
-<p>There&rsquo;s only a single instruction to decode and dispatch, and the whole thing
-fits in four bytes. Decoding is more complex because of the additional operands,
-but it&rsquo;s still a net win. There&rsquo;s no pushing and popping or other stack
-manipulation.</p>
-<p>The main implementation of Lua used to be stack-based. For <span name="lua">Lua
-5.0</span>, the implementers switched to a register instruction set and noted a
-speed improvement. The amount of improvement, naturally, depends heavily on the
-details of the language semantics, specific instruction set, and compiler
-sophistication, but that should get your attention.</p>
+<p>add 指令更大<span class="em">——</span>它具有三个指令操作数，定义了从栈中读取输入并将结果写入的位置。但由于局部变量存在于栈上，因此它可以直接从 <code>a</code> 和 <code>b</code> 读取，然后将结果直接存储到 <code>c</code> 中。</p>
+<p>只有一条指令需要解码和分派，整个指令只有四个字节。由于额外的操作数，解码变得更加复杂，但这仍然是一个净胜。没有推入和弹出或其他栈操作。</p>
+<p>Lua 的主要实现曾经是基于栈的。对于<span name="lua">Lua 5.0</span>，实施者切换到寄存器指令集并注意到速度的提高。当然，改进的程度在很大程度上取决于语言语义的细节、特定指令集和编译器的复杂程度，但这应该引起你的注意。</p>
 <aside name="lua">
-<p>The Lua dev team<span class="em">&mdash;</span>Roberto Ierusalimschy, Waldemar Celes, and Luiz Henrique de
-Figueiredo<span class="em">&mdash;</span>wrote a <em>fantastic</em> paper on this, one of my all time favorite
-computer science papers, &ldquo;<a href="https://www.lua.org/doc/jucs05.pdf">The Implementation of Lua 5.0</a>&rdquo; (PDF).</p>
+<p>Lua 开发团队<span class="em">——</span>Roberto Ierusalimschy、Waldemar Celes 和 Luiz Henrique de Figueiredo<span class="em">——</span>就此撰写了一篇<em>精彩</em>论文，这是我一直以来最喜欢的计算机科学论文之一，“<a href="https://www.lua.org/doc/jucs05.pdf">Lua 5.0 的实现</a>” （PDF）。</p>
 </aside>
-<p>That raises the obvious question of why I&rsquo;m going to spend the rest of the book
-doing a stack-based bytecode. Register VMs are neat, but they are quite a bit
-harder to write a compiler for. For what is likely to be your very first
-compiler, I wanted to stick with an instruction set that&rsquo;s easy to generate and
-easy to execute. Stack-based bytecode is marvelously simple.</p>
-<p>It&rsquo;s also <em>much</em> better known in the literature and the community. Even though
-you may eventually move to something more advanced, it&rsquo;s a good common ground to
-share with the rest of your language hacker peers.</p>
+<p>这就提出了一个明显的问题：为什么我要花本书的其余部分来做一个基于栈的字节码。寄存器 VM 很简洁，但编写编译器却相当困难。对于可能是你的第一个编译器，我想坚持使用易于生成且易于执行的指令集。基于栈的字节码非常简单。</p>
+<p>它在文献和社区中也<em>更加</em>广为人知。尽管你最终可能会转向更高级的东西，但这是与其他语言黑客同行分享的良好共同点。</p>
 </div>
 
 <footer>
-<a href="scanning-on-demand.html" class="next">
-  Next Chapter: &ldquo;Scanning on Demand&rdquo; &rarr;
-</a>
-Handcrafted by Robert Nystrom&ensp;&mdash;&ensp;<a href="https://github.com/munificent/craftinginterpreters/blob/master/LICENSE" target="_blank">&copy; 2015&hairsp;&ndash;&hairsp;2021</a>
+<a href="scanning-on-demand.html" class="next">   下一章： “按需词法分析” → </a> 由 Robert Nystrom 精心编写 — <a href="https://github.com/munificent/craftinginterpreters/blob/master/LICENSE" target="_blank">© 2015 – 2021</a>
 </footer>
 </article>
 

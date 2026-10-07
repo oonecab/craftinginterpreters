@@ -1,0 +1,1974 @@
+{
+  "version": 1,
+  "page": "evaluating-expressions.html",
+  "source_revision": "4a840f70f69c6ddd17cfef4f6964f8e1bcd8c3d4",
+  "units": [
+    {
+      "source": "Evaluating Expressions · Crafting Interpreters",
+      "translation": "表达式求值 · 手写解释器",
+      "placeholders": []
+    },
+    {
+      "source": "§0§Evaluating Expressions§1§§2§",
+      "translation": "§0§表达式求值§1§§2§",
+      "placeholders": [
+        "<a href=\"#top\">",
+        "<small>7</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Representing Values§2§",
+      "translation": "§0§§1§表示值§2§",
+      "placeholders": [
+        "<a href=\"#representing-values\">",
+        "<small>7.1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Evaluating Expressions§2§",
+      "translation": "§0§§1§表达式求值§2§",
+      "placeholders": [
+        "<a href=\"#evaluating-expressions\">",
+        "<small>7.2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Runtime Errors§2§",
+      "translation": "§0§§1§运行时错误§2§",
+      "placeholders": [
+        "<a href=\"#runtime-errors\">",
+        "<small>7.3</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Hooking Up the Interpreter§2§",
+      "translation": "§0§§1§接入解释器§2§",
+      "placeholders": [
+        "<a href=\"#hooking-up-the-interpreter\">",
+        "<small>7.4</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§Challenges§1§",
+      "translation": "§0§练习§1§",
+      "placeholders": [
+        "<a href=\"#challenges\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§note§2§Static and Dynamic Typing§3§",
+      "translation": "§0§§1§札记§2§静态类型与动态类型§3§",
+      "placeholders": [
+        "<a href=\"#design-note\">",
+        "<small>",
+        "</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§← Previous§1§     §2§↑ Up§3§     §4§Next →§5§",
+      "translation": "§0§← 上一页§1§ §2§↑ 返回上级§3§ §4§下一页 →§5§",
+      "placeholders": [
+        "<a href=\"parsing-expressions.html\" title=\"Parsing Expressions\" class=\"left\">",
+        "</a>",
+        "<a href=\"a-tree-walk-interpreter.html\" title=\"A Tree-Walk Interpreter\">",
+        "</a>",
+        "<a href=\"statements-and-state.html\" title=\"Statements and State\" class=\"right\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§Evaluating Expressions§1§§2§",
+      "translation": "§0§表达式求值§1§§2§",
+      "placeholders": [
+        "<a href=\"#top\">",
+        "<small>7</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Representing Values§2§",
+      "translation": "§0§§1§表示值§2§",
+      "placeholders": [
+        "<a href=\"#representing-values\">",
+        "<small>7.1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Evaluating Expressions§2§",
+      "translation": "§0§§1§表达式求值§2§",
+      "placeholders": [
+        "<a href=\"#evaluating-expressions\">",
+        "<small>7.2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Runtime Errors§2§",
+      "translation": "§0§§1§运行时错误§2§",
+      "placeholders": [
+        "<a href=\"#runtime-errors\">",
+        "<small>7.3</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Hooking Up the Interpreter§2§",
+      "translation": "§0§§1§接入解释器§2§",
+      "placeholders": [
+        "<a href=\"#hooking-up-the-interpreter\">",
+        "<small>7.4</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§Challenges§1§",
+      "translation": "§0§练习§1§",
+      "placeholders": [
+        "<a href=\"#challenges\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§note§2§Static and Dynamic Typing§3§",
+      "translation": "§0§§1§札记§2§静态类型与动态类型§3§",
+      "placeholders": [
+        "<a href=\"#design-note\">",
+        "<small>",
+        "</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§← Previous§1§     §2§↑ Up§3§     §4§Next →§5§",
+      "translation": "§0§← 上一页§1§ §2§↑ 返回上级§3§ §4§下一页 →§5§",
+      "placeholders": [
+        "<a href=\"parsing-expressions.html\" title=\"Parsing Expressions\" class=\"left\">",
+        "</a>",
+        "<a href=\"a-tree-walk-interpreter.html\" title=\"A Tree-Walk Interpreter\">",
+        "</a>",
+        "<a href=\"statements-and-state.html\" title=\"Statements and State\" class=\"right\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Evaluating Expressions",
+      "translation": "表达式求值",
+      "placeholders": []
+    },
+    {
+      "source": "You are my creator, but I am your master; Obey!",
+      "translation": "你是我的创造者，我却是你的主人；服从！",
+      "placeholders": []
+    },
+    {
+      "source": "§0§Mary Shelley, §1§Frankenstein§2§§3§",
+      "translation": "§0§玛丽·雪莱，§1§弗兰肯斯坦§2§§3§",
+      "placeholders": [
+        "<cite>",
+        "<em>",
+        "</em>",
+        "</cite>"
+      ]
+    },
+    {
+      "source": "If you want to properly set the mood for this chapter, try to conjure up a thunderstorm, one of those swirling tempests that likes to yank open shutters at the climax of the story. Maybe toss in a few bolts of lightning. In this chapter, our interpreter will take breath, open its eyes, and execute some code.",
+      "translation": "如果想为本章营造恰当的氛围，就想象一场雷暴：那种会在故事高潮时猛然掀开百叶窗的狂风暴雨。也许再添几道闪电。在本章中，解释器将开始呼吸，睁开眼睛，并执行一些代码。",
+      "placeholders": []
+    },
+    {
+      "source": "A decrepit Victorian mansion is optional, but adds to the ambiance.",
+      "translation": "破旧的维多利亚式豪宅是可选的，但增添了氛围。",
+      "placeholders": []
+    },
+    {
+      "source": "There are all manner of ways that language implementations make a computer do what the user’s source code commands. They can compile it to machine code, translate it to another high-level language, or reduce it to some bytecode format for a virtual machine to run. For our first interpreter, though, we are going to take the simplest, shortest path and execute the syntax tree itself.",
+      "translation": "语言实现可以通过多种方式让计算机执行用户源代码的命令。他们可以将其编译为机器代码，将其翻译为另一种高级语言，或者将其简化为某种字节码格式以供虚拟机运行。不过，对于我们的第一个解释器，我们将采用最简单、最短的路径并执行语法树本身。",
+      "placeholders": []
+    },
+    {
+      "source": "Right now, our parser only supports expressions. So, to “execute” code, we will evaluate an expression and produce a value. For each kind of expression syntax we can parse§0§—§1§literal, operator, etc.§2§—§3§we need a corresponding chunk of code that knows how to evaluate that tree and produce a result. That raises two questions:",
+      "translation": "目前我们的语法分析器仅支持表达式。因此，为了“执行”代码，我们将求值表达式并产生一个值。对于每种表达式语法，我们可以解析§0§——§1§字面量、运算符等。§2§——§3§我们需要相应的块代码，它知道如何求值该树并生成结果。这就提出了两个问题：",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "What kinds of values do we produce?",
+      "translation": "我们会创建哪些类型的值？",
+      "placeholders": []
+    },
+    {
+      "source": "How do we organize those chunks of code?",
+      "translation": "我们如何组织那些块的代码呢？",
+      "placeholders": []
+    },
+    {
+      "source": "Taking them on one at a time§0§ . . . §1§",
+      "translation": "一次对付一个§0§ …… §1§",
+      "placeholders": [
+        "<span class=\"ellipse\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "§0§§1§Representing Values§2§",
+      "translation": "§0§§1§表示值§2§",
+      "placeholders": [
+        "<a href=\"#representing-values\" id=\"representing-values\">",
+        "<small>7&#8202;.&#8202;1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "In Lox, §0§values§1§ are created by literals, computed by expressions, and stored in variables. The user sees these as §2§Lox§3§ objects, but they are implemented in the underlying language our interpreter is written in. That means bridging the lands of Lox’s dynamic typing and Java’s static types. A variable in Lox can store a value of any (Lox) type, and can even store values of different types at different points in time. What Java type might we use to represent that?",
+      "translation": "在 Lox 中，§0§值§1§由字面量创建，由表达式计算，并存储在变量中。用户将它们视为 §2§Lox§3§ 对象，但它们是用我们编写解释器的底层语言实现的。这意味着桥接 Lox 的动态类型和 Java 的静态类型。 Lox 中的变量可以存储任意（Lox）类型的值，甚至可以存储不同时间点不同类型的值。我们可以使用什么 Java 类型来表示它？",
+      "placeholders": [
+        "<span name=\"value\">",
+        "</span>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Here, I’m using “value” and “object” pretty much interchangeably.",
+      "translation": "在这里，我几乎可以互换使用“值”和“对象”。",
+      "placeholders": []
+    },
+    {
+      "source": "Later in the C interpreter we’ll make a slight distinction between them, but that’s mostly to have unique terms for two different corners of the implementation§0§—§1§in-place versus heap-allocated data. From the user’s perspective, the terms are synonymous.",
+      "translation": "稍后在 C 解释器中，我们将对它们进行细微的区分，但这主要是为了对实现的两个不同角落有独特的术语§0§——§1§就地数据与堆分配的数据。从用户的角度来看，这些术语是同义词。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Given a Java variable with that static type, we must also be able to determine which kind of value it holds at runtime. When the interpreter executes a §0§ operator, it needs to tell if it is adding two numbers or concatenating two strings. Is there a Java type that can hold numbers, strings, Booleans, and more? Is there one that can tell us what its runtime type is? There is! Good old java.lang.Object.",
+      "translation": "给定一个具有该静态类型的 Java 变量，我们还必须能判断它在运行时保存的是哪种值。解释器执行 §0§ 运算符时，需要分清是在把两个数字相加，还是在拼接两个字符串。有哪种 Java 类型能够保存数字、字符串、布尔值等各种值？又能告诉我们运行时类型是什么？有！就是熟悉的 java.lang.Object。",
+      "placeholders": [
+        "<code>+</code>"
+      ]
+    },
+    {
+      "source": "In places in the interpreter where we need to store a Lox value, we can use Object as the type. Java has boxed versions of its primitive types that all subclass Object, so we can use those for Lox’s built-in types:",
+      "translation": "在解释器中需要保存 Lox 值的地方，可以使用 Object 类型。Java 的基本类型都有装箱后的类型，它们都是 Object 的子类，因此可以用这些类型来表示 Lox 的内置类型：",
+      "placeholders": []
+    },
+    {
+      "source": "Lox type",
+      "translation": "Lox 类型",
+      "placeholders": []
+    },
+    {
+      "source": "Java representation",
+      "translation": "Java 表示",
+      "placeholders": []
+    },
+    {
+      "source": "Any Lox value",
+      "translation": "任何 Lox 值",
+      "placeholders": []
+    },
+    {
+      "source": "Object",
+      "translation": "Object",
+      "placeholders": []
+    },
+    {
+      "source": "Boolean",
+      "translation": "布尔值",
+      "placeholders": []
+    },
+    {
+      "source": "Boolean",
+      "translation": "Boolean",
+      "placeholders": []
+    },
+    {
+      "source": "number",
+      "translation": "数字",
+      "placeholders": []
+    },
+    {
+      "source": "Double",
+      "translation": "Double",
+      "placeholders": []
+    },
+    {
+      "source": "string",
+      "translation": "字符串",
+      "placeholders": []
+    },
+    {
+      "source": "String",
+      "translation": "String",
+      "placeholders": []
+    },
+    {
+      "source": "Given a value of static type Object, we can determine if the runtime value is a number or a string or whatever using Java’s built-in §0§ operator. In other words, the §1§JVM§2§’s own object representation conveniently gives us everything we need to implement Lox’s built-in types. We’ll have to do a little more work later when we add Lox’s notions of functions, classes, and instances, but Object and the boxed primitive classes are sufficient for the types we need right now.",
+      "translation": "给定一个静态类型 Object 的值，我们可以使用 Java 的内置 §0§ 运算符来确定运行时值是数字还是字符串或其他任何值。换句话说，§1§JVM§2§自己的对象表示方便地为我们提供了实现 Lox 内置类型所需的一切。稍后当我们添加 Lox 的函数、类和实例的概念时，我们还需要做更多的工作，但是 Object 和装箱的原始类足以满足我们现在需要的类型。",
+      "placeholders": [
+        "<code>instanceof</code>",
+        "<span name=\"jvm\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Another thing we need to do with values is manage their memory, and Java does that too. A handy object representation and a really nice garbage collector are the main reasons we’re writing our first interpreter in Java.",
+      "translation": "我们需要对值做的另一件事是管理它们的内存，Java 也做到了这一点。方便的对象表示和非常漂亮的垃圾回收器是我们在 Java 中编写第一个解释器的主要原因。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§Evaluating Expressions§2§",
+      "translation": "§0§§1§表达式求值§2§",
+      "placeholders": [
+        "<a href=\"#evaluating-expressions\" id=\"evaluating-expressions\">",
+        "<small>7&#8202;.&#8202;2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Next, we need blobs of code to implement the evaluation logic for each kind of expression we can parse. We could stuff that code into the syntax tree classes in something like an §0§ method. In effect, we could tell each syntax tree node, “Interpret thyself”. This is the Gang of Four’s §1§Interpreter design pattern§2§. It’s a neat pattern, but like I mentioned earlier, it gets messy if we jam all sorts of logic into the tree classes.",
+      "translation": "接下来，我们需要大量代码来为我们可以解析的每种表达式实现求值逻辑。我们可以将该代码填充到语法树类中，例如 §0§ 方法。实际上，我们可以告诉每个语法树节点“解释你自己”。这就是四人帮的§1§Interpreter 设计模式§2§。这是一个简洁的模式，但就像我之前提到的，如果我们将各种逻辑塞进树类中，它就会变得混乱。",
+      "placeholders": [
+        "<code>interpret()</code>",
+        "<a href=\"https://en.wikipedia.org/wiki/Interpreter_pattern\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Instead, we’re going to reuse our groovy §0§Visitor pattern§1§. In the previous chapter, we created an AstPrinter class. It took in a syntax tree and recursively traversed it, building up a string which it ultimately returned. That’s almost exactly what a real interpreter does, except instead of concatenating strings, it computes values.",
+      "translation": "相反，我们会复用出色的§0§访问者模式§1§。上一章创建了 AstPrinter 类，它接收语法树，递归遍历它，构建一个最终返回的字符串。这几乎就是真正的解释器所做的事，只是解释器计算值，而不是拼接字符串。",
+      "placeholders": [
+        "<a href=\"representing-code.html#the-visitor-pattern\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "We start with a new class.",
+      "translation": "我们先创建一个新类。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Interpreter.java§1§§2§ create new file",
+      "translation": "§0§lox/Interpreter.java§1§ §2§创建新文件",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§lox/Interpreter.java§1§, create new file",
+      "translation": "§0§lox/Interpreter.java§1§，创建新文件",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The class declares that it’s a visitor. The return type of the visit methods will be Object, the root class that we use to refer to a Lox value in our Java code. To satisfy the Visitor interface, we need to define visit methods for each of the four expression tree classes our parser produces. We’ll start with the simplest§0§ . . . §1§",
+      "translation": "这个类声明自己是访问者。访问方法的返回类型是 Object，也就是 Java 代码中用于表示 Lox 值的根类。为了实现 Visitor 接口，我们需要为语法分析器生成的四种表达式树类分别定义访问方法。先从最简单的一种开始§0§……§1§",
+      "placeholders": [
+        "<span class=\"ellipse\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "§0§§1§Evaluating literals§2§",
+      "translation": "§0§§1§字面量求值§2§",
+      "placeholders": [
+        "<a href=\"#evaluating-literals\" id=\"evaluating-literals\">",
+        "<small>7&#8202;.&#8202;2&#8202;.&#8202;1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "The leaves of an expression tree§0§—§1§the atomic bits of syntax that all other expressions are composed of§2§—§3§are §4§literals§5§. Literals are almost values already, but the distinction is important. A literal is a §6§bit of syntax§7§ that produces a value. A literal always appears somewhere in the user’s source code. Lots of values are produced by computation and don’t exist anywhere in the code itself. Those aren’t literals. A literal comes from the parser’s domain. Values are an interpreter concept, part of the runtime’s world.",
+      "translation": "表达式树的叶子§0§——§1§组成其他所有表达式的、不可再分的语法单元§2§——§3§就是§4§字面量§5§。字面量已经很接近值，但两者的区别很重要。字面量是产生值的§6§语法片段§7§，总会出现在用户源代码的某处。许多值通过计算产生，在代码本身中并不存在，它们就不是字面量。字面量属于语法分析器的领域，而值是解释器的概念，属于运行时的世界。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>",
+        "<span name=\"leaf\">",
+        "</span>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "In the §0§next chapter§1§, when we implement variables, we’ll add identifier expressions, which are also leaf nodes.",
+      "translation": "在§0§下一章§1§中，当我们实现变量时，我们将添加标识符表达式，它们也是叶子节点。",
+      "placeholders": [
+        "<a href=\"statements-and-state.html\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "So, much like we converted a literal §0§token§1§ into a literal §2§syntax tree node§3§ in the parser, now we convert the literal tree node into a runtime value. That turns out to be trivial.",
+      "translation": "因此，就像我们将字面量 §0§词法单元§1§ 转换为语法分析器中的字面量 §2§语法树节点§3§一样，现在我们将字面量树节点转换为运行时值。事实证明这是微不足道的。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Interpreter.java§1§§2§ in class §3§Interpreter§4§",
+      "translation": "§0§lox/Interpreter.java§1§§2§ 类 §3§Interpreter§4§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Interpreter.java§1§, in class §2§Interpreter§3§",
+      "translation": "§0§lox/Interpreter.java§1§，§2§Interpreter§3§ 类",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "We eagerly produced the runtime value way back during scanning and stuffed it in the token. The parser took that value and stuck it in the literal tree node, so to evaluate a literal, we simply pull it back out.",
+      "translation": "我们早在词法分析期间就迫不及待地制作了运行时值并将其塞进词法单元中。 语法分析器获取该值并将其粘贴在字面量树节点中，因此要求值字面量，我们只需将其拉出即可。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§Evaluating parentheses§2§",
+      "translation": "§0§§1§括号表达式求值§2§",
+      "placeholders": [
+        "<a href=\"#evaluating-parentheses\" id=\"evaluating-parentheses\">",
+        "<small>7&#8202;.&#8202;2&#8202;.&#8202;2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "The next simplest node to evaluate is grouping§0§—§1§the node you get as a result of using explicit parentheses in an expression.",
+      "translation": "要求值的下一个最简单的节点是分组§0§——§1§由于在表达式中使用显式括号而获得的节点。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "§0§lox/Interpreter.java§1§§2§ in class §3§Interpreter§4§",
+      "translation": "§0§lox/Interpreter.java§1§§2§ 类 §3§Interpreter§4§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Interpreter.java§1§, in class §2§Interpreter§3§",
+      "translation": "§0§lox/Interpreter.java§1§，§2§Interpreter§3§ 类",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "A §0§grouping§1§ node has a reference to an inner node for the expression contained inside the parentheses. To evaluate the grouping expression itself, we recursively evaluate that subexpression and return it.",
+      "translation": "§0§grouping§1§ 节点具有对括号内包含的表达式的内部节点的引用。为了计算分组表达式本身，我们递归地计算该子表达式并返回它。",
+      "placeholders": [
+        "<span name=\"grouping\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "We rely on this helper method which simply sends the expression back into the interpreter’s visitor implementation:",
+      "translation": "我们使用这个辅助方法，它只是把表达式送回解释器的访问者实现：",
+      "placeholders": []
+    },
+    {
+      "source": "Some parsers don’t define tree nodes for parentheses. Instead, when parsing a parenthesized expression, they simply return the node for the inner expression. We do create a node for parentheses in Lox because we’ll need it later to correctly handle the left-hand sides of assignment expressions.",
+      "translation": "有些语法分析器没有定义括号的树节点。相反，当语法分析是带括号的表达式时，它们只是返回内部表达式的节点。我们确实为 Lox 中的括号创建了一个节点，因为稍后我们将需要它来正确处理赋值表达式的左侧。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Interpreter.java§1§§2§ in class §3§Interpreter§4§",
+      "translation": "§0§lox/Interpreter.java§1§§2§ 类 §3§Interpreter§4§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Interpreter.java§1§, in class §2§Interpreter§3§",
+      "translation": "§0§lox/Interpreter.java§1§，§2§Interpreter§3§ 类",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§§1§Evaluating unary expressions§2§",
+      "translation": "§0§§1§一元表达式求值§2§",
+      "placeholders": [
+        "<a href=\"#evaluating-unary-expressions\" id=\"evaluating-unary-expressions\">",
+        "<small>7&#8202;.&#8202;2&#8202;.&#8202;3</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Like grouping, unary expressions have a single subexpression that we must evaluate first. The difference is that the unary expression itself does a little work afterwards.",
+      "translation": "与分组一样，一元表达式有一个我们必须首先计算的子表达式。不同之处在于一元表达式本身随后做了一些工作。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Interpreter.java§1§§2§ add after §3§visitLiteralExpr§4§()",
+      "translation": "§0§lox/Interpreter.java§1§ §2§在§3§visitLiteralExpr§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Interpreter.java§1§, add after §2§visitLiteralExpr§3§()",
+      "translation": "§0§lox/Interpreter.java§1§，添加在 §2§visitLiteralExpr§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "First, we evaluate the operand expression. Then we apply the unary operator itself to the result of that. There are two different unary expressions, identified by the type of the operator token.",
+      "translation": "首先我们评测一下操作数表达式。然后我们将一元运算符本身应用于其结果。有两个不同的一元表达式，由运算符词法单元的类型标识。",
+      "placeholders": []
+    },
+    {
+      "source": "Shown here is §0§, which negates the result of the subexpression. The subexpression must be a number. Since we don’t §1§statically§2§ know that in Java, we §3§cast§4§ it before performing the operation. This type cast happens at runtime when the §5§ is evaluated. That’s the core of what makes a language dynamically typed right there.",
+      "translation": "这里显示的是 §0§，它否定子表达式的结果。子表达式必须是数字。由于我们§1§静态§2§不知道 Java 中的情况，因此我们在执行操作之前§3§强制转换§4§它。当求值 §5§ 时，这种类型转换发生在运行时。这就是动态类型的语言的核心。",
+      "placeholders": [
+        "<code>-</code>",
+        "<em>",
+        "</em>",
+        "<span name=\"cast\">",
+        "</span>",
+        "<code>-</code>"
+      ]
+    },
+    {
+      "source": "You’re probably wondering what happens if the cast fails. Fear not, we’ll get into that soon.",
+      "translation": "你可能想知道如果转换失败会发生什么。别担心，我们很快就会讨论这个问题。",
+      "placeholders": []
+    },
+    {
+      "source": "You can start to see how evaluation recursively traverses the tree. We can’t evaluate the unary operator itself until after we evaluate its operand subexpression. That means our interpreter is doing a §0§post-order traversal§1§§2§—§3§each node evaluates its children before doing its own work.",
+      "translation": "你可以开始看看求值是如何递归遍历树的。在计算一元操作数子表达式之前，我们无法计算一元运算符本身。这意味着我们的解释器正在进行§0§后序遍历§1§§2§——§3§每个节点在完成自己的工作之前求值其子节点。",
+      "placeholders": [
+        "<strong>",
+        "</strong>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "The other unary operator is logical not.",
+      "translation": "另一个一元运算符逻辑不是。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Interpreter.java§1§§2§ in §3§visitUnaryExpr§4§()",
+      "translation": "§0§lox/Interpreter.java§1§ §2§ 在 §3§visitUnaryExpr§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Interpreter.java§1§, in §2§visitUnaryExpr§3§()",
+      "translation": "§0§lox/Interpreter.java§1§，在 §2§visitUnaryExpr§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The implementation is simple, but what is this “truthy” thing about? We need to make a little side trip to one of the great questions of Western philosophy: §0§What is truth?§1§",
+      "translation": "实现很简单，但是这个“真值”是做什么用的呢？我们需要顺便探讨一下西方哲学的重大问题之一：§0§什么是真理？§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§§1§Truthiness and falsiness§2§",
+      "translation": "§0§§1§真值与假值§2§",
+      "placeholders": [
+        "<a href=\"#truthiness-and-falsiness\" id=\"truthiness-and-falsiness\">",
+        "<small>7&#8202;.&#8202;2&#8202;.&#8202;4</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "OK, maybe we’re not going to really get into the universal question, but at least inside the world of Lox, we need to decide what happens when you use something other than §0§ or §1§ in a logic operation like §2§ or any other place where a Boolean is expected.",
+      "translation": "好吧，我们也许不打算深入讨论那个普遍性问题，但至少在 Lox 的世界里，需要决定：用 §0§ 和 §1§ 之外的值进行逻辑运算，比如 §2§，或者用在其他需要布尔值的地方，会发生什么。",
+      "placeholders": [
+        "<code>true</code>",
+        "<code>false</code>",
+        "<code>!</code>"
+      ]
+    },
+    {
+      "source": "We §0§could§1§ just say it’s an error because we don’t roll with implicit conversions, but most dynamically typed languages aren’t that ascetic. Instead, they take the universe of values of all types and partition them into two sets, one of which they define to be “true”, or “truthful”, or (my favorite) “truthy”, and the rest which are “false” or “falsey”. This partitioning is somewhat arbitrary and gets §2§weird§3§ in a few languages.",
+      "translation": "我们§0§可以§1§只是说这是一个错误，因为我们不支持隐式转换，但大多数动态类型的语言并不是那么禁欲。相反，他们将所有类型的值划分为两组，其中一组定义为“true”或“truthful”，或（我最喜欢的）“真值”，其余的为“false”或“假值”。这种划分有些随意，并且在某些语言中会变得§2§奇怪§3§。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<span name=\"weird\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "In JavaScript, strings are truthy, but empty strings are not. Arrays are truthy but empty arrays are§0§ . . . §1§also truthy. The number §2§ is falsey, but the §3§string§4§ §5§ is truthy.",
+      "translation": "在 JavaScript 中，字符串是真值，但空字符串不是。 数组是真值但空数组是§0§ …… §1§还有真值。数字 §2§ 是假值，但§3§字符串§4§ §5§ 是真值。",
+      "placeholders": [
+        "<span class=\"ellipse\">",
+        "</span>",
+        "<code>0</code>",
+        "<em>",
+        "</em>",
+        "<code>\"0\"</code>"
+      ]
+    },
+    {
+      "source": "In Python, empty strings are falsey like in JS, but other empty sequences are falsey too.",
+      "translation": "在 Python 中，空字符串是假值，就像 JS 一样，但其他空序列也是假值。",
+      "placeholders": []
+    },
+    {
+      "source": "In PHP, both the number §0§ and the string §1§ are falsey. Most other non-empty strings are truthy.",
+      "translation": "在 PHP 中，数字 §0§ 和字符串 §1§ 都是假值。大多数其他非空字符串是真值。",
+      "placeholders": [
+        "<code>0</code>",
+        "<code>\"0\"</code>"
+      ]
+    },
+    {
+      "source": "Get all that?",
+      "translation": "明白这一切了吗？",
+      "placeholders": []
+    },
+    {
+      "source": "Lox follows Ruby’s simple rule: §0§ and §1§ are falsey, and everything else is truthy. We implement that like so:",
+      "translation": "Lox 遵循 Ruby 的简单规则：§0§ 和 §1§ 是假值，其他一切都是真值。我们像这样实现：",
+      "placeholders": [
+        "<code>false</code>",
+        "<code>nil</code>"
+      ]
+    },
+    {
+      "source": "§0§lox/Interpreter.java§1§§2§ add after §3§visitUnaryExpr§4§()",
+      "translation": "§0§lox/Interpreter.java§1§ §2§在§3§visitUnaryExpr§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Interpreter.java§1§, add after §2§visitUnaryExpr§3§()",
+      "translation": "§0§lox/Interpreter.java§1§，添加在 §2§visitUnaryExpr§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§§1§Evaluating binary operators§2§",
+      "translation": "§0§§1§二元运算符求值§2§",
+      "placeholders": [
+        "<a href=\"#evaluating-binary-operators\" id=\"evaluating-binary-operators\">",
+        "<small>7&#8202;.&#8202;2&#8202;.&#8202;5</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "On to the last expression tree class, binary operators. There’s a handful of them, and we’ll start with the arithmetic ones.",
+      "translation": "到最后一个表达式树类，二元运算符。其中有一些，我们将从算术开始。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Interpreter.java§1§§2§ add after §3§evaluate§4§()",
+      "translation": "§0§lox/Interpreter.java§1§ §2§在§3§evaluate§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Interpreter.java§1§, add after §2§evaluate§3§()",
+      "translation": "§0§lox/Interpreter.java§1§，添加在 §2§evaluate§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Did you notice we pinned down a subtle corner of the language semantics here? In a binary expression, we evaluate the operands in left-to-right order. If those operands have side effects, that choice is user visible, so this isn’t simply an implementation detail.",
+      "translation": "你是否注意到我们在这里固定了语言语义的一个微妙角落？在二元表达式中，我们按从左到右的顺序求值操作数。如果这些操作数有副作用，则该选择是用户可见的，因此这不仅仅是一个实现细节。",
+      "placeholders": []
+    },
+    {
+      "source": "If we want our two interpreters to be consistent (hint: we do), we’ll need to make sure clox does the same thing.",
+      "translation": "如果我们希望两个解释器保持一致（提示：我们确实这样做），我们需要确保 clox 做同样的事情。",
+      "placeholders": []
+    },
+    {
+      "source": "I think you can figure out what’s going on here. The main difference from the unary negation operator is that we have two operands to evaluate.",
+      "translation": "我想你可以弄清楚这里发生了什么。与一元取负运算符的主要区别在于我们有两个操作数来求值。",
+      "placeholders": []
+    },
+    {
+      "source": "I left out one arithmetic operator because it’s a little special.",
+      "translation": "我遗漏了一个算术运算符，因为它有点特殊。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Interpreter.java§1§§2§ in §3§visitBinaryExpr§4§()",
+      "translation": "§0§lox/Interpreter.java§1§ §2§ 在 §3§visitBinaryExpr§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Interpreter.java§1§, in §2§visitBinaryExpr§3§()",
+      "translation": "§0§lox/Interpreter.java§1§，在 §2§visitBinaryExpr§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The §0§ operator can also be used to concatenate two strings. To handle that, we don’t just assume the operands are a certain type and §1§cast§2§ them, we dynamically §3§check§4§ the type and choose the appropriate operation. This is why we need our object representation to support §5§.",
+      "translation": "§0§ 运算符也可用于连接两个字符串。为了解决这个问题，我们不只是假设操作数是某种类型并§1§转换§2§它们，我们动态地§3§检查§4§类型并选择适当的操作。这就是为什么我们需要对象表示来支持 §5§。",
+      "placeholders": [
+        "<code>+</code>",
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>",
+        "<code>instanceof</code>"
+      ]
+    },
+    {
+      "source": "We could have defined an operator specifically for string concatenation. That’s what Perl (§0§), Lua (§1§), Smalltalk (§2§), Haskell (§3§), and others do.",
+      "translation": "我们可以专门为字符串连接定义一个运算符。这就是 Perl (§0§)、Lua (§1§)、Smalltalk (§2§)、Haskell (§3§) 和其他语言所做的事情。",
+      "placeholders": [
+        "<code>.</code>",
+        "<code>..</code>",
+        "<code>,</code>",
+        "<code>++</code>"
+      ]
+    },
+    {
+      "source": "I thought it would make Lox a little more approachable to use the same syntax as Java, JavaScript, Python, and others. This means that the §0§ operator is §1§overloaded§2§ to support both adding numbers and concatenating strings. Even in languages that don’t use §3§ for strings, they still often overload it for adding both integers and floating-point numbers.",
+      "translation": "我认为使用与 Java、JavaScript、Python 等相同的语法会让 Lox 更容易上手。这意味着 §0§ 运算符已§1§重载§2§以支持添加数字和连接字符串。即使在不使用 §3§ 表示字符串的语言中，它们仍然经常重载它以添加整数和浮点数。",
+      "placeholders": [
+        "<code>+</code>",
+        "<strong>",
+        "</strong>",
+        "<code>+</code>"
+      ]
+    },
+    {
+      "source": "Next up are the comparison operators.",
+      "translation": "接下来是对比运算符。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Interpreter.java§1§§2§ in §3§visitBinaryExpr§4§()",
+      "translation": "§0§lox/Interpreter.java§1§ §2§ 在 §3§visitBinaryExpr§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Interpreter.java§1§, in §2§visitBinaryExpr§3§()",
+      "translation": "§0§lox/Interpreter.java§1§，在 §2§visitBinaryExpr§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "They are basically the same as arithmetic. The only difference is that where the arithmetic operators produce a value whose type is the same as the operands (numbers or strings), the comparison operators always produce a Boolean.",
+      "translation": "它们与算术基本相同。唯一的区别是，算术运算符生成的值与操作数（数字或字符串）相同，而比较运算符始终生成布尔。",
+      "placeholders": []
+    },
+    {
+      "source": "The last pair of operators are equality.",
+      "translation": "最后一对运算符相等。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Interpreter.java§1§§2§ in §3§visitBinaryExpr§4§()",
+      "translation": "§0§lox/Interpreter.java§1§ §2§ 在 §3§visitBinaryExpr§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Interpreter.java§1§, in §2§visitBinaryExpr§3§()",
+      "translation": "§0§lox/Interpreter.java§1§，在 §2§visitBinaryExpr§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Unlike the comparison operators which require numbers, the equality operators support operands of any type, even mixed ones. You can’t ask Lox if 3 is §0§less§1§ than §2§, but you can ask if it’s §3§§4§equal§5§§6§ to it.",
+      "translation": "与需要数字的比较运算符不同，等式运算符支持任何类型的操作数，甚至是混合类型。你不能询问 Lox 3 是否§0§小于§1§ §2§，但你可以询问它是否§3§§4§等于§5§§6§。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<code>\"three\"</code>",
+        "<span name=\"equal\">",
+        "<em>",
+        "</em>",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Spoiler alert: it’s not.",
+      "translation": "剧透警告：事实并非如此。",
+      "placeholders": []
+    },
+    {
+      "source": "Like truthiness, the equality logic is hoisted out into a separate method.",
+      "translation": "与真实性一样，相等逻辑被提升到单独的方法中。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Interpreter.java§1§§2§ add after §3§isTruthy§4§()",
+      "translation": "§0§lox/Interpreter.java§1§ §2§在§3§isTruthy§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Interpreter.java§1§, add after §2§isTruthy§3§()",
+      "translation": "§0§lox/Interpreter.java§1§，添加在 §2§isTruthy§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "This is one of those corners where the details of how we represent Lox objects in terms of Java matter. We need to correctly implement §0§Lox’s§1§ notion of equality, which may be different from Java’s.",
+      "translation": "这是我们如何用 Java 表示 Lox 对象的细节很重要的角落之一。我们需要正确实现§0§Lox 的§1§平等概念，这可能与 Java 的不同。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Fortunately, the two are pretty similar. Lox doesn’t do implicit conversions in equality and Java does not either. We do have to handle §0§/§1§ specially so that we don’t throw a NullPointerException if we try to call §2§ on §3§. Otherwise, we’re fine. Java’s §4§§5§§6§ method on Boolean, Double, and String have the behavior we want for Lox.",
+      "translation": "幸运的是，两者很相似。Lox 在相等判断中不进行隐式转换，Java 也不进行。我们需要特殊处理 §0§/§1§，这样，尝试调用 §2§ 时，即使接收者是 §3§，也不会抛出 NullPointerException。除此之外就没有问题了。Java 在 Boolean、Double 和 String 上的 §4§§5§§6§ 方法，具有我们希望 Lox 拥有的行为。",
+      "placeholders": [
+        "<code>nil</code>",
+        "<code>null</code>",
+        "<code>equals()</code>",
+        "<code>null</code>",
+        "<span name=\"nan\">",
+        "<code>equals()</code>",
+        "</span>"
+      ]
+    },
+    {
+      "source": "What do you expect this to evaluate to:",
+      "translation": "你期望这会求值什么：",
+      "placeholders": []
+    },
+    {
+      "source": "According to §0§IEEE 754§1§, which specifies the behavior of double-precision numbers, dividing a zero by zero gives you the special §2§NaN§3§ (“not a number”) value. Strangely enough, NaN is §4§not§5§ equal to itself.",
+      "translation": "根据规定双精度数行为的 §0§IEEE 754§1§ 标准，零除以零会得到特殊值 §2§NaN§3§，即“非数”。奇怪的是，NaN 与它自身也§4§不§5§相等。",
+      "placeholders": [
+        "<a href=\"https://en.wikipedia.org/wiki/IEEE_754\">",
+        "</a>",
+        "<strong>",
+        "</strong>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "In Java, the §0§ operator on primitive doubles preserves that behavior, but the §1§ method on the Double class does not. Lox uses the latter, so doesn’t follow IEEE. These kinds of subtle incompatibilities occupy a dismaying fraction of language implementers’ lives.",
+      "translation": "在 Java 中，原始双精度数上的 §0§ 运算符保留该行为，但 Double 类上的 §1§ 方法则不会。 Lox 使用后者，因此不遵循 IEEE。这些微妙的不兼容性占据了语言实现者生活中令人沮丧的一小部分。",
+      "placeholders": [
+        "<code>==</code>",
+        "<code>equals()</code>"
+      ]
+    },
+    {
+      "source": "And that’s it! That’s all the code we need to correctly interpret a valid Lox expression. But what about an §0§invalid§1§ one? In particular, what happens when a subexpression evaluates to an object of the wrong type for the operation being performed?",
+      "translation": "就是这样！这就是我们正确解释有效的 Lox 表达式所需的全部代码。但是如果§0§无效§1§怎么办？特别是，当子表达式计算结果为正在执行的操作的错误类型的对象时，会发生什么？",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§§1§Runtime Errors§2§",
+      "translation": "§0§§1§运行时错误§2§",
+      "placeholders": [
+        "<a href=\"#runtime-errors\" id=\"runtime-errors\">",
+        "<small>7&#8202;.&#8202;3</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "I was cavalier about jamming casts in whenever a subexpression produces an Object and the operator requires it to be a number or a string. Those casts can fail. Even though the user’s code is erroneous, if we want to make a §0§usable§1§ language, we are responsible for handling that error gracefully.",
+      "translation": "前面，每当子表达式产生一个 Object，而运算符要求它是数字或字符串时，我就随手塞入一个强制类型转换。这样的转换可能失败。即使用户的代码有错，要想提供一门§0§可用§1§的语言，我们也有责任妥善处理错误。",
+      "placeholders": [
+        "<span\nname=\"fail\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "We could simply not detect or report a type error at all. This is what C does if you cast a pointer to some type that doesn’t match the data that is actually being pointed to. C gains flexibility and speed by allowing that, but is also famously dangerous. Once you misinterpret bits in memory, all bets are off.",
+      "translation": "我们根本无法检测或报告类型错误。如果你将指针转换为与实际指向的数据不匹配的某种类型，这就是 C 所做的事情。 C 通过允许这样做获得了灵活性和速度，但也是众所周知的危险。一旦你误解了内存中的位，一切就都失败了。",
+      "placeholders": []
+    },
+    {
+      "source": "Few modern languages accept unsafe operations like that. Instead, most are §0§memory safe§1§ and ensure§2§—§3§through a combination of static and runtime checks§4§—§5§that a program can never incorrectly interpret the value stored in a piece of memory.",
+      "translation": "很少有现代语言接受这样的不安全操作。相反，大多数语言都是§0§内存安全的§1§，并且§2§——§3§通过结合静态检查与运行时检查§4§——§5§保证程序绝不会错误地解释某块内存中存储的值。",
+      "placeholders": [
+        "<strong>",
+        "</strong>",
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "It’s time for us to talk about §0§runtime errors§1§. I spilled a lot of ink in the previous chapters talking about error handling, but those were all §2§syntax§3§ or §4§static§5§ errors. Those are detected and reported before §6§any§7§ code is executed. Runtime errors are failures that the language semantics demand we detect and report while the program is running (hence the name).",
+      "translation": "是时候我们来谈谈§0§运行时错误§1§了。我在前几章谈论错误处理时花了很多笔墨，但这些都是§2§语法§3§或§4§静态§5§错误。这些在执行§6§任何§7§代码之前都会被检测到并报告。 运行时错误是语言语义要求我们在程序运行时检测和报告的故障（因此得名）。",
+      "placeholders": [
+        "<strong>",
+        "</strong>",
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Right now, if an operand is the wrong type for the operation being performed, the Java cast will fail and the JVM will throw a ClassCastException. That unwinds the whole stack and exits the application, vomiting a Java stack trace onto the user. That’s probably not what we want. The fact that Lox is implemented in Java should be a detail hidden from the user. Instead, we want them to understand that a §0§Lox§1§ runtime error occurred, and give them an error message relevant to our language and their program.",
+      "translation": "现在，如果操作数对于正在执行的操作来说是错误的类型，则 Java 转换将失败，并且 JVM 将抛出 ClassCastException。这将展开整个栈并退出应用程序，向用户吐出 Java 栈跟踪。这可能不是我们想要的。 Lox 是在 Java 中实现的事实应该是对用户隐藏的细节。相反，我们希望他们了解发生了 §0§Lox§1§ 运行时错误，并向他们提供与我们的语言及其程序相关的错误消息。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The Java behavior does have one thing going for it, though. It correctly stops executing any code when the error occurs. Let’s say the user enters some expression like:",
+      "translation": "不过，Java 行为确实有其好处。当错误发生时，它会正确地停止执行任何代码。假设用户输入一些表达式，例如：",
+      "placeholders": []
+    },
+    {
+      "source": "You can’t negate a §0§muffin§1§, so we need to report a runtime error at that inner §2§ expression. That in turn means we can’t evaluate the §3§ expression since it has no meaningful right operand. Likewise for the §4§. So when a runtime error occurs deep in some expression, we need to escape all the way out.",
+      "translation": "你无法否定§0§松饼§1§，因此我们需要在内部 §2§ 表达式处报告运行时错误。这反过来意味着我们无法求值 §3§ 表达式，因为它没有有意义的权利操作数。 §4§ 也是如此。所以当运行时错误出现在某个表达式深处时，我们需要一路逃出去。",
+      "placeholders": [
+        "<span name=\"muffin\">",
+        "</span>",
+        "<code>-</code>",
+        "<code>/</code>",
+        "<code>*</code>"
+      ]
+    },
+    {
+      "source": "I don’t know, man, §0§can§1§ you negate a muffin?",
+      "translation": "我不知道，伙计，你§0§能§1§否定松饼吗？",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "We could print a runtime error and then abort the process and exit the application entirely. That has a certain melodramatic flair. Sort of the programming language interpreter equivalent of a mic drop.",
+      "translation": "我们可以打印运行时错误，然后中止进程并完全退出应用程序。这有一定的戏剧性。类似于麦克风掉落的编程语言解释器。",
+      "placeholders": []
+    },
+    {
+      "source": "Tempting as that is, we should probably do something a little less cataclysmic. While a runtime error needs to stop evaluating the §0§expression§1§, it shouldn’t kill the §2§interpreter§3§. If a user is running the REPL and has a typo in a line of code, they should still be able to keep the session going and enter more code after that.",
+      "translation": "尽管这很诱人，但我们也许应该做一些不那么灾难性的事情。虽然运行时错误需要停止求值 §0§表达式§1§，但它不应该杀死 §2§解释器§3§。如果用户正在运行 REPL 并且在一行代码中出现拼写错误，他们仍然应该能够保持会话继续并在此之后输入更多代码。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§§1§Detecting runtime errors§2§",
+      "translation": "§0§§1§检测运行时错误§2§",
+      "placeholders": [
+        "<a href=\"#detecting-runtime-errors\" id=\"detecting-runtime-errors\">",
+        "<small>7&#8202;.&#8202;3&#8202;.&#8202;1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Our tree-walk interpreter evaluates nested expressions using recursive method calls, and we need to unwind out of all of those. Throwing an exception in Java is a fine way to accomplish that. However, instead of using Java’s own cast failure, we’ll define a Lox-specific one so that we can handle it how we want.",
+      "translation": "树遍历解释器通过递归调用方法来求值嵌套表达式，因此我们需要退出所有这些调用。在 Java 中，抛出异常是完成这项工作的好办法。不过，我们不使用 Java 自带的类型转换失败异常，而是定义一个 Lox 专用的异常，以便按自己的需要处理它。",
+      "placeholders": []
+    },
+    {
+      "source": "Before we do the cast, we check the object’s type ourselves. So, for unary §0§, we add:",
+      "translation": "在进行强制转换之前，我们自己检查对象的类型。因此，对于一元 §0§，我们添加：",
+      "placeholders": [
+        "<code>-</code>"
+      ]
+    },
+    {
+      "source": "§0§lox/Interpreter.java§1§§2§ in §3§visitUnaryExpr§4§()",
+      "translation": "§0§lox/Interpreter.java§1§ §2§ 在 §3§visitUnaryExpr§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Interpreter.java§1§, in §2§visitUnaryExpr§3§()",
+      "translation": "§0§lox/Interpreter.java§1§，在 §2§visitUnaryExpr§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The code to check the operand is:",
+      "translation": "检查操作数的代码是：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Interpreter.java§1§§2§ add after §3§visitUnaryExpr§4§()",
+      "translation": "§0§lox/Interpreter.java§1§ §2§在§3§visitUnaryExpr§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Interpreter.java§1§, add after §2§visitUnaryExpr§3§()",
+      "translation": "§0§lox/Interpreter.java§1§，添加在 §2§visitUnaryExpr§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "When the check fails, it throws one of these:",
+      "translation": "当检查失败时，它会抛出以下错误之一：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/RuntimeError.java§1§§2§ create new file",
+      "translation": "§0§lox/RuntimeError.java§1§ §2§创建新文件",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§lox/RuntimeError.java§1§, create new file",
+      "translation": "§0§lox/RuntimeError.java§1§，创建新文件",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Unlike the Java cast exception, our §0§class§1§ tracks the token that identifies where in the user’s code the runtime error came from. As with static errors, this helps the user know where to fix their code.",
+      "translation": "与 Java 转换异常不同，我们的§0§类§1§跟踪词法单元，它标识运行时错误在用户代码中的来源。与静态错误一样，这可以帮助用户知道在哪里修复其代码。",
+      "placeholders": [
+        "<span name=\"class\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "I admit the name “RuntimeError” is confusing since Java defines a RuntimeException class. An annoying thing about building interpreters is your names often collide with ones already taken by the implementation language. Just wait until we support Lox classes.",
+      "translation": "我承认“RuntimeError”这个名字很令人困惑，因为 Java 定义了一个 RuntimeException 类。构建解释器的一个烦人的事情是你的名字经常与实现语言已经采用的名字相冲突。请等待我们支持 Lox 类。",
+      "placeholders": []
+    },
+    {
+      "source": "We need similar checking for the binary operators. Since I promised you every single line of code needed to implement the interpreters, I’ll run through them all.",
+      "translation": "我们需要对二元运算符进行类似的检查。由于我向你承诺了实现解释器所需的每一行代码，因此我将全部运行一遍。",
+      "placeholders": []
+    },
+    {
+      "source": "Greater than:",
+      "translation": "大于：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Interpreter.java§1§§2§ in §3§visitBinaryExpr§4§()",
+      "translation": "§0§lox/Interpreter.java§1§ §2§ 在 §3§visitBinaryExpr§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Interpreter.java§1§, in §2§visitBinaryExpr§3§()",
+      "translation": "§0§lox/Interpreter.java§1§，在 §2§visitBinaryExpr§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Greater than or equal to:",
+      "translation": "大于或等于：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Interpreter.java§1§§2§ in §3§visitBinaryExpr§4§()",
+      "translation": "§0§lox/Interpreter.java§1§ §2§ 在 §3§visitBinaryExpr§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Interpreter.java§1§, in §2§visitBinaryExpr§3§()",
+      "translation": "§0§lox/Interpreter.java§1§，在 §2§visitBinaryExpr§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Less than:",
+      "translation": "小于：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Interpreter.java§1§§2§ in §3§visitBinaryExpr§4§()",
+      "translation": "§0§lox/Interpreter.java§1§ §2§ 在 §3§visitBinaryExpr§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Interpreter.java§1§, in §2§visitBinaryExpr§3§()",
+      "translation": "§0§lox/Interpreter.java§1§，在 §2§visitBinaryExpr§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Less than or equal to:",
+      "translation": "小于或等于：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Interpreter.java§1§§2§ in §3§visitBinaryExpr§4§()",
+      "translation": "§0§lox/Interpreter.java§1§ §2§ 在 §3§visitBinaryExpr§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Interpreter.java§1§, in §2§visitBinaryExpr§3§()",
+      "translation": "§0§lox/Interpreter.java§1§，在 §2§visitBinaryExpr§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Subtraction:",
+      "translation": "减法：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Interpreter.java§1§§2§ in §3§visitBinaryExpr§4§()",
+      "translation": "§0§lox/Interpreter.java§1§ §2§ 在 §3§visitBinaryExpr§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Interpreter.java§1§, in §2§visitBinaryExpr§3§()",
+      "translation": "§0§lox/Interpreter.java§1§，在 §2§visitBinaryExpr§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Division:",
+      "translation": "除法：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Interpreter.java§1§§2§ in §3§visitBinaryExpr§4§()",
+      "translation": "§0§lox/Interpreter.java§1§ §2§ 在 §3§visitBinaryExpr§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Interpreter.java§1§, in §2§visitBinaryExpr§3§()",
+      "translation": "§0§lox/Interpreter.java§1§，在 §2§visitBinaryExpr§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Multiplication:",
+      "translation": "乘法：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Interpreter.java§1§§2§ in §3§visitBinaryExpr§4§()",
+      "translation": "§0§lox/Interpreter.java§1§ §2§ 在 §3§visitBinaryExpr§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Interpreter.java§1§, in §2§visitBinaryExpr§3§()",
+      "translation": "§0§lox/Interpreter.java§1§，在 §2§visitBinaryExpr§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "All of those rely on this validator, which is virtually the same as the unary one:",
+      "translation": "所有这些都依赖于这个验证器，它实际上与一元验证器相同：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Interpreter.java§1§§2§ add after §3§checkNumberOperand§4§()",
+      "translation": "§0§lox/Interpreter.java§1§ §2§在§3§checkNumberOperand§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Interpreter.java§1§, add after §2§checkNumberOperand§3§()",
+      "translation": "§0§lox/Interpreter.java§1§，添加在 §2§checkNumberOperand§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Another subtle semantic choice: We evaluate §0§both§1§ operands before checking the type of §2§either§3§. Imagine we have a function §4§ that prints its argument then returns it. Using that, we write:",
+      "translation": "另一个微妙的语义选择：我们在检查§0§任一§1§的类型之前求值§2§两者§3§ 操作数。假设我们有一个函数 §4§ 打印它的实参然后返回它。使用它，我们写：",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>",
+        "<code>say()</code>"
+      ]
+    },
+    {
+      "source": "Our interpreter prints “left” and “right” before reporting the runtime error. We could have instead specified that the left operand is checked before even evaluating the right.",
+      "translation": "解释器会先打印“left”和“right”，再报告运行时错误。我们本来也可以规定，在对右操作数求值之前，先检查左操作数。",
+      "placeholders": []
+    },
+    {
+      "source": "The last remaining operator, again the odd one out, is addition. Since §0§ is overloaded for numbers and strings, it already has code to check the types. All we need to do is fail if neither of the two success cases match.",
+      "translation": "最后剩下的运算符，又是奇数，是加法。由于 §0§ 对数字和字符串进行了重载，因此它已经具有检查类型的代码。如果两个成功案例都不匹配，我们需要做的就是失败。",
+      "placeholders": [
+        "<code>+</code>"
+      ]
+    },
+    {
+      "source": "§0§lox/Interpreter.java§1§§2§ in §3§visitBinaryExpr§4§()§5§ replace 1 line",
+      "translation": "§0§lox/Interpreter.java§1§§2§中的§3§visitBinaryExpr§4§()§5§替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§lox/Interpreter.java§1§, in §2§visitBinaryExpr§3§(), replace 1 line",
+      "translation": "§0§lox/Interpreter.java§1§，在§2§visitBinaryExpr§3§()中，替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "That gets us detecting runtime errors deep in the innards of the evaluator. The errors are getting thrown. The next step is to write the code that catches them. For that, we need to wire up the Interpreter class into the main Lox class that drives it.",
+      "translation": "这让我们在评估器的内部深处检测到运行时错误。错误正在被抛出。下一步是编写捕获它们的代码。为此，我们需要将 Interpreter 类连接到驱动它的主 Lox 类中。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§Hooking Up the Interpreter§2§",
+      "translation": "§0§§1§接入解释器§2§",
+      "placeholders": [
+        "<a href=\"#hooking-up-the-interpreter\" id=\"hooking-up-the-interpreter\">",
+        "<small>7&#8202;.&#8202;4</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "The visit methods are sort of the guts of the Interpreter class, where the real work happens. We need to wrap a skin around them to interface with the rest of the program. The Interpreter’s public API is simply one method.",
+      "translation": "访问方法是 Interpreter 类的核心，真正的工作发生在其中。我们需要在它们周围包裹一个皮肤，以便与程序的其余部分进行交互。 Interpreter 的公共 API 只是一个方法。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Interpreter.java§1§§2§ in class §3§Interpreter§4§",
+      "translation": "§0§lox/Interpreter.java§1§§2§ 类 §3§Interpreter§4§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Interpreter.java§1§, in class §2§Interpreter§3§",
+      "translation": "§0§lox/Interpreter.java§1§，§2§Interpreter§3§ 类",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "This takes in a syntax tree for an expression and evaluates it. If that succeeds, §0§ returns an object for the result value. §1§ converts that to a string and shows it to the user. To convert a Lox value to a string, we rely on:",
+      "translation": "这会接收表达式的语法树并对其进行求值。如果成功，§0§ 返回结果值的对象。 §1§ 将其转换为字符串并将其显示给用户。要将 Lox 值转换为字符串，我们依赖于：",
+      "placeholders": [
+        "<code>evaluate()</code>",
+        "<code>interpret()</code>"
+      ]
+    },
+    {
+      "source": "§0§lox/Interpreter.java§1§§2§ add after §3§isEqual§4§()",
+      "translation": "§0§lox/Interpreter.java§1§ §2§在§3§isEqual§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Interpreter.java§1§, add after §2§isEqual§3§()",
+      "translation": "§0§lox/Interpreter.java§1§，添加在 §2§isEqual§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "This is another of those pieces of code like §0§ that crosses the membrane between the user’s view of Lox objects and their internal representation in Java.",
+      "translation": "这是类似于 §0§ 的另一段代码，它跨越了 Lox 对象的用户视图与其在 Java 中的内部表示之间的界限。",
+      "placeholders": [
+        "<code>isTruthy()</code>"
+      ]
+    },
+    {
+      "source": "It’s pretty straightforward. Since Lox was designed to be familiar to someone coming from Java, things like Booleans look the same in both languages. The two edge cases are §0§, which we represent using Java’s §1§, and numbers.",
+      "translation": "这非常简单。由于 Lox 的设计是为了让来自 Java 的人熟悉，所以布尔值之类的东西在两种语言中看起来都是一样的。这两种边缘情况是 §0§，我们使用 Java 的 §1§ 和数字来表示。",
+      "placeholders": [
+        "<code>nil</code>",
+        "<code>null</code>"
+      ]
+    },
+    {
+      "source": "Lox uses double-precision numbers even for integer values. In that case, they should print without a decimal point. Since Java has both floating point and integer types, it wants you to know which one you’re using. It tells you by adding an explicit §0§ to integer-valued doubles. We don’t care about that, so we §1§hack§2§ it off the end.",
+      "translation": "Lox 即使对于整数值也使用双精度数字。在这种情况下，打印时应不带小数点。由于 Java 具有浮点和整数类型，因此它希望你知道你正在使用哪一种。它通过向整数值双精度值添加显式 §0§ 来告诉你。我们不关心这一点，所以我们§1§破解§2§它的最后。",
+      "placeholders": [
+        "<code>.0</code>",
+        "<span name=\"number\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Yet again, we take care of this edge case with numbers to ensure that jlox and clox work the same. Handling weird corners of the language like this will drive you crazy but is an important part of the job.",
+      "translation": "我们再次用数字来处理这种边缘情况，以确保 jlox 和 clox 的工作原理相同。像这样处理语言中奇怪的角落会让你发疯，但这是工作的重要组成部分。",
+      "placeholders": []
+    },
+    {
+      "source": "Users rely on these details§0§—§1§either deliberately or inadvertently§2§—§3§and if the implementations aren’t consistent, their program will break when they run it on different interpreters.",
+      "translation": "用户有意或无意地依赖这些细节§0§——§1§§2§——§3§如果实现不一致，他们的程序在不同的解释器上运行时就会中断。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "§0§§1§Reporting runtime errors§2§",
+      "translation": "§0§§1§报告运行时错误§2§",
+      "placeholders": [
+        "<a href=\"#reporting-runtime-errors\" id=\"reporting-runtime-errors\">",
+        "<small>7&#8202;.&#8202;4&#8202;.&#8202;1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "If a runtime error is thrown while evaluating the expression, §0§ catches it. This lets us report the error to the user and then gracefully continue. All of our existing error reporting code lives in the Lox class, so we put this method there too:",
+      "translation": "如果在求值表达式时抛出运行时错误，则 §0§ 会捕获它。这让我们可以向用户报告错误，然后正常地继续。我们所有现有的错误报告代码都位于 Lox 类中，因此我们也将方法放在那里：",
+      "placeholders": [
+        "<code>interpret()</code>"
+      ]
+    },
+    {
+      "source": "§0§lox/Lox.java§1§§2§ add after §3§error§4§()",
+      "translation": "§0§lox/Lox.java§1§ §2§在§3§error§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Lox.java§1§, add after §2§error§3§()",
+      "translation": "§0§lox/Lox.java§1§，添加在 §2§error§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "We use the token associated with the RuntimeError to tell the user what line of code was executing when the error occurred. Even better would be to give the user an entire call stack to show how they §0§got§1§ to be executing that code. But we don’t have function calls yet, so I guess we don’t have to worry about it.",
+      "translation": "我们使用 RuntimeError 对应的词法单元，告诉用户发生错误时正在执行哪一行代码。如果能提供完整的调用栈，让用户看到程序是怎样§0§走到§1§那行代码的，当然更好。不过，我们还没有实现函数调用，所以暂时不必考虑这个问题。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "After showing the error, §0§ sets this field:",
+      "translation": "显示错误后，§0§ 设置此字段：",
+      "placeholders": [
+        "<code>runtimeError()</code>"
+      ]
+    },
+    {
+      "source": "§0§lox/Lox.java§1§§2§ in class §3§Lox§4§",
+      "translation": "§0§lox/Lox.java§1§§2§ 类 §3§Lox§4§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Lox.java§1§, in class §2§Lox§3§",
+      "translation": "§0§lox/Lox.java§1§，§2§Lox§3§ 类",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "That field plays a small but important role.",
+      "translation": "字段发挥着虽小但很重要的作用。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Lox.java§1§§2§ in §3§runFile§4§()",
+      "translation": "§0§lox/Lox.java§1§ §2§ 在 §3§runFile§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Lox.java§1§, in §2§runFile§3§()",
+      "translation": "§0§lox/Lox.java§1§，在 §2§runFile§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "If the user is running a Lox §0§script from a file§1§ and a runtime error occurs, we set an exit code when the process quits to let the calling process know. Not everyone cares about shell etiquette, but we do.",
+      "translation": "如果用户从文件运行 Lox §0§脚本§1§时发生运行时错误，我们会在进程退出时设置退出码，让调用进程知道出了问题。不是所有人都在意 shell 的这套礼节，但我们在意。",
+      "placeholders": [
+        "<span name=\"repl\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "If the user is running the REPL, we don’t care about tracking runtime errors. After they are reported, we simply loop around and let them input new code and keep going.",
+      "translation": "如果用户运行的是 REPL，我们不关心跟踪运行时错误。在他们被报告后，我们只需循环并让他们输入新代码并继续。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§Running the interpreter§2§",
+      "translation": "§0§§1§运行解释器§2§",
+      "placeholders": [
+        "<a href=\"#running-the-interpreter\" id=\"running-the-interpreter\">",
+        "<small>7&#8202;.&#8202;4&#8202;.&#8202;2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Now that we have an interpreter, the Lox class can start using it.",
+      "translation": "现在我们有了解释器，Lox 类就可以开始使用它了。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Lox.java§1§§2§ in class §3§Lox§4§",
+      "translation": "§0§lox/Lox.java§1§§2§ 类 §3§Lox§4§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Lox.java§1§, in class §2§Lox§3§",
+      "translation": "§0§lox/Lox.java§1§，§2§Lox§3§ 类",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "We make the field static so that successive calls to §0§ inside a REPL session reuse the same interpreter. That doesn’t make a difference now, but it will later when the interpreter stores global variables. Those variables should persist throughout the REPL session.",
+      "translation": "我们将字段设为静态，以便在 REPL 会话内对 §0§ 的连续调用重用相同的解释器。现在这没有什么区别，但稍后当解释器存储全局变量时就会有区别。这些变量应在整个 REPL 会话中持续存在。",
+      "placeholders": [
+        "<code>run()</code>"
+      ]
+    },
+    {
+      "source": "Finally, we remove the line of temporary code from the §0§last chapter§1§ for printing the syntax tree and replace it with this:",
+      "translation": "最后，我们从§0§最后一章§1§中删除用于打印语法树的临时代码行，并将其替换为：",
+      "placeholders": [
+        "<a href=\"parsing-expressions.html\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§lox/Lox.java§1§§2§ in §3§run§4§()§5§ replace 1 line",
+      "translation": "§0§lox/Lox.java§1§§2§中的§3§run§4§()§5§替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§lox/Lox.java§1§, in §2§run§3§(), replace 1 line",
+      "translation": "§0§lox/Lox.java§1§，在§2§run§3§()中，替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "We have an entire language pipeline now: scanning, parsing, and execution. Congratulations, you now have your very own arithmetic calculator.",
+      "translation": "我们现在拥有完整的语言管道：词法分析、语法分析和执行。恭喜，你现在拥有了自己的算术计算器。",
+      "placeholders": []
+    },
+    {
+      "source": "As you can see, the interpreter is pretty bare bones. But the Interpreter class and the Visitor pattern we’ve set up today form the skeleton that later chapters will stuff full of interesting guts§0§—§1§variables, functions, etc. Right now, the interpreter doesn’t do very much, but it’s alive!",
+      "translation": "如你所见，解释器还很简陋。不过，今天搭建的 Interpreter 类和访问者模式已经形成骨架，后续章节会给它填上有趣的内脏§0§——§1§变量、函数等等。目前解释器做不了多少事情，但它已经活起来了！",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "§0§Challenges§1§",
+      "translation": "§0§练习§1§",
+      "placeholders": [
+        "<a href=\"#challenges\" id=\"challenges\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Allowing comparisons on types other than numbers could be useful. The operators might have a reasonable interpretation for strings. Even comparisons among mixed types, like §0§ could be handy to enable things like ordered collections of heterogeneous types. Or it could simply lead to bugs and confusion.",
+      "translation": "允许对数字以外的类型进行比较可能很有用。 运算符可能对字符串有合理的解释。即使是混合类型之间的比较（例如 §0§）也可以方便地实现异构类型的有序集合等功能。或者它可能只会导致错误和混乱。",
+      "placeholders": [
+        "<code>3 &lt; \"pancake\"</code>"
+      ]
+    },
+    {
+      "source": "Would you extend Lox to support comparing other types? If so, which pairs of types do you allow and how do you define their ordering? Justify your choices and compare them to other languages.",
+      "translation": "你会扩展 Lox 以支持比较其他类型吗？如果是这样，你允许哪些类型对以及如何定义它们的顺序？证明你的选择的合理性并将其与其他语言进行比较。",
+      "placeholders": []
+    },
+    {
+      "source": "Many languages define §0§ such that if §1§either§2§ operand is a string, the other is converted to a string and the results are then concatenated. For example, §3§ would yield §4§. Extend the code in §5§ to support that.",
+      "translation": "许多语言把 §0§ 定义为：只要§1§任意一个§2§操作数是字符串，就把另一个操作数也转换成字符串，再拼接结果。例如，§3§ 会得到 §4§。扩展 §5§ 中的代码，支持这种行为。",
+      "placeholders": [
+        "<code>+</code>",
+        "<em>",
+        "</em>",
+        "<code>\"scone\" + 4</code>",
+        "<code>scone4</code>",
+        "<code>visitBinaryExpr()</code>"
+      ]
+    },
+    {
+      "source": "What happens right now if you divide a number by zero? What do you think should happen? Justify your choice. How do other languages you know handle division by zero, and why do they make the choices they do?",
+      "translation": "如果将一个数字除以零，现在会发生什么？你认为应该发生什么？证明你的选择合理。你所知道的其他语言如何处理除零，以及它们为什么做出这样的选择？",
+      "placeholders": []
+    },
+    {
+      "source": "Change the implementation in §0§ to detect and report a runtime error for this case.",
+      "translation": "更改 §0§ 中的实现以检测并报告此情况的运行时错误。",
+      "placeholders": [
+        "<code>visitBinaryExpr()</code>"
+      ]
+    },
+    {
+      "source": "§0§Design Note: Static and Dynamic Typing§1§",
+      "translation": "§0§设计札记：静态类型与动态类型§1§",
+      "placeholders": [
+        "<a href=\"#design-note\" id=\"design-note\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Some languages, like Java, are statically typed which means type errors are detected and reported at compile time before any code is run. Others, like Lox, are dynamically typed and defer checking for type errors until runtime right before an operation is attempted. We tend to consider this a black-and-white choice, but there is actually a continuum between them.",
+      "translation": "有些语言（例如 Java）是静态类型的，这意味着在运行任何代码之前会在编译时检测并报告类型错误。其他的，如 Lox，是动态类型的，并推迟检查类型错误，直到尝试操作之前的运行时。我们倾向于认为这是一个非黑即白的选择，但实际上它们之间存在一个连续体。",
+      "placeholders": []
+    },
+    {
+      "source": "It turns out even most statically typed languages do §0§some§1§ type checks at runtime. The type system checks most type rules statically, but inserts runtime checks in the generated code for other operations.",
+      "translation": "事实证明，即使是大多数静态类型的语言也会在运行时进行§0§一些§1§类型检查。 类型系统静态检查大多数类型规则，但在生成的代码中插入运行时检查以进行其他操作。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "For example, in Java, the §0§static§1§ type system assumes a cast expression will always safely succeed. After you cast some value, you can statically treat it as the destination type and not get any compile errors. But downcasts can fail, obviously. The only reason the static checker can presume that casts always succeed without violating the language’s soundness guarantees, is because the cast is checked §2§at runtime§3§ and throws an exception on failure.",
+      "translation": "例如，Java 的§0§静态§1§类型系统假定强制类型转换表达式会安全地成功执行。转换之后，可以在静态类型层面把值当作目标类型使用，而不会出现编译错误。但显然，向下转型可能失败。静态检查器之所以能作出转换总会成功的假定，又不违背语言的类型健全性保证，是因为强制类型转换会§2§在运行时§3§接受检查，并在失败时抛出异常。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "A more subtle example is §0§covariant arrays§1§ in Java and C#. The static subtyping rules for arrays allow operations that are not sound. Consider:",
+      "translation": "一个更微妙的例子是 Java 和 C# 中的§0§协变数组§1§。 数组的静态子类型规则允许不健全的操作。考虑：",
+      "placeholders": [
+        "<a href=\"https://en.wikipedia.org/wiki/Covariance_and_contravariance_(computer_science)#Covariant_arrays_in_Java_and_C.23\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "This code compiles without any errors. The first line upcasts the Integer array and stores it in a variable of type Object array. The second line stores a string in one of its cells. The Object array type statically allows that§0§—§1§strings §2§are§3§ Objects§4§—§5§but the actual Integer array that §6§ refers to at runtime should never have a string in it! To avoid that catastrophe, when you store a value in an array, the JVM does a §7§runtime§8§ check to make sure it’s an allowed type. If not, it throws an ArrayStoreException.",
+      "translation": "这段代码编译没有任何错误。第一行向上转换 Integer 数组并将其存储在 Object 数组类型的变量中。第二行在其一个单元格中存储一个字符串。对象数组类型静态地允许§0§——§1§字符串§2§是§3§对象§4§——§5§，但 §6§ 在运行时引用的实际整数数组中不应包含字符串！为了避免这种灾难，当你在数组中存储值时，JVM 会执行 §7§运行时§8§ 检查以确保它是允许的类型。如果不是，则会抛出 ArrayStoreException。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<em>",
+        "</em>",
+        "<span class=\"em\">",
+        "</span>",
+        "<code>stuff</code>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Java could have avoided the need to check this at runtime by disallowing the cast on the first line. It could make arrays §0§invariant§1§ such that an array of Integers is §2§not§3§ an array of Objects. That’s statically sound, but it prohibits common and safe patterns of code that only read from arrays. Covariance is safe if you never §4§write§5§ to the array. Those patterns were particularly important for usability in Java 1.0 before it supported generics. James Gosling and the other Java designers traded off a little static safety and performance§6§—§7§those array store checks take time§8§—§9§in return for some flexibility.",
+      "translation": "Java 本来可以通过禁止第一行的强制类型转换，避免运行时检查：让数组具有§0§不变性§1§，使 Integer 数组§2§不是§3§ Object 数组。这样在静态类型层面是健全的，但也会禁止一些常见且安全的、只读取数组的代码模式。只要从不向数组§4§写入§5§数据，协变就是安全的。在尚未支持泛型的 Java 1.0 中，这些模式对易用性尤为重要。James Gosling 和其他 Java 设计者牺牲了少许静态安全性与性能§6§——§7§数组存储检查需要时间§8§——§9§来换取一定的灵活性。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>",
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "There are few modern statically typed languages that don’t make that trade-off §0§somewhere§1§. Even Haskell will let you run code with non-exhaustive matches. If you find yourself designing a statically typed language, keep in mind that you can sometimes give users more flexibility without sacrificing §2§too§3§ many of the benefits of static safety by deferring some type checks until runtime.",
+      "translation": "很少有现代静态类型的语言不会在§0§某处§1§进行这种权衡。甚至 Haskell §2§也§3§会让你运行具有非详尽匹配的代码。如果你发现自己在设计静态类型的语言，请记住，有时可以通过将某些类型检查推迟到运行时来为用户提供更大的灵活性，而不会牺牲太多静态安全的好处。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "On the other hand, a key reason users choose statically typed languages is because of the confidence the language gives them that certain kinds of errors can §0§never§1§ occur when their program is run. Defer too many type checks until runtime, and you erode that confidence.",
+      "translation": "另一方面，用户选择静态类型语言的一个重要原因，就是语言让他们相信：程序运行时，某些错误§0§绝不会§1§发生。如果把太多类型检查推迟到运行时，这份信心就会受到削弱。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§   Next Chapter: “Statements and State” → §1§ Handcrafted by Robert Nystrom — §2§© 2015 – 2021§3§",
+      "translation": "§0§   下一章： “语句与状态” → §1§ 由 Robert Nystrom 精心编写 — §2§© 2015 – 2021§3§",
+      "placeholders": [
+        "<a href=\"statements-and-state.html\" class=\"next\">",
+        "</a>",
+        "<a href=\"https://github.com/munificent/craftinginterpreters/blob/master/LICENSE\" target=\"_blank\">",
+        "</a>"
+      ]
+    }
+  ],
+  "attributes": [
+    {
+      "tag": "img",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Parsing Expressions",
+      "translation": "表达式的语法分析"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "A Tree-Walk Interpreter",
+      "translation": "树遍历解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Statements and State",
+      "translation": "语句与状态"
+    },
+    {
+      "tag": "img",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Parsing Expressions",
+      "translation": "表达式的语法分析"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Statements and State",
+      "translation": "语句与状态"
+    },
+    {
+      "tag": "img",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Parsing Expressions",
+      "translation": "表达式的语法分析"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "A Tree-Walk Interpreter",
+      "translation": "树遍历解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Statements and State",
+      "translation": "语句与状态"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "A bolt of lightning strikes a Victorian mansion. Spooky!",
+      "translation": "闪电击中了一座维多利亚式宅邸。真阴森！"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "A muffin, negated.",
+      "translation": "一个被取负的松饼。"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "A skeleton waving hello.",
+      "translation": "一具挥手打招呼的骷髅。"
+    }
+  ],
+  "code_sha256": "a7cb3da33c64f26829ab933ef664d225e7ca45c954a3cbae4da833184e2ea6a1"
+}

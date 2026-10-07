@@ -1,0 +1,2607 @@
+{
+  "version": 1,
+  "page": "hash-tables.html",
+  "source_revision": "4a840f70f69c6ddd17cfef4f6964f8e1bcd8c3d4",
+  "units": [
+    {
+      "source": "Hash Tables · Crafting Interpreters",
+      "translation": "哈希表 · 手写解释器",
+      "placeholders": []
+    },
+    {
+      "source": "§0§Hash Tables§1§§2§",
+      "translation": "§0§哈希表§1§§2§",
+      "placeholders": [
+        "<a href=\"#top\">",
+        "<small>20</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ An Array of Buckets§2§",
+      "translation": "§0§§1§桶数组§2§",
+      "placeholders": [
+        "<a href=\"#an-array-of-buckets\">",
+        "<small>20.1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Collision Resolution§2§",
+      "translation": "§0§§1§处理冲突§2§",
+      "placeholders": [
+        "<a href=\"#collision-resolution\">",
+        "<small>20.2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Hash Functions§2§",
+      "translation": "§0§§1§哈希函数§2§",
+      "placeholders": [
+        "<a href=\"#hash-functions\">",
+        "<small>20.3</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Building a Hash Table§2§",
+      "translation": "§0§§1§构建哈希表§2§",
+      "placeholders": [
+        "<a href=\"#building-a-hash-table\">",
+        "<small>20.4</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ String Interning§2§",
+      "translation": "§0§§1§字符串驻留§2§",
+      "placeholders": [
+        "<a href=\"#string-interning\">",
+        "<small>20.5</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§Challenges§1§",
+      "translation": "§0§练习§1§",
+      "placeholders": [
+        "<a href=\"#challenges\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§← Previous§1§     §2§↑ Up§3§     §4§Next →§5§",
+      "translation": "§0§← 上一页§1§ §2§↑ 返回上级§3§ §4§下一页 →§5§",
+      "placeholders": [
+        "<a href=\"strings.html\" title=\"Strings\" class=\"left\">",
+        "</a>",
+        "<a href=\"a-bytecode-virtual-machine.html\" title=\"A Bytecode Virtual Machine\">",
+        "</a>",
+        "<a href=\"global-variables.html\" title=\"Global Variables\" class=\"right\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§Hash Tables§1§§2§",
+      "translation": "§0§哈希表§1§§2§",
+      "placeholders": [
+        "<a href=\"#top\">",
+        "<small>20</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ An Array of Buckets§2§",
+      "translation": "§0§§1§桶数组§2§",
+      "placeholders": [
+        "<a href=\"#an-array-of-buckets\">",
+        "<small>20.1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Collision Resolution§2§",
+      "translation": "§0§§1§处理冲突§2§",
+      "placeholders": [
+        "<a href=\"#collision-resolution\">",
+        "<small>20.2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Hash Functions§2§",
+      "translation": "§0§§1§哈希函数§2§",
+      "placeholders": [
+        "<a href=\"#hash-functions\">",
+        "<small>20.3</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Building a Hash Table§2§",
+      "translation": "§0§§1§构建哈希表§2§",
+      "placeholders": [
+        "<a href=\"#building-a-hash-table\">",
+        "<small>20.4</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ String Interning§2§",
+      "translation": "§0§§1§字符串驻留§2§",
+      "placeholders": [
+        "<a href=\"#string-interning\">",
+        "<small>20.5</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§Challenges§1§",
+      "translation": "§0§练习§1§",
+      "placeholders": [
+        "<a href=\"#challenges\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§← Previous§1§     §2§↑ Up§3§     §4§Next →§5§",
+      "translation": "§0§← 上一页§1§ §2§↑ 返回上级§3§ §4§下一页 →§5§",
+      "placeholders": [
+        "<a href=\"strings.html\" title=\"Strings\" class=\"left\">",
+        "</a>",
+        "<a href=\"a-bytecode-virtual-machine.html\" title=\"A Bytecode Virtual Machine\">",
+        "</a>",
+        "<a href=\"global-variables.html\" title=\"Global Variables\" class=\"right\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Hash Tables",
+      "translation": "哈希表",
+      "placeholders": []
+    },
+    {
+      "source": "Hash, x. There is no definition for this word§0§—§1§nobody knows what hash is.",
+      "translation": "哈希，x。这个词没有定义§0§——§1§没有人知道哈希是什么。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "§0§Ambrose Bierce, §1§The Unabridged Devil’s Dictionary§2§§3§",
+      "translation": "§0§安布罗斯·比尔斯，§1§完整的魔鬼词典§2§§3§",
+      "placeholders": [
+        "<cite>",
+        "<em>",
+        "</em>",
+        "</cite>"
+      ]
+    },
+    {
+      "source": "Before we can add variables to our burgeoning virtual machine, we need some way to look up a value given a variable’s name. Later, when we add classes, we’ll also need a way to store fields on instances. The perfect data structure for these problems and others is a hash table.",
+      "translation": "在我们向新兴的虚拟机添加变量之前，我们需要某种方法来查找给定变量名称的值。稍后，当我们添加类时，我们还需要一种将字段存储在实例上的方法。 哈希表是解决这些问题和其他问题的完美数据结构。",
+      "placeholders": []
+    },
+    {
+      "source": "You probably already know what a hash table is, even if you don’t know it by that name. If you’re a Java programmer, you call them “HashMaps”. C# and Python users call them “dictionaries”. In C++, it’s an “unordered map”. “Objects” in JavaScript and “tables” in Lua are hash tables under the hood, which is what gives them their flexibility.",
+      "translation": "即使不熟悉“哈希表”这个名称，你大概也知道它是什么。Java 程序员称之为“HashMap”，C# 和 Python 用户称之为“字典”，C++ 中则叫“无序映射”。JavaScript 的“对象”和 Lua 的“表”，底层也都是哈希表，这正是它们灵活性的来源。",
+      "placeholders": []
+    },
+    {
+      "source": "A hash table, whatever your language calls it, associates a set of §0§keys§1§ with a set of §2§values§3§. Each key/value pair is an §4§entry§5§ in the table. Given a key, you can look up its corresponding value. You can add new key/value pairs and remove entries by key. If you add a new value for an existing key, it replaces the previous entry.",
+      "translation": "哈希表，无论你的语言如何称呼它，都会将一组§0§键§1§与一组§2§值§3§相关联。每个键/值对都是表中的一个§4§条目§5§。给定一个键，你可以查找其对应的值。你可以添加新的键/值对并按键删除条目。如果你为现有键添加新值，它将替换以前的条目。",
+      "placeholders": [
+        "<strong>",
+        "</strong>",
+        "<strong>",
+        "</strong>",
+        "<strong>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "Hash tables appear in so many languages because they are incredibly powerful. Much of this power comes from one metric: given a key, a hash table returns the corresponding value in §0§constant time§1§, §2§regardless of how many keys are in the hash table§3§.",
+      "translation": "哈希表出现在如此多的语言中，是因为它非常强大。这种能力很大程度上体现在一项指标上：给定一个键，哈希表能在§0§常数时间§1§内返回对应的值，§2§无论表中有多少个键§3§。",
+      "placeholders": [
+        "<span name=\"constant\">",
+        "</span>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "More specifically, the §0§average-case§1§ lookup time is constant. Worst-case performance can be, well, worse. In practice, it’s easy to avoid degenerate behavior and stay on the happy path.",
+      "translation": "更准确地说，§0§平均情况下§1§的查找时间是常数。最坏情况下的性能可能更差。不过在实践中，很容易避免退化情况，保持正常的执行路径。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "That’s pretty remarkable when you think about it. Imagine you’ve got a big stack of business cards and I ask you to find a certain person. The bigger the pile is, the longer it will take. Even if the pile is nicely sorted and you’ve got the manual dexterity to do a binary search by hand, you’re still talking §0§O(log n)§1§. But with a §2§hash table§3§, it takes the same time to find that business card when the stack has ten cards as when it has a million.",
+      "translation": "仔细想想，这相当了不起。假设你有一大叠名片，我让你找出某个人的那一张。名片越多，耗时越长。即使名片排好了序，你也有足够灵巧的手工做二分查找，耗时仍然是 §0§O(log n)§1§。但使用§2§哈希表§3§时，无论是一叠十张名片，还是一百万张，找到那张名片所需的时间都一样。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<span name=\"rolodex\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Stuff all those cards in a Rolodex§0§—§1§does anyone even remember those things anymore?§2§—§3§with dividers for each letter, and you improve your speed dramatically. As we’ll see, that’s not too far from the trick a hash table uses.",
+      "translation": "将所有这些卡片塞进名片盒中§0§——§1§还有人记得这些东西吗？§2§——§3§每个字母都有分隔线，你的速度会大大提高。正如我们将看到的，这与哈希表使用的技巧相差不远。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "§0§§1§An Array of Buckets§2§",
+      "translation": "§0§§1§桶数组§2§",
+      "placeholders": [
+        "<a href=\"#an-array-of-buckets\" id=\"an-array-of-buckets\">",
+        "<small>20&#8202;.&#8202;1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "A complete, fast hash table has a couple of moving parts. I’ll introduce them one at a time by working through a couple of toy problems and their solutions. Eventually, we’ll build up to a data structure that can associate any set of names with their values.",
+      "translation": "完整、快速的哈希表有几个活动部件。我将通过解决几个玩具问题及其解决方案来一次介绍它们。最终，我们将构建一个数据结构，它可以将任何名称集与其值相关联。",
+      "placeholders": []
+    },
+    {
+      "source": "For now, imagine if Lox was a §0§lot§1§ more restricted in variable names. What if a variable’s name could only be a §2§single§3§ lowercase letter. How could we very efficiently represent a set of variable names and their values?",
+      "translation": "先假设 Lox 对变量名的限制§0§严格得多§1§：变量名只能是§2§一个§3§小写字母。怎样高效地表示一组变量名及其对应的值？",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<span name=\"basic\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "This limitation isn’t §0§too§1§ far-fetched. The initial versions of BASIC out of Dartmouth allowed variable names to be only a single letter followed by one optional digit.",
+      "translation": "这个限制并不是§0§太§1§牵强。达特茅斯的 BASIC 的初始版本允许变量名称仅为一个字母后跟一个可选数字。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "With only 26 possible variables (27 if you consider underscore a “letter”, I guess), the answer is easy. Declare a fixed-size array with 26 elements. We’ll follow tradition and call each element a §0§bucket§1§. Each represents a variable with §2§ starting at index zero. If there’s a value in the array at some letter’s index, then that key is present with that value. Otherwise, the bucket is empty and that key/value pair isn’t in the data structure.",
+      "translation": "只有 26 个可能的变量（如果你考虑下划线“字母”，我猜是 27 个），答案很简单。声明一个包含 26 个元素的固定大小数组。我们将遵循传统，将每个元素称为§0§桶§1§。每个代表一个变量，其 §2§ 从索引零开始。如果数组中某个字母的索引处有一个值，则该键与该值一起出现。否则，存储桶为空，并且该键/值对不在数据结构中。",
+      "placeholders": [
+        "<strong>",
+        "</strong>",
+        "<code>a</code>"
+      ]
+    },
+    {
+      "source": "Memory usage is great§0§—§1§just a single, reasonably sized §2§array§3§. There’s some waste from the empty buckets, but it’s not huge. There’s no overhead for node pointers, padding, or other stuff you’d get with something like a linked list or tree.",
+      "translation": "内存占用也很好§0§——§1§只需要一个大小合理的§2§数组§3§。空桶会浪费一些空间，但不多；而且没有链表或树所需的节点指针、填充等额外开销。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<span\nname=\"bucket\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Performance is even better. Given a variable name§0§—§1§its character§2§—§3§you can subtract the ASCII value of §4§ and use the result to index directly into the array. Then you can either look up the existing value or store a new value directly into that slot. It doesn’t get much faster than that.",
+      "translation": "性能甚至更好。给定变量名称§0§——§1§其字符§2§——§3§，你可以减去 §4§ 的 ASCII 值，并使用结果直接索引到数组。然后，你可以查找现有值或将新值直接存储到该槽​​中。没有比这更快的了。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>",
+        "<code>a</code>"
+      ]
+    },
+    {
+      "source": "This is sort of our Platonic ideal data structure. Lightning fast, dead simple, and compact in memory. As we add support for more complex keys, we’ll have to make some concessions, but this is what we’re aiming for. Even once you add in hash functions, dynamic resizing, and collision resolution, this is still the core of every hash table out there§0§—§1§a contiguous array of buckets that you index directly into.",
+      "translation": "这有点像我们心目中柏拉图式的理想数据结构：快如闪电、极其简单，又节省内存。支持更复杂的键时，必须做一些妥协，但这就是我们的目标。即使加入哈希函数、动态调整大小和冲突处理，每个哈希表的核心依然如此§0§——§1§一片可以直接按索引访问的连续桶数组。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "§0§§1§Load factor and wrapped keys§2§",
+      "translation": "§0§§1§负载因子与键的回绕§2§",
+      "placeholders": [
+        "<a href=\"#load-factor-and-wrapped-keys\" id=\"load-factor-and-wrapped-keys\">",
+        "<small>20&#8202;.&#8202;1&#8202;.&#8202;1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Confining Lox to single-letter variables would make our job as implementers easier, but it’s probably no fun programming in a language that gives you only 26 storage locations. What if we loosened it a little and allowed variables up to §0§eight§1§ characters long?",
+      "translation": "将 Lox 限制为单字母变量将使我们作为实现者的工作变得更容易，但使用仅提供 26 个存储位置的语言进行编程可能并不有趣。如果我们稍微放松一点并允许变量最多 §0§8§1§ 个字符长怎么办？",
+      "placeholders": [
+        "<span name=\"six\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Again, this restriction isn’t so crazy. Early linkers for C treated only the first six characters of external identifiers as meaningful. Everything after that was ignored. If you’ve ever wondered why the C standard library is so enamored of abbreviation§0§—§1§looking at you, §2§§3§—§4§it turns out it wasn’t entirely because of the small screens (or teletypes!) of the day.",
+      "translation": "再说一遍，这个限制并不是那么疯狂。 C 的早期链接器仅将外部标识符的前六个字符视为有意义。之后的一切都被忽略了。如果你曾经想知道为什么 C 标准库如此迷恋缩写§0§——§1§看看你，§2§§3§——§4§事实证明这并不完全是因为当时的小屏幕（或电传打字机！）。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<code>strncmp()</code>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "That’s small enough that we can pack all eight characters into a 64-bit integer and easily turn the string into a number. We can then use it as an array index. Or, at least, we could if we could somehow allocate a 295,148 §0§petabyte§1§ array. Memory’s gotten cheaper over time, but not quite §2§that§3§ cheap. Even if we could make an array that big, it would be heinously wasteful. Almost every bucket would be empty unless users started writing way bigger Lox programs than we’ve anticipated.",
+      "translation": "这足够短，可以把八个字符全部装进一个 64 位整数，很容易就把字符串转换成数字，再用作数组索引。至少，如果能分配一个 295,148 §0§PB§1§ 的数组，就可以这样做。内存越来越便宜，但还没有便宜到§2§那个§3§程度。即便真能分配这么大的数组，也浪费得惊人：除非用户写出远比我们预期庞大的 Lox 程序，否则几乎所有桶都会是空的。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Even though our variable keys cover the full 64-bit numeric range, we clearly don’t need an array that large. Instead, we allocate an array with more than enough capacity for the entries we need, but not unreasonably large. We map the full 64-bit keys down to that smaller range by taking the value modulo the size of the array. Doing that essentially folds the larger numeric range onto itself until it fits the smaller range of array elements.",
+      "translation": "虽然变量的键覆盖整个 64 位数值范围，我们显然不需要那么大的数组。相反，我们会分配一个数组，其容量足以容纳所需条目，又不会大得不合理。通过对键的值按数组大小取模，我们将完整的 64 位键映射到这个较小的范围。这相当于把较大的数值范围反复折叠，直到它能放进较小的数组元素范围中。",
+      "placeholders": []
+    },
+    {
+      "source": "For example, say we want to store “bagel”. We allocate an array with eight elements, plenty enough to store it and more later. We treat the key string as a 64-bit integer. On a little-endian machine like Intel, packing those characters into a 64-bit word puts the first letter, “b” (ASCII value 98), in the least-significant byte. We take that integer modulo the array size (§0§8§1§) to fit it in the bounds and get a bucket index, 2. Then we store the value there as usual.",
+      "translation": "例如，假设要存储“bagel”。我们分配一个有八个元素的数组，足以存下它，并为后续内容留有余地。我们把键字符串视为一个 64 位整数。在 Intel 这样的小端序机器上，把这些字符装入一个 64 位的字时，第一个字母“b”（ASCII 值为 98）会位于最低有效字节。将这个整数按数组大小（§0§8§1§）取模，把它限制在数组范围内，就得到桶索引 2。然后，像往常一样把值存放在那里。",
+      "placeholders": [
+        "<span\nname=\"power-of-two\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "I’m using powers of two for the array sizes here, but they don’t need to be. Some styles of hash tables work best with powers of two, including the one we’ll build in this book. Others prefer prime number array sizes or have other rules.",
+      "translation": "这里的数组大小，我使用二的幂，但并非必须如此。有些哈希表以二的幂作为大小时效果最好，包括本书将构建的这一种。另一些则适合以素数作为数组大小，或采用其他规则。",
+      "placeholders": []
+    },
+    {
+      "source": "Using the array size as a modulus lets us map the key’s numeric range down to fit an array of any size. We can thus control the number of buckets independently of the key range. That solves our waste problem, but introduces a new one. Any two variables whose key number has the same remainder when divided by the array size will end up in the same bucket. Keys can §0§collide§1§. For example, if we try to add “jam”, it also ends up in bucket 2.",
+      "translation": "使用数组大小作为模数可以让我们向下映射键的数字范围以适合任何大小的数组。因此，我们可以独立于键范围来控制桶的数量。这解决了我们的浪费问题，但也带来了一个新问题。任何两个变量的键号除以数组大小时具有相同的余数，最终将位于同一个存储桶中。按键可能§0§碰撞§1§。例如，如果我们尝试添加“jam”，它也会出现在存储桶 2 中。",
+      "placeholders": [
+        "<strong>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "We have some control over this by tuning the array size. The bigger the array, the fewer the indexes that get mapped to the same bucket and the fewer the collisions that are likely to occur. Hash table implementers track this collision likelihood by measuring the table’s §0§load factor§1§. It’s defined as the number of entries divided by the number of buckets. So a hash table with five entries and an array of 16 elements has a load factor of 0.3125. The higher the load factor, the greater the chance of collisions.",
+      "translation": "我们可以通过调整数组大小来控制这一点。数组越大，映射到同一桶的索引就越少，发生冲突的可能性也越低。哈希表的实现者通过测量表的§0§负载因子§1§来衡量这种可能性。负载因子定义为条目数除以桶数。因此，一个有五个条目、底层数组有 16 个元素的哈希表，其负载因子为 0.3125。负载因子越高，冲突的可能性就越大。",
+      "placeholders": [
+        "<strong>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "One way we mitigate collisions is by resizing the array. Just like the dynamic arrays we implemented earlier, we reallocate and grow the hash table’s array as it fills up. Unlike a regular dynamic array, though, we won’t wait until the array is §0§full§1§. Instead, we pick a desired load factor and grow the array when it goes over that.",
+      "translation": "减轻冲突的一种方式是调整数组大小。与前面实现的动态数组一样，哈希表数组逐渐填满时，我们会重新分配并扩大它。不过，与普通动态数组不同，我们不会等到数组§0§完全填满§1§，而是选定一个目标负载因子，在超过该值时扩容。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§§1§Collision Resolution§2§",
+      "translation": "§0§§1§处理冲突§2§",
+      "placeholders": [
+        "<a href=\"#collision-resolution\" id=\"collision-resolution\">",
+        "<small>20&#8202;.&#8202;2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Even with a very low load factor, collisions can still occur. The §0§§1§birthday paradox§2§§3§ tells us that as the number of entries in the hash table increases, the chance of collision increases very quickly. We can pick a large array size to reduce that, but it’s a losing game. Say we wanted to store a hundred items in a hash table. To keep the chance of collision below a still-pretty-high 10%, we need an array with at least 47,015 elements. To get the chance below 1% requires an array with 492,555 elements, over 4,000 empty buckets for each one in use.",
+      "translation": "即使负载因子非常低，冲突仍然可能发生。 §0§§1§生日悖论§2§§3§告诉我们，随着哈希表中条目数量的增加，冲突的机会会很快增加。我们可以选择一个大的数组尺寸来减少它，但这是一场失败的游戏。假设我们想在哈希表中存储一百个项目。为了将冲突几率保持在仍然相当高的 10% 以下，我们需要一个至少包含 47,015 个元素的数组。要获得低于 1% 的机会，需要数组包含 492,555 个元素，每个使用的元素有超过 4,000 个空桶。",
+      "placeholders": [
+        "<a href=\"https://en.wikipedia.org/wiki/Birthday_problem\">",
+        "<em>",
+        "</em>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "A low load factor can make collisions §0§rarer§1§, but the §2§§3§pigeonhole principle§4§§5§ tells us we can never eliminate them entirely. If you’ve got five pet pigeons and four holes to put them in, at least one hole is going to end up with more than one pigeon. With 18,446,744,073,709,551,616 different variable names, any reasonably sized array can potentially end up with multiple keys in the same bucket.",
+      "translation": "较低的负载因子可以使冲突§0§更少§1§，但§2§§3§鸽洞原理§4§§5§告诉我们，我们永远无法完全消除它们。如果你有五只宠物鸽子和四个洞可以放入它们，那么至少一个洞最终会容纳不止一只鸽子。由于有 18,446,744,073,709,551,616 个不同的变量名称，任何大小合理的数组都可能最终在同一个存储桶中出现多个键。",
+      "placeholders": [
+        "<span name=\"pigeon\">",
+        "</span>",
+        "<a href=\"https://en.wikipedia.org/wiki/Pigeonhole_principle\">",
+        "<em>",
+        "</em>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Thus we still have to handle collisions gracefully when they occur. Users don’t like it when their programming language can look up variables correctly only §0§most§1§ of the time.",
+      "translation": "因此，发生冲突时，仍然必须妥善处理。用户可不希望语言只是§0§大多数§1§时候能正确查找变量。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Put these two funny-named mathematical rules together and you get this observation: Take a birdhouse containing 365 pigeonholes, and use each pigeon’s birthday to assign it to a pigeonhole. You’ll need only about 26 randomly chosen pigeons before you get a greater than 50% chance of two pigeons in the same box.",
+      "translation": "把这两条名字有趣的数学规律结合起来，就得到如下观察：准备一个有 365 个鸽巢的鸟舍，根据每只鸽子的生日分配鸽巢。只需随机选取约 26 只鸽子，两只鸽子落在同一个鸽巢的概率就会超过 50%。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§Separate chaining§2§",
+      "translation": "§0§§1§链地址法§2§",
+      "placeholders": [
+        "<a href=\"#separate-chaining\" id=\"separate-chaining\">",
+        "<small>20&#8202;.&#8202;2&#8202;.&#8202;1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Techniques for resolving collisions fall into two broad categories. The first is §0§separate chaining§1§. Instead of each bucket containing a single entry, we let it contain a collection of them. In the classic implementation, each bucket points to a linked list of entries. To look up an entry, you find its bucket and then walk the list until you find an entry with the matching key.",
+      "translation": "解决冲突的技术分为两大类。第一个是§0§链地址法§1§。我们让它包含它们的集合，而不是每个存储桶包含单个条目。在经典实现中，每个存储桶都指向链表条目。要查找条目，你需要找到其存储桶，然后遍历列表，直到找到具有匹配键的条目。",
+      "placeholders": [
+        "<strong>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "In catastrophically bad cases where every entry collides in the same bucket, the data structure degrades into a single unsorted linked list with §0§O(n)§1§ lookup. In practice, it’s easy to avoid that by controlling the load factor and how entries get scattered across buckets. In typical separate-chained hash tables, it’s rare for a bucket to have more than one or two entries.",
+      "translation": "在极端糟糕的情况下，所有条目都在同一个桶中发生冲突，数据结构会退化为一个未排序的链表，查找时间复杂度为 §0§O(n)§1§。实际上，只要控制负载因子和条目在各个桶中的分布，就很容易避免这种情况。典型的链地址法哈希表中，一个桶很少包含超过一两个条目。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Separate chaining is conceptually simple§0§—§1§it’s literally an array of linked lists. Most operations are straightforward to implement, even deletion which, as we’ll see, can be a pain. But it’s not a great fit for modern CPUs. It has a lot of overhead from pointers and tends to scatter little linked list §2§nodes§3§ around in memory which isn’t great for cache usage.",
+      "translation": "链地址法在概念上很简单§0§——§1§它实际上是一个数组链表。大多数操作都很容易实现，即使是删除，正如我们将看到的，这可能会很痛苦。但它不太适合现代 CPU。它有来自指针的大量开销，并且往往会在内存中分散小的链表 §2§节点§3§，这不利于缓存的使用。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<span\nname=\"node\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "There are a few tricks to optimize this. Many implementations store the first entry right in the bucket so that in the common case where there’s only one, no extra pointer indirection is needed. You can also make each linked list node store a few entries to reduce the pointer overhead.",
+      "translation": "有一些技巧可以优化这一点。许多实现将第一个条目存储在存储桶中，因此在只有一个条目的常见情况下，不需要额外的指针间接寻址。你还可以使每个链表节点存储一些条目以减少指针开销。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§Open addressing§2§",
+      "translation": "§0§§1§开放寻址§2§",
+      "placeholders": [
+        "<a href=\"#open-addressing\" id=\"open-addressing\">",
+        "<small>20&#8202;.&#8202;2&#8202;.&#8202;2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "The other technique is §0§called§1§ §2§open addressing§3§ or (confusingly) §4§closed hashing§5§. With this technique, all entries live directly in the bucket array, with one entry per bucket. If two entries collide in the same bucket, we find a different empty bucket to use instead.",
+      "translation": "另一种技术是§0§称为§1§§2§开放寻址§3§或（令人困惑的）§4§封闭散列§5§。通过这种技术，所有条目都直接存在于存储桶数组中，每个存储桶一个条目。如果两个条目在同一个存储桶中发生冲突，我们会找到一个不同的空存储桶来代替。",
+      "placeholders": [
+        "<span name=\"open\">",
+        "</span>",
+        "<strong>",
+        "</strong>",
+        "<strong>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "It’s called “open” addressing because the entry may end up at an address (bucket) outside of its preferred one. It’s called “closed” hashing because all of the entries stay inside the array of buckets.",
+      "translation": "它被称为“开放”寻址，因为条目可能最终到达其首选地址之外的地址（桶）。它被称为“封闭”哈希，因为所有条目都保留在存储桶的数组内。",
+      "placeholders": []
+    },
+    {
+      "source": "Storing all entries in a single, big, contiguous array is great for keeping the memory representation simple and fast. But it makes all of the operations on the hash table more complex. When inserting an entry, its bucket may be full, sending us to look at another bucket. That bucket itself may be occupied and so on. This process of finding an available bucket is called §0§probing§1§, and the order that you examine buckets is a §2§probe sequence§3§.",
+      "translation": "将所有条目存储在单个大的连续数组中非常有助于保持内存表示的简单和快速。但这使得哈希表上的所有操作变得更加复杂。当插入一个条目时，它的存储桶可能已满，让我们去查看另一个存储桶。该存储桶本身可能已被占用等等。查找可用存储桶的过程称为§0§探测§1§，检查存储桶的顺序就是§2§探测序列§3§。",
+      "placeholders": [
+        "<strong>",
+        "</strong>",
+        "<strong>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "There are a §0§number§1§ of algorithms for determining which buckets to probe and how to decide which entry goes in which bucket. There’s been a ton of research here because even slight tweaks can have a large performance impact. And, on a data structure as heavily used as hash tables, that performance impact touches a very large number of real-world programs across a range of hardware capabilities.",
+      "translation": "决定探测哪些桶，以及如何分配条目，有§0§多种§1§算法。这个领域有大量研究，因为即使微小的调整，也可能显著影响性能。哈希表使用得如此广泛，这种影响会波及大量实际程序，以及各种不同性能的硬件。",
+      "placeholders": [
+        "<span name=\"probe\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "If you’d like to learn more (and you should, because some of these are really cool), look into “double hashing”, “cuckoo hashing”, “Robin Hood hashing”, and anything those lead you to.",
+      "translation": "如果你想了解更多（你应该这样做，因为其中一些真的很酷），请研究“双重哈希”、“布谷鸟哈希”、“罗宾汉哈希”以及任何这些可以引导你的东西。",
+      "placeholders": []
+    },
+    {
+      "source": "As usual in this book, we’ll pick the simplest one that gets the job done efficiently. That’s good old §0§linear probing§1§. When looking for an entry, we look in the first bucket its key maps to. If it’s not in there, we look in the very next element in the array, and so on. If we reach the end, we wrap back around to the beginning.",
+      "translation": "与本书中的惯例一样，我们将选择最简单的、能够高效完成工作的方法。这是很好的老§0§线性探测§1§。查找条目时，我们会查找其键映射到的第一个存储桶。如果它不在其中，我们将查找数组中的下一个元素，依此类推。如果到达终点，我们就会回到起点。",
+      "placeholders": [
+        "<strong>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "The good thing about linear probing is that it’s cache friendly. Since you walk the array directly in memory order, it keeps the CPU’s cache lines full and happy. The bad thing is that it’s prone to §0§clustering§1§. If you have a lot of entries with numerically similar key values, you can end up with a lot of colliding, overflowing buckets right next to each other.",
+      "translation": "线性探测的好处是它对缓存友好。由于你直接按内存顺序遍历数组，因此它可以保持 CPU 的缓存行充满且正常。坏处是它很容易§0§聚类§1§。如果你有许多具有数字相似键值的条目，则最终可能会出现许多彼此相邻的冲突、溢出的存储桶。",
+      "placeholders": [
+        "<strong>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "Compared to separate chaining, open addressing can be harder to wrap your head around. I think of open addressing as similar to separate chaining except that the “list” of nodes is threaded through the bucket array itself. Instead of storing the links between them in pointers, the connections are calculated implicitly by the order that you look through the buckets.",
+      "translation": "与链地址法相比，开放寻址可能更难理解。我认为开放寻址与链地址法类似，只是节点的“列表”通过存储桶数组本身进行线程化。连接不是将它们之间的链接存储在指针中，而是根据你查看存储桶的顺序隐式计算。",
+      "placeholders": []
+    },
+    {
+      "source": "The tricky part is that more than one of these implicit lists may be interleaved together. Let’s walk through an example that covers all the interesting cases. We’ll ignore values for now and just worry about a set of keys. We start with an empty array of 8 buckets.",
+      "translation": "棘手的部分是这些隐式列表中的多个可能会交错在一起。让我们来看一个涵盖所有有趣案例的示例。我们暂时忽略值，只关心一组键。我们从 8 个桶的空数组开始。",
+      "placeholders": []
+    },
+    {
+      "source": "We decide to insert “bagel”. The first letter, “b” (ASCII value 98), modulo the array size (8) puts it in bucket 2.",
+      "translation": "我们决定插入“bagel”。将第一个字母“b”（ASCII 值为 98）按数组大小（8）取模，就会把它放入桶 2。",
+      "placeholders": []
+    },
+    {
+      "source": "Next, we insert “jam”. That also wants to go in bucket 2 (106 mod 8 = 2), but that bucket’s taken. We keep probing to the next bucket. It’s empty, so we put it there.",
+      "translation": "接下来，我们插入“果酱”。它还想进入桶 2 (106 mod 8 = 2)，但该桶已被占用。我们不断探测下一个桶。它是空的，所以我们把它放在那里。",
+      "placeholders": []
+    },
+    {
+      "source": "We insert “fruit”, which happily lands in bucket 6.",
+      "translation": "我们插入“水果”，它很高兴地落在第 6 号桶中。",
+      "placeholders": []
+    },
+    {
+      "source": "Likewise, “migas” can go in its preferred bucket 5.",
+      "translation": "同样，“migas”可以放入其首选的桶 5 中。",
+      "placeholders": []
+    },
+    {
+      "source": "When we try to insert “eggs”, it also wants to be in bucket 5. That’s full, so we skip to 6. Bucket 6 is also full. Note that the entry in there is §0§not§1§ part of the same probe sequence. “Fruit” is in its preferred bucket, 6. So the 5 and 6 sequences have collided and are interleaved. We skip over that and finally put “eggs” in bucket 7.",
+      "translation": "当我们尝试插入“鸡蛋”时，它也想放入存储桶 5 中。存储桶已满，因此我们跳到存储桶 6。存储桶 6 也已满。请注意，其中的条目§0§不§1§属于同一探测序列。 “Fruit”位于其首选桶 6 中。因此 5 和 6 序列发生了冲突并交错。我们跳过这一点，最后将“鸡蛋”放入桶 7 中。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "We run into a similar problem with “nuts”. It can’t land in 6 like it wants to. Nor can it go into 7. So we keep going. But we’ve reached the end of the array, so we wrap back around to 0 and put it there.",
+      "translation": "我们在“坚果”方面也遇到了类似的问题。它无法像它想要的那样降落在 6 中。也不能进入 7。所以我们继续前进。但我们已经到达了数组的末尾，因此我们回绕到 0 并将其放在那里。",
+      "placeholders": []
+    },
+    {
+      "source": "In practice, the interleaving turns out to not be much of a problem. Even in separate chaining, we need to walk the list to check each entry’s key because multiple keys can reduce to the same bucket. With open addressing, we need to do that same check, and that also covers the case where you are stepping over entries that “belong” to a different original bucket.",
+      "translation": "实际上，交错并不是什么大问题。即使在链地址法中，我们也需要遍历列表来检查每个条目的键，因为多个键可以减少到同一个存储桶。对于开放寻址，我们需要执行相同的检查，这也涵盖了你要跳过“属于”不同原始存储桶的条目的情况。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§Hash Functions§2§",
+      "translation": "§0§§1§哈希函数§2§",
+      "placeholders": [
+        "<a href=\"#hash-functions\" id=\"hash-functions\">",
+        "<small>20&#8202;.&#8202;3</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "We can now build ourselves a reasonably efficient table for storing variable names up to eight characters long, but that limitation is still annoying. In order to relax the last constraint, we need a way to take a string of any length and convert it to a fixed-size integer.",
+      "translation": "现在，我们可以为自己构建一个相当有效的表，用于存储最多八个字符长的变量名称，但这种限制仍然令人烦恼。为了放松最后一个约束，我们需要一种方法来获取任意长度的字符串并将其转换为固定大小的整数。",
+      "placeholders": []
+    },
+    {
+      "source": "Finally, we get to the “hash” part of “hash table”. A §0§hash function§1§ takes some larger blob of data and “hashes” it to produce a fixed-size integer §2§hash code§3§ whose value depends on all of the bits of the original data. A §4§good§5§ hash function has three main goals:",
+      "translation": "最后，我们到达“哈希表”的“哈希”部分。 §0§哈希函数§1§ 采用一些较大的数据块并对其进行“散列”以生成固定大小的整数§2§散列码§3§，其值取决于原始数据的所有位。一个§4§好的§5§ 哈希函数有三个主要目标：",
+      "placeholders": [
+        "<strong>",
+        "</strong>",
+        "<strong>",
+        "</strong>",
+        "<span\nname=\"crypto\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Hash functions are also used for cryptography. In that domain, “good” has a §0§much§1§ more stringent definition to avoid exposing details about the data being hashed. We, thankfully, don’t need to worry about those concerns for this book.",
+      "translation": "哈希函数也用于密码学。在该领域，“好”有一个§0§更加严格§1§的定义，以避免暴露有关被散列的数据的详细信息。值得庆幸的是，我们不需要担心这本书的这些问题。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§It must be §1§deterministic§2§.§3§ The same input must always hash to the same number. If the same variable ends up in different buckets at different points in time, it’s gonna get really hard to find it.",
+      "translation": "§0§它必须具有§1§确定性§2§。§3§相同的输入必须始终得到相同的哈希值。如果同一个变量在不同时间落入不同的桶，要找到它就会非常困难。",
+      "placeholders": [
+        "<strong>",
+        "<em>",
+        "</em>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "§0§It must be §1§uniform§2§.§3§ Given a typical set of inputs, it should produce a wide and evenly distributed range of output numbers, with as few clumps or patterns as possible. We want it to §4§scatter§5§ values across the whole numeric range to minimize collisions and clustering.",
+      "translation": "§0§它必须§1§均匀§2§。§3§给定一组典型的输入，它应该产生广泛且均匀分布的输出数字，并且具有尽可能少的团块或模式。我们希望它在整个数值范围内§4§分散§5§值，以最大限度地减少冲突和聚类。",
+      "placeholders": [
+        "<strong>",
+        "<em>",
+        "</em>",
+        "</strong>",
+        "<span name=\"scatter\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "§0§It must be §1§fast§2§.§3§ Every operation on the hash table requires us to hash the key first. If hashing is slow, it can potentially cancel out the speed of the underlying array storage.",
+      "translation": "§0§它必须§1§快§2§。§3§哈希表上的每个操作都需要我们首先对键进行哈希处理。如果散列速度很慢，则可能会抵消底层数组存储的速度。",
+      "placeholders": [
+        "<strong>",
+        "<em>",
+        "</em>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "One of the original names for a hash table was “scatter table” because it takes the entries and scatters them throughout the array. The word “hash” came from the idea that a hash function takes the input data, chops it up, and tosses it all together into a pile to come up with a single number from all of those bits.",
+      "translation": "哈希表的原始名称之一是“分散表”，因为它获取条目并将它们分散在整个数组中。 “哈希”这个词来自这样的想法：哈希函数获取输入数据，将其切碎，然后将其全部扔在一起，从所有这些位中得出一个数字。",
+      "placeholders": []
+    },
+    {
+      "source": "There is a veritable pile of hash functions out there. Some are old and optimized for architectures no one uses anymore. Some are designed to be fast, others cryptographically secure. Some take advantage of vector instructions and cache sizes for specific chips, others aim to maximize portability.",
+      "translation": "那里有一堆名副其实的哈希函数。有些是旧的，并且针对没有人再使用的架构进行了优化。有些被设计为快速，另一些则以加密方式安全。有些利用特定芯片的向量指令和缓存大小，其他则旨在最大限度地提高可移植性。",
+      "placeholders": []
+    },
+    {
+      "source": "There are people out there for whom designing and evaluating hash functions is, like, their §0§jam§1§. I admire them, but I’m not mathematically astute enough to §2§be§3§ one. So for clox, I picked a simple, well-worn hash function called §4§FNV-1a§5§ that’s served me fine over the years. Consider §6§trying§7§ out different ones in your code and see if they make a difference.",
+      "translation": "对有些人来说，设计和求值哈希函数就是他们的§0§拿手好戏§1§。我很佩服他们，但自己的数学功底还不足以§2§成为§3§其中一员。因此，我为 clox 选了一个简单、久经使用的哈希函数：§4§FNV-1a§5§。它这些年来一直很好用。不妨在你的代码中§6§尝试§7§不同的哈希函数，看看是否会产生差别。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>",
+        "<a href=\"http://www.isthe.com/chongo/tech/comp/fnv/\">",
+        "</a>",
+        "<span\nname=\"thing\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Who knows, maybe hash functions could turn out to be your thing too?",
+      "translation": "谁知道呢，也许哈希函数也会成为你的菜呢？",
+      "placeholders": []
+    },
+    {
+      "source": "OK, that’s a quick run through of buckets, load factors, open addressing, collision resolution, and hash functions. That’s an awful lot of text and not a lot of real code. Don’t worry if it still seems vague. Once we’re done coding it up, it will all click into place.",
+      "translation": "好了，我们快速介绍了桶、负载因子、开放寻址、冲突处理和哈希函数。文字很多，实际代码却不多。现在仍觉得模糊也不用担心，等代码写完，一切就会清楚了。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§Building a Hash Table§2§",
+      "translation": "§0§§1§构建哈希表§2§",
+      "placeholders": [
+        "<a href=\"#building-a-hash-table\" id=\"building-a-hash-table\">",
+        "<small>20&#8202;.&#8202;4</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "The great thing about hash tables compared to other classic techniques like balanced search trees is that the actual data structure is so simple. Ours goes into a new module.",
+      "translation": "相比平衡搜索树等经典技术，哈希表的一大优势是实际的数据结构很简单。我们的实现放在一个新模块中。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§table.h§1§§2§ create new file",
+      "translation": "§0§table.h§1§ §2§创建新文件",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§table.h§1§, create new file",
+      "translation": "§0§table.h§1§，创建新文件",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "A hash table is an array of entries. As in our dynamic array earlier, we keep track of both the allocated size of the array (§0§) and the number of key/value pairs currently stored in it (§1§). The ratio of count to capacity is exactly the load factor of the hash table.",
+      "translation": "哈希表是数组条目。与之前的动态数组一样，我们跟踪数组的分配大小 (§0§) 以及当前存储在其中的键/值对的数量 (§1§)。计数与容量的比例正好是哈希表的负载因子。",
+      "placeholders": [
+        "<code>capacity</code>",
+        "<code>count</code>"
+      ]
+    },
+    {
+      "source": "Each entry is one of these:",
+      "translation": "每个条目都是以下之一：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§table.h§1§",
+      "translation": "§0§table.h§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§table.h§1§",
+      "translation": "§0§table.h§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "It’s a simple key/value pair. Since the key is always a §0§string§1§, we store the ObjString pointer directly instead of wrapping it in a Value. It’s a little faster and smaller this way.",
+      "translation": "这是一个简单的键/值对。由于键始终是一个§0§字符串§1§，因此我们直接存储 ObjString 指针，而不是将其包装在 Value 中。这样会更快一些，也更小一些。",
+      "placeholders": [
+        "<span\nname=\"string\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "In clox, we only need to support keys that are strings. Handling other types of keys doesn’t add much complexity. As long as you can compare two objects for equality and reduce them to sequences of bits, it’s easy to use them as hash keys.",
+      "translation": "在 clox 中，我们只需要支持字符串形式的键。处理其他类型的键不会增加太多复杂性。只要你可以比较两个对象是否相等并将它们简化为位序列，就可以轻松地将它们用作哈希键。",
+      "placeholders": []
+    },
+    {
+      "source": "To create a new, empty hash table, we declare a constructor-like function.",
+      "translation": "要创建一个新的空哈希表，我们声明一个类似构造函数的函数。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§table.h§1§§2§ add after struct §3§Table§4§",
+      "translation": "§0§table.h§1§ §2§ 在结构体 §3§Table§4§ 之后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§table.h§1§, add after struct §2§Table§3§",
+      "translation": "§0§table.h§1§，添加在 struct §2§Table§3§ 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "We need a new implementation file to define that. While we’re at it, let’s get all of the pesky includes out of the way.",
+      "translation": "需要一个新的实现文件来定义它。顺便先把这些恼人的头文件包含都处理好。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§table.c§1§§2§ create new file",
+      "translation": "§0§table.c§1§ §2§创建新文件",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§table.c§1§, create new file",
+      "translation": "§0§table.c§1§，创建新文件",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "As in our dynamic value array type, a hash table initially starts with zero capacity and a §0§ array. We don’t allocate anything until needed. Assuming we do eventually allocate something, we need to be able to free it too.",
+      "translation": "与我们的动态值数组类型一样，哈希表最初以零容量启动，§0§ 数组初始启动。除非需要，我们不会分配任何东西。假设我们最终分配了一些东西，我们也需要能够释放它。",
+      "placeholders": [
+        "<code>NULL</code>"
+      ]
+    },
+    {
+      "source": "§0§table.h§1§§2§ add after §3§initTable§4§()",
+      "translation": "§0§table.h§1§ §2§在§3§initTable§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§table.h§1§, add after §2§initTable§3§()",
+      "translation": "§0§table.h§1§，添加在 §2§initTable§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "And its glorious implementation:",
+      "translation": "及其辉煌的实施：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§table.c§1§§2§ add after §3§initTable§4§()",
+      "translation": "§0§table.c§1§ §2§在§3§initTable§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§table.c§1§, add after §2§initTable§3§()",
+      "translation": "§0§table.c§1§，添加在 §2§initTable§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Again, it looks just like a dynamic array. In fact, you can think of a hash table as basically a dynamic array with a really strange policy for inserting items. We don’t need to check for §0§ here since §1§ already handles that gracefully.",
+      "translation": "同样，它看起来就像动态数组。事实上，你可以将哈希表视为基本上一个动态数组，具有非常奇怪的插入项策略。我们不需要在这里检查 §0§，因为 §1§ 已经很好地处理了。",
+      "placeholders": [
+        "<code>NULL</code>",
+        "<code>FREE_ARRAY()</code>"
+      ]
+    },
+    {
+      "source": "§0§§1§Hashing strings§2§",
+      "translation": "§0§§1§计算字符串的哈希值§2§",
+      "placeholders": [
+        "<a href=\"#hashing-strings\" id=\"hashing-strings\">",
+        "<small>20&#8202;.&#8202;4&#8202;.&#8202;1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Before we can start putting entries in the table, we need to, well, hash them. To ensure that the entries get distributed uniformly throughout the array, we want a good hash function that looks at all of the bits of the key string. If it looked at, say, only the first few characters, then a series of strings that all shared the same prefix would end up colliding in the same bucket.",
+      "translation": "在我们开始将条目放入表中之前，我们需要对它们进行哈希处理。为了确保条目在整个数组中均匀分布，我们需要一个好的哈希函数来查看键字符串的所有位。例如，如果它只查看前几个字符，那么一系列共享相同前缀的字符串最终将在同一个存储桶中发生冲突。",
+      "placeholders": []
+    },
+    {
+      "source": "On the other hand, walking the entire string to calculate the hash is kind of slow. We’d lose some of the performance benefit of the hash table if we had to walk the string every time we looked for a key in the table. So we’ll do the obvious thing: cache it.",
+      "translation": "另一方面，遍历整个字符串来计算哈希值有点慢。如果每次在表中查找键时都必须遍历字符串，我们就会失去哈希表的一些性能优势。所以我们会做显而易见的事情：缓存它。",
+      "placeholders": []
+    },
+    {
+      "source": "Over in the “object” module in ObjString, we add:",
+      "translation": "在 ObjString 的“对象”模块中，我们添加：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§object.h§1§§2§ in struct §3§ObjString§4§",
+      "translation": "§0§object.h§1§ §2§ 结构体 §3§ObjString§4§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§object.h§1§, in struct §2§ObjString§3§",
+      "translation": "§0§object.h§1§，结构体 §2§ObjString§3§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Each ObjString stores the hash code for its string. Since strings are immutable in Lox, we can calculate the hash code once up front and be certain that it will never get invalidated. Caching it eagerly makes a kind of sense: allocating the string and copying its characters over is already an §0§O(n)§1§ operation, so it’s a good time to also do the §2§O(n)§3§ calculation of the string’s hash.",
+      "translation": "每个 ObjString 都保存字符串的哈希码。Lox 中的字符串不可变，因此可以预先计算一次哈希码，之后它不会失效。提前缓存也很合理：分配字符串并复制字符本来就是 §0§O(n)§1§ 操作，因此正适合顺便完成字符串哈希的 §2§O(n)§3§ 计算。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Whenever we call the internal function to allocate a string, we pass in its hash code.",
+      "translation": "每当我们调用内部函数来分配一个字符串时，我们都会传入它的哈希码。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§object.c§1§§2§ function §3§allocateString§4§()§5§ replace 1 line",
+      "translation": "§0§object.c§1§§2§ 函数 §3§allocateString§4§()§5§ 替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§object.c§1§, function §2§allocateString§3§(), replace 1 line",
+      "translation": "§0§object.c§1§、函数 §2§allocateString§3§()，替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "That function simply stores the hash in the struct.",
+      "translation": "函数只是将哈希值存储在结构中。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§object.c§1§§2§ in §3§allocateString§4§()",
+      "translation": "§0§object.c§1§ §2§ 在 §3§allocateString§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§object.c§1§, in §2§allocateString§3§()",
+      "translation": "§0§object.c§1§，在 §2§allocateString§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The fun happens over at the callers. §0§ is called from two places: the function that copies a string and the one that takes ownership of an existing dynamically allocated string. We’ll start with the first.",
+      "translation": "有趣的部分在调用方。§0§ 有两处调用：复制字符串的函数，以及接管现有动态分配字符串所有权的函数。先看第一处。",
+      "placeholders": [
+        "<code>allocateString()</code>"
+      ]
+    },
+    {
+      "source": "§0§object.c§1§§2§ in §3§copyString§4§()",
+      "translation": "§0§object.c§1§ §2§ 在 §3§copyString§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§object.c§1§, in §2§copyString§3§()",
+      "translation": "§0§object.c§1§，在 §2§copyString§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "No magic here. We calculate the hash code and then pass it along.",
+      "translation": "这里没有魔法。我们计算哈希码然后将其传递。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§object.c§1§§2§ in §3§copyString§4§()§5§ replace 1 line",
+      "translation": "§0§object.c§1§§2§中的§3§copyString§4§()§5§替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§object.c§1§, in §2§copyString§3§(), replace 1 line",
+      "translation": "§0§object.c§1§，在§2§copyString§3§()中，替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The other string function is similar.",
+      "translation": "另一个字符串函数类似。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§object.c§1§§2§ in §3§takeString§4§()§5§ replace 1 line",
+      "translation": "§0§object.c§1§§2§中的§3§takeString§4§()§5§替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§object.c§1§, in §2§takeString§3§(), replace 1 line",
+      "translation": "§0§object.c§1§，在§2§takeString§3§()中，替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The interesting code is over here:",
+      "translation": "有趣的代码在这里：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§object.c§1§§2§ add after §3§allocateString§4§()",
+      "translation": "§0§object.c§1§ §2§在§3§allocateString§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§object.c§1§, add after §2§allocateString§3§()",
+      "translation": "§0§object.c§1§，添加在 §2§allocateString§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "This is the actual bona fide “hash function” in clox. The algorithm is called “FNV-1a”, and is the shortest decent hash function I know. Brevity is certainly a virtue in a book that aims to show you every line of code.",
+      "translation": "这是 clox 中真实的“哈希函数”。该算法称为“FNV-1a”，是我所知道的最短的哈希函数。对于一本旨在向你展示每一行代码的书来说，简洁无疑是一种美德。",
+      "placeholders": []
+    },
+    {
+      "source": "The basic idea is pretty simple, and many hash functions follow the same pattern. You start with some initial hash value, usually a constant with certain carefully chosen mathematical properties. Then you walk the data to be hashed. For each byte (or sometimes word), you mix the bits into the hash value somehow, and then scramble the resulting bits around some.",
+      "translation": "基本思路很简单，许多哈希函数都遵循相同模式：从一个初始哈希值开始，通常是具有精心挑选的数学性质的常量，然后遍历要计算哈希的数据。对每个字节（有时是机器字），以某种方式把它的位混入哈希值，再对所得的位做一些扰乱。",
+      "placeholders": []
+    },
+    {
+      "source": "What it means to “mix” and “scramble” can get pretty sophisticated. Ultimately, though, the basic goal is §0§uniformity§1§§2§—§3§we want the resulting hash values to be as widely scattered around the numeric range as possible to avoid collisions and clustering.",
+      "translation": "“混合”和“打乱”的含义可能会变得相当复杂。不过，最终的基本目标是§0§一致性§1§§2§——§3§我们希望生成的哈希值尽可能广泛地分散在数字范围内，以避免冲突和聚集。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "§0§§1§Inserting entries§2§",
+      "translation": "§0§§1§插入条目§2§",
+      "placeholders": [
+        "<a href=\"#inserting-entries\" id=\"inserting-entries\">",
+        "<small>20&#8202;.&#8202;4&#8202;.&#8202;2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Now that string objects know their hash code, we can start putting them into hash tables.",
+      "translation": "现在字符串对象知道了它们的哈希码，我们可以开始将它们放入哈希表中。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§table.h§1§§2§ add after §3§freeTable§4§()",
+      "translation": "§0§table.h§1§ §2§在§3§freeTable§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§table.h§1§, add after §2§freeTable§3§()",
+      "translation": "§0§table.h§1§，添加在 §2§freeTable§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "This function adds the given key/value pair to the given hash table. If an entry for that key is already present, the new value overwrites the old value. The function returns §0§ if a new entry was added. Here’s the implementation:",
+      "translation": "此函数将给定的键/值对添加到给定的哈希表。如果该键的条目已存在，则新值将覆盖旧值。如果添加了新条目，则函数返回 §0§。这是实现：",
+      "placeholders": [
+        "<code>true</code>"
+      ]
+    },
+    {
+      "source": "§0§table.c§1§§2§ add after §3§freeTable§4§()",
+      "translation": "§0§table.c§1§ §2§在§3§freeTable§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§table.c§1§, add after §2§freeTable§3§()",
+      "translation": "§0§table.c§1§，添加在 §2§freeTable§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Most of the interesting logic is in §0§ which we’ll get to soon. That function’s job is to take a key and figure out which bucket in the array it should go in. It returns a pointer to that bucket§1§—§2§the address of the Entry in the array.",
+      "translation": "大多数有趣的逻辑都在 §0§ 中，我们很快就会讲到。 函数的工作是获取一个键并找出它应该进入数组中的哪个存储桶。它会向该存储桶返回一个指针§1§——§2§数组中条目的地址。",
+      "placeholders": [
+        "<code>findEntry()</code>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Once we have a bucket, inserting is straightforward. We update the hash table’s size, taking care to not increase the count if we overwrote the value for an already-present key. Then we copy the key and value into the corresponding fields in the Entry.",
+      "translation": "找到桶之后，插入就很简单了。我们更新哈希表的大小，并注意：如果覆盖的是已有键的值，就不要增加计数。然后，把键和值复制到 Entry 的相应字段中。",
+      "placeholders": []
+    },
+    {
+      "source": "We’re missing a little something here, though. We haven’t actually allocated the Entry array yet. Oops! Before we can insert anything, we need to make sure we have an array, and that it’s big enough.",
+      "translation": "不过，我们在这里遗漏了一些东西。我们还没有实际分配条目数组。哎呀！在插入任何内容之前，我们需要确保我们有一个数组，并且它足够大。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§table.c§1§§2§ in §3§tableSet§4§()",
+      "translation": "§0§table.c§1§ §2§ 在 §3§tableSet§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§table.c§1§, in §2§tableSet§3§()",
+      "translation": "§0§table.c§1§，在 §2§tableSet§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "This is similar to the code we wrote a while back for growing a dynamic array. If we don’t have enough capacity to insert an item, we reallocate and grow the array. The §0§ macro takes an existing capacity and grows it by a multiple to ensure that we get amortized constant performance over a series of inserts.",
+      "translation": "这类似于我们不久前编写的用于增长动态数组的代码。如果我们没有足够的容量来插入项目，我们会重新分配并增加数组。 §0§ 宏采用现有容量并将其增加数倍，以确保我们在一系列插入中获得摊还恒定的性能。",
+      "placeholders": [
+        "<code>GROW_CAPACITY()</code>"
+      ]
+    },
+    {
+      "source": "The interesting difference here is that §0§ constant.",
+      "translation": "这里有趣的区别是 §0§ 常数。",
+      "placeholders": [
+        "<code>TABLE_MAX_LOAD</code>"
+      ]
+    },
+    {
+      "source": "§0§table.c§1§",
+      "translation": "§0§table.c§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§table.c§1§",
+      "translation": "§0§table.c§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "This is how we manage the table’s §0§load§1§ factor. We don’t grow when the capacity is completely full. Instead, we grow the array before then, when the array becomes at least 75% full.",
+      "translation": "这就是控制哈希表§0§负载§1§因子的方式。我们不会等容量完全用满才扩容，而是在数组占用率达到至少 75% 时就提前扩容。",
+      "placeholders": [
+        "<span name=\"75\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Ideal max load factor varies based on the hash function, collision-handling strategy, and typical keysets you’ll see. Since a toy language like Lox doesn’t have “real world” data sets, it’s hard to optimize this, and I picked 75% somewhat arbitrarily. When you build your own hash tables, benchmark and tune this.",
+      "translation": "理想的最大值负载因子根据哈希函数、冲突处理策略和你将看到的典型键集而变化。由于像 Lox 这样的玩具语言没有“现实世界”的数据集，因此很难优化它，我选择 75% 有点武断。当你构建自己的哈希表时，请对其进行基准测试和调整。",
+      "placeholders": []
+    },
+    {
+      "source": "We’ll get to the implementation of §0§ soon. First, let’s look at that §1§ function you’ve been wondering about.",
+      "translation": "我们很快就会实现 §0§。首先，让我们看看你一直想知道的 §1§ 函数。",
+      "placeholders": [
+        "<code>adjustCapacity()</code>",
+        "<code>findEntry()</code>"
+      ]
+    },
+    {
+      "source": "§0§table.c§1§§2§ add after §3§freeTable§4§()",
+      "translation": "§0§table.c§1§ §2§在§3§freeTable§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§table.c§1§, add after §2§freeTable§3§()",
+      "translation": "§0§table.c§1§，添加在 §2§freeTable§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "This function is the real core of the hash table. It’s responsible for taking a key and an array of buckets, and figuring out which bucket the entry belongs in. This function is also where linear probing and collision handling come into play. We’ll use §0§ both to look up existing entries in the hash table and to decide where to insert new ones.",
+      "translation": "这个函数才是哈希表的真正核心。它负责获取键和存储桶的数组，并确定条目属于哪个存储桶。这个函数也是线性探测和冲突处理发挥作用的地方。我们将使用 §0§ 来查找哈希表中的现有条目并决定在何处插入新条目。",
+      "placeholders": [
+        "<code>findEntry()</code>"
+      ]
+    },
+    {
+      "source": "For all that, there isn’t much to it. First, we use modulo to map the key’s hash code to an index within the array’s bounds. That gives us a bucket index where, ideally, we’ll be able to find or place the entry.",
+      "translation": "尽管如此，并没有太多内容。首先，我们使用模将键的哈希码映射到数组范围内的索引。这为我们提供了一个桶索引，理想情况下，我们能够在其中找到或放置条目。",
+      "placeholders": []
+    },
+    {
+      "source": "There are a few cases to check for:",
+      "translation": "有几种情况需要检查：",
+      "placeholders": []
+    },
+    {
+      "source": "If the key for the Entry at that array index is §0§, then the bucket is empty. If we’re using §1§ to look up something in the hash table, this means it isn’t there. If we’re using it to insert, it means we’ve found a place to add the new entry.",
+      "translation": "如果该数组索引处的条目的键是 §0§，则存储桶为空。如果我们使用 §1§ 在哈希表中查找某些内容，则意味着它不存在。如果我们使用它来插入，则意味着我们已经找到了添加新条目的位置。",
+      "placeholders": [
+        "<code>NULL</code>",
+        "<code>findEntry()</code>"
+      ]
+    },
+    {
+      "source": "If the key in the bucket is §0§equal§1§ to the key we’re looking for, then that key is already present in the table. If we’re doing a lookup, that’s good§2§—§3§we’ve found the key we seek. If we’re doing an insert, this means we’ll be replacing the value for that key instead of adding a new entry.",
+      "translation": "如果存储桶中的键§0§等于§1§我们正在查找的键，则该键已存在于表中。如果我们正在进行查找，那就很好§2§——§3§我们已经找到了我们要寻找的键。如果我们正在进行插入，这意味着我们将替换该键的值，而不是添加新条目。",
+      "placeholders": [
+        "<span name=\"equal\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "It looks like we’re using §0§ to see if two strings are equal. That doesn’t work, does it? There could be two copies of the same string at different places in memory. Fear not, astute reader. We’ll solve this further on. And, strangely enough, it’s a hash table that provides the tool we need.",
+      "translation": "看起来我们正在使用 §0§ 来查看两个字符串是否相等。那行不通，不是吗？内存中的不同位置可能有同一字符串的两个副本。不要害怕，精明的读者。我们将进一步解决这个问题。而且，奇怪的是，哈希表提供了我们需要的工具。",
+      "placeholders": [
+        "<code>==</code>"
+      ]
+    },
+    {
+      "source": "Otherwise, the bucket has an entry in it, but with a different key. This is a collision. In that case, we start probing. That’s what that §0§ loop does. We start at the bucket where the entry would ideally go. If that bucket is empty or has the same key, we’re done. Otherwise, we advance to the next element§1§—§2§this is the §3§linear§4§ part of “linear probing”§5§—§6§and check there. If we go past the end of the array, that second modulo operator wraps us back around to the beginning.",
+      "translation": "否则，存储桶中有一个条目，但具有不同的键。这是一次冲突。在这种情况下，我们开始探测。这就是 §0§ 循环的作用。我们从理想的条目所在的桶开始。如果该存储桶是空的或具有相同的键，那么我们就完成了。否则，我们前进到下一个元素§1§——§2§这是“线性探测”的§3§线性§4§部分§5§——§6§并检查那里。如果我们越过数组的末尾，第二个模运算符会将我们带回到开头。",
+      "placeholders": [
+        "<code>for</code>",
+        "<span class=\"em\">",
+        "</span>",
+        "<em>",
+        "</em>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "We exit the loop when we find either an empty bucket or a bucket with the same key as the one we’re looking for. You might be wondering about an infinite loop. What if we collide with §0§every§1§ bucket? Fortunately, that can’t happen thanks to our load factor. Because we grow the array as soon as it gets close to being full, we know there will always be empty buckets.",
+      "translation": "找到空桶，或者找到键与目标键相同的桶时，就退出循环。你也许担心死循环：如果与§0§每个§1§桶都冲突怎么办？负载因子保证了这不会发生。数组接近满时就会扩容，因此总有空桶。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "We return directly from within the loop, yielding a pointer to the found Entry so the caller can either insert something into it or read from it. Way back in §0§, the function that first kicked this off, we store the new entry in that returned bucket and we’re done.",
+      "translation": "我们直接从循环内返回，为找到的 Entry 生成指针，以便调用者可以向其中插入内容或从中读取内容。早在 §0§（首先启动此操作的函数）中，我们将新条目存储在返回的存储桶中，然后就完成了。",
+      "placeholders": [
+        "<code>tableSet()</code>"
+      ]
+    },
+    {
+      "source": "§0§§1§Allocating and resizing§2§",
+      "translation": "§0§§1§分配与调整大小§2§",
+      "placeholders": [
+        "<a href=\"#allocating-and-resizing\" id=\"allocating-and-resizing\">",
+        "<small>20&#8202;.&#8202;4&#8202;.&#8202;3</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Before we can put entries in the hash table, we do need a place to actually store them. We need to allocate an array of buckets. That happens in this function:",
+      "translation": "在我们将条目放入哈希表之前，我们确实需要一个地方来实际存储它们。我们需要分配数组的桶。这发生在这个函数中：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§table.c§1§§2§ add after §3§findEntry§4§()",
+      "translation": "§0§table.c§1§ §2§在§3§findEntry§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§table.c§1§, add after §2§findEntry§3§()",
+      "translation": "§0§table.c§1§，添加在 §2§findEntry§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "We create a bucket array with §0§ entries. After we allocate the array, we initialize every element to be an empty bucket and then store the array (and its capacity) in the hash table’s main struct. This code is fine for when we insert the very first entry into the table, and we require the first allocation of the array. But what about when we already have one and we need to grow it?",
+      "translation": "我们创建一个包含 §0§ 条目的存储桶数组。分配数组后，我们将每个元素初始化为空桶，然后将数组 （及其容量）存储在哈希表的主结构中。当我们将第一个条目插入表中并且需要第一次分配数组时，此代码适用。但是，当我们已经有了一个并且需要扩展它时怎么办？",
+      "placeholders": [
+        "<code>capacity</code>"
+      ]
+    },
+    {
+      "source": "Back when we were doing a dynamic array, we could just use §0§ and let the C standard library copy everything over. That doesn’t work for a hash table. Remember that to choose the bucket for each entry, we take its hash key §1§modulo the array size§2§. That means that when the array size changes, entries may end up in different buckets.",
+      "translation": "当我们做动态数组时，我们可以只使用 §0§ 并让 C 标准库复制所有内容。这对于哈希表不起作用。请记住，要为每个条目选择存储桶，我们将其哈希键§1§以数组大小为模§2§。这意味着当数组大小发生变化时，条目可能最终位于不同的存储桶中。",
+      "placeholders": [
+        "<code>realloc()</code>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Those new buckets may have new collisions that we need to deal with. So the simplest way to get every entry where it belongs is to rebuild the table from scratch by re-inserting every entry into the new empty array.",
+      "translation": "这些新的桶可能会产生我们需要处理的新冲突。因此，获取每个条目所属位置的最简单方法是通过将每个条目重新插入新的空数组来从头开始重建表。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§table.c§1§§2§ in §3§adjustCapacity§4§()",
+      "translation": "§0§table.c§1§ §2§ 在 §3§adjustCapacity§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§table.c§1§, in §2§adjustCapacity§3§()",
+      "translation": "§0§table.c§1§，在 §2§adjustCapacity§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "We walk through the old array front to back. Any time we find a non-empty bucket, we insert that entry into the new array. We use §0§, passing in the §1§new§2§ array instead of the one currently stored in the Table. (This is why §3§ takes a pointer directly to an Entry array and not the whole §4§ struct. That way, we can pass the new array and capacity before we’ve stored those in the struct.)",
+      "translation": "我们从前到后穿过旧的数组。每当我们找到非空存储桶时，我们都会将该条目插入到新的数组中。我们使用 §0§，传入§1§新§2§ 数组，而不是当前存储在 Table 中的值。 （这就是为什么 §3§ 将指针直接传递到 Entry 数组而不是整个 §4§ 结构。这样，我们可以在将新的数组和容量存储在结构中之前传递它们。）",
+      "placeholders": [
+        "<code>findEntry()</code>",
+        "<em>",
+        "</em>",
+        "<code>findEntry()</code>",
+        "<code>Table</code>"
+      ]
+    },
+    {
+      "source": "After that’s done, we can release the memory for the old array.",
+      "translation": "完成后，我们可以释放旧数组的内存。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§table.c§1§§2§ in §3§adjustCapacity§4§()",
+      "translation": "§0§table.c§1§ §2§ 在 §3§adjustCapacity§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§table.c§1§, in §2§adjustCapacity§3§()",
+      "translation": "§0§table.c§1§，在 §2§adjustCapacity§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "With that, we have a hash table that we can stuff as many entries into as we like. It handles overwriting existing keys and growing itself as needed to maintain the desired load capacity.",
+      "translation": "至此，我们有了一个可以按需放入任意数量条目的哈希表。它能覆盖已有键的值，并根据需要扩容，以维持期望的负载水平。",
+      "placeholders": []
+    },
+    {
+      "source": "While we’re at it, let’s also define a helper function for copying all of the entries of one hash table into another.",
+      "translation": "与此同时，我们还定义一个辅助函数，用于将一个哈希表的所有条目复制到另一个哈希表中。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§table.h§1§§2§ add after §3§tableSet§4§()",
+      "translation": "§0§table.h§1§ §2§在§3§tableSet§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§table.h§1§, add after §2§tableSet§3§()",
+      "translation": "§0§table.h§1§，添加在 §2§tableSet§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "We won’t need this until much later when we support method inheritance, but we may as well implement it now while we’ve got all the hash table stuff fresh in our minds.",
+      "translation": "直到很久以后，当我们支持方法继承时，我们才需要它，但我们最好现在就实现它，因为我们对哈希表的所有内容都还记忆犹新。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§table.c§1§§2§ add after §3§tableSet§4§()",
+      "translation": "§0§table.c§1§ §2§在§3§tableSet§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§table.c§1§, add after §2§tableSet§3§()",
+      "translation": "§0§table.c§1§，添加在 §2§tableSet§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "There’s not much to say about this. It walks the bucket array of the source hash table. Whenever it finds a non-empty bucket, it adds the entry to the destination hash table using the §0§ function we recently defined.",
+      "translation": "对此没什么好说的。它遍历源哈希表的桶数组。每当它找到一个非空桶时，它就会使用我们最近定义的 §0§ 函数将条目添加到目标哈希表中。",
+      "placeholders": [
+        "<code>tableSet()</code>"
+      ]
+    },
+    {
+      "source": "§0§§1§Retrieving values§2§",
+      "translation": "§0§§1§获取值§2§",
+      "placeholders": [
+        "<a href=\"#retrieving-values\" id=\"retrieving-values\">",
+        "<small>20&#8202;.&#8202;4&#8202;.&#8202;4</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Now that our hash table contains some stuff, let’s start pulling things back out. Given a key, we can look up the corresponding value, if there is one, with this function:",
+      "translation": "现在我们的哈希表包含了一些东西，让我们开始把东西拉出来。给定一个键，我们可以使用函数查找相应的值（如果有的话）：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§table.h§1§§2§ add after §3§freeTable§4§()",
+      "translation": "§0§table.h§1§ §2§在§3§freeTable§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§table.h§1§, add after §2§freeTable§3§()",
+      "translation": "§0§table.h§1§，添加在 §2§freeTable§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "You pass in a table and a key. If it finds an entry with that key, it returns §0§, otherwise it returns §1§. If the entry exists, the §2§ output parameter points to the resulting value.",
+      "translation": "传入一个哈希表和一个键。如果找到该键对应的条目，就返回 §0§，否则返回 §1§。如果条目存在，输出形参 §2§ 指向所得的值。",
+      "placeholders": [
+        "<code>true</code>",
+        "<code>false</code>",
+        "<code>value</code>"
+      ]
+    },
+    {
+      "source": "Since §0§ already does the hard work, the implementation isn’t bad.",
+      "translation": "由于 §0§ 已经完成了艰苦的工作，所以实现还不错。",
+      "placeholders": [
+        "<code>findEntry()</code>"
+      ]
+    },
+    {
+      "source": "§0§table.c§1§§2§ add after §3§findEntry§4§()",
+      "translation": "§0§table.c§1§ §2§在§3§findEntry§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§table.c§1§, add after §2§findEntry§3§()",
+      "translation": "§0§table.c§1§，添加在 §2§findEntry§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "If the table is completely empty, we definitely won’t find the entry, so we check for that first. This isn’t just an optimization§0§—§1§it also ensures that we don’t try to access the bucket array when the array is §2§. Otherwise, we let §3§ work its magic. That returns a pointer to a bucket. If the bucket is empty, which we detect by seeing if the key is §4§, then we didn’t find an Entry with our key. If §5§ does return a non-empty Entry, then that’s our match. We take the Entry’s value and copy it to the output parameter so the caller can get it. Piece of cake.",
+      "translation": "如果表完全为空，我们肯定找不到所需的条目，因此首先检查表是否为空。这不仅是一项优化§0§——§1§还保证了在桶数组为 §2§ 时，我们不会尝试访问它。否则，就让 §3§ 发挥作用。它会返回一个指向桶的指针。若桶为空，也就是键为 §4§，就说明没有找到包含所需键的 Entry。如果 §5§ 返回了一个非空的 Entry，那就是我们要找的条目。我们取出 Entry 中的值，将它复制到输出参数中，供调用者使用。轻而易举。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<code>NULL</code>",
+        "<code>findEntry()</code>",
+        "<code>NULL</code>",
+        "<code>findEntry()</code>"
+      ]
+    },
+    {
+      "source": "§0§§1§Deleting entries§2§",
+      "translation": "§0§§1§删除条目§2§",
+      "placeholders": [
+        "<a href=\"#deleting-entries\" id=\"deleting-entries\">",
+        "<small>20&#8202;.&#8202;4&#8202;.&#8202;5</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "There is one more fundamental operation a full-featured hash table needs to support: removing an entry. This seems pretty obvious, if you can add things, you should be able to §0§un§1§-add them, right? But you’d be surprised how many tutorials on hash tables omit this.",
+      "translation": "全功能的哈希表需要支持一项更基本的操作：删除条目。这看起来很明显，如果你可以添加东西，你应该能够§0§取消§1§添加它们，对吧？但你会惊讶地发现哈希表上有多少教程忽略了这一点。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "I could have taken that route too. In fact, we use deletion in clox only in a tiny edge case in the VM. But if you want to actually understand how to completely implement a hash table, this feels important. I can sympathize with their desire to overlook it. As we’ll see, deleting from a hash table that uses §0§open§1§ addressing is tricky.",
+      "translation": "我也可以走那条路。事实上，我们仅在 VM 中的微小边缘情况下使用 clox 中的删除。但如果你想真正了解如何完全实现哈希表，这感觉很重要。我可以理解他们想要忽视这一点的愿望。正如我们将看到的，从使用 §0§open§1§ 寻址的哈希表中删除是很棘手的。",
+      "placeholders": [
+        "<span name=\"delete\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "With separate chaining, deleting is as easy as removing a node from a linked list.",
+      "translation": "使用链地址法，删除就像从链表中删除节点一样简单。",
+      "placeholders": []
+    },
+    {
+      "source": "At least the declaration is simple.",
+      "translation": "至少声明很简单。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§table.h§1§§2§ add after §3§tableSet§4§()",
+      "translation": "§0§table.h§1§ §2§在§3§tableSet§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§table.h§1§, add after §2§tableSet§3§()",
+      "translation": "§0§table.h§1§，添加在 §2§tableSet§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The obvious approach is to mirror insertion. Use §0§ to look up the entry’s bucket. Then clear out the bucket. Done!",
+      "translation": "最明显的方法是镜像插入。使用 §0§ 查找该条目的存储桶。然后清理桶。完毕！",
+      "placeholders": [
+        "<code>findEntry()</code>"
+      ]
+    },
+    {
+      "source": "In cases where there are no collisions, that works fine. But if a collision has occurred, then the bucket where the entry lives may be part of one or more implicit probe sequences. For example, here’s a hash table containing three keys all with the same preferred bucket, 2:",
+      "translation": "在没有冲突的情况下，效果很好。但如果发生了冲突，则该条目所在的存储桶可能是一个或多个隐式探测序列的一部分。例如，这是一个哈希表，其中包含三个键，所有键都具有相同的首选存储桶 2：",
+      "placeholders": []
+    },
+    {
+      "source": "Remember that when we’re walking a probe sequence to find an entry, we know we’ve reached the end of a sequence and that the entry isn’t present when we hit an empty bucket. It’s like the probe sequence is a list of entries and an empty entry terminates that list.",
+      "translation": "请记住，当我们遍历探测序列以查找条目时，我们知道我们已经到达序列的末尾，并且当我们遇到空桶时该条目不存在。这就像探测序列是一个条目列表，一个空条目终止该列表。",
+      "placeholders": []
+    },
+    {
+      "source": "If we delete “biscuit” by simply clearing the Entry, then we break that probe sequence in the middle, leaving the trailing entries orphaned and unreachable. Sort of like removing a node from a linked list without relinking the pointer from the previous node to the next one.",
+      "translation": "如果只是清空 Entry 来删除“biscuit”，就会从中间截断探测序列，使后面的条目失去联系、无法访问。这就像删除链表节点，却没有把前一个节点的指针重新接到后一个节点。",
+      "placeholders": []
+    },
+    {
+      "source": "If we later try to look for “jam”, we’d start at “bagel”, stop at the next empty Entry, and never find it.",
+      "translation": "如果我们稍后尝试寻找“jam”，我们将从“bagel”开始，停在下一个空条目，并且永远找不到它。",
+      "placeholders": []
+    },
+    {
+      "source": "To solve this, most implementations use a trick called §0§§1§tombstones§2§§3§. Instead of clearing the entry on deletion, we replace it with a special sentinel entry called a “tombstone”. When we are following a probe sequence during a lookup, and we hit a tombstone, we §4§don’t§5§ treat it like an empty slot and stop iterating. Instead, we keep going so that deleting an entry doesn’t break any implicit collision chains and we can still find entries after it.",
+      "translation": "大多数实现用一种称为§0§§1§墓碑标记§2§§3§的技巧来解决这个问题。删除时不把条目清空，而是替换成一种特殊的哨兵条目，也就是“墓碑标记”。查找时沿探测序列前进，遇到墓碑标记，§4§不会§5§把它当作空槽而停止，而是继续探测。这样，删除条目就不会破坏隐式的冲突链，后面的条目仍能被找到。",
+      "placeholders": [
+        "<span\nname=\"tombstone\">",
+        "<strong>",
+        "</strong>",
+        "</span>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The code looks like this:",
+      "translation": "代码如下所示：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§table.c§1§§2§ add after §3§tableSet§4§()",
+      "translation": "§0§table.c§1§ §2§在§3§tableSet§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§table.c§1§, add after §2§tableSet§3§()",
+      "translation": "§0§table.c§1§，添加在 §2§tableSet§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "First, we find the bucket containing the entry we want to delete. (If we don’t find it, there’s nothing to delete, so we bail out.) We replace the entry with a tombstone. In clox, we use a §0§ key and a §1§ value to represent that, but any representation that can’t be confused with an empty bucket or a valid entry works.",
+      "translation": "首先，我们找到包含要删除的条目的存储桶。 （如果我们找不到它，就没有什么可删除的，所以我们退出。）我们用墓碑标记替换该条目。在 clox 中，我们使用 §0§ 键和 §1§ 值来表示它，但任何不能与空存储桶或有效条目混淆的表示都可以。",
+      "placeholders": [
+        "<code>NULL</code>",
+        "<code>true</code>"
+      ]
+    },
+    {
+      "source": "That’s all we need to do to delete an entry. Simple and fast. But all of the other operations need to correctly handle tombstones too. A tombstone is a sort of “half” entry. It has some of the characteristics of a present entry, and some of the characteristics of an empty one.",
+      "translation": "这就是我们删除条目所需要做的全部工作。简单快捷。但所有其他操作也需要正确处理墓碑标记。 墓碑标记是一种“半”条目。它具有当前条目的一些特征和空条目的一些特征。",
+      "placeholders": []
+    },
+    {
+      "source": "When we are following a probe sequence during a lookup, and we hit a tombstone, we note it and keep going.",
+      "translation": "当我们在查找过程中跟踪探测序列并命中墓碑标记时，我们会记下它并继续。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§table.c§1§§2§ in §3§findEntry§4§()§5§ replace 3 lines",
+      "translation": "§0§table.c§1§§2§中的§3§findEntry§4§()§5§替换 3 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§table.c§1§, in §2§findEntry§3§(), replace 3 lines",
+      "translation": "§0§table.c§1§，在§2§findEntry§3§()中，替换 3 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The first time we pass a tombstone, we store it in this local variable:",
+      "translation": "我们第一次传递墓碑标记时，我们将它存储在这个局部变量中：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§table.c§1§§2§ in §3§findEntry§4§()",
+      "translation": "§0§table.c§1§ §2§ 在 §3§findEntry§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§table.c§1§, in §2§findEntry§3§()",
+      "translation": "§0§table.c§1§，在 §2§findEntry§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "If we reach a truly empty entry, then the key isn’t present. In that case, if we have passed a tombstone, we return its bucket instead of the later empty one. If we’re calling §0§ in order to insert a node, that lets us treat the tombstone bucket as empty and reuse it for the new entry.",
+      "translation": "如果到达一个真正为空的条目，就说明键不在表中。这时，如果之前经过了一个墓碑标记，我们就返回那个墓碑所在的桶，而不是后面这个空桶。如果调用 §0§ 是为了插入节点，就可以把墓碑所在的桶当作空桶，将其重新用于新的条目。",
+      "placeholders": [
+        "<code>findEntry()</code>"
+      ]
+    },
+    {
+      "source": "Reusing tombstone slots automatically like this helps reduce the number of tombstones wasting space in the bucket array. In typical use cases where there is a mixture of insertions and deletions, the number of tombstones grows for a while and then tends to stabilize.",
+      "translation": "像这样自动重用墓碑标记插槽有助于减少墓碑标记浪费桶数组空间的数量。在混合插入和删除的典型用例中，墓碑标记的数量会增长一段时间，然后趋于稳定。",
+      "placeholders": []
+    },
+    {
+      "source": "Even so, there’s no guarantee that a large number of deletes won’t cause the array to be full of tombstones. In the very worst case, we could end up with §0§no§1§ empty buckets. That would be bad because, remember, the only thing preventing an infinite loop in §2§ is the assumption that we’ll eventually hit an empty bucket.",
+      "translation": "即便如此，也不能保证大量删除不会导致数组被墓碑标记填满。在最坏的情况下，我们最终可能会§0§没有§1§空桶。这会很糟糕，因为请记住，防止 §2§ 中无限循环的唯一方法是假设我们最终会遇到一个空桶。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<code>findEntry()</code>"
+      ]
+    },
+    {
+      "source": "So we need to be thoughtful about how tombstones interact with the table’s load factor and resizing. The key question is, when calculating the load factor, should we treat tombstones like full buckets or empty ones?",
+      "translation": "因此，我们需要考虑墓碑标记如何与表的负载因子和调整大小进行交互。关键问题是，在计算负载因子时，我们应该将墓碑标记视为满桶还是空桶？",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§Counting tombstones§2§",
+      "translation": "§0§§1§统计墓碑标记§2§",
+      "placeholders": [
+        "<a href=\"#counting-tombstones\" id=\"counting-tombstones\">",
+        "<small>20&#8202;.&#8202;4&#8202;.&#8202;6</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "If we treat tombstones like full buckets, then we may end up with a bigger array than we probably need because it artificially inflates the load factor. There are tombstones we could reuse, but they aren’t treated as unused so we end up growing the array prematurely.",
+      "translation": "如果我们将墓碑标记视为满桶，那么我们最终可能会得到比我们可能需要的更大的数组，因为它人为地膨胀了负载因子。我们可以重复使用墓碑标记，但它们不会被视为未使用，因此我们最终会过早地增长数组。",
+      "placeholders": []
+    },
+    {
+      "source": "But if we treat tombstones like empty buckets and §0§don’t§1§ include them in the load factor, then we run the risk of ending up with §2§no§3§ actual empty buckets to terminate a lookup. An infinite loop is a much worse problem than a few extra array slots, so for load factor, we consider tombstones to be full buckets.",
+      "translation": "但是，如果我们将墓碑标记视为空桶，并且§0§不§1§将它们包含在负载因子中，那么我们就会面临§2§没有§3§实际空桶来终止查找的风险。无限循环是比一些额外的数组槽更糟糕的问题，因此对于负载因子，我们认为墓碑标记是满桶。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "That’s why we don’t reduce the count when deleting an entry in the previous code. The count is no longer the number of entries in the hash table, it’s the number of entries plus tombstones. That implies that we increment the count during insertion only if the new entry goes into an entirely empty bucket.",
+      "translation": "这就是为什么我们在删除前面代码中的条目时不减少计数的原因。计数不再是哈希表中的条目数，而是条目数加上墓碑标记。这意味着只有当新条目进入完全空的存储桶时，我们才会在插入期间增加计数。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§table.c§1§§2§ in §3§tableSet§4§()§5§ replace 1 line",
+      "translation": "§0§table.c§1§§2§中的§3§tableSet§4§()§5§替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§table.c§1§, in §2§tableSet§3§(), replace 1 line",
+      "translation": "§0§table.c§1§，在§2§tableSet§3§()中，替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "If we are replacing a tombstone with a new entry, the bucket has already been accounted for and the count doesn’t change.",
+      "translation": "如果我们用新条目替换墓碑标记，则该存储桶已被计算在内，并且计数不会改变。",
+      "placeholders": []
+    },
+    {
+      "source": "When we resize the array, we allocate a new array and re-insert all of the existing entries into it. During that process, we §0§don’t§1§ copy the tombstones over. They don’t add any value since we’re rebuilding the probe sequences anyway, and would just slow down lookups. That means we need to recalculate the count since it may change during a resize. So we clear it out:",
+      "translation": "调整数组大小时，我们会分配新数组，把现有条目重新插入。不过，这个过程中§0§不会§1§复制墓碑标记。既然探测序列会重新构建，它们就没有价值，只会拖慢查找。因此，条目数量在调整大小时可能改变，需要重新计算。先把计数清零：",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§table.c§1§§2§ in §3§adjustCapacity§4§()",
+      "translation": "§0§table.c§1§ §2§ 在 §3§adjustCapacity§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§table.c§1§, in §2§adjustCapacity§3§()",
+      "translation": "§0§table.c§1§，在 §2§adjustCapacity§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Then each time we find a non-tombstone entry, we increment it.",
+      "translation": "然后，每次我们找到非墓碑标记条目时，我们都会递增它。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§table.c§1§§2§ in §3§adjustCapacity§4§()",
+      "translation": "§0§table.c§1§ §2§ 在 §3§adjustCapacity§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§table.c§1§, in §2§adjustCapacity§3§()",
+      "translation": "§0§table.c§1§，在 §2§adjustCapacity§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "This means that when we grow the capacity, we may end up with §0§fewer§1§ entries in the resulting larger array because all of the tombstones get discarded. That’s a little wasteful, but not a huge practical problem.",
+      "translation": "这意味着，容量增大后，新数组中的条目反而可能§0§更少§1§，因为所有墓碑标记都被丢弃了。这有一点浪费，但在实际使用中并不是大问题。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "I find it interesting that much of the work to support deleting entries is in §0§ and §1§. The actual delete logic is quite simple and fast. In practice, deletions tend to be rare, so you’d expect a hash table to do as much work as it can in the delete function and leave the other functions alone to keep them faster. With our tombstone approach, deletes are fast, but lookups get penalized.",
+      "translation": "我发现有趣的是，支持删除条目的大部分工作都在 §0§ 和 §1§ 中。实际的删除逻辑非常简单且快速。实际上，删除往往很少见，因此你希望哈希表在删除函数时尽可能多地完成工作，而保留其他函数以使它们更快。使用我们的墓碑标记方法，删除速度很快，但查找会受到惩罚。",
+      "placeholders": [
+        "<code>findEntry()</code>",
+        "<code>adjustCapacity()</code>"
+      ]
+    },
+    {
+      "source": "I did a little benchmarking to test this out in a few different deletion scenarios. I was surprised to discover that tombstones did end up being faster overall compared to doing all the work during deletion to reinsert the affected entries.",
+      "translation": "我做了一些基准测试，在几个不同的删除场景中对此进行了测试。我惊讶地发现，与在删除期间重新插入受影响的条目时完成所有工作相比，墓碑标记总体上确实更快。",
+      "placeholders": []
+    },
+    {
+      "source": "But if you think about it, it’s not that the tombstone approach pushes the work of fully deleting an entry to other operations, it’s more that it makes deleting §0§lazy§1§. At first, it does the minimal work to turn the entry into a tombstone. That can cause a penalty when later lookups have to skip over it. But it also allows that tombstone bucket to be reused by a later insert too. That reuse is a very efficient way to avoid the cost of rearranging all of the following affected entries. You basically recycle a node in the chain of probed entries. It’s a neat trick.",
+      "translation": "仔细想想，墓碑标记并非只是把完全删除条目的工作推给其他操作，而是让删除变得§0§惰性§1§。最初，只做把条目改成墓碑标记所需的最少工作。后续查找必须跳过它，因此可能产生额外开销；但以后插入条目时，也能复用这个桶。相比重新排列后面所有受影响的条目，这种复用非常高效，相当于把探测链中的一个节点回收利用起来。这是个巧妙的办法。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§§1§String Interning§2§",
+      "translation": "§0§§1§字符串驻留§2§",
+      "placeholders": [
+        "<a href=\"#string-interning\" id=\"string-interning\">",
+        "<small>20&#8202;.&#8202;5</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "We’ve got ourselves a hash table that mostly works, though it has a critical flaw in its center. Also, we aren’t using it for anything yet. It’s time to address both of those and, in the process, learn a classic technique used by interpreters.",
+      "translation": "我们已经为自己准备了一个哈希表，它基本上可以工作，尽管它的中心有一个严重的缺陷。此外，我们还没有将它用于任何用途。是时候解决这两个问题了，并在此过程中学习解释器使用的经典技术。",
+      "placeholders": []
+    },
+    {
+      "source": "The reason the hash table doesn’t totally work is that when §0§ checks to see if an existing key matches the one it’s looking for, it uses §1§ to compare two strings for equality. That only returns true if the two keys are the exact same string in memory. Two separate strings with the same characters should be considered equal, but aren’t.",
+      "translation": "哈希表不能完全工作的原因是，当 §0§ 检查现有键是否与其要查找的键匹配时，它使用 §1§ 来比较两个字符串是否相等。仅当两个键在内存中是完全相同的字符串时才返回 true。具有相同字符的两个单独的字符串应该被视为相等，但事实并非如此。",
+      "placeholders": [
+        "<code>findEntry()</code>",
+        "<code>==</code>"
+      ]
+    },
+    {
+      "source": "Remember, back when we added strings in the last chapter, we added §0§explicit support to compare the strings character-by-character§1§ in order to get true value equality. We could do that in §2§, but that’s §3§slow§4§.",
+      "translation": "请记住，当我们在上一章中添加字符串时，我们添加了§0§显式支持逐个字符地比较字符串§1§以获得真正的值相等。我们可以在 §2§ 中做到这一点，但这§3§慢§4§。",
+      "placeholders": [
+        "<a href=\"strings.html#operations-on-strings\">",
+        "</a>",
+        "<code>findEntry()</code>",
+        "<span\nname=\"hash-collision\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "In practice, we would first compare the hash codes of the two strings. That quickly detects almost all different strings§0§—§1§it wouldn’t be a very good hash function if it didn’t. But when the two hashes are the same, we still have to compare characters to make sure we didn’t have a hash collision on different strings.",
+      "translation": "在实践中，我们首先会比较两个字符串的哈希码。这可以快速检测到几乎所有不同的字符串§0§——§1§如果没有的话，它就不是一个很好的哈希值函数。但是当两个哈希值相同时，我们仍然必须比较字符以确保不同字符串上没有哈希冲突。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Instead, we’ll use a technique called §0§string interning§1§. The core problem is that it’s possible to have different strings in memory with the same characters. Those need to behave like equivalent values even though they are distinct objects. They’re essentially duplicates, and we have to compare all of their bytes to detect that.",
+      "translation": "相反，我们将使用一种名为 §0§字符串驻留§1§ 的技术。核心问题是内存中可能存在具有相同字符的不同字符串。即使它们是不同的对象，它们也需要表现得像等效值。它们本质上是重复的，我们必须比较它们的所有字节才能检测到这一点。",
+      "placeholders": [
+        "<strong>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "§0§String interning§1§ is a process of deduplication. We create a collection of “interned” strings. Any string in that collection is guaranteed to be textually distinct from all others. When you intern a string, you look for a matching string in the collection. If found, you use that original one. Otherwise, the string you have is unique, so you add it to the collection.",
+      "translation": "§0§字符串驻留§1§是一个重复数据删除的过程。我们创建了一个“interned”字符串的集合。该集合中的任何字符串都保证在文本上与所有其他字符串不同。当你驻留字符串时，你会在集合中查找匹配的字符串。如果找到，则使用原始的。否则，你拥有的字符串是唯一的，因此你将其添加到集合中。",
+      "placeholders": [
+        "<span name=\"intern\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "I’m guessing “intern” is short for “internal”. I think the idea is that the language’s runtime keeps its own “internal” collection of these strings, whereas other strings could be user created and floating around in memory. When you intern a string, you ask the runtime to add the string to that internal collection and return a pointer to it.",
+      "translation": "我猜“intern”是“internal”的缩写。大概是因为语言运行时保留了一组“内部”字符串，而其他字符串可以由用户创建，散布在内存中。驻留一个字符串，就是请求运行时将它加入内部集合，并返回指向它的指针。",
+      "placeholders": []
+    },
+    {
+      "source": "Languages vary in how much string interning they do and how it’s exposed to the user. Lua interns §0§all§1§ strings, which is what clox will do too. Lisp, Scheme, Smalltalk, Ruby and others have a separate string-like type called “symbol” that is implicitly interned. (This is why they say symbols are “faster” in Ruby.) Java interns constant strings by default, and provides an API to let you explicitly intern any string you give it.",
+      "translation": "不同的语言在执行字符串驻留的程度以及向用户公开的方式上有所不同。 Lua 驻留§0§所有§1§字符串，这也是 clox 会做的事情。 Lisp、Scheme、Smalltalk、Ruby 等都有一个单独的类似字符串的类型，称为“符号”，它是隐式驻留的。 （这就是为什么他们说 Ruby 中的符号“更快”。）Java 默认情况下驻留常量字符串，并提供 API 来让你显式驻留你给它的任何字符串。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "In this way, you know that each sequence of characters is represented by only one string in memory. This makes value equality trivial. If two strings point to the same address in memory, they are obviously the same string and must be equal. And, because we know strings are unique, if two strings point to different addresses, they must be distinct strings.",
+      "translation": "这样，你就知道每个字符序列在内存中仅由一个字符串表示。这使得值平等变得微不足道。如果两个字符串指向内存中的同一个地址，那么它们显然是同一个字符串，并且必须相等。而且，因为我们知道字符串是唯一的，所以如果两个字符串指向不同的地址，它们必须是不同的字符串。",
+      "placeholders": []
+    },
+    {
+      "source": "Thus, pointer equality exactly matches value equality. Which in turn means that our existing §0§ in §1§ does the right thing. Or, at least, it will once we intern all the strings. In order to reliably deduplicate all strings, the VM needs to be able to find every string that’s created. We do that by giving it a hash table to store them all.",
+      "translation": "因此，指针相等与值相等完全一致。这又意味着，现有的 §0§ 位于 §1§ 中，其行为就是正确的。至少，等所有字符串都驻留之后就会如此。要可靠地对所有字符串去重，虚拟机必须能找到每个已创建的字符串。为此，我们给它一个哈希表，保存所有字符串。",
+      "placeholders": [
+        "<code>==</code>",
+        "<code>findEntry()</code>"
+      ]
+    },
+    {
+      "source": "§0§vm.h§1§§2§ in struct §3§VM§4§",
+      "translation": "§0§vm.h§1§ §2§ 结构体 §3§VM§4§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§vm.h§1§, in struct §2§VM§3§",
+      "translation": "§0§vm.h§1§，结构体 §2§VM§3§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "As usual, we need an include.",
+      "translation": "像往常一样，我们需要一个包含。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§vm.h§1§",
+      "translation": "§0§vm.h§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§vm.h§1§",
+      "translation": "§0§vm.h§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "When we spin up a new VM, the string table is empty.",
+      "translation": "当我们启动一个新的 VM 时，字符串表是空的。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§vm.c§1§§2§ in §3§initVM§4§()",
+      "translation": "§0§vm.c§1§ §2§ 在 §3§initVM§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§, in §2§initVM§3§()",
+      "translation": "§0§vm.c§1§，在 §2§initVM§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "And when we shut down the VM, we clean up any resources used by the table.",
+      "translation": "当我们关闭 VM 时，我们会清理该表使用的所有资源。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§vm.c§1§§2§ in §3§freeVM§4§()",
+      "translation": "§0§vm.c§1§ §2§ 在 §3§freeVM§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§, in §2§freeVM§3§()",
+      "translation": "§0§vm.c§1§，在 §2§freeVM§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Some languages have a separate type or an explicit step to intern a string. For clox, we’ll automatically intern every one. That means whenever we create a new unique string, we add it to the table.",
+      "translation": "某些语言具有单独的类型或显式步骤来驻留字符串。对于 clox，我们会自动驻留每一个。这意味着每当我们创建一个新的唯一字符串时，我们都会将其添加到表中。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§object.c§1§§2§ in §3§allocateString§4§()",
+      "translation": "§0§object.c§1§ §2§ 在 §3§allocateString§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§object.c§1§, in §2§allocateString§3§()",
+      "translation": "§0§object.c§1§，在 §2§allocateString§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "We’re using the table more like a hash §0§set§1§ than a hash §2§table§3§. The keys are the strings and those are all we care about, so we just use §4§ for the values.",
+      "translation": "我们使用的表更像是哈希§0§集合§1§，而不是哈希§2§表§3§。键是字符串，这些都是我们关心的，所以我们只使用 §4§ 作为值。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>",
+        "<code>nil</code>"
+      ]
+    },
+    {
+      "source": "This gets a string into the table assuming that it’s unique, but we need to actually check for duplication before we get here. We do that in the two higher-level functions that call §0§. Here’s one:",
+      "translation": "这段代码把字符串放进表中，前提是它唯一。但在走到这里之前，必须先检查是否重复。我们在调用 §0§ 的两个上层函数中完成检查，其中一个如下：",
+      "placeholders": [
+        "<code>allocateString()</code>"
+      ]
+    },
+    {
+      "source": "§0§object.c§1§§2§ in §3§copyString§4§()",
+      "translation": "§0§object.c§1§ §2§ 在 §3§copyString§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§object.c§1§, in §2§copyString§3§()",
+      "translation": "§0§object.c§1§，在 §2§copyString§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "When copying a string into a new LoxString, we look it up in the string table first. If we find it, instead of “copying”, we just return a reference to that string. Otherwise, we fall through, allocate a new string, and store it in the string table.",
+      "translation": "把字符串复制为新的 LoxString 时，先在字符串表中查找。如果找到，就直接返回对现有字符串的引用，不再“复制”；否则继续向下执行，分配新字符串并存入字符串表。",
+      "placeholders": []
+    },
+    {
+      "source": "Taking ownership of a string is a little different.",
+      "translation": "获取字符串的所有权有点不同。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§object.c§1§§2§ in §3§takeString§4§()",
+      "translation": "§0§object.c§1§ §2§ 在 §3§takeString§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§object.c§1§, in §2§takeString§3§()",
+      "translation": "§0§object.c§1§，在 §2§takeString§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Again, we look up the string in the string table first. If we find it, before we return it, we free the memory for the string that was passed in. Since ownership is being passed to this function and we no longer need the duplicate string, it’s up to us to free it.",
+      "translation": "同样，我们首先在字符串表中查找该字符串。如果找到它，在返回它之前，我们会释放传入字符串的内存。由于所有权已传递给此函数并且我们不再需要重复的字符串，因此由我们来释放它。",
+      "placeholders": []
+    },
+    {
+      "source": "Before we get to the new function we need to write, there’s one more include.",
+      "translation": "在我们开始写新的函数之前，我们还需要编写一个包含内容。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§object.c§1§",
+      "translation": "§0§object.c§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§object.c§1§",
+      "translation": "§0§object.c§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "To look for a string in the table, we can’t use the normal §0§ function because that calls §1§, which has the exact problem with duplicate strings that we’re trying to fix right now. Instead, we use this new function:",
+      "translation": "要在表中查找字符串，我们不能使用普通的 §0§ 函数，因为它调用 §1§，它存在我们现在正在尝试修复的重复字符串的确切问题。相反，我们使用这个新的函数：",
+      "placeholders": [
+        "<code>tableGet()</code>",
+        "<code>findEntry()</code>"
+      ]
+    },
+    {
+      "source": "§0§table.h§1§§2§ add after §3§tableAddAll§4§()",
+      "translation": "§0§table.h§1§ §2§在§3§tableAddAll§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§table.h§1§, add after §2§tableAddAll§3§()",
+      "translation": "§0§table.h§1§，添加在 §2§tableAddAll§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The implementation looks like so:",
+      "translation": "实现看起来像这样：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§table.c§1§§2§ add after §3§tableAddAll§4§()",
+      "translation": "§0§table.c§1§ §2§在§3§tableAddAll§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§table.c§1§, add after §2§tableAddAll§3§()",
+      "translation": "§0§table.c§1§，添加在 §2§tableAddAll§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "It appears we have copy-pasted §0§. There is a lot of redundancy, but also a couple of key differences. First, we pass in the raw character array of the key we’re looking for instead of an ObjString. At the point that we call this, we haven’t created an ObjString yet.",
+      "translation": "看起来我们已经复制粘贴了 §0§。有很多冗余，但也有一些关键差异。首先，我们传入我们要查找的键的原始字符数组，而不是 ObjString。当我们调用它时，我们还没有创建 ObjString。",
+      "placeholders": [
+        "<code>findEntry()</code>"
+      ]
+    },
+    {
+      "source": "Second, when checking to see if we found the key, we look at the actual strings. We first see if they have matching lengths and hashes. Those are quick to check and if they aren’t equal, the strings definitely aren’t the same.",
+      "translation": "其次，当检查是否找到键时，我们查看实际的字符串。我们首先查看它们是否具有匹配的长度和哈希值。这些可以快速检查，如果它们不相等，则字符串肯定不一样。",
+      "placeholders": []
+    },
+    {
+      "source": "If there is a hash collision, we do an actual character-by-character string comparison. This is the one place in the VM where we actually test strings for textual equality. We do it here to deduplicate strings and then the rest of the VM can take for granted that any two strings at different addresses in memory must have different contents.",
+      "translation": "如果存在哈希冲突，我们会进行实际的逐字符字符串比较。这是 VM 中我们实际测试字符串文本相等性的地方。我们在这里这样做是为了删除重复的字符串，然后 VM 的其余部分可以理所当然地认为内存中不同地址的任何两个字符串必定具有不同的内容。",
+      "placeholders": []
+    },
+    {
+      "source": "In fact, now that we’ve interned all the strings, we can take advantage of it in the bytecode interpreter. When a user does §0§ on two objects that happen to be strings, we don’t need to test the characters any more.",
+      "translation": "事实上，现在我们已经保留了所有字符串，我们可以在字节码解释器中利用它。当用户对两个恰好是字符串的对象执行 §0§ 时，我们不需要再测试这些字符。",
+      "placeholders": [
+        "<code>==</code>"
+      ]
+    },
+    {
+      "source": "§0§value.c§1§§2§ in §3§valuesEqual§4§()§5§ replace 7 lines",
+      "translation": "§0§value.c§1§§2§中的§3§valuesEqual§4§()§5§替换 7 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§value.c§1§, in §2§valuesEqual§3§(), replace 7 lines",
+      "translation": "§0§value.c§1§，在§2§valuesEqual§3§()中，替换 7 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "We’ve added a little overhead when creating strings to intern them. But in return, at runtime, the equality operator on strings is much faster. With that, we have a full-featured hash table ready for us to use for tracking variables, instances, or any other key-value pairs that might show up.",
+      "translation": "为了驻留字符串，我们在创建字符串时增加了一点开销。但作为回报，运行时的字符串相等运算快了许多。现在，我们已经有了一个功能齐全的哈希表，可以用来记录变量、实例，以及其他可能出现的键值对。",
+      "placeholders": []
+    },
+    {
+      "source": "We also sped up testing strings for equality. This is nice for when the user does §0§ on strings. But it’s even more critical in a dynamically typed language like Lox where method calls and instance fields are looked up by name at runtime. If testing a string for equality is slow, then that means looking up a method by name is slow. And if §1§that’s§2§ slow in your object-oriented language, then §3§everything§4§ is slow.",
+      "translation": "我们还加快了测试字符串是否相等的速度。当用户对字符串执行 §0§ 时，这非常有用。但在像 Lox 这样的动态类型的语言中，这一点更为重要，其中方法调用，而实例字段在运行时按名称查找。如果测试字符串是否相等很慢，则意味着按名称查找方法很慢。如果在面向对象的语言中§1§这§2§很慢，那么§3§一切§4§都很慢。",
+      "placeholders": [
+        "<code>==</code>",
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§Challenges§1§",
+      "translation": "§0§练习§1§",
+      "placeholders": [
+        "<a href=\"#challenges\" id=\"challenges\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "In clox, we happen to only need keys that are strings, so the hash table we built is hardcoded for that key type. If we exposed hash tables to Lox users as a first-class collection, it would be useful to support different kinds of keys.",
+      "translation": "在 clox 中，我们恰好只需要字符串键，因此我们构建的哈希表是针对该键类型进行硬编码的。如果我们将哈希表作为一等集合公开给 Lox 用户，那么支持不同类型的键将很有用。",
+      "placeholders": []
+    },
+    {
+      "source": "Add support for keys of the other primitive types: numbers, Booleans, and §0§. Later, clox will support user-defined classes. If we want to support keys that are instances of those classes, what kind of complexity does that add?",
+      "translation": "添加对其他基元类型的键的支持：数字、布尔值和 §0§。后续 clox 将支持用户自定义类。如果我们想要支持这些类的实例键，这会增加什么样的复杂性？",
+      "placeholders": [
+        "<code>nil</code>"
+      ]
+    },
+    {
+      "source": "Hash tables have a lot of knobs you can tweak that affect their performance. You decide whether to use separate chaining or open addressing. Depending on which fork in that road you take, you can tune how many entries are stored in each node, or the probing strategy you use. You control the hash function, load factor, and growth rate.",
+      "translation": "哈希表有很多可以调整的旋钮，这些旋钮会影响其性能。你决定是使用链地址法还是开放寻址。根据你选择的岔路口，你可以调整每个节点中存储的条目数或你使用的探测策略。你可以控制哈希值函数、负载因子和增长率。",
+      "placeholders": []
+    },
+    {
+      "source": "All of this variety wasn’t created just to give CS doctoral candidates something to §0§publish§1§ theses on: each has its uses in the many varied domains and hardware scenarios where hashing comes into play. Look up a few hash table implementations in different open source systems, research the choices they made, and try to figure out why they did things that way.",
+      "translation": "所有这些多样性的创建不仅仅是为了给 CS 博士候选人提供§0§发表§1§论文的内容：每一个在散列发挥作用的许多不同领域和硬件场景中都有其用途。查找不同开源系统中的一些哈希表实现，研究他们所做的选择，并尝试找出他们这样做的原因。",
+      "placeholders": [
+        "<span name=\"publish\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Well, at least that wasn’t the §0§only§1§ reason they were created. Whether that was the §2§main§3§ reason is up for debate.",
+      "translation": "好吧，至少这不是它们被创建的§0§唯一§1§原因。这是否是§2§主要原因§3§还有待争论。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Benchmarking a hash table is notoriously difficult. A hash table implementation may perform well with some keysets and poorly with others. It may work well at small sizes but degrade as it grows, or vice versa. It may choke when deletions are common, but fly when they aren’t. Creating benchmarks that accurately represent how your users will use the hash table is a challenge.",
+      "translation": "对哈希表进行基准测试是出了名的困难。 哈希表实现对于某些键集可能表现良好，而对于其他键集则表现不佳。它可能在小尺寸下工作良好，但随着尺寸的增大而退化，反之亦然。当删除很常见时，它可能会感到窒息，但当删除不常见时，它就会飞翔。创建准确代表用户如何使用哈希表的基准是一项挑战。",
+      "placeholders": []
+    },
+    {
+      "source": "Write a handful of different benchmark programs to validate our hash table implementation. How does the performance vary between them? Why did you choose the specific test cases you chose?",
+      "translation": "编写一些不同的基准程序来验证我们的哈希表实现。它们之间的性能有何不同？你为什么选择你选择的特定测试用例？",
+      "placeholders": []
+    },
+    {
+      "source": "§0§   Next Chapter: “Global Variables” → §1§ Handcrafted by Robert Nystrom — §2§© 2015 – 2021§3§",
+      "translation": "§0§   下一章： “全局变量” → §1§ 由 Robert Nystrom 精心编写 — §2§© 2015 – 2021§3§",
+      "placeholders": [
+        "<a href=\"global-variables.html\" class=\"next\">",
+        "</a>",
+        "<a href=\"https://github.com/munificent/craftinginterpreters/blob/master/LICENSE\" target=\"_blank\">",
+        "</a>"
+      ]
+    }
+  ],
+  "attributes": [
+    {
+      "tag": "img",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Strings",
+      "translation": "字符串"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "A Bytecode Virtual Machine",
+      "translation": "字节码虚拟机"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Global Variables",
+      "translation": "全局变量"
+    },
+    {
+      "tag": "img",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Strings",
+      "translation": "字符串"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Global Variables",
+      "translation": "全局变量"
+    },
+    {
+      "tag": "img",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Strings",
+      "translation": "字符串"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "A Bytecode Virtual Machine",
+      "translation": "字节码虚拟机"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Global Variables",
+      "translation": "全局变量"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "A row of buckets, each\nlabeled with a letter of the alphabet.",
+      "translation": "一排桶，每个桶标着一个字母。"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "'Bagel' and 'jam' both end up in bucket index 2.",
+      "translation": "“Bagel”和“jam”最终都进入索引为 2 的桶。"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "Two pigeons in the same hole.",
+      "translation": "同一个洞中的两只鸽子。"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "An array with eight buckets. Bucket 2 links to a chain of two nodes. Bucket 5 links to a single node.",
+      "translation": "一个有八个桶的数组。桶 2 连接着两个节点的链表，桶 5 连接着单个节点。"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "An array with eight empty buckets.",
+      "translation": "一个有八个空桶的数组。"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "Bagel goes into bucket 2.",
+      "translation": "Bagel 进入桶 2。"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "Jam goes into bucket 3, since 2 is full.",
+      "translation": "Jam 进入桶 3，因为桶 2 已满。"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "Fruit goes into bucket 6.",
+      "translation": "Fruit 进入桶 6。"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "Migas goes into bucket 5.",
+      "translation": "Migas 进入桶 5。"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "Eggs goes into bucket 7 because 5 and 6 are full.",
+      "translation": "Eggs 进入桶 7，因为桶 5 和桶 6 已满。"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "Nuts wraps around to bucket 0 because 6 and 7 are full.",
+      "translation": "Nuts 回绕到桶 0，因为桶 6 和桶 7 已满。"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "A hash table containing 'bagel' in bucket 2, 'biscuit' in bucket 3, and 'jam' in bucket 4.",
+      "translation": "哈希表中，“bagel”位于桶 2，“biscuit”位于桶 3，“jam”位于桶 4。"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "The 'biscuit' entry has been deleted from the hash table, breaking the chain.",
+      "translation": "从哈希表中删除了“biscuit”条目，破坏了探测链。"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "Instead of deleting 'biscuit', it's replaced with a tombstone.",
+      "translation": "没有删除“biscuit”，而是用墓碑标记替代它。"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "A tombstone enscribed 'Here lies entry biscuit → 3.75, gone but not deleted'.",
+      "translation": "墓碑上刻着“条目 biscuit → 3.75 长眠于此，已离去，却未删除”。"
+    }
+  ],
+  "code_sha256": "257e443204c9a657d4988b17c8bc4f0fb626376eb505af42ce038a4e6196f077"
+}

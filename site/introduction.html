@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-CN">
 <head>
 <meta http-equiv="Content-type" content="text/html;charset=UTF-8" />
-<title>Introduction &middot; Crafting Interpreters</title>
+<title>引言 · 手写解释器</title>
 
 <!-- Tell mobile browsers we're optimized for them and they don't need to crop
      the viewport. -->
@@ -27,61 +27,60 @@
   ga('send', 'pageview');
 </script>
 
+<link rel="stylesheet" href="language.css" />
+<script src="language-data/introduction.js" defer></script>
+<script src="language.js" defer></script>
 </head>
 <body id="top">
 
 <!-- <div class="scrim"></div> -->
 <nav class="wide">
-  <a href="/"><img src="image/logotype.png" title="Crafting Interpreters"></a>
+  <a href="/"><img src="image/logotype.png" title="手写解释器"></a>
   <div class="contents">
-<h3><a href="#top">Introduction<small>1</small></a></h3>
+<h3><a href="#top">引言<small>1</small></a></h3>
 
 <ul>
-    <li><a href="#why-learn-this-stuff"><small>1.1</small> Why Learn This Stuff?</a></li>
-    <li><a href="#how-the-book-is-organized"><small>1.2</small> How the Book Is Organized</a></li>
-    <li><a href="#the-first-interpreter"><small>1.3</small> The First Interpreter</a></li>
-    <li><a href="#the-second-interpreter"><small>1.4</small> The Second Interpreter</a></li>
+    <li><a href="#why-learn-this-stuff"><small>1.1</small>为什么学习这些？</a></li>
+    <li><a href="#how-the-book-is-organized"><small>1.2</small>本书的结构</a></li>
+    <li><a href="#the-first-interpreter"><small>1.3</small>第一个解释器</a></li>
+    <li><a href="#the-second-interpreter"><small>1.4</small>第二个解释器</a></li>
     <li class="divider"></li>
-    <li class="end-part"><a href="#challenges">Challenges</a></li>
-    <li class="end-part"><a href="#design-note"><small>note</small>What&#x27;s in a Name?</a></li>
+    <li class="end-part"><a href="#challenges">练习</a></li>
+    <li class="end-part"><a href="#design-note"><small>札记</small>名字里有什么？</a></li>
 </ul>
 
 
 <div class="prev-next">
-    <a href="welcome.html" title="Welcome" class="left">&larr;&nbsp;Previous</a>
-    <a href="welcome.html" title="Welcome">&uarr;&nbsp;Up</a>
-    <a href="a-map-of-the-territory.html" title="A Map of the Territory" class="right">Next&nbsp;&rarr;</a>
+    <a href="welcome.html" title="欢迎" class="left">← 上一页</a> <a href="welcome.html" title="欢迎">↑ 返回上级</a> <a href="a-map-of-the-territory.html" title="全景图" class="right">下一页 →</a>
 </div>  </div>
 </nav>
 
 <nav class="narrow">
-<a href="/"><img src="image/logotype.png" title="Crafting Interpreters"></a>
-<a href="welcome.html" title="Welcome" class="prev">←</a>
-<a href="a-map-of-the-territory.html" title="A Map of the Territory" class="next">→</a>
+<a href="/"><img src="image/logotype.png" title="手写解释器"></a>
+<a href="welcome.html" title="欢迎" class="prev">←</a>
+<a href="a-map-of-the-territory.html" title="全景图" class="next">→</a>
 </nav>
 
 <div class="page">
 <div class="nav-wrapper">
 <nav class="floating">
-  <a href="/"><img src="image/logotype.png" title="Crafting Interpreters"></a>
+  <a href="/"><img src="image/logotype.png" title="手写解释器"></a>
   <div class="expandable">
-<h3><a href="#top">Introduction<small>1</small></a></h3>
+<h3><a href="#top">引言<small>1</small></a></h3>
 
 <ul>
-    <li><a href="#why-learn-this-stuff"><small>1.1</small> Why Learn This Stuff?</a></li>
-    <li><a href="#how-the-book-is-organized"><small>1.2</small> How the Book Is Organized</a></li>
-    <li><a href="#the-first-interpreter"><small>1.3</small> The First Interpreter</a></li>
-    <li><a href="#the-second-interpreter"><small>1.4</small> The Second Interpreter</a></li>
+    <li><a href="#why-learn-this-stuff"><small>1.1</small>为什么学习这些？</a></li>
+    <li><a href="#how-the-book-is-organized"><small>1.2</small>本书的结构</a></li>
+    <li><a href="#the-first-interpreter"><small>1.3</small>第一个解释器</a></li>
+    <li><a href="#the-second-interpreter"><small>1.4</small>第二个解释器</a></li>
     <li class="divider"></li>
-    <li class="end-part"><a href="#challenges">Challenges</a></li>
-    <li class="end-part"><a href="#design-note"><small>note</small>What&#x27;s in a Name?</a></li>
+    <li class="end-part"><a href="#challenges">练习</a></li>
+    <li class="end-part"><a href="#design-note"><small>札记</small>名字里有什么？</a></li>
 </ul>
 
 
 <div class="prev-next">
-    <a href="welcome.html" title="Welcome" class="left">&larr;&nbsp;Previous</a>
-    <a href="welcome.html" title="Welcome">&uarr;&nbsp;Up</a>
-    <a href="a-map-of-the-territory.html" title="A Map of the Territory" class="right">Next&nbsp;&rarr;</a>
+    <a href="welcome.html" title="欢迎" class="left">← 上一页</a> <a href="welcome.html" title="欢迎">↑ 返回上级</a> <a href="a-map-of-the-territory.html" title="全景图" class="right">下一页 →</a>
 </div>  </div>
   <a id="expand-nav">≡</a>
 </nav>
@@ -90,190 +89,76 @@
 <article class="chapter">
 
   <div class="number">1</div>
-  <h1>Introduction</h1>
+  <h1>引言</h1>
 
 <blockquote>
-<p>Fairy tales are more than true: not because they tell us that dragons exist,
-but because they tell us that dragons can be beaten.</p>
-<p><cite>G.K. Chesterton by way of Neil Gaiman, <em>Coraline</em></cite></p>
+<p>童话不只是真实的：不是因为它们告诉我们龙存在，而是因为它们告诉我们龙能够被打败。</p>
+<p><cite>G.K. Chesterton，经 Neil Gaiman 转引，<em>Coraline</em></cite></p>
 </blockquote>
-<p>I&rsquo;m really excited we&rsquo;re going on this journey together. This is a book on
-implementing interpreters for programming languages. It&rsquo;s also a book on how to
-design a language worth implementing. It&rsquo;s the book I wish I&rsquo;d had when I first
-started getting into languages, and it&rsquo;s the book I&rsquo;ve been writing in my <span
-name="head">head</span> for nearly a decade.</p>
+<p>能和你一起踏上这段旅程，我非常兴奋。这本书讲述如何为编程语言实现解释器，也讲述如何设计一门值得实现的语言。刚开始接触编程语言时，我就希望能有这样一本书；而在过去近十年里，我一直在<span
+name="head">脑海</span>中写着它。</p>
 <aside name="head">
-<p>To my friends and family, sorry I&rsquo;ve been so absentminded!</p>
+<p>亲爱的朋友和家人，抱歉我总是这样心不在焉！</p>
 </aside>
-<p>In these pages, we will walk step-by-step through two complete interpreters for
-a full-featured language. I assume this is your first foray into languages, so
-I&rsquo;ll cover each concept and line of code you need to build a complete, usable,
-fast language implementation.</p>
-<p>In order to cram two full implementations inside one book without it turning
-into a doorstop, this text is lighter on theory than others. As we build each
-piece of the system, I will introduce the history and concepts behind it. I&rsquo;ll
-try to get you familiar with the lingo so that if you ever find yourself at a
-<span name="party">cocktail party</span> full of PL (programming language)
-researchers, you&rsquo;ll fit in.</p>
+<p>在本书中，我们会一步步为一门功能完备的语言实现两个完整的解释器。我假定你是第一次探索编程语言，因此会讲解构建一个完整、实用且快速的语言实现所需的每个概念和每行代码。</p>
+<p>为了在一本书里容纳两个完整实现，又不把它写成厚得能挡门的巨著，本书的理论内容比其他书少一些。在构建系统的各个部分时，我会介绍背后的历史和概念，也会帮助你熟悉这个领域的术语。这样，即便有一天你参加了一场满是 PL（编程语言）研究者的<span name="party">鸡尾酒会</span>，也能融入其中。</p>
 <aside name="party">
-<p>Strangely enough, a situation I have found myself in multiple times. You
-wouldn&rsquo;t believe how much some of them can drink.</p>
+<p>说来奇怪，我还真的遇到过好几次这种场面。有些人的酒量大得让你难以想象。</p>
 </aside>
-<p>But we&rsquo;re mostly going to spend our brain juice getting the language up and
-running. This is not to say theory isn&rsquo;t important. Being able to reason
-precisely and <span name="formal">formally</span> about syntax and semantics is
-a vital skill when working on a language. But, personally, I learn best by
-doing. It&rsquo;s hard for me to wade through paragraphs full of abstract concepts and
-really absorb them. But if I&rsquo;ve coded something, run it, and debugged it, then I
-<em>get</em> it.</p>
+<p>不过，我们主要还是会把脑力花在让语言真正运行起来上。这并不是说理论不重要。从事语言实现工作时，能够对语法和语义进行精确且<span name="formal">形式化</span>的推理，是一项必不可少的能力。但对我而言，动手实践才是最有效的学习方式。我很难读懂并真正吸收那些满是抽象概念的段落；可一旦亲自写过代码、运行过程序、调试过问题，我就<em>理解</em>了。</p>
 <aside name="formal">
-<p>Static type systems in particular require rigorous formal reasoning. Hacking on
-a type system has the same feel as proving a theorem in mathematics.</p>
-<p>It turns out this is no coincidence. In the early half of last century, Haskell
-Curry and William Alvin Howard showed that they are two sides of the same coin:
-<a href="https://en.wikipedia.org/wiki/Curry%E2%80%93Howard_correspondence">the Curry-Howard isomorphism</a>.</p>
+<p>静态类型系统尤其需要严谨的形式化推理。研究类型系统的感觉，与证明一个数学定理非常相似。</p>
+<p>这并非巧合。上个世纪的前半叶，Haskell Curry 和 William Alvin Howard 表明，两者其实是同一事物的两面：这就是<a href="https://en.wikipedia.org/wiki/Curry%E2%80%93Howard_correspondence">柯里–霍华德同构</a>。</p>
 </aside>
-<p>That&rsquo;s my goal for you. I want you to come away with a solid intuition of how a
-real language lives and breathes. My hope is that when you read other, more
-theoretical books later, the concepts there will firmly stick in your mind,
-adhered to this tangible substrate.</p>
-<h2><a href="#why-learn-this-stuff" id="why-learn-this-stuff"><small>1&#8202;.&#8202;1</small>Why Learn This Stuff?</a></h2>
-<p>Every introduction to every compiler book seems to have this section. I don&rsquo;t
-know what it is about programming languages that causes such existential doubt.
-I don&rsquo;t think ornithology books worry about justifying their existence. They
-assume the reader loves birds and start teaching.</p>
-<p>But programming languages are a little different. I suppose it is true that the
-odds of any of us creating a broadly successful, general-purpose programming
-language are slim. The designers of the world&rsquo;s widely used languages could fit
-in a Volkswagen bus, even without putting the pop-top camper up. If joining that
-elite group was the <em>only</em> reason to learn languages, it would be hard to
-justify. Fortunately, it isn&rsquo;t.</p>
-<h3><a href="#little-languages-are-everywhere" id="little-languages-are-everywhere"><small>1&#8202;.&#8202;1&#8202;.&#8202;1</small>Little languages are everywhere</a></h3>
-<p>For every successful general-purpose language, there are a thousand successful
-niche ones. We used to call them &ldquo;little languages&rdquo;, but inflation in the jargon
-economy led to the name &ldquo;domain-specific languages&rdquo;. These are pidgins
-tailor-built to a specific task. Think application scripting languages, template
-engines, markup formats, and configuration files.</p>
-<p><span name="little"></span><img src="image/introduction/little-languages.png" alt="A random selection of little languages." /></p>
+<p>这就是我希望你获得的东西。我希望读完本书后，你能对一门真正的语言如何运转建立扎实的直觉。这样，等你日后阅读其他更偏重理论的书籍时，那些概念就能依附于这份具体的实践经验，牢牢地留在脑海里。</p>
+<h2><a href="#why-learn-this-stuff" id="why-learn-this-stuff"><small>1&#8202;.&#8202;1</small>为什么学习这些？</a></h2>
+<p>几乎每本编译器教材的引言中都有这一节。我不明白编程语言究竟有什么特别之处，总让人怀疑学习它的意义。我想，鸟类学的书籍大概不会担心如何证明自身的价值；它们默认读者喜欢鸟，便开始讲课了。</p>
+<p>但编程语言略有不同。我们当中任何一个人想创造一门广获成功的通用编程语言，机会确实都很渺茫。世界上那些被广泛使用的语言的设计者，坐进一辆大众小巴就够了，甚至不必把露营车的升降顶打开。如果加入这个精英群体是学习编程语言的<em>唯一</em>理由，那确实很难说服自己。幸好，理由不止这一个。</p>
+<h3><a href="#little-languages-are-everywhere" id="little-languages-are-everywhere"><small>1&#8202;.&#8202;1&#8202;.&#8202;1</small>小语言无处不在</a></h3>
+<p>每有一门成功的通用语言，就有一千门成功的小众语言。过去，我们称它们为“小语言”；后来，随着术语的膨胀，它们又被冠以“领域专用语言”的名称。这些语言就像专为某项任务定制的混合语，例如应用程序脚本语言、模板引擎、标记格式和配置文件。</p>
+<p><span name="little"></span><img src="image/introduction/little-languages.png" alt="随意挑选的一些小语言。" /></p>
 <aside name="little">
-<p>A random selection of some little languages you might run into.</p>
+<p>这里随意选取了一些你可能遇到的小语言。</p>
 </aside>
-<p>Almost every large software project needs a handful of these. When you can, it&rsquo;s
-good to reuse an existing one instead of rolling your own. Once you factor in
-documentation, debuggers, editor support, syntax highlighting, and all of the
-other trappings, doing it yourself becomes a tall order.</p>
-<p>But there&rsquo;s still a good chance you&rsquo;ll find yourself needing to whip up a parser
-or other tool when there isn&rsquo;t an existing library that fits your needs. Even
-when you are reusing some existing implementation, you&rsquo;ll inevitably end up
-needing to debug and maintain it and poke around in its guts.</p>
-<h3><a href="#languages-are-great-exercise" id="languages-are-great-exercise"><small>1&#8202;.&#8202;1&#8202;.&#8202;2</small>Languages are great exercise</a></h3>
-<p>Long distance runners sometimes train with weights strapped to their ankles or
-at high altitudes where the atmosphere is thin. When they later unburden
-themselves, the new relative ease of light limbs and oxygen-rich air enables
-them to run farther and faster.</p>
-<p>Implementing a language is a real test of programming skill. The code is complex
-and performance critical. You must master recursion, dynamic arrays, trees,
-graphs, and hash tables. You probably use hash tables at least in your
-day-to-day programming, but do you <em>really</em> understand them? Well, after we&rsquo;ve
-crafted our own from scratch, I guarantee you will.</p>
-<p>While I intend to show you that an interpreter isn&rsquo;t as daunting as you might
-believe, implementing one well is still a challenge. Rise to it, and you&rsquo;ll come
-away a stronger programmer, and smarter about how you use data structures and
-algorithms in your day job.</p>
-<h3><a href="#one-more-reason" id="one-more-reason"><small>1&#8202;.&#8202;1&#8202;.&#8202;3</small>One more reason</a></h3>
-<p>This last reason is hard for me to admit, because it&rsquo;s so close to my heart.
-Ever since I learned to program as a kid, I felt there was something magical
-about languages. When I first tapped out BASIC programs one key at a time I
-couldn&rsquo;t conceive how BASIC <em>itself</em> was made.</p>
-<p>Later, the mixture of awe and terror on my college friends&rsquo; faces when talking
-about their compilers class was enough to convince me language hackers were a
-different breed of human<span class="em">&mdash;</span>some sort of wizards granted privileged access to
-arcane arts.</p>
-<p>It&rsquo;s a charming <span name="image">image</span>, but it has a darker side. <em>I</em>
-didn&rsquo;t feel like a wizard, so I was left thinking I lacked some inborn quality
-necessary to join the cabal. Though I&rsquo;ve been fascinated by languages ever since
-I doodled made-up keywords in my school notebook, it took me decades to muster
-the courage to try to really learn them. That &ldquo;magical&rdquo; quality, that sense of
-exclusivity, excluded <em>me</em>.</p>
+<p>几乎每个大型软件项目都会需要几种这样的语言。如果条件允许，复用现有语言通常比自行设计更好。一旦把文档、调试器、编辑器支持、语法高亮等配套设施都考虑进去，自己实现就成了一项艰巨的任务。</p>
+<p>不过，遇到没有现成库能满足需求的情况时，你仍很可能需要自己编写语法分析器或其他工具。即便复用已有实现，你也免不了要调试、维护它，深入了解它的内部机制。</p>
+<h3><a href="#languages-are-great-exercise" id="languages-are-great-exercise"><small>1&#8202;.&#8202;1&#8202;.&#8202;2</small>语言是很好的练习</a></h3>
+<p>长跑运动员有时会在脚踝上绑着负重训练，或者到空气稀薄的高海拔地区训练。等他们摆脱这些负担，轻盈的四肢和富氧的空气所带来的相对轻松感，就能让他们跑得更远、更快。</p>
+<p>实现一门语言，是对编程能力的真正考验。代码复杂，而且性能至关重要。你必须掌握递归、动态数组、树、图和哈希表。日常编程中，你大概至少使用过哈希表，但你<em>真的</em>理解它吗？等我们从零实现自己的哈希表后，我保证你会理解。</p>
+<p>虽然我想让你看到，解释器并没有想象中那么可怕，但要把它实现好，仍然是一项挑战。迎接这个挑战，你会成为更出色的程序员，也会更懂得如何在日常工作中运用数据结构和算法。</p>
+<h3><a href="#one-more-reason" id="one-more-reason"><small>1&#8202;.&#8202;1&#8202;.&#8202;3</small>再一个理由</a></h3>
+<p>最后这个理由很难说出口，因为它触及了我内心深处的感受。从小时候学会编程起，我就觉得编程语言带着某种魔力。最初逐字敲出 BASIC 程序时，我完全想象不出 BASIC <em>本身</em>是如何被创造出来的。</p>
+<p>后来，每当大学里的朋友谈起编译器课程，他们脸上那种敬畏与恐惧交织的神情，都让我相信，研究编程语言的人属于另一类人<span class="em">——</span>就像获得了神秘法术特许使用权的巫师。</p>
+<p>这是个迷人的<span name="image">形象</span>，但也有阴暗的一面。<em>我</em>并不觉得自己像巫师，于是便以为，自己缺少加入这个神秘团体所必需的某种天赋。从在学校的笔记本上乱写自创的关键字时起，我就着迷于编程语言；但直到几十年后，我才鼓起勇气，尝试真正学习它。那种“神奇”的特质，那种只有少数人才能涉足的感觉，把<em>我</em>挡在了门外。</p>
 <aside name="image">
-<p>And its practitioners don&rsquo;t hesitate to play up this image. Two of the seminal
-texts on programming languages feature a <a href="https://en.wikipedia.org/wiki/Compilers:_Principles,_Techniques,_and_Tools">dragon</a> and a <a href="https://mitpress.mit.edu/sites/default/files/sicp/index.html">wizard</a> on their
-covers.</p>
+<p>这个领域的人也毫不犹豫地强化着这种形象。两本有奠基意义的编程语言著作，封面上分别画着一条<a href="https://en.wikipedia.org/wiki/Compilers:_Principles,_Techniques,_and_Tools">龙</a>和一位<a href="https://mitpress.mit.edu/sites/default/files/sicp/index.html">巫师</a>。</p>
 </aside>
-<p>When I did finally start cobbling together my own little interpreters, I quickly
-learned that, of course, there is no magic at all. It&rsquo;s just code, and the
-people who hack on languages are just people.</p>
-<p>There <em>are</em> a few techniques you don&rsquo;t often encounter outside of languages, and
-some parts are a little difficult. But not more difficult than other obstacles
-you&rsquo;ve overcome. My hope is that if you&rsquo;ve felt intimidated by languages and
-this book helps you overcome that fear, maybe I&rsquo;ll leave you just a tiny bit
-braver than you were before.</p>
-<p>And, who knows, maybe you <em>will</em> make the next great language. Someone has to.</p>
-<h2><a href="#how-the-book-is-organized" id="how-the-book-is-organized"><small>1&#8202;.&#8202;2</small>How the Book Is Organized</a></h2>
-<p>This book is broken into three parts. You&rsquo;re reading the first one now. It&rsquo;s a
-couple of chapters to get you oriented, teach you some of the lingo that
-language hackers use, and introduce you to Lox, the language we&rsquo;ll be
-implementing.</p>
-<p>Each of the other two parts builds one complete Lox interpreter. Within those
-parts, each chapter is structured the same way. The chapter takes a single
-language feature, teaches you the concepts behind it, and walks you through an
-implementation.</p>
-<p>It took a good bit of trial and error on my part, but I managed to carve up the
-two interpreters into chapter-sized chunks that build on the previous chapters
-but require nothing from later ones. From the very first chapter, you&rsquo;ll have a
-working program you can run and play with. With each passing chapter, it grows
-increasingly full-featured until you eventually have a complete language.</p>
-<p>Aside from copious, scintillating English prose, chapters have a few other
-delightful facets:</p>
-<h3><a href="#the-code" id="the-code"><small>1&#8202;.&#8202;2&#8202;.&#8202;1</small>The code</a></h3>
-<p>We&rsquo;re about <em>crafting</em> interpreters, so this book contains real code. Every
-single line of code needed is included, and each snippet tells you where to
-insert it in your ever-growing implementation.</p>
-<p>Many other language books and language implementations use tools like <a href="https://en.wikipedia.org/wiki/Lex_(software)">Lex</a>
-and <span name="yacc"><a href="https://en.wikipedia.org/wiki/Yacc">Yacc</a></span>, so-called <strong>compiler-compilers</strong>, that
-automatically generate some of the source files for an implementation from some
-higher-level description. There are pros and cons to tools like those, and
-strong opinions<span class="em">&mdash;</span>some might say religious convictions<span class="em">&mdash;</span>on both sides.</p>
+<p>终于开始拼凑自己的小解释器时，我很快就明白了：当然，这里根本没有魔法。它只是代码；研究编程语言的人，也只是普通人。</p>
+<p>编程语言中<em>确实有</em>一些在其他领域不常见的技巧，也有一些稍微困难的部分。但它们并不比你已经克服的其他困难更难。如果你曾对编程语言望而生畏，而这本书帮助你克服了恐惧，那么我希望，读完后你能比之前多一点勇气。</p>
+<p>而且，谁知道呢，也许你<em>真的会</em>创造出下一门出色的语言。总得有人去做。</p>
+<h2><a href="#how-the-book-is-organized" id="how-the-book-is-organized"><small>1&#8202;.&#8202;2</small>本书的结构</a></h2>
+<p>本书分为三个部分。你正在阅读第一部分，其中的几章会帮助你确定方向，了解语言开发者使用的一些术语，并认识我们将要实现的语言 Lox。</p>
+<p>另外两个部分各实现一个完整的 Lox 解释器。这两个部分的各章采用相同的结构：每章选取一项语言特性，讲解其背后的概念，再带你一步步实现它。</p>
+<p>经过不少尝试和调整，我终于把两个解释器拆分成适合逐章讲解的部分：每章依托前面的章节，却不需要后面的内容。从第一章开始，你就能得到一个可以运行和尝试的程序。随着章节推进，它的功能越来越丰富，最终成为一门完整的语言。</p>
+<p>除了大量妙趣横生的英文叙述，各章还有一些有意思的内容：</p>
+<h3><a href="#the-code" id="the-code"><small>1&#8202;.&#8202;2&#8202;.&#8202;1</small>代码</a></h3>
+<p>本书讲的是<em>亲手构建</em>解释器，因此包含真正的代码。实现所需的每一行代码都会给出，每个代码片段也会说明应该插入不断扩展的实现中的哪个位置。</p>
+<p>许多其他编程语言书籍和语言实现会使用 <a href="https://en.wikipedia.org/wiki/Lex_(software)">Lex</a>、<span name="yacc"><a href="https://en.wikipedia.org/wiki/Yacc">Yacc</a></span> 这样的工具，也就是所谓的<strong>编译器生成器</strong>：它们根据较高层次的描述，自动生成实现中的部分源文件。这类工具各有利弊，支持和反对它们的人也都持有强烈的观点<span class="em">——</span>有些人甚至会说，那是宗教信仰<span class="em">——</span>。</p>
 <aside name="yacc">
-<p>Yacc is a tool that takes in a grammar file and produces a source file for a
-compiler, so it&rsquo;s sort of like a &ldquo;compiler&rdquo; that outputs a compiler, which is
-where we get the term &ldquo;compiler-compiler&rdquo;.</p>
-<p>Yacc wasn&rsquo;t the first of its ilk, which is why it&rsquo;s named &ldquo;Yacc&rdquo;<span class="em">&mdash;</span><em>Yet
-Another</em> Compiler-Compiler. A later similar tool is <a href="https://en.wikipedia.org/wiki/GNU_bison">Bison</a>, named as a pun on
-the pronunciation of Yacc like &ldquo;yak&rdquo;.</p><img src="image/introduction/yak.png" alt="A yak." />
-<p>If you find all of these little self-references and puns charming and fun,
-you&rsquo;ll fit right in here. If not, well, maybe the language nerd sense of humor
-is an acquired taste.</p>
+<p>Yacc 接收文法文件，并生成编译器的源文件，因此它有点像一个输出编译器的“编译器”。“compiler-compiler”这个名称就是由此而来的。</p>
+<p>Yacc 并不是同类工具中的第一个，所以才叫作“Yacc”<span class="em">——</span><em>Yet Another</em> Compiler-Compiler。后来出现的类似工具 <a href="https://en.wikipedia.org/wiki/GNU_bison">Bison</a>，名称则借用了 Yacc 的发音与“yak”相同这一双关。</p><img src="image/introduction/yak.png" alt="一头牦牛。" />
+<p>如果你觉得这些小小的自我指涉和双关既迷人又有趣，那你会很适应这里。否则，也许编程语言爱好者的幽默感需要慢慢品味。</p>
 </aside>
-<p>We will abstain from using them here. I want to ensure there are no dark corners
-where magic and confusion can hide, so we&rsquo;ll write everything by hand. As you&rsquo;ll
-see, it&rsquo;s not as bad as it sounds, and it means you really will understand each
-line of code and how both interpreters work.</p>
-<p>A book has different constraints from the &ldquo;real world&rdquo; and so the coding style
-here might not always reflect the best way to write maintainable production
-software. If I seem a little cavalier about, say, omitting <code>private</code> or
-declaring a global variable, understand I do so to keep the code easier on your
-eyes. The pages here aren&rsquo;t as wide as your IDE and every character counts.</p>
-<p>Also, the code doesn&rsquo;t have many comments. That&rsquo;s because each handful of lines
-is surrounded by several paragraphs of honest-to-God prose explaining it. When
-you write a book to accompany your program, you are welcome to omit comments
-too. Otherwise, you should probably use <code>//</code> a little more than I do.</p>
-<p>While the book contains every line of code and teaches what each means, it does
-not describe the machinery needed to compile and run the interpreter. I assume
-you can slap together a makefile or a project in your IDE of choice in order to
-get the code to run. Those kinds of instructions get out of date quickly, and
-I want this book to age like XO brandy, not backyard hooch.</p>
-<h3><a href="#snippets" id="snippets"><small>1&#8202;.&#8202;2&#8202;.&#8202;2</small>Snippets</a></h3>
-<p>Since the book contains literally every line of code needed for the
-implementations, the snippets are quite precise. Also, because I try to keep the
-program in a runnable state even when major features are missing, sometimes we
-add temporary code that gets replaced in later snippets.</p>
-<p>A snippet with all the bells and whistles looks like this:</p>
+<p>本书不会使用这些工具。我希望没有任何供魔法和困惑藏身的暗角，所以我们会亲手写出所有内容。你会发现，这没有听起来那么困难，而且这意味着，你确实能理解每一行代码，以及两个解释器如何工作。</p>
+<p>书籍受到的限制与“现实世界”不同，因此这里的代码风格并不总是代表编写可维护的生产软件的最佳方式。如果我在省略 <code>private</code> 或声明全局变量之类的事情上显得有些随意，请理解，这是为了让代码更容易阅读。本书的页面没有你的 IDE 那么宽，每个字符都得精打细算。</p>
+<p>代码中的注释也不多，因为每几行代码周围，都有好几段实实在在的文字解释它们。如果你也为程序写了一本配套的书，当然也可以省略注释。否则，你大概应该比我多用一些 <code>//</code>。</p>
+<p>虽然本书包含每一行代码，并解释每一行的含义，却不会介绍编译和运行解释器所需的工具配置。我假定你能够写一个 makefile，或在自己选用的 IDE 中创建一个项目，把代码运行起来。这类说明很快就会过时；我希望本书像 XO 白兰地一样经得起岁月，而不是像后院自酿的劣酒。</p>
+<h3><a href="#snippets" id="snippets"><small>1&#8202;.&#8202;2&#8202;.&#8202;2</small>代码片段</a></h3>
+<p>由于本书确实包含实现所需的每一行代码，代码片段的说明会十分精确。另外，我会尽量让程序在主要功能尚未实现时也保持可运行，因此有时会加入临时代码，再在后续片段中替换它们。</p>
+<p>一个包含所有提示信息的代码片段如下所示：</p>
 <div class="codehilite"><pre class="insert-before">
       default:
-</pre><div class="source-file"><em>lox/Scanner.java</em><br>
-in <em>scanToken</em>()<br>
-replace 1 line</div>
+</pre><div class="source-file"><em>lox/Scanner.java</em><br>中的<em>scanToken</em>()<br>替换 1 行</div>
 <pre class="insert">
         <span class="k">if</span> (<span class="i">isDigit</span>(<span class="i">c</span>)) {
           <span class="i">number</span>();
@@ -283,207 +168,95 @@ replace 1 line</div>
 </pre><pre class="insert-after">
         break;
 </pre></div>
-<div class="source-file-narrow"><em>lox/Scanner.java</em>, in <em>scanToken</em>(), replace 1 line</div>
-<p>In the center, you have the new code to add. It may have a few faded out lines
-above or below to show where it goes in the existing surrounding code. There is
-also a little blurb telling you in which file and where to place the snippet. If
-that blurb says &ldquo;replace _ lines&rdquo;, there is some existing code between the faded
-lines that you need to remove and replace with the new snippet.</p>
-<h3><a href="#asides" id="asides"><small>1&#8202;.&#8202;2&#8202;.&#8202;3</small>Asides</a></h3>
-<p><span name="joke">Asides</span> contain biographical sketches, historical
-background, references to related topics, and suggestions of other areas to
-explore. There&rsquo;s nothing that you <em>need</em> to know in them to understand later
-parts of the book, so you can skip them if you want. I won&rsquo;t judge you, but I
-might be a little sad.</p>
+<div class="source-file-narrow"><em>lox/Scanner.java</em>，在<em>scanToken</em>()中，替换 1 行</div>
+<p>中间是需要添加的新代码。上方或下方可能有几行淡色代码，帮助你找到它在现有代码中的位置。旁边还有简短说明，指出代码片段应放入哪个文件、哪个位置。如果说明写着“替换 _ 行”，就表示淡色代码之间有一些现有代码，需要删去并用新片段替换。</p>
+<h3><a href="#asides" id="asides"><small>1&#8202;.&#8202;2&#8202;.&#8202;3</small>旁注</a></h3>
+<p><span name="joke">旁注</span>包含人物小传、历史背景、相关主题的参考资料，以及可以进一步探索的方向。这些内容都不是理解后续章节所<em>必需</em>的，所以你可以跳过。我不会责怪你，不过可能会有一点难过。</p>
 <aside name="joke">
-<p>Well, some asides do, at least. Most of them are just dumb jokes and amateurish
-drawings.</p>
+<p>好吧，至少有些旁注是这样的。大多数其实只是傻笑话和业余水平的插图。</p>
 </aside>
-<h3><a href="#challenges_" id="challenges_"><small>1&#8202;.&#8202;2&#8202;.&#8202;4</small>Challenges</a></h3>
-<p>Each chapter ends with a few exercises. Unlike textbook problem sets, which tend
-to review material you already covered, these are to help you learn <em>more</em> than
-what&rsquo;s in the chapter. They force you to step off the guided path and explore on
-your own. They will make you research other languages, figure out how to
-implement features, or otherwise get you out of your comfort zone.</p>
-<p><span name="warning">Vanquish</span> the challenges and you&rsquo;ll come away with a
-broader understanding and possibly a few bumps and scrapes. Or skip them if you
-want to stay inside the comfy confines of the tour bus. It&rsquo;s your book.</p>
+<h3><a href="#challenges_" id="challenges_"><small>1&#8202;.&#8202;2&#8202;.&#8202;4</small>练习</a></h3>
+<p>每章结尾都有几道练习。教科书的习题通常用来复习已经学过的内容，而这里的练习会帮助你学习比本章<em>更多</em>的东西。它们要求你走出导览路线，自己探索，研究其他语言，思考如何实现某些特性，或以其他方式走出舒适区。</p>
+<p><span name="warning">攻克</span>这些练习，你会获得更广阔的认识，也可能碰些壁、受些挫折。如果你想安稳地待在观光车里，也可以跳过。书是你的。</p>
 <aside name="warning">
-<p>A word of warning: the challenges often ask you to make changes to the
-interpreter you&rsquo;re building. You&rsquo;ll want to implement those in a copy of your
-code. The later chapters assume your interpreter is in a pristine
-(&ldquo;unchallenged&rdquo;?) state.</p>
+<p>提醒一下：练习经常要求你修改正在构建的解释器。最好在代码副本中完成这些修改。后续章节默认解释器仍处于原本的状态，也就是尚未接受过这些“挑战”的状态。</p>
 </aside>
-<h3><a href="#design-notes" id="design-notes"><small>1&#8202;.&#8202;2&#8202;.&#8202;5</small>Design notes</a></h3>
-<p>Most &ldquo;programming language&rdquo; books are strictly programming language
-<em>implementation</em> books. They rarely discuss how one might happen to <em>design</em> the
-language being implemented. Implementation is fun because it is so <span
-name="benchmark">precisely defined</span>. We programmers seem to have an
-affinity for things that are black and white, ones and zeroes.</p>
+<h3><a href="#design-notes" id="design-notes"><small>1&#8202;.&#8202;2&#8202;.&#8202;5</small>设计札记</a></h3>
+<p>大多数“编程语言”书籍，严格说来都是编程语言<em>实现</em>的书籍，很少讨论如何<em>设计</em>要实现的语言。实现之所以有趣，是因为它的要求<span
+name="benchmark">定义得十分精确</span>。我们程序员似乎总是偏爱非黑即白、非一即零的事情。</p>
 <aside name="benchmark">
-<p>I know a lot of language hackers whose careers are based on this. You slide a
-language spec under their door, wait a few months, and code and benchmark
-results come out.</p>
+<p>我认识不少语言开发者，整个职业生涯都围绕着这件事。把一份语言规范从他们门缝里塞进去，等几个月，代码和基准测试结果就出来了。</p>
 </aside>
-<p>Personally, I think the world needs only so many implementations of <span
-name="fortran">FORTRAN 77</span>. At some point, you find yourself designing a
-<em>new</em> language. Once you start playing <em>that</em> game, then the softer, human side
-of the equation becomes paramount. Things like which features are easy to learn,
-how to balance innovation and familiarity, what syntax is more readable and to
-whom.</p>
+<p>我个人觉得，世界并不需要那么多 <span
+name="fortran">FORTRAN 77</span> 的实现。总有一天，你会开始设计一门<em>新</em>语言。一旦开始玩<em>这个</em>游戏，较为柔软、与人有关的一面就变得至关重要：哪些特性容易学习，怎样平衡创新与熟悉感，什么语法更容易阅读，又是对哪些读者而言。</p>
 <aside name="fortran">
-<p>Hopefully your new language doesn&rsquo;t hardcode assumptions about the width of a
-punched card into its grammar.</p>
+<p>希望你的新语言不会把穿孔卡片的宽度硬编码进文法。</p>
 </aside>
-<p>All of that stuff profoundly affects the success of your new language. I want
-your language to succeed, so in some chapters I end with a &ldquo;design note&rdquo;, a
-little essay on some corner of the human aspect of programming languages. I&rsquo;m no
-expert on this<span class="em">&mdash;</span>I don&rsquo;t know if anyone really is<span class="em">&mdash;</span>so take these with a large
-pinch of salt. That should make them tastier food for thought, which is my main
-aim.</p>
-<h2><a href="#the-first-interpreter" id="the-first-interpreter"><small>1&#8202;.&#8202;3</small>The First Interpreter</a></h2>
-<p>We&rsquo;ll write our first interpreter, jlox, in <span name="lang">Java</span>. The
-focus is on <em>concepts</em>. We&rsquo;ll write the simplest, cleanest code we can to
-correctly implement the semantics of the language. This will get us comfortable
-with the basic techniques and also hone our understanding of exactly how the
-language is supposed to behave.</p>
+<p>这些因素都会深刻影响新语言能否成功。我希望你的语言获得成功，因此在一些章节的末尾加入了“设计札记”，用一篇小文章讨论编程语言与人有关的某个侧面。我并不是这方面的专家<span class="em">——</span>也不知道是否真有人是<span class="em">——</span>所以，请对这些观点持保留态度，就像给食物多撒一撮盐。这样，它们也许更适合作为供你思考的食粮，而这正是我的主要目的。</p>
+<h2><a href="#the-first-interpreter" id="the-first-interpreter"><small>1&#8202;.&#8202;3</small>第一个解释器</a></h2>
+<p>我们会用 <span name="lang">Java</span> 编写第一个解释器 jlox，重点放在<em>概念</em>上。我们会尽可能写出简单、清晰的代码，正确实现语言的语义。这能帮助我们熟悉基本技术，也加深对语言应当如何运作的理解。</p>
 <aside name="lang">
-<p>The book uses Java and C, but readers have ported the code to <a href="https://github.com/munificent/craftinginterpreters/wiki/Lox-implementations">many other
-languages</a>. If the languages I picked aren&rsquo;t your bag, take a look at
-those.</p>
+<p>本书使用 Java 和 C，但读者已经把代码移植到了<a href="https://github.com/munificent/craftinginterpreters/wiki/Lox-implementations">许多其他语言</a>。如果我选择的语言不合你的口味，不妨看看这些实现。</p>
 </aside>
-<p>Java is a great language for this. It&rsquo;s high level enough that we don&rsquo;t get
-overwhelmed by fiddly implementation details, but it&rsquo;s still pretty explicit.
-Unlike in scripting languages, there tends to be less complex machinery hiding
-under the hood, and you&rsquo;ve got static types to see what data structures you&rsquo;re
-working with.</p>
-<p>I also chose Java specifically because it is an object-oriented language. That
-paradigm swept the programming world in the &rsquo;90s and is now the dominant way of
-thinking for millions of programmers. Odds are good you&rsquo;re already used to
-organizing code into classes and methods, so we&rsquo;ll keep you in that comfort
-zone.</p>
-<p>While academic language folks sometimes look down on object-oriented languages,
-the reality is that they are widely used even for language work. GCC and LLVM
-are written in C++, as are most JavaScript virtual machines. Object-oriented
-languages are ubiquitous, and the tools and compilers <em>for</em> a language are often
-written <em>in</em> the <span name="host">same language</span>.</p>
+<p>Java 很适合这项工作。它的抽象层次足够高，不至于让我们淹没在琐碎的实现细节中，同时又足够明确。与脚本语言相比，它在底层隐藏的复杂机制通常更少；静态类型也能让你看清正在使用的数据结构。</p>
+<p>我选择 Java，还有一个特别的原因：它是一门面向对象的语言。这种范式在九十年代席卷了编程世界，如今已成为数百万程序员的主要思考方式。你很可能已经习惯把代码组织成类和方法，因此我们会继续留在这片熟悉的领域里。</p>
+<p>虽然学术界研究语言的人有时看不上面向对象语言，但实际上，就连语言实现工作也广泛使用它们。GCC 和 LLVM 用 C++ 编写，大多数 JavaScript 虚拟机也是如此。面向对象语言无处不在，而<em>针对</em>某门语言的工具和编译器，也常常<em>使用</em><span name="host">这门语言本身</span>编写。</p>
 <aside name="host">
-<p>A compiler reads files in one language, translates them, and outputs files in
-another language. You can implement a compiler in any language, including the
-same language it compiles, a process called <strong>self-hosting</strong>.</p>
-<p>You can&rsquo;t compile your compiler using itself yet, but if you have another
-compiler for your language written in some other language, you use <em>that</em> one to
-compile your compiler once. Now you can use the compiled version of your own
-compiler to compile future versions of itself, and you can discard the original
-one compiled from the other compiler. This is called <strong>bootstrapping</strong>, from
-the image of pulling yourself up by your own bootstraps.</p><img src="image/introduction/bootstrap.png" alt="Fact: This is the primary mode of transportation of the American cowboy." />
+<p>编译器读取一种语言的文件，对其进行转换，再输出另一种语言的文件。你可以用任何语言实现编译器，包括它所编译的那门语言；这称为<strong>自托管</strong>。</p>
+<p>起初，你还不能用这个编译器编译它自身。不过，如果已有一个用其他语言写成的、针对你的语言的编译器，就可以先用<em>那个</em>编译器把自己的编译器编译一次。之后，就能用这个已编译的版本编译它未来的版本，并丢弃最初由其他编译器编译出来的版本。这称为<strong>自举</strong>，取自拉着自己的靴带把自己提起来这一比喻。</p><img src="image/introduction/bootstrap.png" alt="事实：这是美国牛仔的主要交通方式。" />
 </aside>
-<p>And, finally, Java is hugely popular. That means there&rsquo;s a good chance you
-already know it, so there&rsquo;s less for you to learn to get going in the book. If
-you aren&rsquo;t that familiar with Java, don&rsquo;t freak out. I try to stick to a fairly
-minimal subset of it. I use the diamond operator from Java 7 to make things a
-little more terse, but that&rsquo;s about it as far as &ldquo;advanced&rdquo; features go. If you
-know another object-oriented language, like C# or C++, you can muddle through.</p>
-<p>By the end of part II, we&rsquo;ll have a simple, readable implementation. It&rsquo;s not
-very fast, but it&rsquo;s correct. However, we are only able to accomplish that by
-building on the Java virtual machine&rsquo;s own runtime facilities. We want to learn
-how Java <em>itself</em> implements those things.</p>
-<h2><a href="#the-second-interpreter" id="the-second-interpreter"><small>1&#8202;.&#8202;4</small>The Second Interpreter</a></h2>
-<p>So in the next part, we start all over again, but this time in C. C is the
-perfect language for understanding how an implementation <em>really</em> works, all the
-way down to the bytes in memory and the code flowing through the CPU.</p>
-<p>A big reason that we&rsquo;re using C is so I can show you things C is particularly
-good at, but that <em>does</em> mean you&rsquo;ll need to be pretty comfortable with it. You
-don&rsquo;t have to be the reincarnation of Dennis Ritchie, but you shouldn&rsquo;t be
-spooked by pointers either.</p>
-<p>If you aren&rsquo;t there yet, pick up an introductory book on C and chew through it,
-then come back here when you&rsquo;re done. In return, you&rsquo;ll come away from this book
-an even stronger C programmer. That&rsquo;s useful given how many language
-implementations are written in C: Lua, CPython, and Ruby&rsquo;s MRI, to name a few.</p>
-<p>In our C interpreter, <span name="clox">clox</span>, we are forced to implement
-for ourselves all the things Java gave us for free. We&rsquo;ll write our own dynamic
-array and hash table. We&rsquo;ll decide how objects are represented in memory, and
-build a garbage collector to reclaim them.</p>
+<p>最后，Java 非常流行。你很可能已经了解它，因此开始阅读本书时，需要额外学习的东西会少一些。如果你不太熟悉 Java，也不必慌张。我会尽量只使用它一个很小的子集，用 Java 7 的菱形运算符让代码简洁一些，但所谓的“高级”特性也基本仅此而已。如果你懂另一门面向对象语言，例如 C# 或 C++，就能够跟上。</p>
+<p>到第二部分结束时，我们会得到一个简单、易读的实现。它不算快，但行为是正确的。不过，我们能做到这一点，是因为借用了 Java 虚拟机本身的运行时设施。我们还想知道，Java <em>本身</em>是怎样实现这些设施的。</p>
+<h2><a href="#the-second-interpreter" id="the-second-interpreter"><small>1&#8202;.&#8202;4</small>第二个解释器</a></h2>
+<p>所以，下一部分会从头再来一次，只是这次使用 C。要弄清一种实现<em>究竟</em>如何工作，一直深入到内存中的字节和 CPU 执行的代码，C 是非常合适的语言。</p>
+<p>使用 C 的一个主要原因，是让我能够展示 C 特别擅长的事情，但这<em>确实</em>意味着你需要相当熟悉它。不必成为 Dennis Ritchie 的转世，但也不能一看到指针就害怕。</p>
+<p>如果你还没有达到这个程度，就找一本 C 语言入门书，认真读完，再回来继续。作为回报，读完本书后，你的 C 编程能力也会进一步提高。考虑到许多语言实现都用 C 编写，例如 Lua、CPython 和 Ruby 的 MRI，这很有用。</p>
+<p>在 C 解释器 <span name="clox">clox</span> 中，Java 原本替我们提供的那些东西，都得自己实现。我们会编写自己的动态数组和哈希表，决定对象在内存中的表示方式，再构建垃圾回收器来回收它们。</p>
 <aside name="clox">
-<p>I pronounce the name like &ldquo;sea-locks&rdquo;, but you can say it &ldquo;clocks&rdquo; or even
-&ldquo;cloch&rdquo;, where you pronounce the &ldquo;x&rdquo; like the Greeks do if it makes you happy.</p>
+<p>我把这个名字读作“sea-locks”，不过你也可以读成“clocks”，甚至“cloch”，把“x”按希腊语的方式发音，只要你喜欢。</p>
 </aside>
-<p>Our Java implementation was focused on being correct. Now that we have that
-down, we&rsquo;ll turn to also being <em>fast</em>. Our C interpreter will contain a <span
-name="compiler">compiler</span> that translates Lox to an efficient bytecode
-representation (don&rsquo;t worry, I&rsquo;ll get into what that means soon), which it then
-executes. This is the same technique used by implementations of Lua, Python,
-Ruby, PHP, and many other successful languages.</p>
+<p>Java 实现注重行为正确。现在这一点已经做到，我们还要让它<em>运行得快</em>。C 解释器中会包含一个<span
+name="compiler">编译器</span>，把 Lox 转换成高效的字节码表示，再执行这些字节码。（别担心，我很快就会解释这是什么意思。）Lua、Python、Ruby、PHP 和许多其他成功语言的实现，都使用了同样的技术。</p>
 <aside name="compiler">
-<p>Did you think this was just an interpreter book? It&rsquo;s a compiler book as well.
-Two for the price of one!</p>
+<p>你以为这只是一本解释器的书吗？它同样是一本编译器的书。一份价钱，双份收获！</p>
 </aside>
-<p>We&rsquo;ll even try our hand at benchmarking and optimization. By the end, we&rsquo;ll have
-a robust, accurate, fast interpreter for our language, able to keep up with
-other professional caliber implementations out there. Not bad for one book and a
-few thousand lines of code.</p>
+<p>我们还会尝试基准测试和优化。最后，我们将得到一个健壮、准确、快速的解释器，能够与其他专业水准的语言实现相媲美。一本书，加上几千行代码，能做到这些已经很不错了。</p>
 <div class="challenges">
-<h2><a href="#challenges" id="challenges">Challenges</a></h2>
+<h2><a href="#challenges" id="challenges">练习</a></h2>
 <ol>
 <li>
-<p>There are at least six domain-specific languages used in the <a href="https://github.com/munificent/craftinginterpreters">little system
-I cobbled together</a> to write and publish this book. What are they?</p>
+<p>我用来编写和发布本书的<a href="https://github.com/munificent/craftinginterpreters">这个拼凑起来的小系统</a>，至少使用了六种领域专用语言。它们分别是什么？</p>
 </li>
 <li>
-<p>Get a &ldquo;Hello, world!&rdquo; program written and running in Java. Set up whatever
-makefiles or IDE projects you need to get it working. If you have a
-debugger, get comfortable with it and step through your program as it runs.</p>
+<p>用 Java 编写并运行一个“Hello, world!”程序。配置所需的 makefile 或 IDE 项目，让它正常运行。如果有调试器，熟悉它，并在程序运行时进行单步调试。</p>
 </li>
 <li>
-<p>Do the same thing for C. To get some practice with pointers, define a
-<a href="https://en.wikipedia.org/wiki/Doubly_linked_list">doubly linked list</a> of heap-allocated strings. Write functions to insert,
-find, and delete items from it. Test them.</p>
+<p>用 C 完成同样的工作。为了练习指针，定义一个<a href="https://en.wikipedia.org/wiki/Doubly_linked_list">双向链表</a>，存储在堆上分配的字符串。编写插入、查找和删除链表项的函数，并测试它们。</p>
 </li>
 </ol>
 </div>
 <div class="design-note">
-<h2><a href="#design-note" id="design-note">Design Note: What&rsquo;s in a Name?</a></h2>
-<p>One of the hardest challenges in writing this book was coming up with a name for
-the language it implements. I went through <em>pages</em> of candidates before I found
-one that worked. As you&rsquo;ll discover on the first day you start building your own
-language, naming is deviously hard. A good name satisfies a few criteria:</p>
+<h2><a href="#design-note" id="design-note">设计札记：名字里有什么？</a></h2>
+<p>写这本书时，最困难的事情之一，就是为书中实现的语言起一个名字。我列了<em>好几页</em>候选名字，才找到合适的。等你开始构建自己的语言，第一天就会发现：起名字出奇地难。一个好名字应当满足几项要求：</p>
 <ol>
 <li>
-<p><strong>It isn&rsquo;t in use.</strong> You can run into all sorts of trouble, legal and
-social, if you inadvertently step on someone else&rsquo;s name.</p>
+<p><strong>尚未被使用。</strong>如果无意中用了别人的名字，你可能会遇到各种法律上和社交上的麻烦。</p>
 </li>
 <li>
-<p><strong>It&rsquo;s easy to pronounce.</strong> If things go well, hordes of people will be
-saying and writing your language&rsquo;s name. Anything longer than a couple of
-syllables or a handful of letters will annoy them to no end.</p>
+<p><strong>容易发音。</strong>如果一切顺利，会有大量的人说出、写出你的语言的名字。超过几个音节或几个字母的名字，会让他们烦不胜烦。</p>
 </li>
 <li>
-<p><strong>It&rsquo;s distinct enough to search for.</strong> People will Google your language&rsquo;s
-name to learn about it, so you want a word that&rsquo;s rare enough that most
-results point to your docs. Though, with the amount of AI search engines are
-packing today, that&rsquo;s less of an issue. Still, you won&rsquo;t be doing your users
-any favors if you name your language &ldquo;for&rdquo;.</p>
+<p><strong>足够独特，便于搜索。</strong>人们会用 Google 搜索语言的名字，了解这门语言，因此你希望这个词足够少见，让大多数搜索结果都指向你的文档。当然，如今搜索引擎运用了大量人工智能，这个问题已没有那么突出。但如果你把语言命名为“for”，仍然是在给用户添麻烦。</p>
 </li>
 <li>
-<p><strong>It doesn&rsquo;t have negative connotations across a number of cultures.</strong> This
-is hard to be on guard for, but it&rsquo;s worth considering. The designer of
-Nimrod ended up renaming his language to &ldquo;Nim&rdquo; because too many people
-remember that Bugs Bunny used &ldquo;Nimrod&rdquo; as an insult. (Bugs was using it
-ironically.)</p>
+<p><strong>在多种文化中没有负面含义。</strong>这很难全面防范，但值得考虑。Nimrod 的设计者最终把语言改名为“Nim”，因为太多人记得兔八哥曾用“Nimrod”骂人。（兔八哥当时是在反讽。）</p>
 </li>
 </ol>
-<p>If your potential name makes it through that gauntlet, keep it. Don&rsquo;t get hung
-up on trying to find an appellation that captures the quintessence of your
-language. If the names of the world&rsquo;s other successful languages teach us
-anything, it&rsquo;s that the name doesn&rsquo;t matter much. All you need is a reasonably
-unique token.</p>
+<p>如果候选名字通过了这些考验，就留下它。不必执着于找一个能概括语言全部精髓的名称。世界上其他成功语言的名字告诉我们，名字本身并没有那么重要。你需要的，只是一个比较独特的标识。</p>
 </div>
 
 <footer>
-<a href="a-map-of-the-territory.html" class="next">
-  Next Chapter: &ldquo;A Map of the Territory&rdquo; &rarr;
-</a>
-Handcrafted by Robert Nystrom&ensp;&mdash;&ensp;<a href="https://github.com/munificent/craftinginterpreters/blob/master/LICENSE" target="_blank">&copy; 2015&hairsp;&ndash;&hairsp;2021</a>
+<a href="a-map-of-the-territory.html" class="next">   下一章： “全景图” → </a> 由 Robert Nystrom 精心编写 — <a href="https://github.com/munificent/craftinginterpreters/blob/master/LICENSE" target="_blank">© 2015 – 2021</a>
 </footer>
 </article>
 

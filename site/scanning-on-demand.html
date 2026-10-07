@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-CN">
 <head>
 <meta http-equiv="Content-type" content="text/html;charset=UTF-8" />
-<title>Scanning on Demand &middot; Crafting Interpreters</title>
+<title>按需词法分析 · 手写解释器</title>
 
 <!-- Tell mobile browsers we're optimized for them and they don't need to crop
      the viewport. -->
@@ -27,59 +27,58 @@
   ga('send', 'pageview');
 </script>
 
+<link rel="stylesheet" href="language.css" />
+<script src="language-data/scanning-on-demand.js" defer></script>
+<script src="language.js" defer></script>
 </head>
 <body id="top">
 
 <!-- <div class="scrim"></div> -->
 <nav class="wide">
-  <a href="/"><img src="image/logotype.png" title="Crafting Interpreters"></a>
+  <a href="/"><img src="image/logotype.png" title="手写解释器"></a>
   <div class="contents">
-<h3><a href="#top">Scanning on Demand<small>16</small></a></h3>
+<h3><a href="#top">按需词法分析<small>16</small></a></h3>
 
 <ul>
-    <li><a href="#spinning-up-the-interpreter"><small>16.1</small> Spinning Up the Interpreter</a></li>
-    <li><a href="#a-token-at-a-time"><small>16.2</small> A Token at a Time</a></li>
-    <li><a href="#a-lexical-grammar-for-lox"><small>16.3</small> A Lexical Grammar for Lox</a></li>
-    <li><a href="#identifiers-and-keywords"><small>16.4</small> Identifiers and Keywords</a></li>
+    <li><a href="#spinning-up-the-interpreter"><small>16.1</small>启动解释器</a></li>
+    <li><a href="#a-token-at-a-time"><small>16.2</small>每次一个词法单元</a></li>
+    <li><a href="#a-lexical-grammar-for-lox"><small>16.3</small>Lox 的词法文法</a></li>
+    <li><a href="#identifiers-and-keywords"><small>16.4</small>标识符与关键字</a></li>
     <li class="divider"></li>
-    <li class="end-part"><a href="#challenges">Challenges</a></li>
+    <li class="end-part"><a href="#challenges">练习</a></li>
 </ul>
 
 
 <div class="prev-next">
-    <a href="a-virtual-machine.html" title="A Virtual Machine" class="left">&larr;&nbsp;Previous</a>
-    <a href="a-bytecode-virtual-machine.html" title="A Bytecode Virtual Machine">&uarr;&nbsp;Up</a>
-    <a href="compiling-expressions.html" title="Compiling Expressions" class="right">Next&nbsp;&rarr;</a>
+    <a href="a-virtual-machine.html" title="虚拟机" class="left">← 上一页</a> <a href="a-bytecode-virtual-machine.html" title="字节码虚拟机">↑ 返回上级</a> <a href="compiling-expressions.html" title="编译表达式" class="right">下一页 →</a>
 </div>  </div>
 </nav>
 
 <nav class="narrow">
-<a href="/"><img src="image/logotype.png" title="Crafting Interpreters"></a>
-<a href="a-virtual-machine.html" title="A Virtual Machine" class="prev">←</a>
-<a href="compiling-expressions.html" title="Compiling Expressions" class="next">→</a>
+<a href="/"><img src="image/logotype.png" title="手写解释器"></a>
+<a href="a-virtual-machine.html" title="虚拟机" class="prev">←</a>
+<a href="compiling-expressions.html" title="编译表达式" class="next">→</a>
 </nav>
 
 <div class="page">
 <div class="nav-wrapper">
 <nav class="floating">
-  <a href="/"><img src="image/logotype.png" title="Crafting Interpreters"></a>
+  <a href="/"><img src="image/logotype.png" title="手写解释器"></a>
   <div class="expandable">
-<h3><a href="#top">Scanning on Demand<small>16</small></a></h3>
+<h3><a href="#top">按需词法分析<small>16</small></a></h3>
 
 <ul>
-    <li><a href="#spinning-up-the-interpreter"><small>16.1</small> Spinning Up the Interpreter</a></li>
-    <li><a href="#a-token-at-a-time"><small>16.2</small> A Token at a Time</a></li>
-    <li><a href="#a-lexical-grammar-for-lox"><small>16.3</small> A Lexical Grammar for Lox</a></li>
-    <li><a href="#identifiers-and-keywords"><small>16.4</small> Identifiers and Keywords</a></li>
+    <li><a href="#spinning-up-the-interpreter"><small>16.1</small>启动解释器</a></li>
+    <li><a href="#a-token-at-a-time"><small>16.2</small>每次一个词法单元</a></li>
+    <li><a href="#a-lexical-grammar-for-lox"><small>16.3</small>Lox 的词法文法</a></li>
+    <li><a href="#identifiers-and-keywords"><small>16.4</small>标识符与关键字</a></li>
     <li class="divider"></li>
-    <li class="end-part"><a href="#challenges">Challenges</a></li>
+    <li class="end-part"><a href="#challenges">练习</a></li>
 </ul>
 
 
 <div class="prev-next">
-    <a href="a-virtual-machine.html" title="A Virtual Machine" class="left">&larr;&nbsp;Previous</a>
-    <a href="a-bytecode-virtual-machine.html" title="A Bytecode Virtual Machine">&uarr;&nbsp;Up</a>
-    <a href="compiling-expressions.html" title="Compiling Expressions" class="right">Next&nbsp;&rarr;</a>
+    <a href="a-virtual-machine.html" title="虚拟机" class="left">← 上一页</a> <a href="a-bytecode-virtual-machine.html" title="字节码虚拟机">↑ 返回上级</a> <a href="compiling-expressions.html" title="编译表达式" class="right">下一页 →</a>
 </div>  </div>
   <a id="expand-nav">≡</a>
 </nav>
@@ -88,34 +87,20 @@
 <article class="chapter">
 
   <div class="number">16</div>
-  <h1>Scanning on Demand</h1>
+  <h1>按需词法分析</h1>
 
 <blockquote>
-<p>Literature is idiosyncratic arrangements in horizontal lines in only
-twenty-six phonetic symbols, ten Arabic numbers, and about eight punctuation
-marks.</p>
-<p><cite>Kurt Vonnegut, <em>Like Shaking Hands With God: A Conversation about Writing</em></cite></p>
+<p>文学是一种奇特的横线排列，只有二十六个音标、十个阿拉伯数字和大约八个标点符号。</p>
+<p><cite>库尔特·冯内古特，<em>就像与上帝握手：关于写作的对话</em></cite></p>
 </blockquote>
-<p>Our second interpreter, clox, has three phases<span class="em">&mdash;</span>scanner, compiler, and virtual
-machine. A data structure joins each pair of phases. Tokens flow from scanner to
-compiler, and chunks of bytecode from compiler to VM. We began our
-implementation near the end with <a href="chunks-of-bytecode.html">chunks</a> and the <a href="a-virtual-machine.html">VM</a>. Now, we&rsquo;re going to
-hop back to the beginning and build a scanner that makes tokens. In the
-<a href="compiling-expressions.html">next chapter</a>, we&rsquo;ll tie the two ends together with our bytecode compiler.</p><img src="image/scanning-on-demand/pipeline.png" alt="Source code &rarr; scanner &rarr; tokens &rarr; compiler &rarr; bytecode chunk &rarr; VM." />
-<p>I&rsquo;ll admit, this is not the most exciting chapter in the book. With two
-implementations of the same language, there&rsquo;s bound to be some redundancy. I did
-sneak in a few interesting differences compared to jlox&rsquo;s scanner. Read on to
-see what they are.</p>
-<h2><a href="#spinning-up-the-interpreter" id="spinning-up-the-interpreter"><small>16&#8202;.&#8202;1</small>Spinning Up the Interpreter</a></h2>
-<p>Now that we&rsquo;re building the front end, we can get clox running like a real
-interpreter. No more hand-authored chunks of bytecode. It&rsquo;s time for a REPL and
-script loading. Tear out most of the code in <code>main()</code> and replace it with:</p>
+<p>我们的第二个解释器 clox 有三个阶段<span class="em">——</span>词法分析、编译和虚拟机执行。每两个相邻阶段之间都由一种数据结构连接：词法单元从扫描器流向编译器，字节码块从编译器流向虚拟机。我们从流程接近末尾的位置开始实现，先构建了<a href="chunks-of-bytecode.html">字节码块</a>和<a href="a-virtual-machine.html">虚拟机</a>。现在，我们要回到起点，构建一个生成词法单元的扫描器。在<a href="compiling-expressions.html">下一章</a>，我们将用字节码编译器把这两端连接起来。</p><img src="image/scanning-on-demand/pipeline.png" alt="源代码 → 词法分析器 → 词法单元 → 编译器 → 字节码块 → 虚拟机。" />
+<p>我承认，这不是书中最令人兴奋的章节。对于同一种语言的两种实现，必然会存在一些冗余。与 jlox 的扫描器相比，我确实发现了一些有趣的差异。请继续阅读以了解它们是什么。</p>
+<h2><a href="#spinning-up-the-interpreter" id="spinning-up-the-interpreter"><small>16&#8202;.&#8202;1</small>启动解释器</a></h2>
+<p>现在我们正在构建前端，我们可以让 clox 像真正的解释器一样运行。不再有字节码的手写字节码块。现在是 REPL 和脚本加载的时候了。撕掉 <code>main()</code> 中的大部分代码并替换为：</p>
 <div class="codehilite"><pre class="insert-before">int main(int argc, const char* argv[]) {
   initVM();
 
-</pre><div class="source-file"><em>main.c</em><br>
-in <em>main</em>()<br>
-replace 26 lines</div>
+</pre><div class="source-file"><em>main.c</em><br>中的<em>main</em>()<br>替换 26 行</div>
 <pre class="insert">  <span class="k">if</span> (<span class="i">argc</span> == <span class="n">1</span>) {
     <span class="i">repl</span>();
   } <span class="k">else</span> <span class="k">if</span> (<span class="i">argc</span> == <span class="n">2</span>) {
@@ -129,27 +114,23 @@ replace 26 lines</div>
 </pre><pre class="insert-after">  return 0;
 }
 </pre></div>
-<div class="source-file-narrow"><em>main.c</em>, in <em>main</em>(), replace 26 lines</div>
+<div class="source-file-narrow"><em>main.c</em>，在<em>main</em>()中，替换 26 行</div>
 
-<p>If you pass <span name="args">no arguments</span> to the executable, you are
-dropped into the REPL. A single command line argument is understood to be the
-path to a script to run.</p>
+<p>如果<span name="args">不传入任何实参</span>来运行可执行文件，就会进入 REPL。如果传入一个命令行实参，则将其视为待运行脚本的路径。</p>
 <aside name="args">
-<p>The code tests for one and two arguments, not zero and one, because the first
-argument in <code>argv</code> is always the name of the executable being run.</p>
+<p>该代码测试一和两个实参，而不是零和一，因为 <code>argv</code> 中的第一个实参始终是正在运行的可执行文件的名称。</p>
 </aside>
-<p>We&rsquo;ll need a few system headers, so let&rsquo;s get them all out of the way.</p>
-<div class="codehilite"><div class="source-file"><em>main.c</em><br>
-add to top of file</div>
+<p>我们需要一些系统头文件，所以让我们把它们全部去掉。</p>
+<div class="codehilite"><div class="source-file"><em>main.c</em> <br> 添加到文件顶部</div>
 <pre class="insert"><span class="a">#include &lt;stdio.h&gt;</span>
 <span class="a">#include &lt;stdlib.h&gt;</span>
 <span class="a">#include &lt;string.h&gt;</span>
 
 </pre><pre class="insert-after">#include &quot;common.h&quot;
 </pre></div>
-<div class="source-file-narrow"><em>main.c</em>, add to top of file</div>
+<div class="source-file-narrow"><em>main.c</em>，添加到文件顶部</div>
 
-<p>Next, we get the REPL up and REPL-ing.</p>
+<p>接下来，我们获取 REPL 和 REPL-ing。</p>
 <div class="codehilite"><pre class="insert-before">#include &quot;vm.h&quot;
 </pre><div class="source-file"><em>main.c</em></div>
 <pre class="insert">
@@ -170,13 +151,9 @@ add to top of file</div>
 </pre></div>
 <div class="source-file-narrow"><em>main.c</em></div>
 
-<p>A quality REPL handles input that spans multiple lines gracefully and doesn&rsquo;t
-have a hardcoded line length limit. This REPL here is a little more, ahem,
-austere, but it&rsquo;s fine for our purposes.</p>
-<p>The real work happens in <code>interpret()</code>. We&rsquo;ll get to that soon, but first let&rsquo;s
-take care of loading scripts.</p>
-<div class="codehilite"><div class="source-file"><em>main.c</em><br>
-add after <em>repl</em>()</div>
+<p>高质量的 REPL 能妥善处理跨行输入，也没有硬编码的行长度限制。这里的 REPL 稍微——咳咳——简陋了一点，但对我们的用途已经足够。</p>
+<p>真正的工作发生在 <code>interpret()</code> 中。我们很快就会讲到这一点，但首先让我们来加载脚本。</p>
+<div class="codehilite"><div class="source-file"><em>main.c</em> <br>在<em>repl</em> ()后添加</div>
 <pre><span class="k">static</span> <span class="t">void</span> <span class="i">runFile</span>(<span class="k">const</span> <span class="t">char</span>* <span class="i">path</span>) {
   <span class="t">char</span>* <span class="i">source</span> = <span class="i">readFile</span>(<span class="i">path</span>);
   <span class="t">InterpretResult</span> <span class="i">result</span> = <span class="i">interpret</span>(<span class="i">source</span>);
@@ -186,23 +163,15 @@ add after <em>repl</em>()</div>
   <span class="k">if</span> (<span class="i">result</span> == <span class="a">INTERPRET_RUNTIME_ERROR</span>) <span class="i">exit</span>(<span class="n">70</span>);
 }
 </pre></div>
-<div class="source-file-narrow"><em>main.c</em>, add after <em>repl</em>()</div>
+<div class="source-file-narrow"><em>main.c</em>，添加在 <em>repl</em> () 之后</div>
 
-<p>We read the file and execute the resulting string of Lox source code. Then,
-based on the result of that, we set the exit code appropriately because we&rsquo;re
-scrupulous tool builders and care about little details like that.</p>
-<p>We also need to free the source code string because <code>readFile()</code> dynamically
-allocates it and passes ownership to its caller. That function looks like this:</p>
+<p>我们读取该文件并执行 Lox 源代码的结果字符串。然后，根据结果，我们适当地设置退出代码，因为我们是一丝不苟的工具构建者，并且关心诸如此类的小细节。</p>
+<p>我们还需要释放源代码字符串，因为 <code>readFile()</code> 动态分配它并将所有权传递给其调用者。 函数看起来像这样：</p>
 <aside name="owner">
-<p>C asks us not just to manage memory explicitly, but <em>mentally</em>. We programmers
-have to remember the ownership rules and hand-implement them throughout the
-program. Java just does it for us. C++ gives us tools to encode the policy
-directly so that the compiler validates it for us.</p>
-<p>I like C&rsquo;s simplicity, but we pay a real price for it<span class="em">&mdash;</span>the language requires
-us to be more conscientious.</p>
+<p>C 不仅要求我们显式管理内存，还要求我们在<em>脑中</em>管理它。程序员必须记住所有权规则，并在整个程序中亲手实现这些规则。Java 会替我们完成这些工作。C++ 则提供了工具，让我们能直接把策略编码出来，由编译器替我们验证。</p>
+<p>我喜欢 C 的简单性，但我们为此付出了真正的代价<span class="em">——</span>该语言要求我们更加认真。</p>
 </aside>
-<div class="codehilite"><div class="source-file"><em>main.c</em><br>
-add after <em>repl</em>()</div>
+<div class="codehilite"><div class="source-file"><em>main.c</em> <br>在<em>repl</em> ()后添加</div>
 <pre><span class="k">static</span> <span class="t">char</span>* <span class="i">readFile</span>(<span class="k">const</span> <span class="t">char</span>* <span class="i">path</span>) {
   <span class="a">FILE</span>* <span class="i">file</span> = <span class="i">fopen</span>(<span class="i">path</span>, <span class="s">&quot;rb&quot;</span>);
 
@@ -218,36 +187,18 @@ add after <em>repl</em>()</div>
   <span class="k">return</span> <span class="i">buffer</span>;
 }
 </pre></div>
-<div class="source-file-narrow"><em>main.c</em>, add after <em>repl</em>()</div>
+<div class="source-file-narrow"><em>main.c</em>，添加在 <em>repl</em> () 之后</div>
 
-<p>Like a lot of C code, it takes more effort than it seems like it should,
-especially for a language expressly designed for operating systems. The
-difficult part is that we want to allocate a big enough string to read the whole
-file, but we don&rsquo;t know how big the file is until we&rsquo;ve read it.</p>
-<p>The code here is the classic trick to solve that. We open the file, but before
-reading it, we seek to the very end using <code>fseek()</code>. Then we call <code>ftell()</code>
-which tells us how many bytes we are from the start of the file. Since we seeked
-(sought?) to the end, that&rsquo;s the size. We rewind back to the beginning, allocate
-a string of that <span name="one">size</span>, and read the whole file in a
-single batch.</p>
+<p>与许多 C 代码一样，它比看起来应该付出更多的努力，特别是对于专门为操作系统设计的语言。困难的部分是我们想要分配一个足够大的字符串来读取整个文件，但在读取之前我们不知道文件有多大。</p>
+<p>这里的代码是解决这个问题的经典技巧。我们打开该文件，但在读取它之前，我们使用 <code>fseek()</code> 查找到最后。然后我们调用 <code>ftell()</code> 它告诉我们距离文件开头有多少字节。既然我们一直寻找（寻找？），那就是大小。我们倒回到开头，分配一个 <span name="one"> 大小</span> 的字符串，并在一个批次中读取整个文件。</p>
 <aside name="one">
-<p>Well, that size <em>plus one</em>. Always gotta remember to make room for the null
-byte.</p>
+<p>嗯，这个尺寸<em>加一</em>。始终要记住为空字节腾出空间。</p>
 </aside>
-<p>So we&rsquo;re done, right? Not quite. These function calls, like most calls in the C
-standard library, can fail. If this were Java, the failures would be thrown as
-exceptions and automatically unwind the stack so we wouldn&rsquo;t <em>really</em> need to
-handle them. In C, if we don&rsquo;t check for them, they silently get ignored.</p>
-<p>This isn&rsquo;t really a book on good C programming practice, but I hate to encourage
-bad style, so let&rsquo;s go ahead and handle the errors. It&rsquo;s good for us, like
-eating our vegetables or flossing.</p>
-<p>Fortunately, we don&rsquo;t need to do anything particularly clever if a failure
-occurs. If we can&rsquo;t correctly read the user&rsquo;s script, all we can really do is
-tell the user and exit the interpreter gracefully. First of all, we might fail
-to open the file.</p>
+<p>这样就完成了，对吧？还没有。这些函数调用和 C 标准库中的大多数调用一样，都可能失败。如果使用 Java，失败会以异常的形式抛出，并自动展开调用栈，因此我们<em>实际上</em>无须处理它们。而在 C 中，如果不检查这些失败，它们就会被默默忽略。</p>
+<p>这并不是一本真正关于良好的 C 编程实践的书，但我讨厌鼓励糟糕的风格，所以让我们继续处理错误。这对我们有好处，就像吃蔬菜或使用牙线一样。</p>
+<p>幸运的是，如果发生故障，我们不需要做任何特别聪明的事情。如果我们无法正确读取用户的脚本，我们真正能做的就是告诉用户并优雅地退出解释器。首先，我们可能无法打开文件。</p>
 <div class="codehilite"><pre class="insert-before">  FILE* file = fopen(path, &quot;rb&quot;);
-</pre><div class="source-file"><em>main.c</em><br>
-in <em>readFile</em>()</div>
+</pre><div class="source-file"><em>main.c</em> <br> 在 <em>readFile</em> ()</div>
 <pre class="insert">  <span class="k">if</span> (<span class="i">file</span> == <span class="a">NULL</span>) {
     <span class="i">fprintf</span>(<span class="i">stderr</span>, <span class="s">&quot;Could not open file </span><span class="e">\&quot;</span><span class="s">%s</span><span class="e">\&quot;</span><span class="s">.</span><span class="e">\n</span><span class="s">&quot;</span>, <span class="i">path</span>);
     <span class="i">exit</span>(<span class="n">74</span>);
@@ -256,14 +207,12 @@ in <em>readFile</em>()</div>
 
   fseek(file, 0L, SEEK_END);
 </pre></div>
-<div class="source-file-narrow"><em>main.c</em>, in <em>readFile</em>()</div>
+<div class="source-file-narrow"><em>main.c</em>，在 <em>readFile</em> ()</div>
 
-<p>This can happen if the file doesn&rsquo;t exist or the user doesn&rsquo;t have access to it.
-It&rsquo;s pretty common<span class="em">&mdash;</span>people mistype paths all the time.</p>
-<p>This failure is much rarer:</p>
+<p>如果文件不存在或用户无权访问该文件，则可能会发生这种情况。这是很常见的<span class="em">——</span>人们总是输错路径。</p>
+<p>这种失败更为罕见：</p>
 <div class="codehilite"><pre class="insert-before">  char* buffer = (char*)malloc(fileSize + 1);
-</pre><div class="source-file"><em>main.c</em><br>
-in <em>readFile</em>()</div>
+</pre><div class="source-file"><em>main.c</em> <br> 在 <em>readFile</em> ()</div>
 <pre class="insert">  <span class="k">if</span> (<span class="i">buffer</span> == <span class="a">NULL</span>) {
     <span class="i">fprintf</span>(<span class="i">stderr</span>, <span class="s">&quot;Not enough memory to read </span><span class="e">\&quot;</span><span class="s">%s</span><span class="e">\&quot;</span><span class="s">.</span><span class="e">\n</span><span class="s">&quot;</span>, <span class="i">path</span>);
     <span class="i">exit</span>(<span class="n">74</span>);
@@ -271,15 +220,12 @@ in <em>readFile</em>()</div>
 
 </pre><pre class="insert-after">  size_t bytesRead = fread(buffer, sizeof(char), fileSize, file);
 </pre></div>
-<div class="source-file-narrow"><em>main.c</em>, in <em>readFile</em>()</div>
+<div class="source-file-narrow"><em>main.c</em>，在 <em>readFile</em> ()</div>
 
-<p>If we can&rsquo;t even allocate enough memory to read the Lox script, the user&rsquo;s
-probably got bigger problems to worry about, but we should do our best to at
-least let them know.</p>
-<p>Finally, the read itself may fail.</p>
+<p>如果我们甚至无法分配足够的内存来读取 Lox 脚本，用户可能会担心更大的问题，但我们应该尽力至少让他们知道。</p>
+<p>最后，读取本身可能会失败。</p>
 <div class="codehilite"><pre class="insert-before">  size_t bytesRead = fread(buffer, sizeof(char), fileSize, file);
-</pre><div class="source-file"><em>main.c</em><br>
-in <em>readFile</em>()</div>
+</pre><div class="source-file"><em>main.c</em> <br> 在 <em>readFile</em> ()</div>
 <pre class="insert">  <span class="k">if</span> (<span class="i">bytesRead</span> &lt; <span class="i">fileSize</span>) {
     <span class="i">fprintf</span>(<span class="i">stderr</span>, <span class="s">&quot;Could not read file </span><span class="e">\&quot;</span><span class="s">%s</span><span class="e">\&quot;</span><span class="s">.</span><span class="e">\n</span><span class="s">&quot;</span>, <span class="i">path</span>);
     <span class="i">exit</span>(<span class="n">74</span>);
@@ -287,43 +233,31 @@ in <em>readFile</em>()</div>
 
 </pre><pre class="insert-after">  buffer[bytesRead] = '\0';
 </pre></div>
-<div class="source-file-narrow"><em>main.c</em>, in <em>readFile</em>()</div>
+<div class="source-file-narrow"><em>main.c</em>，在 <em>readFile</em> ()</div>
 
-<p>This is also unlikely. Actually, the <span name="printf"> calls</span> to
-<code>fseek()</code>, <code>ftell()</code>, and <code>rewind()</code> could theoretically fail too, but let&rsquo;s not
-go too far off in the weeds, shall we?</p>
+<p>这种情况同样不太可能。其实，<span name="printf">调用</span> <code>fseek()</code>、<code>ftell()</code> 和 <code>rewind()</code> 理论上也可能失败，不过我们就别在这些细节上钻得太深了，好吗？</p>
 <aside name="printf">
-<p>Even good old <code>printf()</code> can fail. Yup. How many times have you handled <em>that</em>
-error?</p>
+<p>即使是好的旧 <code>printf()</code> 也可能会失败。是的。你处理了多少次<em>该错误</em>？</p>
 </aside>
-<h3><a href="#opening-the-compilation-pipeline" id="opening-the-compilation-pipeline"><small>16&#8202;.&#8202;1&#8202;.&#8202;1</small>Opening the compilation pipeline</a></h3>
-<p>We&rsquo;ve got ourselves a string of Lox source code, so now we&rsquo;re ready to set up a
-pipeline to scan, compile, and execute it. It&rsquo;s driven by <code>interpret()</code>. Right
-now, that function runs our old hardcoded test chunk. Let&rsquo;s change it to
-something closer to its final incarnation.</p>
+<h3><a href="#opening-the-compilation-pipeline" id="opening-the-compilation-pipeline"><small>16&#8202;.&#8202;1&#8202;.&#8202;1</small>打通编译流水线</a></h3>
+<p>我们已经获得了一串 Lox 源代码，所以现在我们准备设置一个管道来扫描、编译和执行它。它由 <code>interpret()</code> 驱动。现在，函数运行我们旧的硬编码测试字节码块。让我们将其更改为更接近最终版本的内容。</p>
 <div class="codehilite"><pre class="insert-before">void freeVM();
-</pre><div class="source-file"><em>vm.h</em><br>
-function <em>interpret</em>()<br>
-replace 1 line</div>
+</pre><div class="source-file"><em>vm.h</em><br> 函数 <em>interpret</em>()<br> 替换 1 行</div>
 <pre class="insert"><span class="t">InterpretResult</span> <span class="i">interpret</span>(<span class="k">const</span> <span class="t">char</span>* <span class="i">source</span>);
 </pre><pre class="insert-after">void push(Value value);
 </pre></div>
-<div class="source-file-narrow"><em>vm.h</em>, function <em>interpret</em>(), replace 1 line</div>
+<div class="source-file-narrow"><em>vm.h</em>、函数 <em>interpret</em>()，替换 1 行</div>
 
-<p>Where before we passed in a Chunk, now we pass in the string of source code.
-Here&rsquo;s the new implementation:</p>
-<div class="codehilite"><div class="source-file"><em>vm.c</em><br>
-function <em>interpret</em>()<br>
-replace 4 lines</div>
+<p>之前我们传入的是字节码块，现在我们传入的是源代码字符串。这是新的实现：</p>
+<div class="codehilite"><div class="source-file"><em>vm.c</em><br> 函数 <em>interpret</em>()<br> 替换 4 行</div>
 <pre class="insert"><span class="t">InterpretResult</span> <span class="i">interpret</span>(<span class="k">const</span> <span class="t">char</span>* <span class="i">source</span>) {
   <span class="i">compile</span>(<span class="i">source</span>);
   <span class="k">return</span> <span class="a">INTERPRET_OK</span>;
 </pre><pre class="insert-after">}
 </pre></div>
-<div class="source-file-narrow"><em>vm.c</em>, function <em>interpret</em>(), replace 4 lines</div>
+<div class="source-file-narrow"><em>vm.c</em>、函数 <em>interpret</em>()，替换 4 行</div>
 
-<p>We won&rsquo;t build the actual <em>compiler</em> yet in this chapter, but we can start
-laying out its structure. It lives in a new module.</p>
+<p>在本章中，我们不会构建实际的 <em>编译器</em>，但我们可以开始布置它的结构。它位于一个新模块中。</p>
 <div class="codehilite"><pre class="insert-before">#include &quot;common.h&quot;
 </pre><div class="source-file"><em>vm.c</em></div>
 <pre class="insert"><span class="a">#include &quot;compiler.h&quot;</span>
@@ -331,9 +265,8 @@ laying out its structure. It lives in a new module.</p>
 </pre></div>
 <div class="source-file-narrow"><em>vm.c</em></div>
 
-<p>For now, the one function in it is declared like so:</p>
-<div class="codehilite"><div class="source-file"><em>compiler.h</em><br>
-create new file</div>
+<p>目前，其中的函数声明如下：</p>
+<div class="codehilite"><div class="source-file"><em>compiler.h</em> <br>创建新文件</div>
 <pre><span class="a">#ifndef clox_compiler_h</span>
 <span class="a">#define clox_compiler_h</span>
 
@@ -341,13 +274,11 @@ create new file</div>
 
 <span class="a">#endif</span>
 </pre></div>
-<div class="source-file-narrow"><em>compiler.h</em>, create new file</div>
+<div class="source-file-narrow"><em>compiler.h</em>，创建新文件</div>
 
-<p>That signature will change, but it gets us going.</p>
-<p>The first phase of compilation is scanning<span class="em">&mdash;</span>the thing we&rsquo;re doing in this
-chapter<span class="em">&mdash;</span>so right now all the compiler does is set that up.</p>
-<div class="codehilite"><div class="source-file"><em>compiler.c</em><br>
-create new file</div>
+<p>这个签名会改变，但它让我们继续前进。</p>
+<p>编译的第一阶段是词法分析<span class="em">——</span>我们在本章中要做的事情<span class="em">——</span>所以现在编译器所做的就是设置它。</p>
+<div class="codehilite"><div class="source-file"><em>compiler.c</em> <br>创建新文件</div>
 <pre><span class="a">#include &lt;stdio.h&gt;</span>
 
 <span class="a">#include &quot;common.h&quot;</span>
@@ -358,14 +289,12 @@ create new file</div>
   <span class="i">initScanner</span>(<span class="i">source</span>);
 }
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, create new file</div>
+<div class="source-file-narrow"><em>compiler.c</em>，创建新文件</div>
 
-<p>This will also grow in later chapters, naturally.</p>
-<h3><a href="#the-scanner-scans" id="the-scanner-scans"><small>16&#8202;.&#8202;1&#8202;.&#8202;2</small>The scanner scans</a></h3>
-<p>There are still a few more feet of scaffolding to stand up before we can start
-writing useful code. First, a new header:</p>
-<div class="codehilite"><div class="source-file"><em>scanner.h</em><br>
-create new file</div>
+<p>当然，这也会在后面的章节中增长。</p>
+<h3><a href="#the-scanner-scans" id="the-scanner-scans"><small>16&#8202;.&#8202;1&#8202;.&#8202;2</small>扫描器开始扫描</a></h3>
+<p>在我们开始编写有用的代码之前，还需要搭建几英尺的脚手架。首先，一个新的标题：</p>
+<div class="codehilite"><div class="source-file"><em>scanner.h</em> <br>创建新文件</div>
 <pre><span class="a">#ifndef clox_scanner_h</span>
 <span class="a">#define clox_scanner_h</span>
 
@@ -373,11 +302,10 @@ create new file</div>
 
 <span class="a">#endif</span>
 </pre></div>
-<div class="source-file-narrow"><em>scanner.h</em>, create new file</div>
+<div class="source-file-narrow"><em>scanner.h</em>，创建新文件</div>
 
-<p>And its corresponding implementation:</p>
-<div class="codehilite"><div class="source-file"><em>scanner.c</em><br>
-create new file</div>
+<p>及其对应的实现：</p>
+<div class="codehilite"><div class="source-file"><em>scanner.c</em> <br>创建新文件</div>
 <pre><span class="a">#include &lt;stdio.h&gt;</span>
 <span class="a">#include &lt;string.h&gt;</span>
 
@@ -392,54 +320,32 @@ create new file</div>
 
 <span class="t">Scanner</span> <span class="i">scanner</span>;
 </pre></div>
-<div class="source-file-narrow"><em>scanner.c</em>, create new file</div>
+<div class="source-file-narrow"><em>scanner.c</em>，创建新文件</div>
 
-<p>As our scanner chews through the user&rsquo;s source code, it tracks how far it&rsquo;s
-gone. Like we did with the VM, we wrap that state in a struct and then create a
-single top-level module variable of that type so we don&rsquo;t have to pass it around
-all of the various functions.</p>
-<p>There are surprisingly few fields. The <code>start</code> pointer marks the beginning of
-the current lexeme being scanned, and <code>current</code> points to the current character
-being looked at.</p>
-<p><span name="fields"></span></p><img src="image/scanning-on-demand/fields.png" alt="The start and current fields pointing at 'print bacon;'. Start points at 'b' and current points at 'o'." />
+<p>当我们的扫描器仔细研究用户的源代码时，它会跟踪它走了多远。就像我们对 VM 所做的那样，我们将该状态包装在一个结构中，然后创建该类型的单个顶级模块变量，这样我们就不必将它传递给所有各种函数。</p>
+<p>字段的数量出奇的少。 <code>start</code> 指针标记当前正在扫描的词素的开始，<code>current</code> 指向当前正在查看的字符。</p>
+<p><span name="fields"></span></p><img src="image/scanning-on-demand/fields.png" alt="start 和 current 字段指向“print bacon;”。start 指向“b”，current 指向“o”。" />
 <aside name="fields">
-<p>Here, we are in the middle of scanning the identifier <code>bacon</code>. The current
-character is <code>o</code> and the character we most recently consumed is <code>c</code>.</p>
+<p>在这里，我们处于词法分析和标识符 <code>bacon</code> 的中间。当前字符是 <code>o</code>，我们最近消耗的字符是 <code>c</code>。</p>
 </aside>
-<p>We have a <code>line</code> field to track what line the current lexeme is on for error
-reporting. That&rsquo;s it! We don&rsquo;t even keep a pointer to the beginning of the
-source code string. The scanner works its way through the code once and is done
-after that.</p>
-<p>Since we have some state, we should initialize it.</p>
-<div class="codehilite"><div class="source-file"><em>scanner.c</em><br>
-add after variable <em>scanner</em></div>
+<p>我们有一个 <code>line</code> 字段来跟踪当前词素所在的线路以进行错误报告。就是这样！我们甚至没有将指针保留在源代码字符串的开头。 扫描器执行一次代码，然后完成。</p>
+<p>既然我们有一些状态，我们应该初始化它。</p>
+<div class="codehilite"><div class="source-file"><em>scanner.c</em> <br>在变量<em>scanner</em>后添加</div>
 <pre><span class="t">void</span> <span class="i">initScanner</span>(<span class="k">const</span> <span class="t">char</span>* <span class="i">source</span>) {
   <span class="i">scanner</span>.<span class="i">start</span> = <span class="i">source</span>;
   <span class="i">scanner</span>.<span class="i">current</span> = <span class="i">source</span>;
   <span class="i">scanner</span>.<span class="i">line</span> = <span class="n">1</span>;
 }
 </pre></div>
-<div class="source-file-narrow"><em>scanner.c</em>, add after variable <em>scanner</em></div>
+<div class="source-file-narrow"><em>scanner.c</em>，在变量 <em>scanner</em> 之后添加</div>
 
-<p>We start at the very first character on the very first line, like a runner
-crouched at the starting line.</p>
-<h2><a href="#a-token-at-a-time" id="a-token-at-a-time"><small>16&#8202;.&#8202;2</small>A Token at a Time</a></h2>
-<p>In jlox, when the starting gun went off, the scanner raced ahead and eagerly
-scanned the whole program, returning a list of tokens. This would be a challenge
-in clox. We&rsquo;d need some sort of growable array or list to store the tokens in.
-We&rsquo;d need to manage allocating and freeing the tokens, and the collection
-itself. That&rsquo;s a lot of code, and a lot of memory churn.</p>
-<p>At any point in time, the compiler needs only one or two tokens<span class="em">&mdash;</span>remember our
-grammar requires only a single token of lookahead<span class="em">&mdash;</span>so we don&rsquo;t need to keep
-them <em>all</em> around at the same time. Instead, the simplest solution is to not
-scan a token until the compiler needs one. When the scanner provides one, it
-returns the token by value. It doesn&rsquo;t need to dynamically allocate anything<span class="em">&mdash;</span>it can just pass tokens around on the C stack.</p>
-<p>Unfortunately, we don&rsquo;t have a compiler yet that can ask the scanner for tokens,
-so the scanner will just sit there doing nothing. To kick it into action, we&rsquo;ll
-write some temporary code to drive it.</p>
+<p>我们从第一行的第一个字符开始，就像蹲在起跑线上的跑步者一样。</p>
+<h2><a href="#a-token-at-a-time" id="a-token-at-a-time"><small>16&#8202;.&#8202;2</small>每次一个词法单元</a></h2>
+<p>在 jlox 中，当发令枪响时，扫描器跑在前面，急切地扫描了整个程序，返回了词法单元的列表。这对于 clox 来说是一个挑战。我们需要某种可增长的数组或列表来存储词法单元。我们需要管理分配和释放词法单元以及集合本身。这是大量的代码和大量的内存搅动。</p>
+<p>编译器在任意时刻只需要一两个词法单元<span class="em">——</span>记住，我们的文法只需要向前看一个词法单元<span class="em">——</span>因此无须同时保留<em>所有</em>词法单元。最简单的办法是，等编译器需要某个词法单元时再扫描它。扫描器提供词法单元时，按值返回即可。它无须动态分配任何内存<span class="em">——</span>只需通过 C 的栈来传递词法单元。</p>
+<p>不幸的是，我们还没有编译器可以向扫描器询问词法单元，所以扫描器只会坐在那里什么都不做。为了让它发挥作用，我们将编写一些临时代码来驱动它。</p>
 <div class="codehilite"><pre class="insert-before">  initScanner(source);
-</pre><div class="source-file"><em>compiler.c</em><br>
-in <em>compile</em>()</div>
+</pre><div class="source-file"><em>compiler.c</em> <br> 在 <em>compile</em> ()</div>
 <pre class="insert">  <span class="t">int</span> <span class="i">line</span> = -<span class="n">1</span>;
   <span class="k">for</span> (;;) {
     <span class="t">Token</span> <span class="i">token</span> = <span class="i">scanToken</span>();
@@ -455,22 +361,15 @@ in <em>compile</em>()</div>
   }
 </pre><pre class="insert-after">}
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, in <em>compile</em>()</div>
+<div class="source-file-narrow"><em>compiler.c</em>，在 <em>compile</em> ()</div>
 
 <aside name="format">
-<p>That <code>%.*s</code> in the format string is a neat feature. Usually, you set the output
-precision<span class="em">&mdash;</span>the number of characters to show<span class="em">&mdash;</span>by placing a number inside the
-format string. Using <code>*</code> instead lets you pass the precision as an argument. So
-that <code>printf()</code> call prints the first <code>token.length</code> characters of the string at
-<code>token.start</code>. We need to limit the length like that because the lexeme points
-into the original source string and doesn&rsquo;t have a terminator at the end.</p>
+<p>格式字符串中的 <code>%.*s</code> 是一个巧妙的功能。通常，在格式字符串中写入数字，就能设置输出精度<span class="em">——</span>即要显示的字符数<span class="em">——</span>。改用 <code>*</code>，则能把精度作为实参传入。因此，这次 <code>printf()</code> 调用会打印前 <code>token.length</code> 个字符，所用字符串位于 <code>token.start</code>。必须这样限制长度，因为词素指向原始源字符串内部，末尾没有终止符。</p>
 </aside>
-<p>This loops indefinitely. Each turn through the loop, it scans one token and
-prints it. When it reaches a special &ldquo;end of file&rdquo; token or an error, it stops.
-For example, if we run the interpreter on this program:</p>
+<p>这无限循环。每循环一圈，它都会扫描一个词法单元并打印出来。当它到达特殊的“文件结尾”词法单元或错误时，它会停止。例如，如果我们在此程序上运行解释器：</p>
 <div class="codehilite"><pre><span class="k">print</span> <span class="n">1</span> + <span class="n">2</span>;
 </pre></div>
-<p>It prints out:</p>
+<p>它打印出：</p>
 <div class="codehilite"><pre>   1 31 'print'
    | 21 '1'
    |  7 '+'
@@ -478,27 +377,21 @@ For example, if we run the interpreter on this program:</p>
    |  8 ';'
    2 39 ''
 </pre></div>
-<p>The first column is the line number, the second is the numeric value of the
-token <span name="token">type</span>, and then finally the lexeme. That last
-empty lexeme on line 2 is the EOF token.</p>
+<p>第一列是行号，第二列是词法单元 <span name="token">type</span> 的数值，最后是词素。第 2 行最后一个空的词素是 EOF 词法单元。</p>
 <aside name="token">
-<p>Yeah, the raw index of the token type isn&rsquo;t exactly human readable, but it&rsquo;s all
-C gives us.</p>
+<p>是的，词法单元类型的原始索引并不完全是人类可读的，但这就是 C 给我们的全部。</p>
 </aside>
-<p>The goal for the rest of the chapter is to make that blob of code work by
-implementing this key function:</p>
+<p>本章其余部分的目标是通过实现此关键函数来使该代码块工作：</p>
 <div class="codehilite"><pre class="insert-before">void initScanner(const char* source);
-</pre><div class="source-file"><em>scanner.h</em><br>
-add after <em>initScanner</em>()</div>
+</pre><div class="source-file"><em>scanner.h</em> <br>在<em>initScanner</em> ()后添加</div>
 <pre class="insert"><span class="t">Token</span> <span class="i">scanToken</span>();
 </pre><pre class="insert-after">
 
 #endif
 </pre></div>
-<div class="source-file-narrow"><em>scanner.h</em>, add after <em>initScanner</em>()</div>
+<div class="source-file-narrow"><em>scanner.h</em>，添加在 <em>initScanner</em> () 之后</div>
 
-<p>Each call scans and returns the next token in the source code. A token looks
-like this:</p>
+<p>每次调用都会扫描并返回源代码中的下一个词法单元。 词法单元看起来像这样：</p>
 <div class="codehilite"><pre class="insert-before">#define clox_scanner_h
 </pre><div class="source-file"><em>scanner.h</em></div>
 <pre class="insert">
@@ -515,9 +408,7 @@ void initScanner(const char* source);
 </pre></div>
 <div class="source-file-narrow"><em>scanner.h</em></div>
 
-<p>It&rsquo;s pretty similar to jlox&rsquo;s Token class. We have an enum identifying what type
-of token it is<span class="em">&mdash;</span>number, identifier, <code>+</code> operator, etc. The enum is virtually
-identical to the one in jlox, so let&rsquo;s just hammer out the whole thing.</p>
+<p>它与 jlox 的 Token 类非常相似。我们有一个枚举来标识词法单元的类型<span class="em">——</span>数字、标识符、<code>+</code> 运算符等。该枚举实际上与 jlox 中的枚举相同，所以让我们把整个事情敲出来。</p>
 <div class="codehilite"><pre class="insert-before">#ifndef clox_scanner_h
 #define clox_scanner_h
 </pre><div class="source-file"><em>scanner.h</em></div>
@@ -550,34 +441,16 @@ typedef struct {
 </pre></div>
 <div class="source-file-narrow"><em>scanner.h</em></div>
 
-<p>Aside from prefixing all the names with <code>TOKEN_</code> (since C tosses enum names in
-the top-level namespace) the only difference is that extra <code>TOKEN_ERROR</code> type.
-What&rsquo;s that about?</p>
-<p>There are only a couple of errors that get detected during scanning:
-unterminated strings and unrecognized characters. In jlox, the scanner reports
-those itself. In clox, the scanner produces a synthetic &ldquo;error&rdquo; token for that
-error and passes it over to the compiler. This way, the compiler knows an error
-occurred and can kick off error recovery before reporting it.</p>
-<p>The novel part in clox&rsquo;s Token type is how it represents the lexeme. In jlox,
-each Token stored the lexeme as its own separate little Java string. If we did
-that for clox, we&rsquo;d have to figure out how to manage the memory for those
-strings. That&rsquo;s especially hard since we pass tokens by value<span class="em">&mdash;</span>multiple tokens could point to the same lexeme string. Ownership gets weird.</p>
-<p>Instead, we use the original source string as our character store. We represent
-a lexeme by a pointer to its first character and the number of characters it
-contains. This means we don&rsquo;t need to worry about managing memory for lexemes at
-all and we can freely copy tokens around. As long as the main source code string
-<span name="outlive">outlives</span> all of the tokens, everything works fine.</p>
+<p>除了在所有名称前加上 <code>TOKEN_</code> 前缀（因为 C 在顶级命名空间中抛出枚举名称）之外，唯一的区别是额外的 <code>TOKEN_ERROR</code> 类型。那是关于什么的？</p>
+<p>在词法分析期间仅检测到几个错误：未终止的字符串和无法识别的字符。在 jlox 中，扫描器自行报告这些内容。在 clox 中，扫描器为该错误生成一个合成“错误”词法单元，并将其传递给编译器。这样，编译器就知道发生了错误，并可以在报告错误之前启动错误恢复。</p>
+<p>clox 的 Token 类型的新颖之处在于它如何表示词素。在 jlox 中，每个 Token 将词素存储为其自己单独的小 Java 字符串。如果我们对 clox 这样做，我们就必须弄清楚如何管理这些字符串的内存。这尤其困难，因为我们通过值传递词法单元<span class="em">——</span>多个词法单元可能指向同一个词素字符串。所有权变得奇怪。</p>
+<p>相反，我们使用原始源字符串作为字符存储。我们用指针到它的第一个字符和它包含的字符数来表示词素。这意味着我们根本不需要担心词素的内存管理，我们可以自由地复制词法单元。只要主源代码字符串<span name="outlive">比所有词法单元的生命周期长</span>，一切就可以正常工作。</p>
 <aside name="outlive">
-<p>I don&rsquo;t mean to sound flippant. We really do need to think about and ensure that
-the source string, which is created far away over in the &ldquo;main&rdquo; module, has a
-long enough lifetime. That&rsquo;s why <code>runFile()</code> doesn&rsquo;t free the string until
-<code>interpret()</code> finishes executing the code and returns.</p>
+<p>我并不是想把这件事说得轻描淡写。源字符串是在远处的“main”模块中创建的，我们确实需要考虑并确保它的生命周期足够长。因此，<code>runFile()</code> 不会释放这个字符串，直到 <code>interpret()</code> 执行完代码并返回。</p>
 </aside>
-<h3><a href="#scanning-tokens" id="scanning-tokens"><small>16&#8202;.&#8202;2&#8202;.&#8202;1</small>Scanning tokens</a></h3>
-<p>We&rsquo;re ready to scan some tokens. We&rsquo;ll work our way up to the complete
-implementation, starting with this:</p>
-<div class="codehilite"><div class="source-file"><em>scanner.c</em><br>
-add after <em>initScanner</em>()</div>
+<h3><a href="#scanning-tokens" id="scanning-tokens"><small>16&#8202;.&#8202;2&#8202;.&#8202;1</small>扫描词法单元</a></h3>
+<p>我们准备扫描一些词法单元。我们将努力完成完整的实施，从以下开始：</p>
+<div class="codehilite"><div class="source-file"><em>scanner.c</em> <br>在<em>initScanner</em> ()后添加</div>
 <pre><span class="t">Token</span> <span class="i">scanToken</span>() {
   <span class="i">scanner</span>.<span class="i">start</span> = <span class="i">scanner</span>.<span class="i">current</span>;
 
@@ -586,35 +459,22 @@ add after <em>initScanner</em>()</div>
   <span class="k">return</span> <span class="i">errorToken</span>(<span class="s">&quot;Unexpected character.&quot;</span>);
 }
 </pre></div>
-<div class="source-file-narrow"><em>scanner.c</em>, add after <em>initScanner</em>()</div>
+<div class="source-file-narrow"><em>scanner.c</em>，添加在 <em>initScanner</em> () 之后</div>
 
-<p>Since each call to this function scans a complete token, we know we are at the
-beginning of a new token when we enter the function. Thus, we set
-<code>scanner.start</code> to point to the current character so we remember where the
-lexeme we&rsquo;re about to scan starts.</p>
-<p>Then we check to see if we&rsquo;ve reached the end of the source code. If so, we
-return an EOF token and stop. This is a sentinel value that signals to the
-compiler to stop asking for more tokens.</p>
-<p>If we aren&rsquo;t at the end, we do some<span class="ellipse">&thinsp;.&thinsp;.&thinsp;.&nbsp;</span>stuff<span class="ellipse">&thinsp;.&thinsp;.&thinsp;.&nbsp;</span>to scan the next token. But we
-haven&rsquo;t written that code yet. We&rsquo;ll get to that soon. If that code doesn&rsquo;t
-successfully scan and return a token, then we reach the end of the function.
-That must mean we&rsquo;re at a character that the scanner can&rsquo;t recognize, so we
-return an error token for that.</p>
-<p>This function relies on a couple of helpers, most of which are familiar from
-jlox. First up:</p>
-<div class="codehilite"><div class="source-file"><em>scanner.c</em><br>
-add after <em>initScanner</em>()</div>
+<p>由于每次调用此函数都会扫描完整的词法单元，因此当我们输入函数时，我们知道我们正处于新的词法单元的开头。因此，我们将 <code>scanner.start</code> 设置为指向当前字符，以便记住我们要扫描的词素从哪里开始。</p>
+<p>然后我们检查是否已经到达源代码的末尾。如果是，我们返回 EOF 词法单元并停止。这是一个哨兵值，向编译器发出信号，停止要求更多词法单元。</p>
+<p>如果我们还没有结束，我们会做一些<span class="ellipse"> …… </span>东西<span class="ellipse"> …… </span>扫描下一个词法单元。但我们还没有编写该代码。我们很快就会谈到这一点。如果该代码未成功扫描并返回词法单元，则我们到达函数的末尾。这肯定意味着我们遇到了扫描器无法识别的字符，因此我们为此返回错误词法单元。</p>
+<p>这个函数依赖于几个助手，其中大多数都是 jlox 所熟悉的。首先：</p>
+<div class="codehilite"><div class="source-file"><em>scanner.c</em> <br>在<em>initScanner</em> ()后添加</div>
 <pre><span class="k">static</span> <span class="t">bool</span> <span class="i">isAtEnd</span>() {
   <span class="k">return</span> *<span class="i">scanner</span>.<span class="i">current</span> == <span class="s">&#39;\0&#39;</span>;
 }
 </pre></div>
-<div class="source-file-narrow"><em>scanner.c</em>, add after <em>initScanner</em>()</div>
+<div class="source-file-narrow"><em>scanner.c</em>，添加在 <em>initScanner</em> () 之后</div>
 
-<p>We require the source string to be a good null-terminated C string. If the
-current character is the null byte, then we&rsquo;ve reached the end.</p>
-<p>To create a token, we have this constructor-like function:</p>
-<div class="codehilite"><div class="source-file"><em>scanner.c</em><br>
-add after <em>isAtEnd</em>()</div>
+<p>我们要求源字符串是一个良好的空终止 C 字符串。如果当前字符是空字节，那么我们已经到达末尾。</p>
+<p>要创建词法单元，我们有类似构造函数的函数：</p>
+<div class="codehilite"><div class="source-file"><em>scanner.c</em> <br>在<em>isAtEnd</em> ()后添加</div>
 <pre><span class="k">static</span> <span class="t">Token</span> <span class="i">makeToken</span>(<span class="t">TokenType</span> <span class="i">type</span>) {
   <span class="t">Token</span> <span class="i">token</span>;
   <span class="i">token</span>.<span class="i">type</span> = <span class="i">type</span>;
@@ -624,13 +484,10 @@ add after <em>isAtEnd</em>()</div>
   <span class="k">return</span> <span class="i">token</span>;
 }
 </pre></div>
-<div class="source-file-narrow"><em>scanner.c</em>, add after <em>isAtEnd</em>()</div>
+<div class="source-file-narrow"><em>scanner.c</em>，添加在 <em>isAtEnd</em> () 之后</div>
 
-<p>It uses the scanner&rsquo;s <code>start</code> and <code>current</code> pointers to capture the token&rsquo;s
-lexeme. It sets a couple of other obvious fields then returns the token. It has
-a sister function for returning error tokens.</p>
-<div class="codehilite"><div class="source-file"><em>scanner.c</em><br>
-add after <em>makeToken</em>()</div>
+<p>它使用扫描器的 <code>start</code> 和 <code>current</code> 指针来捕获词法单元的词素。它设置了几个其他明显的字段，然后返回词法单元。它有一个姐妹函数，用于返回错误词法单元。</p>
+<div class="codehilite"><div class="source-file"><em>scanner.c</em> <br>在<em>makeToken</em> ()后添加</div>
 <pre><span class="k">static</span> <span class="t">Token</span> <span class="i">errorToken</span>(<span class="k">const</span> <span class="t">char</span>* <span class="i">message</span>) {
   <span class="t">Token</span> <span class="i">token</span>;
   <span class="i">token</span>.<span class="i">type</span> = <span class="a">TOKEN_ERROR</span>;
@@ -640,26 +497,18 @@ add after <em>makeToken</em>()</div>
   <span class="k">return</span> <span class="i">token</span>;
 }
 </pre></div>
-<div class="source-file-narrow"><em>scanner.c</em>, add after <em>makeToken</em>()</div>
+<div class="source-file-narrow"><em>scanner.c</em>，添加在 <em>makeToken</em> () 之后</div>
 
 <p><span name="axolotl"></span></p>
 <aside name="axolotl">
-<p>This part of the chapter is pretty dry, so here&rsquo;s a picture of an axolotl.</p><img src="image/scanning-on-demand/axolotl.png" alt="A drawing of an axolotl." />
+<p>本章的这一部分非常枯燥，所以这里有一张美西螈的图片。</p><img src="image/scanning-on-demand/axolotl.png" alt="一幅美西螈的画。" />
 </aside>
-<p>The only difference is that the &ldquo;lexeme&rdquo; points to the error message string
-instead of pointing into the user&rsquo;s source code. Again, we need to ensure that
-the error message sticks around long enough for the compiler to read it. In
-practice, we only ever call this function with C string literals. Those are
-constant and eternal, so we&rsquo;re fine.</p>
-<p>What we have now is basically a working scanner for a language with an empty
-lexical grammar. Since the grammar has no productions, every character is an
-error. That&rsquo;s not exactly a fun language to program in, so let&rsquo;s fill in the
-rules.</p>
-<h2><a href="#a-lexical-grammar-for-lox" id="a-lexical-grammar-for-lox"><small>16&#8202;.&#8202;3</small>A Lexical Grammar for Lox</a></h2>
-<p>The simplest tokens are only a single character. We recognize those like so:</p>
+<p>唯一的区别是“词素”指向错误消息字符串而不是指向用户的源代码。同样，我们需要确保错误消息保留足够长的时间，以便编译器能够读取它。实际上，我们只用 C 字符串字面量来调用函数。这些是永恒的，所以我们很好。</p>
+<p>我们现在所拥有的基本上是一个可工作的扫描器，适用于具有空词法文法的语言。由于文法没有产生，所以每个字符都是一个错误。这并不是一种有趣的编程语言，所以让我们填写规则。</p>
+<h2><a href="#a-lexical-grammar-for-lox" id="a-lexical-grammar-for-lox"><small>16&#8202;.&#8202;3</small>Lox 的词法文法</a></h2>
+<p>最简单的词法单元只是单个字符。我们承认这样的人：</p>
 <div class="codehilite"><pre class="insert-before">  if (isAtEnd()) return makeToken(TOKEN_EOF);
-</pre><div class="source-file"><em>scanner.c</em><br>
-in <em>scanToken</em>()</div>
+</pre><div class="source-file"><em>scanner.c</em> <br> 在 <em>scanToken</em> ()</div>
 <pre class="insert">
 
   <span class="t">char</span> <span class="i">c</span> = <span class="i">advance</span>();
@@ -681,28 +530,20 @@ in <em>scanToken</em>()</div>
 
   return errorToken(&quot;Unexpected character.&quot;);
 </pre></div>
-<div class="source-file-narrow"><em>scanner.c</em>, in <em>scanToken</em>()</div>
+<div class="source-file-narrow"><em>scanner.c</em>，在 <em>scanToken</em> ()</div>
 
-<p>We read the next character from the source code, and then do a straightforward
-switch to see if it matches any of Lox&rsquo;s one-character lexemes. To read the next
-character, we use a new helper which consumes the current character and returns
-it.</p>
-<div class="codehilite"><div class="source-file"><em>scanner.c</em><br>
-add after <em>isAtEnd</em>()</div>
+<p>我们从源代码中读取下一个字符，然后进行简单的切换，看看它是否与 Lox 的单字符词素匹配。为了读取下一个字符，我们使用一个新的助手来消耗当前字符并返回它。</p>
+<div class="codehilite"><div class="source-file"><em>scanner.c</em> <br>在<em>isAtEnd</em> ()后添加</div>
 <pre><span class="k">static</span> <span class="t">char</span> <span class="i">advance</span>() {
   <span class="i">scanner</span>.<span class="i">current</span>++;
   <span class="k">return</span> <span class="i">scanner</span>.<span class="i">current</span>[-<span class="n">1</span>];
 }
 </pre></div>
-<div class="source-file-narrow"><em>scanner.c</em>, add after <em>isAtEnd</em>()</div>
+<div class="source-file-narrow"><em>scanner.c</em>，添加在 <em>isAtEnd</em> () 之后</div>
 
-<p>Next up are the two-character punctuation tokens like <code>!=</code> and <code>&gt;=</code>. Each of
-these also has a corresponding single-character token. That means that when we
-see a character like <code>!</code>, we don&rsquo;t know if we&rsquo;re in a <code>!</code> token or a <code>!=</code> until
-we look at the next character too. We handle those like so:</p>
+<p>接下来是两个字符标点符号词法单元，例如 <code>!=</code> 和 <code>&gt;=</code>。其中每一个都有一个相应的单字符词法单元。这意味着当我们看到像 <code>!</code> 这样的字符时，我们不知道我们是在 <code>!</code> 词法单元还是 <code>!=</code> 中，直到我们也查看下一个字符。我们这样处理：</p>
 <div class="codehilite"><pre class="insert-before">    case '*': return makeToken(TOKEN_STAR);
-</pre><div class="source-file"><em>scanner.c</em><br>
-in <em>scanToken</em>()</div>
+</pre><div class="source-file"><em>scanner.c</em> <br> 在 <em>scanToken</em> ()</div>
 <pre class="insert">    <span class="k">case</span> <span class="s">&#39;!&#39;</span>:
       <span class="k">return</span> <span class="i">makeToken</span>(
           <span class="i">match</span>(<span class="s">&#39;=&#39;</span>) ? <span class="a">TOKEN_BANG_EQUAL</span> : <span class="a">TOKEN_BANG</span>);
@@ -717,15 +558,11 @@ in <em>scanToken</em>()</div>
           <span class="i">match</span>(<span class="s">&#39;=&#39;</span>) ? <span class="a">TOKEN_GREATER_EQUAL</span> : <span class="a">TOKEN_GREATER</span>);
 </pre><pre class="insert-after">  }
 </pre></div>
-<div class="source-file-narrow"><em>scanner.c</em>, in <em>scanToken</em>()</div>
+<div class="source-file-narrow"><em>scanner.c</em>，在 <em>scanToken</em> ()</div>
 
-<p>After consuming the first character, we look for an <code>=</code>. If found, we consume it
-and return the corresponding two-character token. Otherwise, we leave the
-current character alone (so it can be part of the <em>next</em> token) and return the
-appropriate one-character token.</p>
-<p>That logic for conditionally consuming the second character lives here:</p>
-<div class="codehilite"><div class="source-file"><em>scanner.c</em><br>
-add after <em>advance</em>()</div>
+<p>消耗第一个字符后，我们寻找 <code>=</code>。如果找到，就消耗它，并返回相应的双字符词法单元。否则，不动当前字符（让它成为<em>下一个</em>词法单元的一部分），并返回相应的单字符词法单元。</p>
+<p>有条件地消耗第二个字符的逻辑就在这里：</p>
+<div class="codehilite"><div class="source-file"><em>scanner.c</em> <br>在<em>advance</em> ()后添加</div>
 <pre><span class="k">static</span> <span class="t">bool</span> <span class="i">match</span>(<span class="t">char</span> <span class="i">expected</span>) {
   <span class="k">if</span> (<span class="i">isAtEnd</span>()) <span class="k">return</span> <span class="k">false</span>;
   <span class="k">if</span> (*<span class="i">scanner</span>.<span class="i">current</span> != <span class="i">expected</span>) <span class="k">return</span> <span class="k">false</span>;
@@ -733,34 +570,22 @@ add after <em>advance</em>()</div>
   <span class="k">return</span> <span class="k">true</span>;
 }
 </pre></div>
-<div class="source-file-narrow"><em>scanner.c</em>, add after <em>advance</em>()</div>
+<div class="source-file-narrow"><em>scanner.c</em>，添加在 <em>advance</em> () 之后</div>
 
-<p>If the current character is the desired one, we advance and return <code>true</code>.
-Otherwise, we return <code>false</code> to indicate it wasn&rsquo;t matched.</p>
-<p>Now our scanner supports all of the punctuation-like tokens. Before we get to
-the longer ones, let&rsquo;s take a little side trip to handle characters that aren&rsquo;t
-part of a token at all.</p>
-<h3><a href="#whitespace" id="whitespace"><small>16&#8202;.&#8202;3&#8202;.&#8202;1</small>Whitespace</a></h3>
-<p>Our scanner needs to handle spaces, tabs, and newlines, but those characters
-don&rsquo;t become part of any token&rsquo;s lexeme. We could check for those inside the
-main character switch in <code>scanToken()</code> but it gets a little tricky to ensure
-that the function still correctly finds the next token <em>after</em> the whitespace
-when you call it. We&rsquo;d have to wrap the whole body of the function in a loop or
-something.</p>
-<p>Instead, before starting the token, we shunt off to a separate function.</p>
+<p>如果当前字符是所需字符，则前进并返回 <code>true</code>。否则，我们返回 <code>false</code> 来指示它不匹配。</p>
+<p>现在我们的扫描器支持所有类似标点符号的词法单元。在我们讨论更长的字符之前，让我们先来处理一下根本不属于词法单元的字符。</p>
+<h3><a href="#whitespace" id="whitespace"><small>16&#8202;.&#8202;3&#8202;.&#8202;1</small>空白</a></h3>
+<p>我们的扫描器需要处理空格、制表符和换行符，但这些字符不会成为任何词法单元的词素的一部分。我们可以检查 <code>scanToken()</code> 中主要字符开关内的内容，但要确保函数在调用它时仍然正确地找到空格<em>之后</em>的下一个词法单元，这有点棘手。我们必须将函数的整个主体包裹在一个循环或其他东西中。</p>
+<p>相反，在启动词法单元之前，我们分流到单独的函数。</p>
 <div class="codehilite"><pre class="insert-before">Token scanToken() {
-</pre><div class="source-file"><em>scanner.c</em><br>
-in <em>scanToken</em>()</div>
+</pre><div class="source-file"><em>scanner.c</em> <br> 在 <em>scanToken</em> ()</div>
 <pre class="insert">  <span class="i">skipWhitespace</span>();
 </pre><pre class="insert-after">  scanner.start = scanner.current;
 </pre></div>
-<div class="source-file-narrow"><em>scanner.c</em>, in <em>scanToken</em>()</div>
+<div class="source-file-narrow"><em>scanner.c</em>，在 <em>scanToken</em> ()</div>
 
-<p>This advances the scanner past any leading whitespace. After this call returns,
-we know the very next character is a meaningful one (or we&rsquo;re at the end of the
-source code).</p>
-<div class="codehilite"><div class="source-file"><em>scanner.c</em><br>
-add after <em>errorToken</em>()</div>
+<p>这使得扫描器超越任何前导空白。此调用返回后，我们知道下一个字符是有意义的（或者我们位于源代码的末尾）。</p>
+<div class="codehilite"><div class="source-file"><em>scanner.c</em> <br>在<em>errorToken</em> ()后添加</div>
 <pre><span class="k">static</span> <span class="t">void</span> <span class="i">skipWhitespace</span>() {
   <span class="k">for</span> (;;) {
     <span class="t">char</span> <span class="i">c</span> = <span class="i">peek</span>();
@@ -776,24 +601,19 @@ add after <em>errorToken</em>()</div>
   }
 }
 </pre></div>
-<div class="source-file-narrow"><em>scanner.c</em>, add after <em>errorToken</em>()</div>
+<div class="source-file-narrow"><em>scanner.c</em>，添加在 <em>errorToken</em> () 之后</div>
 
-<p>It&rsquo;s sort of a separate mini-scanner. It loops, consuming every whitespace
-character it encounters. We need to be careful that it does <em>not</em> consume any
-<em>non</em>-whitespace characters. To support that, we use this:</p>
-<div class="codehilite"><div class="source-file"><em>scanner.c</em><br>
-add after <em>advance</em>()</div>
+<p>这有点像一个独立的小型扫描器。它通过循环消耗遇到的每个空白字符。我们必须小心，<em>不能</em>消耗任何<em>非</em>空白字符。为此，我们使用：</p>
+<div class="codehilite"><div class="source-file"><em>scanner.c</em> <br>在<em>advance</em> ()后添加</div>
 <pre><span class="k">static</span> <span class="t">char</span> <span class="i">peek</span>() {
   <span class="k">return</span> *<span class="i">scanner</span>.<span class="i">current</span>;
 }
 </pre></div>
-<div class="source-file-narrow"><em>scanner.c</em>, add after <em>advance</em>()</div>
+<div class="source-file-narrow"><em>scanner.c</em>，添加在 <em>advance</em> () 之后</div>
 
-<p>This simply returns the current character, but doesn&rsquo;t consume it. The previous
-code handles all the whitespace characters except for newlines.</p>
+<p>这只是返回当前字符，但不消耗它。前面的代码处理除换行符之外的所有空白字符。</p>
 <div class="codehilite"><pre class="insert-before">        break;
-</pre><div class="source-file"><em>scanner.c</em><br>
-in <em>skipWhitespace</em>()</div>
+</pre><div class="source-file"><em>scanner.c</em> <br> 在 <em>skipWhitespace</em> ()</div>
 <pre class="insert">      <span class="k">case</span> <span class="s">&#39;\n&#39;</span>:
         <span class="i">scanner</span>.<span class="i">line</span>++;
         <span class="i">advance</span>();
@@ -801,16 +621,13 @@ in <em>skipWhitespace</em>()</div>
 </pre><pre class="insert-after">      default:
         return;
 </pre></div>
-<div class="source-file-narrow"><em>scanner.c</em>, in <em>skipWhitespace</em>()</div>
+<div class="source-file-narrow"><em>scanner.c</em>，在 <em>skipWhitespace</em> ()</div>
 
-<p>When we consume one of those, we also bump the current line number.</p>
-<h3><a href="#comments" id="comments"><small>16&#8202;.&#8202;3&#8202;.&#8202;2</small>Comments</a></h3>
-<p>Comments aren&rsquo;t technically &ldquo;whitespace&rdquo;, if you want to get all precise with
-your terminology, but as far as Lox is concerned, they may as well be, so we
-skip those too.</p>
+<p>当我们使用其中之一时，我们也会增加当前的行号。</p>
+<h3><a href="#comments" id="comments"><small>16&#8202;.&#8202;3&#8202;.&#8202;2</small>注释</a></h3>
+<p>从技术上讲，注释并不是“空白”，如果你想使术语更加精确，但就 Lox 而言，它们也可能是“空白”，所以我们也跳过它们。</p>
 <div class="codehilite"><pre class="insert-before">        break;
-</pre><div class="source-file"><em>scanner.c</em><br>
-in <em>skipWhitespace</em>()</div>
+</pre><div class="source-file"><em>scanner.c</em> <br> 在 <em>skipWhitespace</em> ()</div>
 <pre class="insert">      <span class="k">case</span> <span class="s">&#39;/&#39;</span>:
         <span class="k">if</span> (<span class="i">peekNext</span>() == <span class="s">&#39;/&#39;</span>) {
           <span class="c">// A comment goes until the end of the line.</span>
@@ -822,43 +639,31 @@ in <em>skipWhitespace</em>()</div>
 </pre><pre class="insert-after">      default:
         return;
 </pre></div>
-<div class="source-file-narrow"><em>scanner.c</em>, in <em>skipWhitespace</em>()</div>
+<div class="source-file-narrow"><em>scanner.c</em>，在 <em>skipWhitespace</em> ()</div>
 
-<p>Comments start with <code>//</code> in Lox, so as with <code>!=</code> and friends, we need a second
-character of lookahead. However, with <code>!=</code>, we still wanted to consume the <code>!</code>
-even if the <code>=</code> wasn&rsquo;t found. Comments are different. If we don&rsquo;t find a second
-<code>/</code>, then <code>skipWhitespace()</code> needs to not consume the <em>first</em> slash either.</p>
-<p>To handle that, we add:</p>
-<div class="codehilite"><div class="source-file"><em>scanner.c</em><br>
-add after <em>peek</em>()</div>
+<p>Lox 的注释以 <code>//</code> 开头，因此和 <code>!=</code> 等情况一样，我们需要向前看第二个字符。不过，对于 <code>!=</code>，我们仍然希望消耗 <code>!</code>，即使没找到 <code>=</code>。注释则不同。如果没有找到第二个 <code>/</code>，<code>skipWhitespace()</code> 就连<em>第一个</em>斜杠也不能消耗。</p>
+<p>为了解决这个问题，我们添加：</p>
+<div class="codehilite"><div class="source-file"><em>scanner.c</em> <br>在<em>peek</em> ()后添加</div>
 <pre><span class="k">static</span> <span class="t">char</span> <span class="i">peekNext</span>() {
   <span class="k">if</span> (<span class="i">isAtEnd</span>()) <span class="k">return</span> <span class="s">&#39;\0&#39;</span>;
   <span class="k">return</span> <span class="i">scanner</span>.<span class="i">current</span>[<span class="n">1</span>];
 }
 </pre></div>
-<div class="source-file-narrow"><em>scanner.c</em>, add after <em>peek</em>()</div>
+<div class="source-file-narrow"><em>scanner.c</em>，添加在 <em>peek</em> () 之后</div>
 
-<p>This is like <code>peek()</code> but for one character past the current one. If the current
-character and the next one are both <code>/</code>, we consume them and then any other
-characters until the next newline or the end of the source code.</p>
-<p>We use <code>peek()</code> to check for the newline but not consume it. That way, the
-newline will be the current character on the next turn of the outer loop in
-<code>skipWhitespace()</code> and we&rsquo;ll recognize it and increment <code>scanner.line</code>.</p>
-<h3><a href="#literal-tokens" id="literal-tokens"><small>16&#8202;.&#8202;3&#8202;.&#8202;3</small>Literal tokens</a></h3>
-<p>Number and string tokens are special because they have a runtime value
-associated with them. We&rsquo;ll start with strings because they are easy to
-recognize<span class="em">&mdash;</span>they always begin with a double quote.</p>
+<p>这类似于 <code>peek()</code>，但针对的是当前字符之后的一个字符。如果当前字符和下一个字符都是 <code>/</code>，我们会消耗它们，然后消耗任何其他字符，直到下一个换行符或源代码末尾。</p>
+<p>我们使用 <code>peek()</code> 来检查换行符，但不使用它。这样，换行符将成为 <code>skipWhitespace()</code> 中外循环下一回合的当前字符，我们将识别它并递增 <code>scanner.line</code>。</p>
+<h3><a href="#literal-tokens" id="literal-tokens"><small>16&#8202;.&#8202;3&#8202;.&#8202;3</small>字面量词法单元</a></h3>
+<p>数字和字符串词法单元很特殊，因为它们具有与其关联的运行时值。我们将从字符串开始，因为它们很容易识别<span class="em">——</span>它们总是以双引号开头。</p>
 <div class="codehilite"><pre class="insert-before">          match('=') ? TOKEN_GREATER_EQUAL : TOKEN_GREATER);
-</pre><div class="source-file"><em>scanner.c</em><br>
-in <em>scanToken</em>()</div>
+</pre><div class="source-file"><em>scanner.c</em> <br> 在 <em>scanToken</em> ()</div>
 <pre class="insert">    <span class="k">case</span> <span class="s">&#39;&quot;&#39;</span>: <span class="k">return</span> <span class="i">string</span>();
 </pre><pre class="insert-after">  }
 </pre></div>
-<div class="source-file-narrow"><em>scanner.c</em>, in <em>scanToken</em>()</div>
+<div class="source-file-narrow"><em>scanner.c</em>，在 <em>scanToken</em> ()</div>
 
-<p>That calls a new function.</p>
-<div class="codehilite"><div class="source-file"><em>scanner.c</em><br>
-add after <em>skipWhitespace</em>()</div>
+<p>这称为新的函数。</p>
+<div class="codehilite"><div class="source-file"><em>scanner.c</em> <br>在<em>skipWhitespace</em> ()后添加</div>
 <pre><span class="k">static</span> <span class="t">Token</span> <span class="i">string</span>() {
   <span class="k">while</span> (<span class="i">peek</span>() != <span class="s">&#39;&quot;&#39;</span> &amp;&amp; !<span class="i">isAtEnd</span>()) {
     <span class="k">if</span> (<span class="i">peek</span>() == <span class="s">&#39;\n&#39;</span>) <span class="i">scanner</span>.<span class="i">line</span>++;
@@ -872,56 +677,36 @@ add after <em>skipWhitespace</em>()</div>
   <span class="k">return</span> <span class="i">makeToken</span>(<span class="a">TOKEN_STRING</span>);
 }
 </pre></div>
-<div class="source-file-narrow"><em>scanner.c</em>, add after <em>skipWhitespace</em>()</div>
+<div class="source-file-narrow"><em>scanner.c</em>，添加在 <em>skipWhitespace</em> () 之后</div>
 
-<p>Similar to jlox, we consume characters until we reach the closing quote. We also
-track newlines inside the string literal. (Lox supports multi-line strings.)
-And, as ever, we gracefully handle running out of source code before we find the
-end quote.</p>
-<p>The main change here in clox is something that&rsquo;s <em>not</em> present. Again, it
-relates to memory management. In jlox, the Token class had a field of type
-Object to store the runtime value converted from the literal token&rsquo;s lexeme.</p>
-<p>Implementing that in C would require a lot of work. We&rsquo;d need some sort of union
-and type tag to tell whether the token contains a string or double value. If
-it&rsquo;s a string, we&rsquo;d need to manage the memory for the string&rsquo;s character array
-somehow.</p>
-<p>Instead of adding that complexity to the scanner, we defer <span
-name="convert">converting</span> the literal lexeme to a runtime value until
-later. In clox, tokens only store the lexeme<span class="em">&mdash;</span>the character sequence exactly
-as it appears in the user&rsquo;s source code. Later in the compiler, we&rsquo;ll convert
-that lexeme to a runtime value right when we are ready to store it in the
-chunk&rsquo;s constant table.</p>
+<p>与 jlox 类似，我们消耗字符直到到达收盘价。我们还跟踪字符串字面量内的换行符。 （Lox 支持多行字符串。）并且，一如既往，我们在找到结束引用之前优雅地处理源代码耗尽的情况。</p>
+<p>clox 中的主要变化是<em>不</em>存在的。同样，它与内存管理相关。在 jlox 中，Token 类有一个 Object 类型的字段，用于存储从字面量词法单元的词素转换而来的运行时值。</p>
+<p>在 C 中实现这一点需要不少工作。必须有某种联合体和类型标签，才能判断词法单元包含字符串还是双精度值。如果是字符串，还必须以某种方式管理字符数组的内存。</p>
+<p>我们不把这种复杂性加入扫描器，而是把字面量词素<span
+name="convert">转换</span>为运行时值的工作推迟到以后。在 clox 中，词法单元只保存词素<span class="em">——</span>即用户源代码中原样出现的字符序列。之后，在编译器准备把词素存入字节码块的常量表时，我们才会将其转换为运行时值。</p>
 <aside name="convert">
-<p>Doing the lexeme-to-value conversion in the compiler does introduce some
-redundancy. The work to scan a number literal is awfully similar to the work
-required to convert a sequence of digit characters to a number value. But there
-isn&rsquo;t <em>that</em> much redundancy, it isn&rsquo;t in anything performance critical, and it
-keeps our scanner simpler.</p>
+<p>在编译器中进行词素到值的转换确实会引入一些冗余。扫描数字字面量的工作与将数字字符序列转换为数值所需的工作非常相似。但没有<em>那</em>么多冗余，它对性能没有任何影响，并且它使我们的扫描器更简单。</p>
 </aside>
-<p>Next up, numbers. Instead of adding a switch case for each of the ten digits
-that can start a number, we handle them here:</p>
+<p>接下来，数字。我们不是为可以开始数字的十个数字中的每一个添加一个 switch case，而是在这里处理它们：</p>
 <div class="codehilite"><pre class="insert-before">  char c = advance();
-</pre><div class="source-file"><em>scanner.c</em><br>
-in <em>scanToken</em>()</div>
+</pre><div class="source-file"><em>scanner.c</em> <br> 在 <em>scanToken</em> ()</div>
 <pre class="insert">  <span class="k">if</span> (<span class="i">isDigit</span>(<span class="i">c</span>)) <span class="k">return</span> <span class="i">number</span>();
 </pre><pre class="insert-after">
 
   switch (c) {
 </pre></div>
-<div class="source-file-narrow"><em>scanner.c</em>, in <em>scanToken</em>()</div>
+<div class="source-file-narrow"><em>scanner.c</em>，在 <em>scanToken</em> ()</div>
 
-<p>That uses this obvious utility function:</p>
-<div class="codehilite"><div class="source-file"><em>scanner.c</em><br>
-add after <em>initScanner</em>()</div>
+<p>它使用了这个明显的实用程序函数：</p>
+<div class="codehilite"><div class="source-file"><em>scanner.c</em> <br>在<em>initScanner</em> ()后添加</div>
 <pre><span class="k">static</span> <span class="t">bool</span> <span class="i">isDigit</span>(<span class="t">char</span> <span class="i">c</span>) {
   <span class="k">return</span> <span class="i">c</span> &gt;= <span class="s">&#39;0&#39;</span> &amp;&amp; <span class="i">c</span> &lt;= <span class="s">&#39;9&#39;</span>;
 }
 </pre></div>
-<div class="source-file-narrow"><em>scanner.c</em>, add after <em>initScanner</em>()</div>
+<div class="source-file-narrow"><em>scanner.c</em>，添加在 <em>initScanner</em> () 之后</div>
 
-<p>We finish scanning the number using this:</p>
-<div class="codehilite"><div class="source-file"><em>scanner.c</em><br>
-add after <em>skipWhitespace</em>()</div>
+<p>我们使用以下命令完成词法分析的数字：</p>
+<div class="codehilite"><div class="source-file"><em>scanner.c</em> <br>在<em>skipWhitespace</em> ()后添加</div>
 <pre><span class="k">static</span> <span class="t">Token</span> <span class="i">number</span>() {
   <span class="k">while</span> (<span class="i">isDigit</span>(<span class="i">peek</span>())) <span class="i">advance</span>();
 
@@ -936,167 +721,88 @@ add after <em>skipWhitespace</em>()</div>
   <span class="k">return</span> <span class="i">makeToken</span>(<span class="a">TOKEN_NUMBER</span>);
 }
 </pre></div>
-<div class="source-file-narrow"><em>scanner.c</em>, add after <em>skipWhitespace</em>()</div>
+<div class="source-file-narrow"><em>scanner.c</em>，添加在 <em>skipWhitespace</em> () 之后</div>
 
-<p>It&rsquo;s virtually identical to jlox&rsquo;s version except, again, we don&rsquo;t convert the
-lexeme to a double yet.</p>
-<h2><a href="#identifiers-and-keywords" id="identifiers-and-keywords"><small>16&#8202;.&#8202;4</small>Identifiers and Keywords</a></h2>
-<p>The last batch of tokens are identifiers, both user-defined and reserved. This
-section should be fun<span class="em">&mdash;</span>the way we recognize keywords in clox is quite
-different from how we did it in jlox, and touches on some important data
-structures.</p>
-<p>First, though, we have to scan the lexeme. Names start with a letter or
-underscore.</p>
+<p>它实际上与 jlox 的版本相同，只是我们还没有将词素转换为双精度。</p>
+<h2><a href="#identifiers-and-keywords" id="identifiers-and-keywords"><small>16&#8202;.&#8202;4</small>标识符与关键字</a></h2>
+<p>最后一批词法单元是标识符，包括用户定义的标识符和保留的标识符。这一节应该很有趣<span class="em">——</span>clox 识别关键字的方式与 jlox 很不一样，而且会涉及一些重要的数据结构。</p>
+<p>不过，首先我们必须扫描词素。名称以字母或下划线开头。</p>
 <div class="codehilite"><pre class="insert-before">  char c = advance();
-</pre><div class="source-file"><em>scanner.c</em><br>
-in <em>scanToken</em>()</div>
+</pre><div class="source-file"><em>scanner.c</em> <br> 在 <em>scanToken</em> ()</div>
 <pre class="insert">  <span class="k">if</span> (<span class="i">isAlpha</span>(<span class="i">c</span>)) <span class="k">return</span> <span class="i">identifier</span>();
 </pre><pre class="insert-after">  if (isDigit(c)) return number();
 </pre></div>
-<div class="source-file-narrow"><em>scanner.c</em>, in <em>scanToken</em>()</div>
+<div class="source-file-narrow"><em>scanner.c</em>，在 <em>scanToken</em> ()</div>
 
-<p>We recognize those using this:</p>
-<div class="codehilite"><div class="source-file"><em>scanner.c</em><br>
-add after <em>initScanner</em>()</div>
+<p>我们认识到那些使用此功能的人：</p>
+<div class="codehilite"><div class="source-file"><em>scanner.c</em> <br>在<em>initScanner</em> ()后添加</div>
 <pre><span class="k">static</span> <span class="t">bool</span> <span class="i">isAlpha</span>(<span class="t">char</span> <span class="i">c</span>) {
   <span class="k">return</span> (<span class="i">c</span> &gt;= <span class="s">&#39;a&#39;</span> &amp;&amp; <span class="i">c</span> &lt;= <span class="s">&#39;z&#39;</span>) ||
          (<span class="i">c</span> &gt;= <span class="s">&#39;A&#39;</span> &amp;&amp; <span class="i">c</span> &lt;= <span class="s">&#39;Z&#39;</span>) ||
           <span class="i">c</span> == <span class="s">&#39;_&#39;</span>;
 }
 </pre></div>
-<div class="source-file-narrow"><em>scanner.c</em>, add after <em>initScanner</em>()</div>
+<div class="source-file-narrow"><em>scanner.c</em>，添加在 <em>initScanner</em> () 之后</div>
 
-<p>Once we&rsquo;ve found an identifier, we scan the rest of it here:</p>
-<div class="codehilite"><div class="source-file"><em>scanner.c</em><br>
-add after <em>skipWhitespace</em>()</div>
+<p>一旦我们找到了标识符，我们就在这里扫描它的其余部分：</p>
+<div class="codehilite"><div class="source-file"><em>scanner.c</em> <br>在<em>skipWhitespace</em> ()后添加</div>
 <pre><span class="k">static</span> <span class="t">Token</span> <span class="i">identifier</span>() {
   <span class="k">while</span> (<span class="i">isAlpha</span>(<span class="i">peek</span>()) || <span class="i">isDigit</span>(<span class="i">peek</span>())) <span class="i">advance</span>();
   <span class="k">return</span> <span class="i">makeToken</span>(<span class="i">identifierType</span>());
 }
 </pre></div>
-<div class="source-file-narrow"><em>scanner.c</em>, add after <em>skipWhitespace</em>()</div>
+<div class="source-file-narrow"><em>scanner.c</em>，添加在 <em>skipWhitespace</em> () 之后</div>
 
-<p>After the first letter, we allow digits too, and we keep consuming alphanumerics
-until we run out of them. Then we produce a token with the proper type.
-Determining that &ldquo;proper&rdquo; type is the unique part of this chapter.</p>
-<div class="codehilite"><div class="source-file"><em>scanner.c</em><br>
-add after <em>skipWhitespace</em>()</div>
+<p>在第一个字母之后，我们也允许使用数字，并且我们不断使用字母数字，直到用完为止。然后我们生产出一个正确类型的词法单元。确定“正确”类型是本章的独特部分。</p>
+<div class="codehilite"><div class="source-file"><em>scanner.c</em> <br>在<em>skipWhitespace</em> ()后添加</div>
 <pre><span class="k">static</span> <span class="t">TokenType</span> <span class="i">identifierType</span>() {
   <span class="k">return</span> <span class="a">TOKEN_IDENTIFIER</span>;
 }
 </pre></div>
-<div class="source-file-narrow"><em>scanner.c</em>, add after <em>skipWhitespace</em>()</div>
+<div class="source-file-narrow"><em>scanner.c</em>，添加在 <em>skipWhitespace</em> () 之后</div>
 
-<p>Okay, I guess that&rsquo;s not very exciting yet. That&rsquo;s what it looks like if we
-have no reserved words at all. How should we go about recognizing keywords? In
-jlox, we stuffed them all in a Java Map and looked them up by name. We don&rsquo;t
-have any sort of hash table structure in clox, at least not yet.</p>
-<p>A hash table would be overkill anyway. To look up a string in a hash <span
-name="hash">table</span>, we need to walk the string to calculate its hash code,
-find the corresponding bucket in the hash table, and then do a
-character-by-character equality comparison on any string it happens to find
-there.</p>
+<p>好吧，我想这还不是很令人兴奋。如果我们根本没有保留字，那就是这个样子。我们应该如何识别关键字？在 jlox 中，我们将它们全部塞到 Java Map 中，并按名称查找它们。我们在 clox 中没有任何类型的哈希表结构，至少现在还没有。</p>
+<p>无论如何，哈希表都太过分了。要在哈希<span
+name="hash">表</span>中查找字符串，我们需要遍历该字符串以计算其哈希码，在哈希表中找到相应的存储桶，然后对恰好找到的任何字符串进行逐字符相等比较。</p>
 <aside name="hash">
-<p>Don&rsquo;t worry if this is unfamiliar to you. When we get to <a href="hash-tables.html">building our own hash
-table from scratch</a>, we&rsquo;ll learn all about it in exquisite detail.</p>
+<p>如果你对此不熟悉，请不要担心。当我们<a href="hash-tables.html">从头开始构建我们自己的哈希表</a>时，我们将详细了解它的所有内容。</p>
 </aside>
-<p>Let&rsquo;s say we&rsquo;ve scanned the identifier &ldquo;gorgonzola&rdquo;. How much work <em>should</em> we
-need to do to tell if that&rsquo;s a reserved word? Well, no Lox keyword starts with
-&ldquo;g&rdquo;, so looking at the first character is enough to definitively answer no.
-That&rsquo;s a lot simpler than a hash table lookup.</p>
-<p>What about &ldquo;cardigan&rdquo;? We do have a keyword in Lox that starts with &ldquo;c&rdquo;:
-&ldquo;class&rdquo;. But the second character in &ldquo;cardigan&rdquo;, &ldquo;a&rdquo;, rules that out. What about
-&ldquo;forest&rdquo;? Since &ldquo;for&rdquo; is a keyword, we have to go farther in the string before
-we can establish that we don&rsquo;t have a reserved word. But, in most cases, only a
-character or two is enough to tell we&rsquo;ve got a user-defined name on our hands.
-We should be able to recognize that and fail fast.</p>
-<p>Here&rsquo;s a visual representation of that branching character-inspection logic:</p>
-<p><span name="down"></span></p><img src="image/scanning-on-demand/keywords.png" alt="A trie that contains all of Lox's keywords." />
+<p>假设我们扫描到了标识符“gorgonzola”。要判断它是不是保留字，我们<em>应该</em>需要做多少工作？Lox 没有以“g”开头的关键字，因此只看第一个字符，就足以确定答案是否定的。这比哈希表查找简单得多。</p>
+<p>“cardigan”呢？Lox 确实有一个以“c”开头的关键字：“class”。但“cardigan”的第二个字符“a”就排除了这种可能。“forest”呢？因为“for”是关键字，我们必须继续查看字符串，才能确定它不是保留字。不过，大多数情况下，只需一两个字符，就足以判断这是用户定义的名称。我们应该识别这一点，尽早判定匹配失败。</p>
+<p>这是分支字符检查逻辑的直观表示：</p>
+<p><span name="down"></span></p><img src="image/scanning-on-demand/keywords.png" alt="包含 Lox 全部关键字的字典树。" />
 <aside name="down">
-<p>Read down each chain of nodes and you&rsquo;ll see Lox&rsquo;s keywords emerge.</p>
+<p>仔细阅读每条节点链，你将看到 Lox 的关键字出现。</p>
 </aside>
-<p>We start at the root node. If there is a child node whose letter matches the
-first character in the lexeme, we move to that node. Then repeat for the next
-letter in the lexeme and so on. If at any point the next letter in the lexeme
-doesn&rsquo;t match a child node, then the identifier must not be a keyword and we
-stop. If we reach a double-lined box, and we&rsquo;re at the last character of the
-lexeme, then we found a keyword.</p>
-<h3><a href="#tries-and-state-machines" id="tries-and-state-machines"><small>16&#8202;.&#8202;4&#8202;.&#8202;1</small>Tries and state machines</a></h3>
-<p>This tree diagram is an example of a thing called a <span
-name="trie"><a href="https://en.wikipedia.org/wiki/Trie"><strong>trie</strong></a></span>. A trie stores a set of strings. Most other
-data structures for storing strings contain the raw character arrays and then
-wrap them inside some larger construct that helps you search faster. A trie is
-different. Nowhere in the trie will you find a whole string.</p>
+<p>我们从根节点开始。如果有一个子节点的字母与词素中的第一个字符匹配，我们将移动到该节点。然后重复词素中的下一个字母，依此类推。如果在任何时候词素中的下一个字母与子节点不匹配，则标识符一定不是关键字并且我们停止。如果我们到达双线框，并且位于词素的最后一个字符，那么我们会找到关键字。</p>
+<h3><a href="#tries-and-state-machines" id="tries-and-state-machines"><small>16&#8202;.&#8202;4&#8202;.&#8202;1</small>字典树与状态机</a></h3>
+<p>这张树形图展示的是一种称为<span
+name="trie"><a href="https://en.wikipedia.org/wiki/Trie"><strong>字典树</strong></a></span>的数据结构。字典树存储一组字符串。大多数存储字符串的数据结构会保存原始字符数组，再将其放入有助于快速查找的更大结构中。字典树不同：其中任何位置都找不到一个完整的字符串。</p>
 <aside name="trie">
-<p>&ldquo;Trie&rdquo; is one of the most confusing names in CS. Edward Fredkin yanked it out of
-the middle of the word &ldquo;retrieval&rdquo;, which means it should be pronounced like
-&ldquo;tree&rdquo;. But, uh, there is already a pretty important data structure pronounced
-&ldquo;tree&rdquo; <em>which tries are a special case of</em>, so unless you never speak of these
-things out loud, no one can tell which one you&rsquo;re talking about. Thus, people
-these days often pronounce it like &ldquo;try&rdquo; to avoid the headache.</p>
+<p>“Trie”是计算机科学中最令人困惑的名称之一。Edward Fredkin 从“retrieval”这个词的中间截出了它，所以它应当读作“tree”。但，呃，已经有一种非常重要的数据结构也读作“tree”，<em>而字典树正是树的一种特殊情况</em>。除非你从不大声谈论这些东西，否则别人根本分不清你说的是哪一个。因此，如今人们经常将它读作“try”，以免混淆。</p>
 </aside>
-<p>Instead, each string the trie &ldquo;contains&rdquo; is represented as a <em>path</em> through the
-tree of character nodes, as in our traversal above. Nodes that match the last
-character in a string have a special marker<span class="em">&mdash;</span>the double lined boxes in the
-illustration. That way, if your trie contains, say, &ldquo;banquet&rdquo; and &ldquo;ban&rdquo;, you are
-able to tell that it does <em>not</em> contain &ldquo;banque&rdquo;<span class="em">&mdash;</span>the &ldquo;e&rdquo; node won&rsquo;t have that
-marker, while the &ldquo;n&rdquo; and &ldquo;t&rdquo; nodes will.</p>
-<p>Tries are a special case of an even more fundamental data structure: a
-<a href="https://en.wikipedia.org/wiki/Deterministic_finite_automaton"><strong>deterministic finite automaton</strong></a> (<strong>DFA</strong>). You might also know these
-by other names: <strong>finite state machine</strong>, or just <strong>state machine</strong>. State
-machines are rad. They end up useful in everything from <a href="http://gameprogrammingpatterns.com/state.html">game
-programming</a> to implementing networking protocols.</p>
-<p>In a DFA, you have a set of <em>states</em> with <em>transitions</em> between them, forming a
-graph. At any point in time, the machine is &ldquo;in&rdquo; exactly one state. It gets to
-other states by following transitions. When you use a DFA for lexical analysis,
-each transition is a character that gets matched from the string. Each state
-represents a set of allowed characters.</p>
-<p>Our keyword tree is exactly a DFA that recognizes Lox keywords. But DFAs are
-more powerful than simple trees because they can be arbitrary <em>graphs</em>.
-Transitions can form cycles between states. That lets you recognize arbitrarily
-long strings. For example, here&rsquo;s a DFA that recognizes number literals:</p>
-<p><span name="railroad"></span></p><img src="image/scanning-on-demand/numbers.png" alt="A syntax diagram that recognizes integer and floating point literals." />
+<p>相反，trie“包含”的每个字符串都表示为通过字符节点树的<em>路径</em>，如上面的遍历所示。与字符串中最后一个字符匹配的节点有一个特殊的标记<span class="em">——</span>图中的双线框。这样，如果你的特里树包含“banquet”和“ban”，你就可以知道它<em>不</em>包含“banque”<span class="em">——</span>“e”节点不会有该标记，而“n”和“t”节点会有。</p>
+<p>字典树是更基础的数据结构<a href="https://en.wikipedia.org/wiki/Deterministic_finite_automaton"><strong>确定性有限自动机</strong></a>（<strong>DFA</strong>）的一种特例。你可能也知道它的其他名称：<strong>有限状态机</strong>，或者简称<strong>状态机</strong>。状态机非常酷，在从<a href="http://gameprogrammingpatterns.com/state.html">游戏编程</a>到实现网络协议的各种领域中都很有用。</p>
+<p>在 DFA 中，你有一组<em>状态</em>，它们之间有<em>转换</em>，形成一个图。在任何时间点，机器都“处于”一种状态。它通过以下转换到达其他状态。当你将 DFA 用于词法分析时，每个转换都是从字符串中匹配的字符。每个状态代表一组允许的字符。</p>
+<p>我们的关键字树正是识别 Lox 关键字的 DFA。但 DFAs 比简单的树更强大，因为它们可以是任意的<em>图</em>。转换可以在状态之间形成循环。这可以让你识别任意长的字符串。例如，这是一个识别号码字面量的 DFA：</p>
+<p><span name="railroad"></span></p><img src="image/scanning-on-demand/numbers.png" alt="识别整数和浮点数字面量的语法图。" />
 <aside name="railroad">
-<p>This style of diagram is called a <a href="https://en.wikipedia.org/wiki/Syntax_diagram"><strong>syntax diagram</strong></a> or the
-more charming <strong>railroad diagram</strong>. The latter name is because it looks
-something like a switching yard for trains.</p>
-<p>Back before Backus-Naur Form was a thing, this was one of the predominant ways
-of documenting a language&rsquo;s grammar. These days, we mostly use text, but there&rsquo;s
-something delightful about the official specification for a <em>textual language</em>
-relying on an <em>image</em>.</p>
+<p>这种风格的图称为<a href="https://en.wikipedia.org/wiki/Syntax_diagram"><strong>语法图</strong></a>或更迷人的<strong>铁路图</strong>。后一个名字是因为它看起来像火车换乘场。</p>
+<p>早在巴科斯-诺尔范式出现之前，这是记录语言文法的主要方式之一。如今，我们主要使用文本，但依赖于<em>图像</em>的<em>文本语言</em>官方规范有一些令人愉快的地方。</p>
 </aside>
-<p>I&rsquo;ve collapsed the nodes for the ten digits together to keep it more readable,
-but the basic process works the same<span class="em">&mdash;</span>you work through the path, entering
-nodes whenever you consume a corresponding character in the lexeme. If we were
-so inclined, we could construct one big giant DFA that does <em>all</em> of the lexical
-analysis for Lox, a single state machine that recognizes and spits out all of
-the tokens we need.</p>
-<p>However, crafting that mega-DFA by <span name="regex">hand</span> would be
-challenging. That&rsquo;s why <a href="https://en.wikipedia.org/wiki/Lex_(software)">Lex</a> was created. You give it a simple textual
-description of your lexical grammar<span class="em">&mdash;</span>a bunch of regular expressions<span class="em">&mdash;</span>and it
-automatically generates a DFA for you and produces a pile of C code that
-implements it.</p>
+<p>我将十位数字的节点折叠在一起以使其更具可读性，但基本过程的工作方式相同<span class="em">——</span>你通过路径工作，每当你消耗词素中的相应字符时就输入节点。如果我们愿意的话，我们可以构建一个巨大的 DFA，它对 Lox 进行<em>所有</em>的词法分析，这是一个可以识别并吐出我们需要的所有词法单元的单一状态机。</p>
+<p>不过，<span name="regex">手工</span>构建这样一个庞大的 DFA 会很困难。这正是 <a href="https://en.wikipedia.org/wiki/Lex_(software)">Lex</a> 诞生的原因。你只需提供词法文法的简单文本描述<span class="em">——</span>一组正则表达式<span class="em">——</span>它就会自动生成 DFA，并输出实现它的一堆 C 代码。</p>
 <aside name="regex">
-<p>This is also how most regular expression engines in programming languages and
-text editors work under the hood. They take your regex string and convert it to
-a DFA, which they then use to match strings.</p>
-<p>If you want to learn the algorithm to convert a regular expression into a DFA,
-<a href="https://en.wikipedia.org/wiki/Compilers:_Principles,_Techniques,_and_Tools">the dragon book</a> has you covered.</p>
+<p>这也是大多数编程语言和文本编辑器中的正则表达式引擎在底层的工作方式。它们将你的正则表达式字符串转换为 DFA，然后用它匹配字符串。</p>
+<p>如果你想学习将正则表达式转换为 DFA 的算法，<a href="https://en.wikipedia.org/wiki/Compilers:_Principles,_Techniques,_and_Tools">龙书</a>里就有介绍。</p>
 </aside>
-<p>We won&rsquo;t go down that road. We already have a perfectly serviceable hand-rolled
-scanner. We just need a tiny trie for recognizing keywords. How should we map
-that to code?</p>
-<p>The absolute simplest <span name="v8">solution</span> is to use a switch
-statement for each node with cases for each branch. We&rsquo;ll start with the root
-node and handle the easy keywords.</p>
+<p>我们不会走那条路。我们已经拥有一台完美可用的手卷扫描器。我们只需要一个小特里树来识别关键字。我们应该如何将其映射到代码？</p>
+<p>最简单的<span name="v8">解决方案</span>是为每个节点使用一个 switch 语句，每个分支都有案例。我们将从根节点开始并处理简单的关键字。</p>
 <aside name="v8">
-<p>Simple doesn&rsquo;t mean dumb. The same approach is <a href="https://github.com/v8/v8/blob/e77eebfe3b747fb315bd3baad09bec0953e53e68/src/parsing/scanner.cc#L1643">essentially what V8 does</a>,
-and that&rsquo;s currently one of the world&rsquo;s most sophisticated, fastest language
-implementations.</p>
+<p>简单并不意味着愚蠢。 <a href="https://github.com/v8/v8/blob/e77eebfe3b747fb315bd3baad09bec0953e53e68/src/parsing/scanner.cc#L1643">V8 本质上就是采用同样的方法</a>，它是目前世界上最复杂、最快的语言实现之一。</p>
 </aside>
 <div class="codehilite"><pre class="insert-before">static TokenType identifierType() {
-</pre><div class="source-file"><em>scanner.c</em><br>
-in <em>identifierType</em>()</div>
+</pre><div class="source-file"><em>scanner.c</em> <br> 在 <em>identifierType</em> ()</div>
 <pre class="insert">  <span class="k">switch</span> (<span class="i">scanner</span>.<span class="i">start</span>[<span class="n">0</span>]) {
     <span class="k">case</span> <span class="s">&#39;a&#39;</span>: <span class="k">return</span> <span class="i">checkKeyword</span>(<span class="n">1</span>, <span class="n">2</span>, <span class="s">&quot;nd&quot;</span>, <span class="a">TOKEN_AND</span>);
     <span class="k">case</span> <span class="s">&#39;c&#39;</span>: <span class="k">return</span> <span class="i">checkKeyword</span>(<span class="n">1</span>, <span class="n">4</span>, <span class="s">&quot;lass&quot;</span>, <span class="a">TOKEN_CLASS</span>);
@@ -1113,16 +819,11 @@ in <em>identifierType</em>()</div>
 
 </pre><pre class="insert-after">  return TOKEN_IDENTIFIER;
 </pre></div>
-<div class="source-file-narrow"><em>scanner.c</em>, in <em>identifierType</em>()</div>
+<div class="source-file-narrow"><em>scanner.c</em>，在 <em>identifierType</em> ()</div>
 
-<p>These are the initial letters that correspond to a single keyword. If we see an
-&ldquo;s&rdquo;, the only keyword the identifier could possibly be is <code>super</code>. It might not
-be, though, so we still need to check the rest of the letters too. In the tree
-diagram, this is basically that straight path hanging off the &ldquo;s&rdquo;.</p>
-<p>We won&rsquo;t roll a switch for each of those nodes. Instead, we have a utility
-function that tests the rest of a potential keyword&rsquo;s lexeme.</p>
-<div class="codehilite"><div class="source-file"><em>scanner.c</em><br>
-add after <em>skipWhitespace</em>()</div>
+<p>这些是对应于单个关键字的首字母。如果我们看到“s”，则标识符唯一可能的关键字可能是 <code>super</code>。但可能不是，所以我们仍然需要检查其余的字母。在树形图中，这基本上是悬挂在“s”上的直线路径。</p>
+<p>我们不会为每个节点都进行切换。相反，我们有一个实用程序函数来测试潜在关键字的词素的其余部分。</p>
+<div class="codehilite"><div class="source-file"><em>scanner.c</em> <br>在<em>skipWhitespace</em> ()后添加</div>
 <pre><span class="k">static</span> <span class="t">TokenType</span> <span class="i">checkKeyword</span>(<span class="t">int</span> <span class="i">start</span>, <span class="t">int</span> <span class="i">length</span>,
     <span class="k">const</span> <span class="t">char</span>* <span class="i">rest</span>, <span class="t">TokenType</span> <span class="i">type</span>) {
   <span class="k">if</span> (<span class="i">scanner</span>.<span class="i">current</span> - <span class="i">scanner</span>.<span class="i">start</span> == <span class="i">start</span> + <span class="i">length</span> &amp;&amp;
@@ -1133,22 +834,13 @@ add after <em>skipWhitespace</em>()</div>
   <span class="k">return</span> <span class="a">TOKEN_IDENTIFIER</span>;
 }
 </pre></div>
-<div class="source-file-narrow"><em>scanner.c</em>, add after <em>skipWhitespace</em>()</div>
+<div class="source-file-narrow"><em>scanner.c</em>，添加在 <em>skipWhitespace</em> () 之后</div>
 
-<p>We use this for all of the unbranching paths in the tree. Once we&rsquo;ve found a
-prefix that could only be one possible reserved word, we need to verify two
-things. The lexeme must be exactly as long as the keyword. If the first letter
-is &ldquo;s&rdquo;, the lexeme could still be &ldquo;sup&rdquo; or &ldquo;superb&rdquo;. And the remaining
-characters must match exactly<span class="em">&mdash;</span>&ldquo;supar&rdquo; isn&rsquo;t good enough.</p>
-<p>If we do have the right number of characters, and they&rsquo;re the ones we want, then
-it&rsquo;s a keyword, and we return the associated token type. Otherwise, it must be a
-normal identifier.</p>
-<p>We have a couple of keywords where the tree branches again after the first
-letter. If the lexeme starts with &ldquo;f&rdquo;, it could be <code>false</code>, <code>for</code>, or <code>fun</code>. So
-we add another switch for the branches coming off the &ldquo;f&rdquo; node.</p>
+<p>我们将其用于树中的所有不分支路径。一旦我们找到只能是一个可能的保留字的前缀，我们需要验证两件事。 词素的长度必须与关键字完全相同。如果第一个字母是“s”，词素仍然可以是“sup”或“superb”。其余字符必须完全匹配<span class="em">——</span>“supar”还不够好。</p>
+<p>如果我们确实有正确数量的字符，并且它们就是我们想要的字符，那么它就是关键字，并且我们返回关联的词法单元类型。否则，它一定是正常的标识符。</p>
+<p>我们有几个关键字，其中树在第一个字母之后再次分支。如果词素以“f”开头，则可能是 <code>false</code>、<code>for</code> 或 <code>fun</code>。因此，我们为来自“f”节点的分支添加另一个开关。</p>
 <div class="codehilite"><pre class="insert-before">    case 'e': return checkKeyword(1, 3, &quot;lse&quot;, TOKEN_ELSE);
-</pre><div class="source-file"><em>scanner.c</em><br>
-in <em>identifierType</em>()</div>
+</pre><div class="source-file"><em>scanner.c</em> <br> 在 <em>identifierType</em> ()</div>
 <pre class="insert">    <span class="k">case</span> <span class="s">&#39;f&#39;</span>:
       <span class="k">if</span> (<span class="i">scanner</span>.<span class="i">current</span> - <span class="i">scanner</span>.<span class="i">start</span> &gt; <span class="n">1</span>) {
         <span class="k">switch</span> (<span class="i">scanner</span>.<span class="i">start</span>[<span class="n">1</span>]) {
@@ -1160,14 +852,11 @@ in <em>identifierType</em>()</div>
       <span class="k">break</span>;
 </pre><pre class="insert-after">    case 'i': return checkKeyword(1, 1, &quot;f&quot;, TOKEN_IF);
 </pre></div>
-<div class="source-file-narrow"><em>scanner.c</em>, in <em>identifierType</em>()</div>
+<div class="source-file-narrow"><em>scanner.c</em>，在 <em>identifierType</em> ()</div>
 
-<p>Before we switch, we need to check that there even <em>is</em> a second letter. &ldquo;f&rdquo; by
-itself is a valid identifier too, after all. The other letter that branches is
-&ldquo;t&rdquo;.</p>
+<p>执行 switch 之前，我们需要检查<em>是否存在</em>第二个字母。毕竟，单独一个“f”也是合法的标识符。另一个会分支的字母是“t”。</p>
 <div class="codehilite"><pre class="insert-before">    case 's': return checkKeyword(1, 4, &quot;uper&quot;, TOKEN_SUPER);
-</pre><div class="source-file"><em>scanner.c</em><br>
-in <em>identifierType</em>()</div>
+</pre><div class="source-file"><em>scanner.c</em> <br> 在 <em>identifierType</em> ()</div>
 <pre class="insert">    <span class="k">case</span> <span class="s">&#39;t&#39;</span>:
       <span class="k">if</span> (<span class="i">scanner</span>.<span class="i">current</span> - <span class="i">scanner</span>.<span class="i">start</span> &gt; <span class="n">1</span>) {
         <span class="k">switch</span> (<span class="i">scanner</span>.<span class="i">start</span>[<span class="n">1</span>]) {
@@ -1178,77 +867,51 @@ in <em>identifierType</em>()</div>
       <span class="k">break</span>;
 </pre><pre class="insert-after">    case 'v': return checkKeyword(1, 2, &quot;ar&quot;, TOKEN_VAR);
 </pre></div>
-<div class="source-file-narrow"><em>scanner.c</em>, in <em>identifierType</em>()</div>
+<div class="source-file-narrow"><em>scanner.c</em>，在 <em>identifierType</em> ()</div>
 
-<p>That&rsquo;s it. A couple of nested <code>switch</code> statements. Not only is this code <span
-name="short">short</span>, but it&rsquo;s very, very fast. It does the minimum amount
-of work required to detect a keyword, and bails out as soon as it can tell the
-identifier will not be a reserved one.</p>
-<p>And with that, our scanner is complete.</p>
+<p>就是这样。几个嵌套的 <code>switch</code> 语句。这段代码不仅<span
+name="short">短</span>，而且非常非常快。它执行检测关键字所需的最少工作量，并且一旦它知道标识符不是保留的，就会立即退出。</p>
+<p>至此，我们的扫描器就完成了。</p>
 <aside name="short">
-<p>We sometimes fall into the trap of thinking that performance comes from
-complicated data structures, layers of caching, and other fancy optimizations.
-But, many times, all that&rsquo;s required is to do less work, and I often find that
-writing the simplest code I can is sufficient to accomplish that.</p>
+<p>我们有时会陷入这样的陷阱，认为性能来自复杂的数据结构、缓存层和其他花哨的优化。但是，很多时候，所需要的只是减少工作量，而且我经常发现编写最简单的代码就足以实现这一目标。</p>
 </aside>
 <div class="challenges">
-<h2><a href="#challenges" id="challenges">Challenges</a></h2>
+<h2><a href="#challenges" id="challenges">练习</a></h2>
 <ol>
 <li>
-<p>Many newer languages support <a href="https://en.wikipedia.org/wiki/String_interpolation"><strong>string interpolation</strong></a>. Inside a
-string literal, you have some sort of special delimiters<span class="em">&mdash;</span>most commonly
-<code>${</code> at the beginning and <code>}</code> at the end. Between those delimiters, any
-expression can appear. When the string literal is executed, the inner
-expression is evaluated, converted to a string, and then merged with the
-surrounding string literal.</p>
-<p>For example, if Lox supported string interpolation, then this<span class="ellipse">&thinsp;.&thinsp;.&thinsp;.&nbsp;</span></p>
+<p>许多较新的语言支持<a href="https://en.wikipedia.org/wiki/String_interpolation"><strong>字符串插值</strong></a>。在字符串字面量中，你有某种特殊的分隔符<span class="em">——</span>最常见的是开头的 <code>${</code> 和结尾的 <code>}</code>。在这些分隔符之间，可以出现任何表达式。当执行字符串字面量时，内部的表达式被求值，转换为字符串，然后与周围的字符串字面量合并。</p>
+<p>例如，如果 Lox 支持字符串插值，那么这段代码<span class="ellipse">……</span></p>
 <div class="codehilite"><pre><span class="k">var</span> <span class="i">drink</span> = <span class="s">&quot;Tea&quot;</span>;
 <span class="k">var</span> <span class="i">steep</span> = <span class="n">4</span>;
 <span class="k">var</span> <span class="i">cool</span> = <span class="n">2</span>;
 <span class="k">print</span> <span class="s">&quot;${drink} will be ready in ${steep + cool} minutes.&quot;</span>;
 </pre></div>
-<p><span class="ellipse">&thinsp;.&thinsp;.&thinsp;.&nbsp;</span>would print:</p>
+<p><span class="ellipse">……</span>会打印：</p>
 <div class="codehilite"><pre>Tea will be ready in 6 minutes.
 </pre></div>
-<p>What token types would you define to implement a scanner for string
-interpolation? What sequence of tokens would you emit for the above string
-literal?</p>
-<p>What tokens would you emit for:</p>
+<p>你将定义什么词法单元类型来实现用于字符串插值的扫描器？对于上述字符串字面量，你会发出什么序列的词法单元？</p>
+<p>你会发出词法单元的目的是什么：</p>
 <div class="codehilite"><pre>&quot;Nested ${&quot;interpolation?! Are you ${&quot;mad?!&quot;}&quot;}&quot;
 </pre></div>
-<p>Consider looking at other language implementations that support
-interpolation to see how they handle it.</p>
+<p>考虑查看支持插值的其他语言实现，看看它们如何处理它。</p>
 </li>
 <li>
-<p>Several languages use angle brackets for generics and also have a <code>&gt;&gt;</code> right
-shift operator. This led to a classic problem in early versions of C++:</p>
+<p>多种语言使用尖括号表示泛型，并且还具有 <code>&gt;&gt;</code> 右移运算符。这导致了 C++早期版本的一个经典问题：</p>
 <div class="codehilite"><pre><span class="t">vector</span>&lt;<span class="t">vector</span>&lt;<span class="t">string</span>&gt;&gt; <span class="i">nestedVectors</span>;
 </pre></div>
-<p>This would produce a compile error because the <code>&gt;&gt;</code> was lexed to a single
-right shift token, not two <code>&gt;</code> tokens. Users were forced to avoid this by
-putting a space between the closing angle brackets.</p>
-<p>Later versions of C++ are smarter and can handle the above code. Java and C#
-never had the problem. How do those languages specify and implement this?</p>
+<p>这会产生编译错误，因为 <code>&gt;&gt;</code> 被词法为单个右移词法单元，而不是两个 <code>&gt;</code> 词法单元。用户被迫通过在右尖括号之间放置一个空格来避免这种情况。</p>
+<p>C++的更高版本更加智能，可以处理上述代码。 Java 和 C# 从来没有遇到过这个问题。这些语言如何指定和实现这一点？</p>
 </li>
 <li>
-<p>Many languages, especially later in their evolution, define &ldquo;contextual
-keywords&rdquo;. These are identifiers that act like reserved words in some
-contexts but can be normal user-defined identifiers in others.</p>
-<p>For example, <code>await</code> is a keyword inside an <code>async</code> method in C#, but
-in other methods, you can use <code>await</code> as your own identifier.</p>
-<p>Name a few contextual keywords from other languages, and the context where
-they are meaningful. What are the pros and cons of having contextual
-keywords? How would you implement them in your language&rsquo;s front end if you
-needed to?</p>
+<p>许多语言，尤其是在其发展的后期，定义了“上下文关键字”。这些标识符在某些上下文中的作用类似于保留字，但在其他上下文中可以是普通用户定义的标识符。</p>
+<p>例如，<code>await</code> 是 C#中 <code>async</code> 方法内的关键字，但在其他方法中，你可以将 <code>await</code> 用作你自己的标识符。</p>
+<p>举出一些来自其他语言的上下文关键字，以及它们有意义的上下文。具有上下文关键字的优点和缺点是什么？如果需要，你将如何在你的语言前端实现它们？</p>
 </li>
 </ol>
 </div>
 
 <footer>
-<a href="compiling-expressions.html" class="next">
-  Next Chapter: &ldquo;Compiling Expressions&rdquo; &rarr;
-</a>
-Handcrafted by Robert Nystrom&ensp;&mdash;&ensp;<a href="https://github.com/munificent/craftinginterpreters/blob/master/LICENSE" target="_blank">&copy; 2015&hairsp;&ndash;&hairsp;2021</a>
+<a href="compiling-expressions.html" class="next">   下一章： “编译表达式” → </a> 由 Robert Nystrom 精心编写 — <a href="https://github.com/munificent/craftinginterpreters/blob/master/LICENSE" target="_blank">© 2015 – 2021</a>
 </footer>
 </article>
 

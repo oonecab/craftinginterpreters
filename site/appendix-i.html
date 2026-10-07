@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-CN">
 <head>
 <meta http-equiv="Content-type" content="text/html;charset=UTF-8" />
-<title>Appendix I &middot; Crafting Interpreters</title>
+<title>附录 I · 手写解释器</title>
 
 <!-- Tell mobile browsers we're optimized for them and they don't need to crop
      the viewport. -->
@@ -27,51 +27,50 @@
   ga('send', 'pageview');
 </script>
 
+<link rel="stylesheet" href="language.css" />
+<script src="language-data/appendix-i.js" defer></script>
+<script src="language.js" defer></script>
 </head>
 <body id="top">
 
 <!-- <div class="scrim"></div> -->
 <nav class="wide">
-  <a href="/"><img src="image/logotype.png" title="Crafting Interpreters"></a>
+  <a href="/"><img src="image/logotype.png" title="手写解释器"></a>
   <div class="contents">
-<h3><a href="#top">Appendix I<small>A1</small></a></h3>
+<h3><a href="#top">附录 I<small>A1</small></a></h3>
 
 <ul>
-    <li><a href="#syntax-grammar"><small>A1.1</small> Syntax Grammar</a></li>
-    <li><a href="#lexical-grammar"><small>A1.2</small> Lexical Grammar</a></li>
+    <li><a href="#syntax-grammar"><small>A1.1</small>语法文法</a></li>
+    <li><a href="#lexical-grammar"><small>A1.2</small>词法文法</a></li>
 </ul>
 
 
 <div class="prev-next">
-    <a href="backmatter.html" title="Backmatter" class="left">&larr;&nbsp;Previous</a>
-    <a href="backmatter.html" title="Backmatter">&uarr;&nbsp;Up</a>
-    <a href="appendix-ii.html" title="Appendix II" class="right">Next&nbsp;&rarr;</a>
+    <a href="backmatter.html" title="书末资料" class="left">← 上一页</a> <a href="backmatter.html" title="书末资料">↑ 返回上级</a> <a href="appendix-ii.html" title="附录 II" class="right">下一页 →</a>
 </div>  </div>
 </nav>
 
 <nav class="narrow">
-<a href="/"><img src="image/logotype.png" title="Crafting Interpreters"></a>
-<a href="backmatter.html" title="Backmatter" class="prev">←</a>
-<a href="appendix-ii.html" title="Appendix II" class="next">→</a>
+<a href="/"><img src="image/logotype.png" title="手写解释器"></a>
+<a href="backmatter.html" title="书末资料" class="prev">←</a>
+<a href="appendix-ii.html" title="附录 II" class="next">→</a>
 </nav>
 
 <div class="page">
 <div class="nav-wrapper">
 <nav class="floating">
-  <a href="/"><img src="image/logotype.png" title="Crafting Interpreters"></a>
+  <a href="/"><img src="image/logotype.png" title="手写解释器"></a>
   <div class="expandable">
-<h3><a href="#top">Appendix I<small>A1</small></a></h3>
+<h3><a href="#top">附录 I<small>A1</small></a></h3>
 
 <ul>
-    <li><a href="#syntax-grammar"><small>A1.1</small> Syntax Grammar</a></li>
-    <li><a href="#lexical-grammar"><small>A1.2</small> Lexical Grammar</a></li>
+    <li><a href="#syntax-grammar"><small>A1.1</small>语法文法</a></li>
+    <li><a href="#lexical-grammar"><small>A1.2</small>词法文法</a></li>
 </ul>
 
 
 <div class="prev-next">
-    <a href="backmatter.html" title="Backmatter" class="left">&larr;&nbsp;Previous</a>
-    <a href="backmatter.html" title="Backmatter">&uarr;&nbsp;Up</a>
-    <a href="appendix-ii.html" title="Appendix II" class="right">Next&nbsp;&rarr;</a>
+    <a href="backmatter.html" title="书末资料" class="left">← 上一页</a> <a href="backmatter.html" title="书末资料">↑ 返回上级</a> <a href="appendix-ii.html" title="附录 II" class="right">下一页 →</a>
 </div>  </div>
   <a id="expand-nav">≡</a>
 </nav>
@@ -80,20 +79,15 @@
 <article class="chapter">
 
   <div class="number">A1</div>
-  <h1>Appendix I</h1>
+  <h1>附录 I</h1>
 
-<p>Here is a complete grammar for Lox. The chapters that introduce each part of the
-language include the grammar rules there, but this collects them all into one
-place.</p>
-<h2><a href="#syntax-grammar" id="syntax-grammar"><small>A1&#8202;.&#8202;1</small>Syntax Grammar</a></h2>
-<p>The syntactic grammar is used to parse the linear sequence of tokens into the
-nested syntax tree structure. It starts with the first rule that matches an
-entire Lox program (or a single REPL entry).</p>
+<p>这是 Lox 的完整文法。介绍该语言每个部分的章节都包含文法规则，但这将它们全部收集到一个地方。</p>
+<h2><a href="#syntax-grammar" id="syntax-grammar"><small>A1&#8202;.&#8202;1</small>句法文法</a></h2>
+<p>语法文法用于将词法单元的线性序列解析为嵌套的语法树结构。它从匹配整个 Lox 程序（或单个 REPL 条目）的第一条规则开始。</p>
 <div class="codehilite"><pre><span class="i">program</span>        → <span class="i">declaration</span>* <span class="t">EOF</span> ;
 </pre></div>
-<h3><a href="#declarations" id="declarations"><small>A1&#8202;.&#8202;1&#8202;.&#8202;1</small>Declarations</a></h3>
-<p>A program is a series of declarations, which are the statements that bind new
-identifiers or any of the other statement types.</p>
+<h3><a href="#declarations" id="declarations"><small>A1&#8202;.&#8202;1&#8202;.&#8202;1</small>声明</a></h3>
+<p>程序是一系列声明，它们是绑定新标识符或任何其他语句类型的语句。</p>
 <div class="codehilite"><pre><span class="i">declaration</span>    → <span class="i">classDecl</span>
                | <span class="i">funDecl</span>
                | <span class="i">varDecl</span>
@@ -104,9 +98,8 @@ identifiers or any of the other statement types.</p>
 <span class="i">funDecl</span>        → <span class="s">&quot;fun&quot;</span> <span class="i">function</span> ;
 <span class="i">varDecl</span>        → <span class="s">&quot;var&quot;</span> <span class="t">IDENTIFIER</span> ( <span class="s">&quot;=&quot;</span> <span class="i">expression</span> )? <span class="s">&quot;;&quot;</span> ;
 </pre></div>
-<h3><a href="#statements" id="statements"><small>A1&#8202;.&#8202;1&#8202;.&#8202;2</small>Statements</a></h3>
-<p>The remaining statement rules produce side effects, but do not introduce
-bindings.</p>
+<h3><a href="#statements" id="statements"><small>A1&#8202;.&#8202;1&#8202;.&#8202;2</small>语句</a></h3>
+<p>其余的语句规则会产生副作用，但不引入绑定。</p>
 <div class="codehilite"><pre><span class="i">statement</span>      → <span class="i">exprStmt</span>
                | <span class="i">forStmt</span>
                | <span class="i">ifStmt</span>
@@ -126,13 +119,9 @@ bindings.</p>
 <span class="i">whileStmt</span>      → <span class="s">&quot;while&quot;</span> <span class="s">&quot;(&quot;</span> <span class="i">expression</span> <span class="s">&quot;)&quot;</span> <span class="i">statement</span> ;
 <span class="i">block</span>          → <span class="s">&quot;{&quot;</span> <span class="i">declaration</span>* <span class="s">&quot;}&quot;</span> ;
 </pre></div>
-<p>Note that <code>block</code> is a statement rule, but is also used as a nonterminal in a
-couple of other rules for things like function bodies.</p>
-<h3><a href="#expressions" id="expressions"><small>A1&#8202;.&#8202;1&#8202;.&#8202;3</small>Expressions</a></h3>
-<p>Expressions produce values. Lox has a number of unary and binary operators with
-different levels of precedence. Some grammars for languages do not directly
-encode the precedence relationships and specify that elsewhere. Here, we use a
-separate rule for each precedence level to make it explicit.</p>
+<p>请注意，<code>block</code> 是语句规则，但在其他一些规则（例如函数主体）中也用作非终结符。</p>
+<h3><a href="#expressions" id="expressions"><small>A1&#8202;.&#8202;1&#8202;.&#8202;3</small>表达式</a></h3>
+<p>表达式产生值。 Lox 有多个一元和二元运算符以及不同级别的优先级。某些语言的文法不会直接编码优先级关系并在其他地方指定。在这里，我们对每个优先级级别使用单独的规则以使其明确。</p>
 <div class="codehilite"><pre><span class="i">expression</span>     → <span class="i">assignment</span> ;
 
 <span class="i">assignment</span>     → ( <span class="i">call</span> <span class="s">&quot;.&quot;</span> )? <span class="t">IDENTIFIER</span> <span class="s">&quot;=&quot;</span> <span class="i">assignment</span>
@@ -151,17 +140,14 @@ separate rule for each precedence level to make it explicit.</p>
                | <span class="t">NUMBER</span> | <span class="t">STRING</span> | <span class="t">IDENTIFIER</span> | <span class="s">&quot;(&quot;</span> <span class="i">expression</span> <span class="s">&quot;)&quot;</span>
                | <span class="s">&quot;super&quot;</span> <span class="s">&quot;.&quot;</span> <span class="t">IDENTIFIER</span> ;
 </pre></div>
-<h3><a href="#utility-rules" id="utility-rules"><small>A1&#8202;.&#8202;1&#8202;.&#8202;4</small>Utility rules</a></h3>
-<p>In order to keep the above rules a little cleaner, some of the grammar is
-split out into a few reused helper rules.</p>
+<h3><a href="#utility-rules" id="utility-rules"><small>A1&#8202;.&#8202;1&#8202;.&#8202;4</small>辅助规则</a></h3>
+<p>为了使上述规则更加简洁，一些文法被拆分成一些重用的辅助规则。</p>
 <div class="codehilite"><pre><span class="i">function</span>       → <span class="t">IDENTIFIER</span> <span class="s">&quot;(&quot;</span> <span class="i">parameters</span>? <span class="s">&quot;)&quot;</span> <span class="i">block</span> ;
 <span class="i">parameters</span>     → <span class="t">IDENTIFIER</span> ( <span class="s">&quot;,&quot;</span> <span class="t">IDENTIFIER</span> )* ;
 <span class="i">arguments</span>      → <span class="i">expression</span> ( <span class="s">&quot;,&quot;</span> <span class="i">expression</span> )* ;
 </pre></div>
-<h2><a href="#lexical-grammar" id="lexical-grammar"><small>A1&#8202;.&#8202;2</small>Lexical Grammar</a></h2>
-<p>The lexical grammar is used by the scanner to group characters into tokens.
-Where the syntax is <a href="https://en.wikipedia.org/wiki/Context-free_grammar">context free</a>, the lexical grammar is <a href="https://en.wikipedia.org/wiki/Regular_grammar">regular</a><span class="em">&mdash;</span>note
-that there are no recursive rules.</p>
+<h2><a href="#lexical-grammar" id="lexical-grammar"><small>A1&#8202;.&#8202;2</small>词法文法</a></h2>
+<p>扫描器使用词法文法将字符组成词法单元。语法文法是<a href="https://en.wikipedia.org/wiki/Context-free_grammar">上下文无关的</a>，而词法文法是<a href="https://en.wikipedia.org/wiki/Regular_grammar">正则的</a><span class="em">——</span>注意，其中没有递归规则。</p>
 <div class="codehilite"><pre><span class="t">NUMBER</span>         → <span class="t">DIGIT</span>+ ( <span class="s">&quot;.&quot;</span> <span class="t">DIGIT</span>+ )? ;
 <span class="t">STRING</span>         → <span class="s">&quot;</span><span class="e">\&quot;</span><span class="s">&quot;</span> &lt;<span class="i">any</span> <span class="i">char</span> <span class="i">except</span> <span class="s">&quot;</span><span class="e">\&quot;</span><span class="s">&quot;</span>&gt;* <span class="s">&quot;</span><span class="e">\&quot;</span><span class="s">&quot;</span> ;
 <span class="t">IDENTIFIER</span>     → <span class="t">ALPHA</span> ( <span class="t">ALPHA</span> | <span class="t">DIGIT</span> )* ;
@@ -170,10 +156,7 @@ that there are no recursive rules.</p>
 </pre></div>
 
 <footer>
-<a href="appendix-ii.html" class="next">
-  Next Chapter: &ldquo;Appendix II&rdquo; &rarr;
-</a>
-Handcrafted by Robert Nystrom&ensp;&mdash;&ensp;<a href="https://github.com/munificent/craftinginterpreters/blob/master/LICENSE" target="_blank">&copy; 2015&hairsp;&ndash;&hairsp;2021</a>
+<a href="appendix-ii.html" class="next">   下一章： “附录 II” → </a> 由 Robert Nystrom 精心编写 — <a href="https://github.com/munificent/craftinginterpreters/blob/master/LICENSE" target="_blank">© 2015 – 2021</a>
 </footer>
 </article>
 

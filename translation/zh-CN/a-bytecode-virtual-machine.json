@@ -1,0 +1,474 @@
+{
+  "version": 1,
+  "page": "a-bytecode-virtual-machine.html",
+  "source_revision": "4a840f70f69c6ddd17cfef4f6964f8e1bcd8c3d4",
+  "units": [
+    {
+      "source": "A Bytecode Virtual Machine · Crafting Interpreters",
+      "translation": "字节码虚拟机 · 手写解释器",
+      "placeholders": []
+    },
+    {
+      "source": "§0§A Bytecode Virtual Machine",
+      "translation": "§0§字节码虚拟机",
+      "placeholders": [
+        "<small>III</small>"
+      ]
+    },
+    {
+      "source": "§0§§1§Chunks of Bytecode§2§",
+      "translation": "§0§§1§字节码块§2§",
+      "placeholders": [
+        "<a href=\"chunks-of-bytecode.html\">",
+        "<small>14</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§A Virtual Machine§2§",
+      "translation": "§0§§1§虚拟机§2§",
+      "placeholders": [
+        "<a href=\"a-virtual-machine.html\">",
+        "<small>15</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Scanning on Demand§2§",
+      "translation": "§0§§1§按需词法分析§2§",
+      "placeholders": [
+        "<a href=\"scanning-on-demand.html\">",
+        "<small>16</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Compiling Expressions§2§",
+      "translation": "§0§§1§编译表达式§2§",
+      "placeholders": [
+        "<a href=\"compiling-expressions.html\">",
+        "<small>17</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Types of Values§2§",
+      "translation": "§0§§1§值的类型§2§",
+      "placeholders": [
+        "<a href=\"types-of-values.html\">",
+        "<small>18</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Strings§2§",
+      "translation": "§0§§1§字符串§2§",
+      "placeholders": [
+        "<a href=\"strings.html\">",
+        "<small>19</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Hash Tables§2§",
+      "translation": "§0§§1§哈希表§2§",
+      "placeholders": [
+        "<a href=\"hash-tables.html\">",
+        "<small>20</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Global Variables§2§",
+      "translation": "§0§§1§全局变量§2§",
+      "placeholders": [
+        "<a href=\"global-variables.html\">",
+        "<small>21</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Local Variables§2§",
+      "translation": "§0§§1§局部变量§2§",
+      "placeholders": [
+        "<a href=\"local-variables.html\">",
+        "<small>22</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Jumping Back and Forth§2§",
+      "translation": "§0§§1§来回跳转§2§",
+      "placeholders": [
+        "<a href=\"jumping-back-and-forth.html\">",
+        "<small>23</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Calls and Functions§2§",
+      "translation": "§0§§1§调用与函数§2§",
+      "placeholders": [
+        "<a href=\"calls-and-functions.html\">",
+        "<small>24</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Closures§2§",
+      "translation": "§0§§1§闭包§2§",
+      "placeholders": [
+        "<a href=\"closures.html\">",
+        "<small>25</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Garbage Collection§2§",
+      "translation": "§0§§1§垃圾回收§2§",
+      "placeholders": [
+        "<a href=\"garbage-collection.html\">",
+        "<small>26</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Classes and Instances§2§",
+      "translation": "§0§§1§类与实例§2§",
+      "placeholders": [
+        "<a href=\"classes-and-instances.html\">",
+        "<small>27</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Methods and Initializers§2§",
+      "translation": "§0§§1§方法与初始化器§2§",
+      "placeholders": [
+        "<a href=\"methods-and-initializers.html\">",
+        "<small>28</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Superclasses§2§",
+      "translation": "§0§§1§超类§2§",
+      "placeholders": [
+        "<a href=\"superclasses.html\">",
+        "<small>29</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Optimization§2§",
+      "translation": "§0§§1§优化§2§",
+      "placeholders": [
+        "<a href=\"optimization.html\">",
+        "<small>30</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§← Previous§1§     §2§↑ Up§3§     §4§Next →§5§",
+      "translation": "§0§← 上一页§1§ §2§↑ 目录§3§ §4§下一页 →§5§",
+      "placeholders": [
+        "<a href=\"inheritance.html\" title=\"Inheritance\" class=\"left\">",
+        "</a>",
+        "<a href=\"contents.html\" title=\"Table of Contents\">",
+        "</a>",
+        "<a href=\"chunks-of-bytecode.html\" title=\"Chunks of Bytecode\" class=\"right\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§A Bytecode Virtual Machine",
+      "translation": "§0§字节码虚拟机",
+      "placeholders": [
+        "<small>III</small>"
+      ]
+    },
+    {
+      "source": "§0§§1§Chunks of Bytecode§2§",
+      "translation": "§0§§1§字节码块§2§",
+      "placeholders": [
+        "<a href=\"chunks-of-bytecode.html\">",
+        "<small>14</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§A Virtual Machine§2§",
+      "translation": "§0§§1§虚拟机§2§",
+      "placeholders": [
+        "<a href=\"a-virtual-machine.html\">",
+        "<small>15</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Scanning on Demand§2§",
+      "translation": "§0§§1§按需词法分析§2§",
+      "placeholders": [
+        "<a href=\"scanning-on-demand.html\">",
+        "<small>16</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Compiling Expressions§2§",
+      "translation": "§0§§1§编译表达式§2§",
+      "placeholders": [
+        "<a href=\"compiling-expressions.html\">",
+        "<small>17</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Types of Values§2§",
+      "translation": "§0§§1§值的类型§2§",
+      "placeholders": [
+        "<a href=\"types-of-values.html\">",
+        "<small>18</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Strings§2§",
+      "translation": "§0§§1§字符串§2§",
+      "placeholders": [
+        "<a href=\"strings.html\">",
+        "<small>19</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Hash Tables§2§",
+      "translation": "§0§§1§哈希表§2§",
+      "placeholders": [
+        "<a href=\"hash-tables.html\">",
+        "<small>20</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Global Variables§2§",
+      "translation": "§0§§1§全局变量§2§",
+      "placeholders": [
+        "<a href=\"global-variables.html\">",
+        "<small>21</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Local Variables§2§",
+      "translation": "§0§§1§局部变量§2§",
+      "placeholders": [
+        "<a href=\"local-variables.html\">",
+        "<small>22</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Jumping Back and Forth§2§",
+      "translation": "§0§§1§来回跳转§2§",
+      "placeholders": [
+        "<a href=\"jumping-back-and-forth.html\">",
+        "<small>23</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Calls and Functions§2§",
+      "translation": "§0§§1§调用与函数§2§",
+      "placeholders": [
+        "<a href=\"calls-and-functions.html\">",
+        "<small>24</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Closures§2§",
+      "translation": "§0§§1§闭包§2§",
+      "placeholders": [
+        "<a href=\"closures.html\">",
+        "<small>25</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Garbage Collection§2§",
+      "translation": "§0§§1§垃圾回收§2§",
+      "placeholders": [
+        "<a href=\"garbage-collection.html\">",
+        "<small>26</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Classes and Instances§2§",
+      "translation": "§0§§1§类与实例§2§",
+      "placeholders": [
+        "<a href=\"classes-and-instances.html\">",
+        "<small>27</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Methods and Initializers§2§",
+      "translation": "§0§§1§方法与初始化器§2§",
+      "placeholders": [
+        "<a href=\"methods-and-initializers.html\">",
+        "<small>28</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Superclasses§2§",
+      "translation": "§0§§1§超类§2§",
+      "placeholders": [
+        "<a href=\"superclasses.html\">",
+        "<small>29</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Optimization§2§",
+      "translation": "§0§§1§优化§2§",
+      "placeholders": [
+        "<a href=\"optimization.html\">",
+        "<small>30</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§← Previous§1§     §2§↑ Up§3§     §4§Next →§5§",
+      "translation": "§0§← 上一页§1§ §2§↑ 目录§3§ §4§下一页 →§5§",
+      "placeholders": [
+        "<a href=\"inheritance.html\" title=\"Inheritance\" class=\"left\">",
+        "</a>",
+        "<a href=\"contents.html\" title=\"Table of Contents\">",
+        "</a>",
+        "<a href=\"chunks-of-bytecode.html\" title=\"Chunks of Bytecode\" class=\"right\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "III",
+      "translation": "III",
+      "placeholders": []
+    },
+    {
+      "source": "A Bytecode Virtual Machine",
+      "translation": "字节码虚拟机",
+      "placeholders": []
+    },
+    {
+      "source": "Our Java interpreter, jlox, taught us many of the fundamentals of programming languages, but we still have much to learn. First, if you run any interesting Lox programs in jlox, you’ll discover it’s achingly slow. The style of interpretation it uses§0§—§1§walking the AST directly§2§—§3§is good enough for §4§some§5§ real-world uses, but leaves a lot to be desired for a general-purpose scripting language.",
+      "translation": "Java 解释器 jlox 教会了我们许多编程语言的基础知识，但还有很多东西需要学习。首先，如果用 jlox 运行一些稍有意思的 Lox 程序，你就会发现它慢得让人难受。它采用的解释执行方式§0§——§1§直接遍历 AST§2§——§3§足以满足§4§某些§5§实际应用，但对于通用脚本语言来说，仍有很大的改进空间。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Also, we implicitly rely on runtime features of the JVM itself. We take for granted that things like §0§ in Java work §1§somehow§2§. And we never for a second worry about memory management because the JVM’s garbage collector takes care of it for us.",
+      "translation": "此外，我们还隐含地依赖着 JVM 本身的运行时功能。我们理所当然地认为，Java 中的 §0§ 总能§1§以某种方式§2§正常工作，也从未为内存管理操过心，因为 JVM 的垃圾回收器替我们处理了这些事情。",
+      "placeholders": [
+        "<code>instanceof</code>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "When we were focused on high-level concepts, it was fine to gloss over those. But now that we know our way around an interpreter, it’s time to dig down to those lower layers and build our own virtual machine from scratch using nothing more than the C standard library§0§ . . . §1§",
+      "translation": "当注意力集中在高层概念上时，略过这些细节没有问题。但现在我们已经熟悉了解释器，就该深入底层，仅用 C 标准库，从零开始构建自己的虚拟机了§0§……§1§",
+      "placeholders": [
+        "<span class=\"ellipse\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "§0§   Next Chapter: “Chunks of Bytecode” → §1§ Handcrafted by Robert Nystrom — §2§© 2015 – 2021§3§",
+      "translation": "§0§   下一章： “字节码块” → §1§ 由 Robert Nystrom 精心编写 — §2§© 2015 – 2021§3§",
+      "placeholders": [
+        "<a href=\"chunks-of-bytecode.html\" class=\"next\">",
+        "</a>",
+        "<a href=\"https://github.com/munificent/craftinginterpreters/blob/master/LICENSE\" target=\"_blank\">",
+        "</a>"
+      ]
+    }
+  ],
+  "attributes": [
+    {
+      "tag": "img",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Inheritance",
+      "translation": "继承"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Table of Contents",
+      "translation": "目录"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Chunks of Bytecode",
+      "translation": "字节码块"
+    },
+    {
+      "tag": "img",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Inheritance",
+      "translation": "继承"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Chunks of Bytecode",
+      "translation": "字节码块"
+    },
+    {
+      "tag": "img",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Inheritance",
+      "translation": "继承"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Table of Contents",
+      "translation": "目录"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Chunks of Bytecode",
+      "translation": "字节码块"
+    }
+  ],
+  "code_sha256": "b1434bf932b07877ddf0ce875b12a00fabf877a267d3046978064ddab29f6bb8"
+}

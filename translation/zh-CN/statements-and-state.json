@@ -1,0 +1,2939 @@
+{
+  "version": 1,
+  "page": "statements-and-state.html",
+  "source_revision": "4a840f70f69c6ddd17cfef4f6964f8e1bcd8c3d4",
+  "units": [
+    {
+      "source": "Statements and State · Crafting Interpreters",
+      "translation": "语句与状态 · 手写解释器",
+      "placeholders": []
+    },
+    {
+      "source": "§0§Statements and State§1§§2§",
+      "translation": "§0§语句与状态§1§§2§",
+      "placeholders": [
+        "<a href=\"#top\">",
+        "<small>8</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Statements§2§",
+      "translation": "§0§§1§语句§2§",
+      "placeholders": [
+        "<a href=\"#statements\">",
+        "<small>8.1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Global Variables§2§",
+      "translation": "§0§§1§全局变量§2§",
+      "placeholders": [
+        "<a href=\"#global-variables\">",
+        "<small>8.2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Environments§2§",
+      "translation": "§0§§1§环境§2§",
+      "placeholders": [
+        "<a href=\"#environments\">",
+        "<small>8.3</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Assignment§2§",
+      "translation": "§0§§1§赋值§2§",
+      "placeholders": [
+        "<a href=\"#assignment\">",
+        "<small>8.4</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Scope§2§",
+      "translation": "§0§§1§作用域§2§",
+      "placeholders": [
+        "<a href=\"#scope\">",
+        "<small>8.5</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§Challenges§1§",
+      "translation": "§0§练习§1§",
+      "placeholders": [
+        "<a href=\"#challenges\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§note§2§Implicit Variable Declaration§3§",
+      "translation": "§0§§1§札记§2§隐式变量声明§3§",
+      "placeholders": [
+        "<a href=\"#design-note\">",
+        "<small>",
+        "</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§← Previous§1§     §2§↑ Up§3§     §4§Next →§5§",
+      "translation": "§0§← 上一页§1§ §2§↑ 返回上级§3§ §4§下一页 →§5§",
+      "placeholders": [
+        "<a href=\"evaluating-expressions.html\" title=\"Evaluating Expressions\" class=\"left\">",
+        "</a>",
+        "<a href=\"a-tree-walk-interpreter.html\" title=\"A Tree-Walk Interpreter\">",
+        "</a>",
+        "<a href=\"control-flow.html\" title=\"Control Flow\" class=\"right\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§Statements and State§1§§2§",
+      "translation": "§0§语句与状态§1§§2§",
+      "placeholders": [
+        "<a href=\"#top\">",
+        "<small>8</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Statements§2§",
+      "translation": "§0§§1§语句§2§",
+      "placeholders": [
+        "<a href=\"#statements\">",
+        "<small>8.1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Global Variables§2§",
+      "translation": "§0§§1§全局变量§2§",
+      "placeholders": [
+        "<a href=\"#global-variables\">",
+        "<small>8.2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Environments§2§",
+      "translation": "§0§§1§环境§2§",
+      "placeholders": [
+        "<a href=\"#environments\">",
+        "<small>8.3</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Assignment§2§",
+      "translation": "§0§§1§赋值§2§",
+      "placeholders": [
+        "<a href=\"#assignment\">",
+        "<small>8.4</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Scope§2§",
+      "translation": "§0§§1§作用域§2§",
+      "placeholders": [
+        "<a href=\"#scope\">",
+        "<small>8.5</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§Challenges§1§",
+      "translation": "§0§练习§1§",
+      "placeholders": [
+        "<a href=\"#challenges\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§note§2§Implicit Variable Declaration§3§",
+      "translation": "§0§§1§札记§2§隐式变量声明§3§",
+      "placeholders": [
+        "<a href=\"#design-note\">",
+        "<small>",
+        "</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§← Previous§1§     §2§↑ Up§3§     §4§Next →§5§",
+      "translation": "§0§← 上一页§1§ §2§↑ 返回上级§3§ §4§下一页 →§5§",
+      "placeholders": [
+        "<a href=\"evaluating-expressions.html\" title=\"Evaluating Expressions\" class=\"left\">",
+        "</a>",
+        "<a href=\"a-tree-walk-interpreter.html\" title=\"A Tree-Walk Interpreter\">",
+        "</a>",
+        "<a href=\"control-flow.html\" title=\"Control Flow\" class=\"right\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Statements and State",
+      "translation": "语句与状态",
+      "placeholders": []
+    },
+    {
+      "source": "All my life, my heart has yearned for a thing I cannot name. §0§André Breton, §1§Mad Love§2§§3§",
+      "translation": "我的一生，我的心都在向往一种我无法命名的东西。 §0§安德烈·布雷顿，§1§疯狂的爱§2§§3§",
+      "placeholders": [
+        "<cite>",
+        "<em>",
+        "</em>",
+        "</cite>"
+      ]
+    },
+    {
+      "source": "The interpreter we have so far feels less like programming a real language and more like punching buttons on a calculator. “Programming” to me means building up a system out of smaller pieces. We can’t do that yet because we have no way to bind a name to some data or function. We can’t compose software without a way to refer to the pieces.",
+      "translation": "目前的解释器用起来不像在用真正的语言编程，更像在按计算器上的按钮。对我来说，“编程”意味着用小部件搭建一个系统。我们还做不到，因为还没有办法把名称绑定到数据或函数。无法引用各个部件，就无法组合软件。",
+      "placeholders": []
+    },
+    {
+      "source": "To support bindings, our interpreter needs internal state. When you define a variable at the beginning of the program and use it at the end, the interpreter has to hold on to the value of that variable in the meantime. So in this chapter, we will give our interpreter a brain that can not just process, but §0§remember§1§.",
+      "translation": "为了支持绑定，解释器需要内部状态。如果在程序开头定义变量、在末尾使用它，解释器就必须在此期间一直保存变量的值。因此，这一章要给解释器一个不只会处理信息、还能够§0§记忆§1§的大脑。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "State and §0§statements§1§ go hand in hand. Since statements, by definition, don’t evaluate to a value, they need to do something else to be useful. That something is called a §2§side effect§3§. It could mean producing user-visible output or modifying some state in the interpreter that can be detected later. The latter makes them a great fit for defining variables or other named entities.",
+      "translation": "状态和§0§语句§1§齐头并进。由于根据定义，语句不会求值某个值，因此它们需要做其他事情才能有用。这种东西被称为§2§副作用§3§。这可能意味着生成用户可见的输出或修改解释器中的某些状态（稍后可以检测到）。后者使它们非常适合定义变量或其他命名实体。",
+      "placeholders": [
+        "<span name=\"expr\">",
+        "</span>",
+        "<strong>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "You could make a language that treats variable declarations as expressions that both create a binding and produce a value. The only language I know that does that is Tcl. Scheme seems like a contender, but note that after a §0§ expression is evaluated, the variable it bound is forgotten. The §1§ syntax is not an expression.",
+      "translation": "你可以创建一种将变量声明视为表达式的语言，该语言既创建绑定又生成值。我所知道的唯一能做到这一点的语言是 Tcl。 Scheme 似乎是一个竞争者，但请注意，在求值 §0§ 表达式后，它绑定的变量会被忘记。 §1§ 语法不是表达式。",
+      "placeholders": [
+        "<code>let</code>",
+        "<code>define</code>"
+      ]
+    },
+    {
+      "source": "In this chapter, we’ll do all of that. We’ll define statements that produce output (§0§) and create state (§1§). We’ll add expressions to access and assign to variables. Finally, we’ll add blocks and local scope. That’s a lot to stuff into one chapter, but we’ll chew through it all one bite at a time.",
+      "translation": "本章要完成所有这些工作：定义产生输出（§0§）和创建状态（§1§）的语句，添加访问变量和给变量赋值的表达式，最后加入代码块和局部作用域。一章的内容不少，但我们会逐步处理。",
+      "placeholders": [
+        "<code>print</code>",
+        "<code>var</code>"
+      ]
+    },
+    {
+      "source": "§0§§1§Statements§2§",
+      "translation": "§0§§1§语句§2§",
+      "placeholders": [
+        "<a href=\"#statements\" id=\"statements\">",
+        "<small>8&#8202;.&#8202;1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "We start by extending Lox’s grammar with statements. They aren’t very different from expressions. We start with the two simplest kinds:",
+      "translation": "我们首先用语句扩展 Lox 的文法。它们与表达式没有太大区别。我们从两种最简单的开始：",
+      "placeholders": []
+    },
+    {
+      "source": "An §0§expression statement§1§ lets you place an expression where a statement is expected. They exist to evaluate expressions that have side effects. You may not notice them, but you use them all the time in §2§C§3§, Java, and other languages. Any time you see a function or method call followed by a §4§, you’re looking at an expression statement.",
+      "translation": "§0§表达式语句§1§ 允许你将表达式放置在预期放置语句的位置。它们的存在是为了求值具有副作用的表达式。你可能没有注意到它们，但你在 §2§C§3§、Java 和其他语言中一直使用它们。每当你看到函数或方法调用后跟 §4§ 时，你看到的是表达式语句。",
+      "placeholders": [
+        "<strong>",
+        "</strong>",
+        "<span\nname=\"expr-stmt\">",
+        "</span>",
+        "<code>;</code>"
+      ]
+    },
+    {
+      "source": "Pascal is an outlier. It distinguishes between §0§procedures§1§ and §2§functions§3§. Functions return values, but procedures cannot. There is a statement form for calling a procedure, but functions can only be called where an expression is expected. There are no expression statements in Pascal.",
+      "translation": "帕斯卡是一个异常值。它区分§0§过程§1§和§2§函数§3§。 函数返回值，但过程不能。有一个语句形式用于调用过程，但函数只能在需要表达式的地方调用。 Pascal 中没有表达式语句。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "A §0§§1§ statement§2§ evaluates an expression and displays the result to the user. I admit it’s weird to bake printing right into the language instead of making it a library function. Doing so is a concession to the fact that we’re building this interpreter one chapter at a time and want to be able to play with it before it’s all done. To make print a library function, we’d have to wait until we had all of the machinery for defining and calling functions §3§before§4§ we could witness any side effects.",
+      "translation": "§0§§1§ 语句§2§会求值一个表达式，并把结果显示给用户。我承认，把打印直接做进语言而不是做成库函数，有些奇怪。这是因为我们逐章构建解释器，希望在全部完成前就能拿它试着玩。如果把 print 做成库函数，就必须等到定义和调用函数的全部机制实现§3§之后§4§，才能看到任何副作用。",
+      "placeholders": [
+        "<strong>",
+        "<code>print</code>",
+        "</strong>",
+        "<span name=\"print\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "I will note with only a modicum of defensiveness that BASIC and Python have dedicated §0§ statements and they are real languages. Granted, Python did remove their §1§ statement in 3.0§2§ . . . §3§",
+      "translation": "我得稍微为自己辩护一下：BASIC 和 Python 都有专门的 §0§ 语句，而且它们都是真正的语言。当然，Python 确实移除了 §1§ 语句，是在 3.0 版本中§2§……§3§",
+      "placeholders": [
+        "<code>print</code>",
+        "<code>print</code>",
+        "<span class=\"ellipse\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "New syntax means new grammar rules. In this chapter, we finally gain the ability to parse an entire Lox script. Since Lox is an imperative, dynamically typed language, the “top level” of a script is simply a list of statements. The new rules are:",
+      "translation": "新的语法意味着新的文法规则。在本章中，我们终于获得了解析整个 Lox 脚本的能力。由于 Lox 是命令式动态类型的语言，因此脚本的“顶层”只是语句的列表。新规则是：",
+      "placeholders": []
+    },
+    {
+      "source": "The first rule is now §0§, which is the starting point for the grammar and represents a complete Lox script or REPL entry. A program is a list of statements followed by the special “end of file” token. The mandatory end token ensures the parser consumes the entire input and doesn’t silently ignore erroneous unconsumed tokens at the end of a script.",
+      "translation": "第一条规则现在是 §0§，它是文法的起点，代表完整的 Lox 脚本或 REPL 条目。程序是语句的列表，后跟特殊的“文件结尾”词法单元。强制结束词法单元确保语法分析器消耗整个输入，并且不会默默地忽略脚本末尾错误的未消耗的词法单元。",
+      "placeholders": [
+        "<code>program</code>"
+      ]
+    },
+    {
+      "source": "Right now, §0§ only has two cases for the two kinds of statements we’ve described. We’ll fill in more later in this chapter and in the following ones. The next step is turning this grammar into something we can store in memory§1§—§2§syntax trees.",
+      "translation": "目前，对于我们所描述的两种语句，§0§ 只有两种情况。我们将在本章后面和后面的章节中补充更多内容。下一步是将这个文法转换为我们可以存储在内存中的东西§1§——§2§语法树。",
+      "placeholders": [
+        "<code>statement</code>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "§0§§1§Statement syntax trees§2§",
+      "translation": "§0§§1§语句的语法树§2§",
+      "placeholders": [
+        "<a href=\"#statement-syntax-trees\" id=\"statement-syntax-trees\">",
+        "<small>8&#8202;.&#8202;1&#8202;.&#8202;1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "There is no place in the grammar where both an expression and a statement are allowed. The operands of, say, §0§ are always expressions, never statements. The body of a §1§ loop is always a statement.",
+      "translation": "文法中没有任何地方允许同时存在表达式和语句。例如，§0§ 的操作数始终是表达式，而不是语句。 §1§ 循环的主体始终是语句。",
+      "placeholders": [
+        "<code>+</code>",
+        "<code>while</code>"
+      ]
+    },
+    {
+      "source": "Since the two syntaxes are disjoint, we don’t need a single base class that they all inherit from. Splitting expressions and statements into separate class hierarchies enables the Java compiler to help us find dumb mistakes like passing a statement to a Java method that expects an expression.",
+      "translation": "由于这两种语法是不相交的，因此我们不需要它们都继承自一个基类。将表达式和语句拆分为单独的类层次结构使 Java 编译器能够帮助我们发现愚蠢的错误，例如将语句传递给 Java 方法表达式。",
+      "placeholders": []
+    },
+    {
+      "source": "That means a new base class for statements. As our elders did before us, we will use the cryptic name “Stmt”. With great §0§foresight§1§, I have designed our little AST metaprogramming script in anticipation of this. That’s why we passed in “Expr” as a parameter to §2§. Now we add another call to define Stmt and its §3§subclasses§4§.",
+      "translation": "这意味着要为语句创建一个新的基类。沿袭前人的做法，我们会采用“Stmt”这个晦涩的名字。我§0§颇有远见§1§，在设计这个小型 AST 元编程脚本时就预料到了这一点，所以才把“Expr”作为参数传给 §2§。现在，我们再添加一次调用，定义 Stmt 及其§3§子类§4§。",
+      "placeholders": [
+        "<span name=\"foresight\">",
+        "</span>",
+        "<code>defineAst()</code>",
+        "<span name=\"stmt-ast\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Not really foresight: I wrote all the code for the book before I sliced it into chapters.",
+      "translation": "这并不是真正的远见：我在将本书分成章节之前编写了所有代码。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§tool/GenerateAst.java§1§§2§ in §3§main§4§()",
+      "translation": "§0§tool/GenerateAst.java§1§ §2§ 在 §3§main§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§tool/GenerateAst.java§1§, in §2§main§3§()",
+      "translation": "§0§tool/GenerateAst.java§1§，在 §2§main§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The generated code for the new nodes is in §0§Appendix II§1§: §2§Expression statement§3§, §4§Print statement§5§.",
+      "translation": "新节点生成的代码位于 §0§附录 II§1§ 中：§2§表达式语句§3§、§4§Print 语句§5§。",
+      "placeholders": [
+        "<a href=\"appendix-ii.html\">",
+        "</a>",
+        "<a href=\"appendix-ii.html#expression-statement\">",
+        "</a>",
+        "<a href=\"appendix-ii.html#print-statement\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Run the AST generator script and behold the resulting “Stmt.java” file with the syntax tree classes we need for expression and §0§ statements. Don’t forget to add the file to your IDE project or makefile or whatever.",
+      "translation": "运行 AST 生成器脚本，并查看生成的“Stmt.java”文件，其中包含表达式和 §0§ 语句所需的语法树类。不要忘记将该文件添加到你的 IDE 项目或 makefile 或其他文件中。",
+      "placeholders": [
+        "<code>print</code>"
+      ]
+    },
+    {
+      "source": "§0§§1§Parsing statements§2§",
+      "translation": "§0§§1§解析语句§2§",
+      "placeholders": [
+        "<a href=\"#parsing-statements\" id=\"parsing-statements\">",
+        "<small>8&#8202;.&#8202;1&#8202;.&#8202;2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "The parser’s §0§ method that parses and returns a single expression was a temporary hack to get the last chapter up and running. Now that our grammar has the correct starting rule, §1§, we can turn §2§ into the real deal.",
+      "translation": "语法分析器的 §0§ 方法只分析并返回一个表达式，这是为了让上一章先运行起来而采用的临时权宜之计。现在文法已经有了正确的起始规则 §1§，可以把 §2§ 改造成正式的版本了。",
+      "placeholders": [
+        "<code>parse()</code>",
+        "<code>program</code>",
+        "<code>parse()</code>"
+      ]
+    },
+    {
+      "source": "§0§lox/Parser.java§1§§2§ method §3§parse§4§()§5§ replace 7 lines",
+      "translation": "§0§lox/Parser.java§1§§2§ 方法 §3§parse§4§()§5§ 替换 7 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§lox/Parser.java§1§, method §2§parse§3§(), replace 7 lines",
+      "translation": "§0§lox/Parser.java§1§、方法 §2§parse§3§()，替换 7 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "What about the code we had in here for catching §0§ exceptions? We’ll put better parse error handling in place soon when we add support for additional statement types.",
+      "translation": "我们这里用于捕获 §0§ 异常的代码怎么样？当我们添加对其他语句类型的支持时，我们很快就会实施更好的解析错误处理。",
+      "placeholders": [
+        "<code>ParseError</code>"
+      ]
+    },
+    {
+      "source": "This parses a series of statements, as many as it can find until it hits the end of the input. This is a pretty direct translation of the §0§ rule into recursive descent style. We must also chant a minor prayer to the Java verbosity gods since we are using ArrayList now.",
+      "translation": "这将解析一系列语句，尽可能多地找到它，直到到达输入末尾。这是 §0§ 规则到递归下降风格的非常直接的翻译。由于我们现在使用的是 ArrayList，所以我们还必须向 Java 冗长之神念诵小祷文。",
+      "placeholders": [
+        "<code>program</code>"
+      ]
+    },
+    {
+      "source": "§0§lox/Parser.java§1§",
+      "translation": "§0§lox/Parser.java§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Parser.java§1§",
+      "translation": "§0§lox/Parser.java§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "A program is a list of statements, and we parse one of those statements using this method:",
+      "translation": "程序是语句的列表，我们使用这个方法解析其中一个语句：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Parser.java§1§§2§ add after §3§expression§4§()",
+      "translation": "§0§lox/Parser.java§1§ §2§在§3§expression§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Parser.java§1§, add after §2§expression§3§()",
+      "translation": "§0§lox/Parser.java§1§，添加在 §2§expression§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "A little bare bones, but we’ll fill it in with more statement types later. We determine which specific statement rule is matched by looking at the current token. A §0§ token means it’s obviously a §1§ statement.",
+      "translation": "有点简单，但稍后我们将用更多语句类型来填充它。我们通过查看当前的词法单元来确定匹配哪个特定的语句规则。 §0§ 词法单元意味着它显然是 §1§ 语句。",
+      "placeholders": [
+        "<code>print</code>",
+        "<code>print</code>"
+      ]
+    },
+    {
+      "source": "If the next token doesn’t look like any known kind of statement, we assume it must be an expression statement. That’s the typical final fallthrough case when parsing a statement, since it’s hard to proactively recognize an expression from its first token.",
+      "translation": "如果下一个词法单元不像任何已知类型的语句，我们就假定它是表达式语句。这是语句分析中常见的最后兜底分支，因为仅凭第一个词法单元，很难直接识别一个表达式。",
+      "placeholders": []
+    },
+    {
+      "source": "Each statement kind gets its own method. First §0§:",
+      "translation": "每个语句类型都有自己的方法。首先 §0§：",
+      "placeholders": [
+        "<code>print</code>"
+      ]
+    },
+    {
+      "source": "§0§lox/Parser.java§1§§2§ add after §3§statement§4§()",
+      "translation": "§0§lox/Parser.java§1§ §2§在§3§statement§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Parser.java§1§, add after §2§statement§3§()",
+      "translation": "§0§lox/Parser.java§1§，添加在 §2§statement§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Since we already matched and consumed the §0§ token itself, we don’t need to do that here. We parse the subsequent expression, consume the terminating semicolon, and emit the syntax tree.",
+      "translation": "由于我们已经匹配并消耗了 §0§ 词法单元本身，因此我们不需要在这里这样做。我们解析后续的表达式，消耗终止分号，并发出语法树。",
+      "placeholders": [
+        "<code>print</code>"
+      ]
+    },
+    {
+      "source": "If we didn’t match a §0§ statement, we must have one of these:",
+      "translation": "如果我们没有匹配 §0§ 语句，我们必须有以下之一：",
+      "placeholders": [
+        "<code>print</code>"
+      ]
+    },
+    {
+      "source": "§0§lox/Parser.java§1§§2§ add after §3§printStatement§4§()",
+      "translation": "§0§lox/Parser.java§1§ §2§在§3§printStatement§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Parser.java§1§, add after §2§printStatement§3§()",
+      "translation": "§0§lox/Parser.java§1§，添加在 §2§printStatement§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Similar to the previous method, we parse an expression followed by a semicolon. We wrap that Expr in a Stmt of the right type and return it.",
+      "translation": "与之前的方法类似，我们解析一个表达式后跟一个分号。我们将 Expr 包装在正确类型的 Stmt 中并将其返回。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§Executing statements§2§",
+      "translation": "§0§§1§执行语句§2§",
+      "placeholders": [
+        "<a href=\"#executing-statements\" id=\"executing-statements\">",
+        "<small>8&#8202;.&#8202;1&#8202;.&#8202;3</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "We’re running through the previous couple of chapters in microcosm, working our way through the front end. Our parser can now produce statement syntax trees, so the next and final step is to interpret them. As in expressions, we use the Visitor pattern, but we have a new visitor interface, Stmt.Visitor, to implement since statements have their own base class.",
+      "translation": "我们正在微观世界中浏览前几章，并逐步完成前端。我们的语法分析器现在可以生成语句语法树，因此下一步也是最后一步是解释它们。与表达式一样，我们使用访问者模式，但我们有一个新的访问者接口 Stmt.Visitor 来实现，因为语句有自己的基类。",
+      "placeholders": []
+    },
+    {
+      "source": "We add that to the list of interfaces Interpreter implements.",
+      "translation": "我们将其添加到 Interpreter 实现的接口列表中。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Interpreter.java§1§§2§ replace 1 line",
+      "translation": "§0§lox/Interpreter.java§1§§2§ 替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§lox/Interpreter.java§1§, replace 1 line",
+      "translation": "§0§lox/Interpreter.java§1§，替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Java doesn’t let you use lowercase “void” as a generic type argument for obscure reasons having to do with type erasure and the stack. Instead, there is a separate “Void” type specifically for this use. Sort of a “boxed void”, like “Integer” is for “int”.",
+      "translation": "Java 不允许你使用小写“void”作为泛型类型实参，原因与类型擦除和栈有关。相反，有一个单独的“Void”类型专门用于此用途。有点像“boxed void”，就像“Integer”代表“int”。",
+      "placeholders": []
+    },
+    {
+      "source": "Unlike expressions, statements produce no values, so the return type of the visit methods is Void, not Object. We have two statement types, and we need a visit method for each. The easiest is expression statements.",
+      "translation": "与表达式不同，语句不产生任何值，因此访问方法的返回类型是 Void，而不是 Object。我们有两个语句类型，并且每个类型都需要访问方法。最简单的是表达式语句。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Interpreter.java§1§§2§ add after §3§evaluate§4§()",
+      "translation": "§0§lox/Interpreter.java§1§ §2§在§3§evaluate§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Interpreter.java§1§, add after §2§evaluate§3§()",
+      "translation": "§0§lox/Interpreter.java§1§，添加在 §2§evaluate§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "We evaluate the inner expression using our existing §0§ method and §1§discard§2§ the value. Then we return §3§. Java requires that to satisfy the special capitalized Void return type. Weird, but what can you do?",
+      "translation": "我们使用现有的 §0§ 方法求值内部表达式并§1§丢弃§2§该值。然后我们返回 §3§。 Java 要求满足特殊大写的 Void 返回类型。很奇怪，但是你能做什么呢？",
+      "placeholders": [
+        "<code>evaluate()</code>",
+        "<span name=\"discard\">",
+        "</span>",
+        "<code>null</code>"
+      ]
+    },
+    {
+      "source": "Appropriately enough, we discard the value returned by §0§ by placing that call inside a §1§Java§2§ expression statement.",
+      "translation": "恰好，我们会丢弃 §0§ 返回的值，因为这次调用被放进了一条 §1§Java§2§ 表达式语句中。",
+      "placeholders": [
+        "<code>evaluate()</code>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The §0§ statement’s visit method isn’t much different.",
+      "translation": "§0§ 语句的访问方法没有太大不同。",
+      "placeholders": [
+        "<code>print</code>"
+      ]
+    },
+    {
+      "source": "§0§lox/Interpreter.java§1§§2§ add after §3§visitExpressionStmt§4§()",
+      "translation": "§0§lox/Interpreter.java§1§ §2§在§3§visitExpressionStmt§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Interpreter.java§1§, add after §2§visitExpressionStmt§3§()",
+      "translation": "§0§lox/Interpreter.java§1§，添加在 §2§visitExpressionStmt§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Before discarding the expression’s value, we convert it to a string using the §0§ method we introduced in the last chapter and then dump it to stdout.",
+      "translation": "在丢弃表达式的值之前，我们使用上一章中介绍的 §0§ 方法将其转换为字符串，然后将其转储到 stdout。",
+      "placeholders": [
+        "<code>stringify()</code>"
+      ]
+    },
+    {
+      "source": "Our interpreter is able to visit statements now, but we have some work to do to feed them to it. First, modify the old §0§ method in the Interpreter class to accept a list of statements§1§—§2§in other words, a program.",
+      "translation": "解释器现在能访问语句了，但要把语句交给它，还需要做一些工作。首先，修改 Interpreter 类原有的 §0§ 方法，让它接受语句列表§1§——§2§换句话说，就是一个程序。",
+      "placeholders": [
+        "<code>interpret()</code>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "§0§lox/Interpreter.java§1§§2§ method §3§interpret§4§()§5§ replace 8 lines",
+      "translation": "§0§lox/Interpreter.java§1§§2§ 方法 §3§interpret§4§()§5§ 替换 8 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§lox/Interpreter.java§1§, method §2§interpret§3§(), replace 8 lines",
+      "translation": "§0§lox/Interpreter.java§1§、方法 §2§interpret§3§()，替换 8 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "This replaces the old code which took a single expression. The new code relies on this tiny helper method:",
+      "translation": "这取代了使用单个表达式的旧代码。新代码依赖于这个小辅助方法：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Interpreter.java§1§§2§ add after §3§evaluate§4§()",
+      "translation": "§0§lox/Interpreter.java§1§ §2§在§3§evaluate§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Interpreter.java§1§, add after §2§evaluate§3§()",
+      "translation": "§0§lox/Interpreter.java§1§，添加在 §2§evaluate§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "That’s the statement analogue to the §0§ method we have for expressions. Since we’re working with lists now, we need to let Java know.",
+      "translation": "这是语句与 §0§ 方法的类似物，我们的表达式是这样的。由于我们现在正在使用列表，因此我们需要让 Java 知道。",
+      "placeholders": [
+        "<code>evaluate()</code>"
+      ]
+    },
+    {
+      "source": "§0§lox/Interpreter.java§1§",
+      "translation": "§0§lox/Interpreter.java§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Interpreter.java§1§",
+      "translation": "§0§lox/Interpreter.java§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The main Lox class is still trying to parse a single expression and pass it to the interpreter. We fix the parsing line like so:",
+      "translation": "主 Lox 类仍在尝试解析单个表达式并将其传递给解释器。我们像这样修复语法分析行：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Lox.java§1§§2§ in §3§run§4§()§5§ replace 1 line",
+      "translation": "§0§lox/Lox.java§1§§2§中的§3§run§4§()§5§替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§lox/Lox.java§1§, in §2§run§3§(), replace 1 line",
+      "translation": "§0§lox/Lox.java§1§，在§2§run§3§()中，替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "And then replace the call to the interpreter with this:",
+      "translation": "然后将对解释器的调用替换为：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Lox.java§1§§2§ in §3§run§4§()§5§ replace 1 line",
+      "translation": "§0§lox/Lox.java§1§§2§中的§3§run§4§()§5§替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§lox/Lox.java§1§, in §2§run§3§(), replace 1 line",
+      "translation": "§0§lox/Lox.java§1§，在§2§run§3§()中，替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Basically just plumbing the new syntax through. OK, fire up the interpreter and give it a try. At this point, it’s worth sketching out a little Lox program in a text file to run as a script. Something like:",
+      "translation": "基本上只是通过管道连接新的语法。 OK，启动解释器并尝试一下。此时，值得在文本文件中绘制一个小 Lox 程序以作为脚本运行。像这样的东西：",
+      "placeholders": []
+    },
+    {
+      "source": "It almost looks like a real program! Note that the REPL, too, now requires you to enter a full statement instead of a simple expression. Don’t forget your semicolons.",
+      "translation": "它几乎看起来像一个真正的程序！请注意，REPL 现在也要求你输入完整的语句，而不是简单的表达式。不要忘记你的分号。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§Global Variables§2§",
+      "translation": "§0§§1§全局变量§2§",
+      "placeholders": [
+        "<a href=\"#global-variables\" id=\"global-variables\">",
+        "<small>8&#8202;.&#8202;2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Now that we have statements, we can start working on state. Before we get into all of the complexity of lexical scoping, we’ll start off with the easiest kind of variables§0§—§1§§2§globals§3§. We need two new constructs.",
+      "translation": "既然已经有了语句，我们就可以开始处理状态。在深入词法作用域的各种复杂细节之前，先从最简单的变量开始§0§——§1§§2§全局变量§3§。我们需要两种新的结构。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<span name=\"globals\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "A §0§variable declaration§1§ statement brings a new variable into the world.",
+      "translation": "§0§变量声明§1§ 语句为世界带来了一个新变量。",
+      "placeholders": [
+        "<strong>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "This creates a new binding that associates a name (here “beverage”) with a value (here, the string §0§).",
+      "translation": "这会创建一个新的绑定，将名称（这里是“beverage”）与值（这里是字符串 §0§）关联起来。",
+      "placeholders": [
+        "<code>\"espresso\"</code>"
+      ]
+    },
+    {
+      "source": "Once that’s done, a §0§variable expression§1§ accesses that binding. When the identifier “beverage” is used as an expression, it looks up the value bound to that name and returns it.",
+      "translation": "建立绑定之后，就可以通过§0§变量表达式§1§访问它。当标识符“beverage”用作表达式时，就会查找并返回绑定到该名称的值。",
+      "placeholders": [
+        "<strong>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "Later, we’ll add assignment and block scope, but that’s enough to get moving.",
+      "translation": "稍后会加入赋值和块作用域，但现在这些已经足够继续往下做。",
+      "placeholders": []
+    },
+    {
+      "source": "Global state gets a bad rap. Sure, lots of global state§0§—§1§especially §2§mutable§3§ state§4§—§5§makes it hard to maintain large programs. It’s good software engineering to minimize how much you use.",
+      "translation": "全局状态名声不佳。当然，大量的全局状态§0§——§1§尤其是§2§可变§3§状态§4§——§5§使得维护大型程序变得困难。最大限度地减少你的使用量是很好的软件工程。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<em>",
+        "</em>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "But when you’re slapping together a simple programming language or, heck, even learning your first language, the flat simplicity of global variables helps. My first language was BASIC and, though I outgrew it eventually, it was nice that I didn’t have to wrap my head around scoping rules before I could make a computer do fun stuff.",
+      "translation": "但是，当你组合一种简单的编程语言，或者甚至学习你的第一语言时，全局变量的简单性会有所帮助。我的第一门语言是 BASIC，虽然我最终不再使用它，但很高兴在我可以让计算机做有趣的事情之前我不必费尽心思去思考范围规则。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§Variable syntax§2§",
+      "translation": "§0§§1§变量语法§2§",
+      "placeholders": [
+        "<a href=\"#variable-syntax\" id=\"variable-syntax\">",
+        "<small>8&#8202;.&#8202;2&#8202;.&#8202;1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "As before, we’ll work through the implementation from front to back, starting with the syntax. Variable declarations are statements, but they are different from other statements, and we’re going to split the statement grammar in two to handle them. That’s because the grammar restricts where some kinds of statements are allowed.",
+      "translation": "和之前一样，我们从语法开始，按从前到后的顺序实现。变量声明是语句，但与其他语句不同。为此，我们会把语句文法分成两层，因为文法限制了某些语句可以出现的位置。",
+      "placeholders": []
+    },
+    {
+      "source": "The clauses in control flow statements§0§—§1§think the then and else branches of an §2§ statement or the body of a §3§§4§—§5§are each a single statement. But that statement is not allowed to be one that declares a name. This is OK:",
+      "translation": "控制流语句的子句§0§——§1§比如 §2§ 语句的 then 和 else 分支，或 §3§ 的循环体§4§——§5§各自都是一条语句。但这条语句不能声明名称。这样写可以：",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<code>if</code>",
+        "<code>while</code>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "But this is not:",
+      "translation": "但这不是：",
+      "placeholders": []
+    },
+    {
+      "source": "We §0§could§1§ allow the latter, but it’s confusing. What is the scope of that §2§ variable? Does it persist after the §3§ statement? If so, what is its value on days other than Monday? Does the variable exist at all on those days?",
+      "translation": "我们§0§可以§1§允许后一种写法，但这样会产生疑惑。变量 §2§ 的作用域是什么？§3§ 语句执行完后，它还存在吗？如果存在，在周一以外的日子里，它的值是什么？那些日子里，这个变量到底是否存在？",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<code>beverage</code>",
+        "<code>if</code>"
+      ]
+    },
+    {
+      "source": "Code like this is weird, so C, Java, and friends all disallow it. It’s as if there are two levels of §0§“precedence”§1§ for statements. Some places where a statement is allowed§2§—§3§like inside a block or at the top level§4§—§5§allow any kind of statement, including declarations. Others allow only the “higher” precedence statements that don’t declare names.",
+      "translation": "这样的代码很奇怪，因此 C、Java 等语言都禁止这么写。这就好像语句有两个层次的§0§“优先级”§1§。有些允许出现语句的位置§2§——§3§比如块内部或顶层§4§——§5§可以放置任何语句，包括声明。其他位置则只允许不声明名称的、“优先级”更高的语句。",
+      "placeholders": [
+        "<span name=\"brace\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "In this analogy, block statements work sort of like parentheses do for expressions. A block is itself in the “higher” precedence level and can be used anywhere, like in the clauses of an §0§ statement. But the statements it §1§contains§2§ can be lower precedence. You’re allowed to declare variables and other names inside the block. The curlies let you escape back into the full statement grammar from a place where only some statements are allowed.",
+      "translation": "在这个类比中，块语句的作用有点像表达式中的括号。块本身属于“更高”优先级，可以用在任何位置，比如 §0§ 语句的子句中；但它§1§包含§2§的语句可以具有较低的优先级。你可以在块内声明变量和其他名称。花括号让你能够从只允许部分语句的位置，回到允许完整语句文法的地方。",
+      "placeholders": [
+        "<code>if</code>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "To accommodate the distinction, we add another rule for kinds of statements that declare names.",
+      "translation": "为了适应这种区别，我们为声明名称的语句类型添加了另一条规则。",
+      "placeholders": []
+    },
+    {
+      "source": "Declaration statements go under the new §0§ rule. Right now, it’s only variables, but later it will include functions and classes. Any place where a declaration is allowed also allows non-declaring statements, so the §1§ rule falls through to §2§. Obviously, you can declare stuff at the top level of a script, so §3§ routes to the new rule.",
+      "translation": "声明语句遵循新的 §0§ 规则。现在，它只是变量，但稍后它将包括函数和类。任何允许声明的地方也允许不声明语句，因此 §1§ 规则落入 §2§ 规则。显然，你可以在脚本的顶层声明内容，因此 §3§ 路由到新规则。",
+      "placeholders": [
+        "<code>declaration</code>",
+        "<code>declaration</code>",
+        "<code>statement</code>",
+        "<code>program</code>"
+      ]
+    },
+    {
+      "source": "The rule for declaring a variable looks like:",
+      "translation": "声明变量的规则如下：",
+      "placeholders": []
+    },
+    {
+      "source": "Like most statements, it starts with a leading keyword. In this case, §0§. Then an identifier token for the name of the variable being declared, followed by an optional initializer expression. Finally, we put a bow on it with the semicolon.",
+      "translation": "和大多数语句一样，它以一个关键字开头，这里是 §0§。接着是表示所声明变量名称的标识符词法单元，然后是可选的初始化表达式，最后用分号收尾。",
+      "placeholders": [
+        "<code>var</code>"
+      ]
+    },
+    {
+      "source": "To access a variable, we define a new kind of primary expression.",
+      "translation": "为了访问变量，我们定义了一种新的主变量表达式。",
+      "placeholders": []
+    },
+    {
+      "source": "That §0§ clause matches a single identifier token, which is understood to be the name of the variable being accessed.",
+      "translation": "该 §0§ 子句与单个标识符词法单元匹配，该子句被理解为正在访问的变量的名称。",
+      "placeholders": [
+        "<code>IDENTIFIER</code>"
+      ]
+    },
+    {
+      "source": "These new grammar rules get their corresponding syntax trees. Over in the AST generator, we add a §0§new statement§1§ node for a variable declaration.",
+      "translation": "这些新的文法规则获得其相应的语法树。在 AST 生成器中，我们添加一个用于变量声明的§0§新语句§1§ 节点。",
+      "placeholders": [
+        "<span name=\"var-stmt-ast\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "§0§tool/GenerateAst.java§1§§2§ in §3§main§4§()§5§ add §6§“,”§7§ to previous line",
+      "translation": "§0§tool/GenerateAst.java§1§§2§ 在 §3§main§4§()§5§ 添加 §6§“,”§7§ 到上一行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§tool/GenerateAst.java§1§, in §2§main§3§(), add §4§“,”§5§ to previous line",
+      "translation": "§0§tool/GenerateAst.java§1§，在§2§main§3§()中，将§4§“,”§5§添加到上一行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The generated code for the new node is in §0§Appendix II§1§.",
+      "translation": "新节点生成的代码位于§0§附录 II§1§中。",
+      "placeholders": [
+        "<a href=\"appendix-ii.html#variable-statement\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "It stores the name token so we know what it’s declaring, along with the initializer expression. (If there isn’t an initializer, that field is §0§.)",
+      "translation": "它存储名称词法单元，因此我们知道它声明的内容以及初始化器表达式。 （如果没有初始化器，则字段为 §0§。）",
+      "placeholders": [
+        "<code>null</code>"
+      ]
+    },
+    {
+      "source": "Then we add an expression node for accessing a variable.",
+      "translation": "然后我们添加一个表达式节点来访问变量。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§tool/GenerateAst.java§1§§2§ in §3§main§4§()§5§ add §6§“,”§7§ to previous line",
+      "translation": "§0§tool/GenerateAst.java§1§§2§ 在 §3§main§4§()§5§ 添加 §6§“,”§7§ 到上一行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§tool/GenerateAst.java§1§, in §2§main§3§(), add §4§“,”§5§ to previous line",
+      "translation": "§0§tool/GenerateAst.java§1§，在§2§main§3§()中，将§4§“,”§5§添加到上一行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§It’s§1§ simply a wrapper around the token for the variable name. That’s it. As always, don’t forget to run the AST generator script so that you get updated “Expr.java” and “Stmt.java” files.",
+      "translation": "§0§它§1§只是变量名称词法单元的包装。就是这样。一如既往，不要忘记运行 AST 生成器脚本，以便获得更新的“Expr.java”和“Stmt.java”文件。",
+      "placeholders": [
+        "<span name=\"var-expr-ast\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "The generated code for the new node is in §0§Appendix II§1§.",
+      "translation": "新节点生成的代码位于§0§附录 II§1§中。",
+      "placeholders": [
+        "<a href=\"appendix-ii.html#variable-expression\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Parsing variables§2§",
+      "translation": "§0§§1§解析变量§2§",
+      "placeholders": [
+        "<a href=\"#parsing-variables\" id=\"parsing-variables\">",
+        "<small>8&#8202;.&#8202;2&#8202;.&#8202;2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Before we parse variable statements, we need to shift around some code to make room for the new §0§ rule in the grammar. The top level of a program is now a list of declarations, so the entrypoint method to the parser changes.",
+      "translation": "在解析变量语句之前，我们需要移动一些代码，为文法中的新 §0§ 规则腾出空间。程序的顶层现在是声明列表，因此入口点方法到语法分析器会发生变化。",
+      "placeholders": [
+        "<code>declaration</code>"
+      ]
+    },
+    {
+      "source": "§0§lox/Parser.java§1§§2§ in §3§parse§4§()§5§ replace 1 line",
+      "translation": "§0§lox/Parser.java§1§§2§中的§3§parse§4§()§5§替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§lox/Parser.java§1§, in §2§parse§3§(), replace 1 line",
+      "translation": "§0§lox/Parser.java§1§，在§2§parse§3§()中，替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "That calls this new method:",
+      "translation": "它会调用这个新方法：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Parser.java§1§§2§ add after §3§expression§4§()",
+      "translation": "§0§lox/Parser.java§1§ §2§在§3§expression§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Parser.java§1§, add after §2§expression§3§()",
+      "translation": "§0§lox/Parser.java§1§，添加在 §2§expression§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Hey, do you remember way back in that §0§earlier chapter§1§ when we put the infrastructure in place to do error recovery? We are finally ready to hook that up.",
+      "translation": "嘿，你还记得§0§前面的章节§1§中我们放置基础架构来进行错误恢复吗？我们终于准备好把它连接起来了。",
+      "placeholders": [
+        "<a href=\"parsing-expressions.html\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "This §0§ method is the method we call repeatedly when parsing a series of statements in a block or a script, so it’s the right place to synchronize when the parser goes into panic mode. The whole body of this method is wrapped in a try block to catch the exception thrown when the parser begins error recovery. This gets it back to trying to parse the beginning of the next statement or declaration.",
+      "translation": "这个 §0§ 方法就是我们在块或脚本中语法分析一系列语句时重复调用的方法，所以当语法分析器进入恐慌模式时，它是同步的正确位置。 方法的整个主体被包装在一个 try 块中，以捕获语法分析器开始错误恢复时抛出的异常。这又回到尝试解析下一个语句或声明的开头。",
+      "placeholders": [
+        "<code>declaration()</code>"
+      ]
+    },
+    {
+      "source": "The real parsing happens inside the try block. First, it looks to see if we’re at a variable declaration by looking for the leading §0§ keyword. If not, it falls through to the existing §1§ method that parses §2§ and expression statements.",
+      "translation": "真正的语法分析发生在 try 块内。首先，它通过查找前导 §0§ 关键字来查看我们是否处于变量声明处。如果不是，则解析到现有的 §1§ 方法来解析 §2§ 和表达式语句。",
+      "placeholders": [
+        "<code>var</code>",
+        "<code>statement()</code>",
+        "<code>print</code>"
+      ]
+    },
+    {
+      "source": "Remember how §0§ tries to parse an expression statement if no other statement matches? And §1§ reports a syntax error if it can’t parse an expression at the current token? That chain of calls ensures we report an error if a valid declaration or statement isn’t parsed.",
+      "translation": "还记得如果没有其他语句匹配的话，§0§ 是如何尝试解析表达式语句的吗？如果 §1§ 无法在当前词法单元解析表达式，则报告语法错误？如果未解析有效声明或语句，该调用链可确保我们报告错误。",
+      "placeholders": [
+        "<code>statement()</code>",
+        "<code>expression()</code>"
+      ]
+    },
+    {
+      "source": "When the parser matches a §0§ token, it branches to:",
+      "translation": "当语法分析器与 §0§ 词法单元匹配时，它会分支到：",
+      "placeholders": [
+        "<code>var</code>"
+      ]
+    },
+    {
+      "source": "§0§lox/Parser.java§1§§2§ add after §3§printStatement§4§()",
+      "translation": "§0§lox/Parser.java§1§ §2§在§3§printStatement§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Parser.java§1§, add after §2§printStatement§3§()",
+      "translation": "§0§lox/Parser.java§1§，添加在 §2§printStatement§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "As always, the recursive descent code follows the grammar rule. The parser has already matched the §0§ token, so next it requires and consumes an identifier token for the variable name.",
+      "translation": "与往常一样，递归下降代码遵循文法规则。 语法分析器已经与 §0§ 词法单元匹配，因此接下来它需要并使用标识符词法单元作为变量名称。",
+      "placeholders": [
+        "<code>var</code>"
+      ]
+    },
+    {
+      "source": "Then, if it sees an §0§ token, it knows there is an initializer expression and parses it. Otherwise, it leaves the initializer §1§. Finally, it consumes the required semicolon at the end of the statement. All this gets wrapped in a Stmt.Var syntax tree node and we’re groovy.",
+      "translation": "然后，如果它看到 §0§ 词法单元，它就知道有初始化器表达式并解析它。否则，它会留下初始化器 §1§。最后，它消耗了语句末尾所需的分号。所有这些都包含在 Stmt.Var 语法树节点中，我们很高兴。",
+      "placeholders": [
+        "<code>=</code>",
+        "<code>null</code>"
+      ]
+    },
+    {
+      "source": "Parsing a variable expression is even easier. In §0§, we look for an identifier token.",
+      "translation": "语法分析变量表达式就更容易了。在 §0§ 中，我们查找标识符词法单元。",
+      "placeholders": [
+        "<code>primary()</code>"
+      ]
+    },
+    {
+      "source": "§0§lox/Parser.java§1§§2§ in §3§primary§4§()",
+      "translation": "§0§lox/Parser.java§1§ §2§ 在 §3§primary§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Parser.java§1§, in §2§primary§3§()",
+      "translation": "§0§lox/Parser.java§1§，在 §2§primary§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "That gives us a working front end for declaring and using variables. All that’s left is to feed it into the interpreter. Before we get to that, we need to talk about where variables live in memory.",
+      "translation": "这为我们提供了一个声明和使用变量的工作前端。剩下的就是将其输入解释器中。在此之前，我们需要讨论变量在内存中的位置。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§Environments§2§",
+      "translation": "§0§§1§环境§2§",
+      "placeholders": [
+        "<a href=\"#environments\" id=\"environments\">",
+        "<small>8&#8202;.&#8202;3</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "The bindings that associate variables to values need to be stored somewhere. Ever since the Lisp folks invented parentheses, this data structure has been called an §0§§1§environment§2§§3§.",
+      "translation": "将变量与值关联起来的绑定需要存储在某处。自从 Lisp 人发明了括号以来，这个数据结构就被称为 §0§§1§环境§2§§3§。",
+      "placeholders": [
+        "<span name=\"env\">",
+        "<strong>",
+        "</strong>",
+        "</span>"
+      ]
+    },
+    {
+      "source": "I like to imagine the environment literally, as a sylvan wonderland where variables and values frolic.",
+      "translation": "我喜欢将环境想象成一个变量和值嬉戏的森林仙境。",
+      "placeholders": []
+    },
+    {
+      "source": "You can think of it like a §0§map§1§ where the keys are variable names and the values are the variable’s, uh, values. In fact, that’s how we’ll implement it in Java. We could stuff that map and the code to manage it right into Interpreter, but since it forms a nicely delineated concept, we’ll pull it out into its own class.",
+      "translation": "你可以将其视为一个 §0§map§1§，其中键是变量名称，值是变量的值。事实上，这就是我们在 Java 中实现它的方式。我们可以将该映射和管理它的代码直接填充到 Interpreter 中，但由于它形成了一个很好描述的概念，我们将把它拉到自己的类中。",
+      "placeholders": [
+        "<span name=\"map\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Start a new file and add:",
+      "translation": "开始一个新文件并添加：",
+      "placeholders": []
+    },
+    {
+      "source": "Java calls them §0§maps§1§ or §2§hashmaps§3§. Other languages call them §4§hash tables§5§, §6§dictionaries§7§ (Python and C#), §8§hashes§9§ (Ruby and Perl), §10§tables§11§ (Lua), or §12§associative arrays§13§ (PHP). Way back when, they were known as §14§scatter tables§15§.",
+      "translation": "Java 称它们为§0§映射§1§或§2§哈希映射§3§。其他语言称其为§4§哈希表§5§、§6§字典§7§（Python 和 C#）、§8§哈希§9§（Ruby 和 Perl）、§10§表§11§（Lua）或§12§关联数组§13§（PHP）。很早以前，它们被称为§14§散列表§15§。",
+      "placeholders": [
+        "<strong>",
+        "</strong>",
+        "<strong>",
+        "</strong>",
+        "<strong>",
+        "</strong>",
+        "<strong>",
+        "</strong>",
+        "<strong>",
+        "</strong>",
+        "<strong>",
+        "</strong>",
+        "<strong>",
+        "</strong>",
+        "<strong>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "§0§lox/Environment.java§1§§2§ create new file",
+      "translation": "§0§lox/Environment.java§1§ §2§创建新文件",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§lox/Environment.java§1§, create new file",
+      "translation": "§0§lox/Environment.java§1§，创建新文件",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "There’s a Java Map in there to store the bindings. It uses bare strings for the keys, not tokens. A token represents a unit of code at a specific place in the source text, but when it comes to looking up variables, all identifier tokens with the same name should refer to the same variable (ignoring scope for now). Using the raw string ensures all of those tokens refer to the same map key.",
+      "translation": "里面有一个 Java Map 来存储绑定。它使用裸字符串作为键，而不是词法单元。 词法单元表示源文本中特定位置的代码单元，但在查找变量时，所有同名的标识符词法单元应该引用相同的变量（暂时忽略作用域）。使用原始字符串可确保所有这些词法单元引用相同的映射键。",
+      "placeholders": []
+    },
+    {
+      "source": "There are two operations we need to support. First, a variable definition binds a new name to a value.",
+      "translation": "我们需要支持两种操作。首先，变量定义将新名称绑定到值。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Environment.java§1§§2§ in class §3§Environment§4§",
+      "translation": "§0§lox/Environment.java§1§§2§ 类 §3§Environment§4§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Environment.java§1§, in class §2§Environment§3§",
+      "translation": "§0§lox/Environment.java§1§，§2§Environment§3§ 类",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Not exactly brain surgery, but we have made one interesting semantic choice. When we add the key to the map, we don’t check to see if it’s already present. That means that this program works:",
+      "translation": "这并不是什么高深的工作，但我们在语义上做出了一个有趣的选择：将键加入映射时，不检查它是否已经存在。这意味着下面的程序可以运行：",
+      "placeholders": []
+    },
+    {
+      "source": "A variable statement doesn’t just define a §0§new§1§ variable, it can also be used to §2§re§3§define an existing variable. We could §4§choose§5§ to make this an error instead. The user may not intend to redefine an existing variable. (If they did mean to, they probably would have used assignment, not §6§.) Making redefinition an error would help them find that bug.",
+      "translation": "变量语句不仅可以定义§0§新§1§变量，它还可以§2§重新§3§定义现有变量。我们可以§4§选择§5§将其设置为错误。用户可能不打算重新定义现有变量。 （如果他们确实有意这样做，他们可能会使用赋值，而不是 §6§。）将重新定义设置为错误将有助于他们找到该错误。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>",
+        "<span name=\"scheme\">",
+        "</span>",
+        "<code>var</code>"
+      ]
+    },
+    {
+      "source": "However, doing so interacts poorly with the REPL. In the middle of a REPL session, it’s nice to not have to mentally track which variables you’ve already defined. We could allow redefinition in the REPL but not in scripts, but then users would have to learn two sets of rules, and code copied and pasted from one form to the other might not work.",
+      "translation": "然而，这样做与 REPL 的交互效果很差。在 REPL 会话的中间，不必在心里跟踪你已经定义了哪些变量，这很好。我们可以允许在 REPL 中重新定义，但不允许在脚本中重新定义，但是这样用户就必须学习两组规则，并且从一种表单复制并粘贴到另一种表单的代码可能不起作用。",
+      "placeholders": []
+    },
+    {
+      "source": "My rule about variables and scoping is, “When in doubt, do what Scheme does”. The Scheme folks have probably spent more time thinking about variable scope than we ever will§0§—§1§one of the main goals of Scheme was to introduce lexical scoping to the world§2§—§3§so it’s hard to go wrong if you follow in their footsteps.",
+      "translation": "我关于变量和范围的规则是，“当有疑问时，按照 Scheme 的方法去做”。 Scheme 人员可能比我们花更多的时间思考变量作用域§0§——§1§Scheme 的主要目标之一就是向世界引入词法作用域§2§——§3§所以如果你追随他们的脚步，就很难出错。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Scheme allows redefining variables at the top level.",
+      "translation": "Scheme 允许在顶层重新定义变量。",
+      "placeholders": []
+    },
+    {
+      "source": "So, to keep the two modes consistent, we’ll allow it§0§—§1§at least for global variables. Once a variable exists, we need a way to look it up.",
+      "translation": "因此，为了保持两种模式一致，我们将允许§0§——§1§至少对于全局变量。一旦变量存在，我们就需要一种方法来查找它。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "§0§lox/Environment.java§1§§2§ in class §3§Environment§4§",
+      "translation": "§0§lox/Environment.java§1§§2§ 类 §3§Environment§4§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Environment.java§1§, in class §2§Environment§3§",
+      "translation": "§0§lox/Environment.java§1§，§2§Environment§3§ 类",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "This is a little more semantically interesting. If the variable is found, it simply returns the value bound to it. But what if it’s not? Again, we have a choice:",
+      "translation": "这在语义上更有趣一些。如果找到该变量，它只是返回绑定到它的值。但如果不是呢？我们再次面临一个选择：",
+      "placeholders": []
+    },
+    {
+      "source": "Make it a syntax error.",
+      "translation": "将其设为语法错误。",
+      "placeholders": []
+    },
+    {
+      "source": "Make it a runtime error.",
+      "translation": "将其设为运行时错误。",
+      "placeholders": []
+    },
+    {
+      "source": "Allow it and return some default value like §0§.",
+      "translation": "允许它并返回一些默认值，例如 §0§。",
+      "placeholders": [
+        "<code>nil</code>"
+      ]
+    },
+    {
+      "source": "Lox is pretty lax, but the last option is a little §0§too§1§ permissive to me. Making it a syntax error§2§—§3§a compile-time error§4§—§5§seems like a smart choice. Using an undefined variable is a bug, and the sooner you detect the mistake, the better.",
+      "translation": "Lox 相当宽松，但最后一个选项对我来说有点§0§太§1§宽松了。将其设为语法错误§2§——§3§编译时错误§4§——§5§似乎是一个明智的选择。使用未定义的变量是一个错误，越早发现错误越好。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "The problem is that §0§using§1§ a variable isn’t the same as §2§referring§3§ to it. You can refer to a variable in a chunk of code without immediately evaluating it if that chunk of code is wrapped inside a function. If we make it a static error to §4§mention§5§ a variable before it’s been declared, it becomes much harder to define recursive functions.",
+      "translation": "问题是§0§使用§1§变量与§2§引用§3§变量不同。如果代码块包装在函数中，则可以引用代码块中的变量，而无需立即对其求值。如果我们在声明变量之前将§4§提及§5§变量设置为静态错误，那么定义递归的函数就会变得更加困难。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "We could accommodate single recursion§0§—§1§a function that calls itself§2§—§3§by declaring the function’s own name before we examine its body. But that doesn’t help with mutually recursive procedures that call each other. Consider:",
+      "translation": "我们可以通过在检查函数主体之前声明函数自己的名称来容纳单个递归§0§——§1§一个调用自身的函数§2§——§3§。但这对于相互调用的递归的过程没有帮助。考虑：",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Granted, this is probably not the most efficient way to tell if a number is even or odd (not to mention the bad things that happen if you pass a non-integer or negative number to them). Bear with me.",
+      "translation": "诚然，这可能不是判断数字是偶数还是奇数的最有效方法（更不用说如果将非整数或负数传递给它们会发生什么坏事）。耐心听我说。",
+      "placeholders": []
+    },
+    {
+      "source": "The §0§ function isn’t defined by the §1§time§2§ we are looking at the body of §3§ where it’s called. If we swap the order of the two functions, then §4§ isn’t defined when we’re looking at §5§’s body.",
+      "translation": "§0§ 函数尚未定义，正是在这个§1§时候§2§，我们查看 §3§ 的函数体，而调用就在那里。如果交换两个函数的顺序，那么 §4§ 又会尚未定义，而此时我们查看的是 §5§ 的函数体。",
+      "placeholders": [
+        "<code>isEven()</code>",
+        "<span name=\"declare\">",
+        "</span>",
+        "<code>isOdd()</code>",
+        "<code>isOdd()</code>",
+        "<code>isEven()</code>"
+      ]
+    },
+    {
+      "source": "Some statically typed languages like Java and C# solve this by specifying that the top level of a program isn’t a sequence of imperative statements. Instead, a program is a set of declarations which all come into being simultaneously. The implementation declares §0§all§1§ of the names before looking at the bodies of §2§any§3§ of the functions.",
+      "translation": "一些静态类型的语言（例如 Java 和 C#）通过指定程序的顶层不是命令式语句序列来解决此问题。相反，程序是一组同时生成的声明。该实现在查看函数的§0§任何§1§ 主体之前声明§2§所有§3§ 名称。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Older languages like C and Pascal don’t work like this. Instead, they force you to add explicit §0§forward declarations§1§ to declare a name before it’s fully defined. That was a concession to the limited computing power at the time. They wanted to be able to compile a source file in one single pass through the text, so those compilers couldn’t gather up all of the declarations first before processing function bodies.",
+      "translation": "像 C 和 Pascal 这样的旧语言不能这样工作。相反，它们强制你添加显式§0§前向声明§1§来在名称完全定义之前对其进行声明。这是对当时有限的计算能力的让步。他们希望能够一次性编译文本中的源文件，因此那些编译器在处理函数主体之前无法首先收集所有声明。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Since making it a §0§static§1§ error makes recursive declarations too difficult, we’ll defer the error to runtime. It’s OK to refer to a variable before it’s defined as long as you don’t §2§evaluate§3§ the reference. That lets the program for even and odd numbers work, but you’d get a runtime error in:",
+      "translation": "由于将其设为§0§静态§1§错误会使递归的声明变得过于困难，因此我们将错误推迟到运行时。只要你不§2§求值§3§引用，在定义变量之前引用变量就是 OK。这使得偶数和奇数的程序都可以工作，但是你会在以下位置得到运行时错误：",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "As with type errors in the expression evaluation code, we report a runtime error by throwing an exception. The exception contains the variable’s token so we can tell the user where in their code they messed up.",
+      "translation": "与表达式求值代码中的类型错误一样，我们通过抛出异常来报告运行时错误。异常包含变量的词法单元，因此我们可以告诉用户他们在代码中的哪个地方搞砸了。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§Interpreting global variables§2§",
+      "translation": "§0§§1§解释执行全局变量§2§",
+      "placeholders": [
+        "<a href=\"#interpreting-global-variables\" id=\"interpreting-global-variables\">",
+        "<small>8&#8202;.&#8202;3&#8202;.&#8202;1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "The Interpreter class gets an instance of the new Environment class.",
+      "translation": "Interpreter 类获得新 Environment 类的实例。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Interpreter.java§1§§2§ in class §3§Interpreter§4§",
+      "translation": "§0§lox/Interpreter.java§1§§2§ 类 §3§Interpreter§4§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Interpreter.java§1§, in class §2§Interpreter§3§",
+      "translation": "§0§lox/Interpreter.java§1§，§2§Interpreter§3§ 类",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "We store it as a field directly in Interpreter so that the variables stay in memory as long as the interpreter is still running.",
+      "translation": "我们将其作为字段直接存储在 Interpreter 中，以便只要解释器仍在运行，变量就保留在内存中。",
+      "placeholders": []
+    },
+    {
+      "source": "We have two new syntax trees, so that’s two new visit methods. The first is for declaration statements.",
+      "translation": "我们有两个新的语法树，因此这是两个新的访问方法。第一个用于声明语句。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Interpreter.java§1§§2§ add after §3§visitPrintStmt§4§()",
+      "translation": "§0§lox/Interpreter.java§1§ §2§在§3§visitPrintStmt§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Interpreter.java§1§, add after §2§visitPrintStmt§3§()",
+      "translation": "§0§lox/Interpreter.java§1§，添加在 §2§visitPrintStmt§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "If the variable has an initializer, we evaluate it. If not, we have another choice to make. We could have made this a syntax error in the parser by §0§requiring§1§ an initializer. Most languages don’t, though, so it feels a little harsh to do so in Lox.",
+      "translation": "如果变量具有初始化器，我们将对其进行求值。如果没有，我们还有另一个选择。我们可以通过§0§需要§1§ 初始化器将其设为语法分析器中的语法错误。但大多数语言都没有，所以在 Lox 中这样做感觉有点苛刻。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "We could make it a runtime error. We’d let you define an uninitialized variable, but if you accessed it before assigning to it, a runtime error would occur. It’s not a bad idea, but most dynamically typed languages don’t do that. Instead, we’ll keep it simple and say that Lox sets a variable to §0§ if it isn’t explicitly initialized.",
+      "translation": "我们可以将其设为运行时错误。我们会让你定义一个未初始化的变量，但如果你在分配之前访问它，则会出现运行时错误。这不是一个坏主意，但大多数动态类型的语言都不会这样做。相反，我们将保持简单，如果未显式初始化，Lox 将变量设置为 §0§。",
+      "placeholders": [
+        "<code>nil</code>"
+      ]
+    },
+    {
+      "source": "Thus, if there isn’t an initializer, we set the value to §0§, which is the Java representation of Lox’s §1§ value. Then we tell the environment to bind the variable to that value.",
+      "translation": "因此，如果没有初始化器，我们将该值设置为 §0§，它是 Lox 的 §1§ 值的 Java 表示。然后我们告诉环境将变量绑定到该值。",
+      "placeholders": [
+        "<code>null</code>",
+        "<code>nil</code>"
+      ]
+    },
+    {
+      "source": "Next, we evaluate a variable expression.",
+      "translation": "接下来，我们求值变量表达式。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Interpreter.java§1§§2§ add after §3§visitUnaryExpr§4§()",
+      "translation": "§0§lox/Interpreter.java§1§ §2§在§3§visitUnaryExpr§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Interpreter.java§1§, add after §2§visitUnaryExpr§3§()",
+      "translation": "§0§lox/Interpreter.java§1§，添加在 §2§visitUnaryExpr§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "This simply forwards to the environment which does the heavy lifting to make sure the variable is defined. With that, we’ve got rudimentary variables working. Try this out:",
+      "translation": "这只是转发到环境，它负责完成繁重的工作以确保定义变量。这样，我们就得到了基本的变量。试试这个：",
+      "placeholders": []
+    },
+    {
+      "source": "We can’t reuse §0§code§1§ yet, but we can start to build up programs that reuse §2§data§3§.",
+      "translation": "我们还不能复用§0§代码§1§，但已经可以开始编写复用§2§数据§3§的程序。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§§1§Assignment§2§",
+      "translation": "§0§§1§赋值§2§",
+      "placeholders": [
+        "<a href=\"#assignment\" id=\"assignment\">",
+        "<small>8&#8202;.&#8202;4</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "It’s possible to create a language that has variables but does not let you reassign§0§—§1§or §2§mutate§3§§4§—§5§them. Haskell is one example. SML supports only mutable references and arrays§6§—§7§variables cannot be reassigned. Rust steers you away from mutation by requiring a §8§ modifier to enable assignment.",
+      "translation": "可以创建一种具有变量的语言，但不允许你重新赋值§0§——§1§或§2§变异§3§§4§——§5§它们。哈斯克尔就是一个例子。 SML 仅支持可变引用，并且数组§6§——§7§变量无法重新赋值。 Rust 通过需要 §8§ 修饰符来启用赋值来引导你远离突变。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<strong>",
+        "</strong>",
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>",
+        "<code>mut</code>"
+      ]
+    },
+    {
+      "source": "Mutating a variable is a side effect and, as the name suggests, some language folks think side effects are §0§dirty§1§ or inelegant. Code should be pure math that produces values§2§—§3§crystalline, unchanging ones§4§—§5§like an act of divine creation. Not some grubby automaton that beats blobs of data into shape, one imperative grunt at a time.",
+      "translation": "改变变量是一种副作用，顾名思义，一些语言专家认为副作用是§0§肮脏§1§或不雅的。代码应该是纯粹的数学，可以产生值§2§——§3§结晶、不变的值§4§——§5§就像神圣的创造行为一样。不是某种肮脏的自动机，将大量数据敲打成形，一次发出一个命令式的咕噜声。",
+      "placeholders": [
+        "<span name=\"pure\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "I find it delightful that the same group of people who pride themselves on dispassionate logic are also the ones who can’t resist emotionally loaded terms for their work: “pure”, “side effect”, “lazy”, “persistent”, “first-class”, “higher-order”.",
+      "translation": "我感到高兴的是，同样一群以冷静的逻辑为荣的人，也无法抗拒对他们的工作充满情感的术语：“纯粹”、“副作用”、“懒惰”、“持久”、“一等”、“更高阶”。",
+      "placeholders": []
+    },
+    {
+      "source": "Lox is not so austere. Lox is an imperative language, and mutation comes with the territory. Adding support for assignment doesn’t require much work. Global variables already support redefinition, so most of the machinery is there now. Mainly, we’re missing an explicit assignment notation.",
+      "translation": "Lox 没那么严峻。 Lox 是一种命令式语言，变异是随地域而来的。添加对赋值的支持不需要太多工作。 全局变量已经支持重新定义，所以现在大部分机器都已经有了。主要是，我们缺少一个显式的赋值符号。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§Assignment syntax§2§",
+      "translation": "§0§§1§赋值语法§2§",
+      "placeholders": [
+        "<a href=\"#assignment-syntax\" id=\"assignment-syntax\">",
+        "<small>8&#8202;.&#8202;4&#8202;.&#8202;1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "That little §0§ syntax is more complex than it might seem. Like most C-derived languages, assignment is an §1§expression§2§ and not a statement. As in C, it is the lowest precedence expression form. That means the rule slots between §3§ and §4§ (the next lowest precedence expression).",
+      "translation": "这个小 §0§ 语法比看起来更复杂。与大多数 C 派生语言一样，赋值是 §1§表达式§2§ 而不是语句。如 C，它是最低的优先级表达式形式。这意味着 §3§ 和 §4§ 之间的规则槽（下一个最低的优先级表达式）。",
+      "placeholders": [
+        "<code>=</code>",
+        "<span name=\"assign\">",
+        "</span>",
+        "<code>expression</code>",
+        "<code>equality</code>"
+      ]
+    },
+    {
+      "source": "In some other languages, like Pascal, Python, and Go, assignment is a statement.",
+      "translation": "在其他一些语言中，例如 Pascal、Python 和 Go，赋值是语句。",
+      "placeholders": []
+    },
+    {
+      "source": "This says an §0§ is either an identifier followed by an §1§ and an expression for the value, or an §2§ (and thus any other) expression. Later, §3§ will get more complex when we add property setters on objects, like:",
+      "translation": "这表示 §0§ 要么是标识符，后跟 §1§ 和表达式的值，要么是 §2§（以及任何其他）表达式。稍后，当我们在对象上添加属性设值器时，§3§ 会变得更加复杂，例如：",
+      "placeholders": [
+        "<code>assignment</code>",
+        "<code>=</code>",
+        "<code>equality</code>",
+        "<code>assignment</code>"
+      ]
+    },
+    {
+      "source": "The easy part is adding the §0§new syntax tree node§1§.",
+      "translation": "简单的部分是添加§0§新的语法树节点§1§。",
+      "placeholders": [
+        "<span name=\"assign-ast\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "§0§tool/GenerateAst.java§1§§2§ in §3§main§4§()",
+      "translation": "§0§tool/GenerateAst.java§1§ §2§ 在 §3§main§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§tool/GenerateAst.java§1§, in §2§main§3§()",
+      "translation": "§0§tool/GenerateAst.java§1§，在 §2§main§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The generated code for the new node is in §0§Appendix II§1§.",
+      "translation": "新节点生成的代码位于§0§附录 II§1§中。",
+      "placeholders": [
+        "<a href=\"appendix-ii.html#assign-expression\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "It has a token for the variable being assigned to, and an expression for the new value. After you run the AstGenerator to get the new Expr.Assign class, swap out the body of the parser’s existing §0§ method to match the updated rule.",
+      "translation": "它包含一个表示被赋值变量的词法单元，以及一个表示新值的表达式。运行 AstGenerator 生成新的 Expr.Assign 类后，替换语法分析器现有的 §0§ 方法体，使其符合更新后的规则。",
+      "placeholders": [
+        "<code>expression()</code>"
+      ]
+    },
+    {
+      "source": "§0§lox/Parser.java§1§§2§ in §3§expression§4§()§5§ replace 1 line",
+      "translation": "§0§lox/Parser.java§1§§2§中的§3§expression§4§()§5§替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§lox/Parser.java§1§, in §2§expression§3§(), replace 1 line",
+      "translation": "§0§lox/Parser.java§1§，在§2§expression§3§()中，替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Here is where it gets tricky. A single token lookahead recursive descent parser can’t see far enough to tell that it’s parsing an assignment until §0§after§1§ it has gone through the left-hand side and stumbled onto the §2§. You might wonder why it even needs to. After all, we don’t know we’re parsing a §3§ expression until after we’ve finished parsing the left operand.",
+      "translation": "这就是事情变得棘手的地方。单个词法单元前瞻递归下降语法分析器无法看得足够远，无法判断它是语法分析的赋值，直到§0§之后§1§它穿过左侧并偶然发现了 §2§。你可能想知道为什么它甚至需要这样做。毕竟，直到完成语法分析左边的操作数后，我们才知道我们是语法分析和 §3§ 表达式。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<code>=</code>",
+        "<code>+</code>"
+      ]
+    },
+    {
+      "source": "The difference is that the left-hand side of an assignment isn’t an expression that evaluates to a value. It’s a sort of pseudo-expression that evaluates to a “thing” you can assign to. Consider:",
+      "translation": "不同之处在于，赋值的左侧不是计算结果的表达式。它是一种伪表达式，求值为你可以赋值给的“事物”。考虑：",
+      "placeholders": []
+    },
+    {
+      "source": "On the second line, we don’t §0§evaluate§1§ §2§ (which would return the string “before”). We figure out what variable §3§ refers to so we know where to store the right-hand side expression’s value. The §4§classic terms§5§ for these two §6§constructs§7§ are §8§l-value§9§ and §10§r-value§11§. All of the expressions that we’ve seen so far that produce values are r-values. An l-value “evaluates” to a storage location that you can assign into.",
+      "translation": "在第二行，我们不会§0§求值§1§ §2§（那会返回字符串“before”）。我们会确定 §3§ 引用哪个变量，从而知道该把右侧表达式的值存在哪里。这两者有§4§传统名称§5§：两种§6§结构§7§分别叫作§8§左值§9§和§10§右值§11§。到目前为止，我们见过的所有产生值的表达式都是右值。左值“求值”所得的是一个可以向其赋值的存储位置。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<code>a</code>",
+        "<code>a</code>",
+        "<a href=\"https://en.wikipedia.org/wiki/Value_(computer_science)#lrvalue\">",
+        "</a>",
+        "<span name=\"l-value\">",
+        "</span>",
+        "<strong>",
+        "</strong>",
+        "<strong>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "In fact, the names come from assignment expressions: §0§l§1§-values appear on the §2§left§3§ side of the §4§ in an assignment, and §5§r§6§-values on the §7§right§8§.",
+      "translation": "其实，这些名称来自赋值表达式：§0§l§1§-value 出现在§2§左§3§侧，即赋值中 §4§ 的左侧；§5§r§6§-value 则在§7§右§8§侧。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>",
+        "<code>=</code>",
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "We want the syntax tree to reflect that an l-value isn’t evaluated like a normal expression. That’s why the Expr.Assign node has a §0§Token§1§ for the left-hand side, not an Expr. The problem is that the parser doesn’t know it’s parsing an l-value until it hits the §2§. In a complex l-value, that may occur §3§many§4§ tokens later.",
+      "translation": "我们希望语法树反映出左值的计算方式与普通表达式不同。这就是为什么 Expr.Assign 节点的左侧有一个 §0§Token§1§，而不是 Expr。问题是语法分析器不知道它是语法分析左值，直到它到达 §2§。在复杂的左值中，稍后可能会发生§3§很多§4§ 词法单元。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<code>=</code>",
+        "<span\nname=\"many\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Since the receiver of a field assignment can be any expression, and expressions can be as long as you want to make them, it may take an §0§unbounded§1§ number of tokens of lookahead to find the §2§.",
+      "translation": "字段赋值的接收者可以是任意表达式，而表达式可以任意长，因此可能需要向前看§0§任意多个§1§词法单元，才能找到 §2§。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<code>=</code>"
+      ]
+    },
+    {
+      "source": "We have only a single token of lookahead, so what do we do? We use a little trick, and it looks like this:",
+      "translation": "我们只有一个词法单元的前瞻，那么我们该怎么办？我们使用一个小技巧，看起来像这样：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Parser.java§1§§2§ add after §3§expressionStatement§4§()",
+      "translation": "§0§lox/Parser.java§1§ §2§在§3§expressionStatement§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Parser.java§1§, add after §2§expressionStatement§3§()",
+      "translation": "§0§lox/Parser.java§1§，添加在 §2§expressionStatement§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Most of the code for parsing an assignment expression looks similar to that of the other binary operators like §0§. We parse the left-hand side, which can be any expression of higher precedence. If we find an §1§, we parse the right-hand side and then wrap it all up in an assignment expression tree node.",
+      "translation": "语法分析赋值表达式的大部分代码看起来与其他二元运算符（如 §0§）的代码类似。我们解析左侧，它可以是更高优先级中的任何表达式。如果我们找到 §1§，我们会解析右侧，然后将其全部包装在赋值表达式树节点中。",
+      "placeholders": [
+        "<code>+</code>",
+        "<code>=</code>"
+      ]
+    },
+    {
+      "source": "We §0§report§1§ an error if the left-hand side isn’t a valid assignment target, but we don’t §2§throw§3§ it because the parser isn’t in a confused state where we need to go into panic mode and synchronize.",
+      "translation": "如果左侧不是有效的赋值目标，我们会§0§报告§1§错误，但我们不会§2§抛出§3§它，因为语法分析器并未处于需要进入恐慌模式并同步的混乱状态。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "One slight difference from binary operators is that we don’t loop to build up a sequence of the same operator. Since assignment is right-associative, we instead recursively call §0§ to parse the right-hand side.",
+      "translation": "与二元运算符的一个细微差别是，我们不会循环构建相同运算符的序列。由于赋值为右结合的，我们改为递归调用 §0§ 来解析右侧。",
+      "placeholders": [
+        "<code>assignment()</code>"
+      ]
+    },
+    {
+      "source": "The trick is that right before we create the assignment expression node, we look at the left-hand side expression and figure out what kind of assignment target it is. We convert the r-value expression node into an l-value representation.",
+      "translation": "诀窍在于，在创建赋值表达式节点之前，我们查看左侧表达式并找出它是什么类型的赋值目标。我们将右值表达式节点转换为左值表示。",
+      "placeholders": []
+    },
+    {
+      "source": "This conversion works because it turns out that every valid assignment target happens to also be §0§valid syntax§1§ as a normal expression. Consider a complex field assignment like:",
+      "translation": "这种转换之所以有效，是因为事实证明，每个有效的赋值目标碰巧也是§0§有效的语法§1§ 作为普通的表达式。考虑一个复杂的字段赋值，例如：",
+      "placeholders": [
+        "<span name=\"converse\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "You can still use this trick even if there are assignment targets that are not valid expressions. Define a §0§cover grammar§1§, a looser grammar that accepts all of the valid expression §2§and§3§ assignment target syntaxes. When you hit an §4§, report an error if the left-hand side isn’t within the valid assignment target grammar. Conversely, if you §5§don’t§6§ hit an §7§, report an error if the left-hand side isn’t a valid §8§expression§9§.",
+      "translation": "即使存在无效的表达式赋值目标，你仍然可以使用此技巧。定义一个§0§覆盖文法§1§，一个更宽松的文法，它接受所有有效的表达式§2§和§3§赋值目标文法。当你命中 §4§ 时，如果左侧不在有效赋值目标文法内，则会报告错误。相反，如果你§5§没有§6§命中 §7§，并且左侧不是有效的§8§表达式§9§，则报告错误。",
+      "placeholders": [
+        "<strong>",
+        "</strong>",
+        "<em>",
+        "</em>",
+        "<code>=</code>",
+        "<em>",
+        "</em>",
+        "<code>=</code>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The left-hand side of that assignment could also work as a valid expression.",
+      "translation": "该赋值的左侧也可以用作有效的表达式。",
+      "placeholders": []
+    },
+    {
+      "source": "The first example sets the field, the second gets it.",
+      "translation": "第一个示例设置字段，第二个示例获取它。",
+      "placeholders": []
+    },
+    {
+      "source": "This means we can parse the left-hand side §0§as if it were§1§ an expression and then after the fact produce a syntax tree that turns it into an assignment target. If the left-hand side expression isn’t a §2§valid§3§ assignment target, we fail with a syntax error. That ensures we report an error on code like this:",
+      "translation": "这意味着我们可以将左侧§0§视为§1§ 表达式进行解析，然后生成一个语法树，将其转换为赋值目标。如果左侧表达式不是§2§有效§3§赋值目标，我们会失败并返回语法错误。这确保我们报告这样的代码错误：",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<span name=\"paren\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Way back in the parsing chapter, I said we represent parenthesized expressions in the syntax tree because we’ll need them later. This is why. We need to be able to distinguish these cases:",
+      "translation": "早在语法分析章节中，我就说过我们在语法树中表示带括号的表达式，因为我们稍后会需要它们。这就是原因。我们需要能够区分这些情况：",
+      "placeholders": []
+    },
+    {
+      "source": "Right now, the only valid target is a simple variable expression, but we’ll add fields later. The end result of this trick is an assignment expression tree node that knows what it is assigning to and has an expression subtree for the value being assigned. All with only a single token of lookahead and no backtracking.",
+      "translation": "目前，唯一有效的目标是简单的变量表达式，稍后还会加入字段。这个技巧最终得到一个赋值表达式树节点：它既知道赋值的目标，又包含一个用于计算待赋之值的表达式子树。整个过程只需向前看一个词法单元，而且无须回溯。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§Assignment semantics§2§",
+      "translation": "§0§§1§赋值语义§2§",
+      "placeholders": [
+        "<a href=\"#assignment-semantics\" id=\"assignment-semantics\">",
+        "<small>8&#8202;.&#8202;4&#8202;.&#8202;2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "We have a new syntax tree node, so our interpreter gets a new visit method.",
+      "translation": "我们有了一个新的语法树节点，因此我们的解释器得到了新的访问方法。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Interpreter.java§1§§2§ add after §3§visitVarStmt§4§()",
+      "translation": "§0§lox/Interpreter.java§1§ §2§在§3§visitVarStmt§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Interpreter.java§1§, add after §2§visitVarStmt§3§()",
+      "translation": "§0§lox/Interpreter.java§1§，添加在 §2§visitVarStmt§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "For obvious reasons, it’s similar to variable declaration. It evaluates the right-hand side to get the value, then stores it in the named variable. Instead of using §0§ on Environment, it calls this new method:",
+      "translation": "出于显而易见的原因，它类似于变量声明。它求值右侧以获取值，然后将其存储在命名变量中。它没有在 Environment 上使用 §0§，而是调用这个新的方法：",
+      "placeholders": [
+        "<code>define()</code>"
+      ]
+    },
+    {
+      "source": "§0§lox/Environment.java§1§§2§ add after §3§get§4§()",
+      "translation": "§0§lox/Environment.java§1§ §2§在§3§get§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Environment.java§1§, add after §2§get§3§()",
+      "translation": "§0§lox/Environment.java§1§，添加在 §2§get§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The key difference between assignment and definition is that assignment is not §0§allowed§1§ to create a §2§new§3§ variable. In terms of our implementation, that means it’s a runtime error if the key doesn’t already exist in the environment’s variable map.",
+      "translation": "赋值与定义的关键区别在于，赋值不§0§允许§1§创建§2§新§3§变量。在我们的实现中，这意味着：如果环境的变量映射中还不存在这个键，就会产生运行时错误。",
+      "placeholders": [
+        "<span name=\"new\">",
+        "</span>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Unlike Python and Ruby, Lox doesn’t do §0§implicit variable declaration§1§.",
+      "translation": "与 Python 和 Ruby 不同，Lox 不进行§0§隐式变量声明§1§。",
+      "placeholders": [
+        "<a href=\"#design-note\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "The last thing the §0§ method does is return the assigned value. That’s because assignment is an expression that can be nested inside other expressions, like so:",
+      "translation": "§0§ 方法所做的最后一件事是返回赋值的值。这是因为赋值是一个表达式，它可以嵌套在其他表达式中，如下所示：",
+      "placeholders": [
+        "<code>visit()</code>"
+      ]
+    },
+    {
+      "source": "Our interpreter can now create, read, and modify variables. It’s about as sophisticated as early §0§BASICs§1§. Global variables are simple, but writing a large program when any two chunks of code can accidentally step on each other’s state is no fun. We want §2§local§3§ variables, which means it’s time for §4§scope§5§.",
+      "translation": "我们的解释器现在可以创建、读取和修改变量。它与早期的 §0§BASICs§1§ 一样复杂。 全局变量很简单，但是当任何两个块代码可能意外地踩到彼此的状态时，编写大型程序就没有乐趣了。我们需要 §2§局部§3§ 变量，这意味着现在是 §4§作用域§5§ 了。",
+      "placeholders": [
+        "<span name=\"basic\">",
+        "</span>",
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Maybe a little better than that. Unlike some old BASICs, Lox can handle variable names longer than two characters.",
+      "translation": "也许比那好一点。与一些旧的 BASICs 不同，Lox 可以处理长度超过两个字符的变量名称。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§Scope§2§",
+      "translation": "§0§§1§作用域§2§",
+      "placeholders": [
+        "<a href=\"#scope\" id=\"scope\">",
+        "<small>8&#8202;.&#8202;5</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "A §0§scope§1§ defines a region where a name maps to a certain entity. Multiple scopes enable the same name to refer to different things in different contexts. In my house, “Bob” usually refers to me. But maybe in your town you know a different Bob. Same name, but different dudes based on where you say it.",
+      "translation": "§0§作用域§1§ 定义名称映射到特定实体的区域。多个作用域使相同的名称可以在不同的上下文中指代不同的事物。在我家，“鲍勃”通常指的是我。但也许在你所在的城镇，你认识一个不同的鲍勃。相同的名字，但根据你所说的地方不同的人。",
+      "placeholders": [
+        "<strong>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "§0§§1§Lexical scope§2§§3§ (or the less commonly heard §4§static scope§5§) is a specific style of scoping where the text of the program itself shows where a scope begins and ends. In Lox, as in most modern languages, variables are lexically scoped. When you see an expression that uses some variable, you can figure out which variable declaration it refers to just by statically reading the code.",
+      "translation": "§0§§1§词法作用域§2§§3§（或者不太常见的§4§static 作用域§5§）是一种特定的范围界定样式，其中程序本身的文本显示作用域的开始和结束位置。在 Lox 中，与大多数现代语言一样，变量具有词法作用域。当你看到表达式使用某个变量时，你只需通过静态读取代码就可以弄清楚它引用的是哪个变量声明。",
+      "placeholders": [
+        "<span name=\"lexical\">",
+        "<strong>",
+        "</strong>",
+        "</span>",
+        "<strong>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "“Lexical” comes from the Greek “lexikos” which means “related to words”. When we use it in programming languages, it usually means a thing you can figure out from source code itself without having to execute anything.",
+      "translation": "“Lexical”源自希腊语“lexikos”，意思是“与单词相关”。当我们在编程语言中使用它时，它通常意味着你可以从源代码本身中弄清楚而无需执行任何操作。",
+      "placeholders": []
+    },
+    {
+      "source": "Lexical scope came onto the scene with ALGOL. Earlier languages were often dynamically scoped. Computer scientists back then believed dynamic scope was faster to execute. Today, thanks to early Scheme hackers, we know that isn’t true. If anything, it’s the opposite.",
+      "translation": "词法作用域随 ALGOL 登场。早期语言往往采用动态作用域。当时的计算机科学家认为，动态作用域执行得更快。今天，多亏了早期的 Scheme 开发者，我们知道事实并非如此。真要比较的话，恰恰相反。",
+      "placeholders": []
+    },
+    {
+      "source": "Dynamic scope for variables lives on in some corners. Emacs Lisp defaults to dynamic scope for variables. The §0§§1§§2§ macro in Clojure provides it. The widely disliked §3§§4§ statement§5§ in JavaScript turns properties on an object into dynamically scoped variables.",
+      "translation": "变量的动态作用域存在于某些角落。 Emacs Lisp 默认变量为动态作用域。 Clojure 中的 §0§§1§§2§ 宏提供了它。 JavaScript 中广泛不受欢迎的 §3§§4§ 语句§5§ 将对象上的属性转换为动态作用域变量。",
+      "placeholders": [
+        "<a href=\"http://clojuredocs.org/clojure.core/binding\">",
+        "<code>binding</code>",
+        "</a>",
+        "<a href=\"https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/with\">",
+        "<code>with</code>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "For example:",
+      "translation": "例如：",
+      "placeholders": []
+    },
+    {
+      "source": "Here, we have two blocks with a variable §0§ declared in each of them. You and I can tell just from looking at the code that the use of §1§ in the first §2§ statement refers to the first §3§, and the second one refers to the second.",
+      "translation": "这里有两个块，每个块都声明了一个变量 §0§。只看代码，你我就能判断，第一次使用的 §1§（位于第一个 §2§ 语句中）引用第一个 §3§，第二次则引用第二个。",
+      "placeholders": [
+        "<code>a</code>",
+        "<code>a</code>",
+        "<code>print</code>",
+        "<code>a</code>"
+      ]
+    },
+    {
+      "source": "This is in contrast to §0§dynamic scope§1§ where you don’t know what a name refers to until you execute the code. Lox doesn’t have dynamically scoped §2§variables§3§, but methods and fields on objects are dynamically scoped.",
+      "translation": "这与§0§动态作用域§1§不同。在动态作用域中，只有执行代码时，才知道名称引用什么。Lox 没有动态作用域的§2§变量§3§，但对象的方法和字段采用动态作用域。",
+      "placeholders": [
+        "<strong>",
+        "</strong>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "When §0§ calls §1§, we don’t know if we’re about to hear “Careless Whisper” or “Fore!” It depends on whether you pass a Saxophone or a GolfClub to the function, and we don’t know that until runtime.",
+      "translation": "当 §0§ 调用 §1§ 时，我们不知道会听到“Careless Whisper”还是“Fore!”。这取决于传给函数的是 Saxophone 还是 GolfClub，而运行时之前我们并不知道。",
+      "placeholders": [
+        "<code>playIt()</code>",
+        "<code>thing.play()</code>"
+      ]
+    },
+    {
+      "source": "Scope and environments are close cousins. The former is the theoretical concept, and the latter is the machinery that implements it. As our interpreter works its way through code, syntax tree nodes that affect scope will change the environment. In a C-ish syntax like Lox’s, scope is controlled by curly-braced blocks. (That’s why we call it §0§block scope§1§.)",
+      "translation": "作用域和环境是近亲。前者是理论概念，后者是实现它的机制。当我们的解释器通过代码工作时，影响作用域的语法树节点将更改环境。在像 Lox 这样的 C 风格的语法中，作用域由大括号块控制。 （这就是为什么我们称之为§0§区块作用域§1§。）",
+      "placeholders": [
+        "<strong>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "The beginning of a block introduces a new local scope, and that scope ends when execution passes the closing §0§. Any variables declared inside the block disappear.",
+      "translation": "块的开头引入了新的局部作用域，并且当执行通过结束 §0§ 时，作用域结束。块内声明的任何变量都会消失。",
+      "placeholders": [
+        "<code>}</code>"
+      ]
+    },
+    {
+      "source": "§0§§1§Nesting and shadowing§2§",
+      "translation": "§0§§1§嵌套与遮蔽§2§",
+      "placeholders": [
+        "<a href=\"#nesting-and-shadowing\" id=\"nesting-and-shadowing\">",
+        "<small>8&#8202;.&#8202;5&#8202;.&#8202;1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "A first cut at implementing block scope might work like this:",
+      "translation": "实现块作用域的第一次切割可能会像这样工作：",
+      "placeholders": []
+    },
+    {
+      "source": "As we visit each statement inside the block, keep track of any variables declared.",
+      "translation": "当我们访问块内的每个语句时，请跟踪声明的任何变量。",
+      "placeholders": []
+    },
+    {
+      "source": "After the last statement is executed, tell the environment to delete all of those variables.",
+      "translation": "最后一个语句执行后，告诉环境删除所有这些变量。",
+      "placeholders": []
+    },
+    {
+      "source": "That would work for the previous example. But remember, one motivation for local scope is encapsulation§0§—§1§a block of code in one corner of the program shouldn’t interfere with some other block. Check this out:",
+      "translation": "这适用于前面的示例。但请记住，局部作用域的一个动机是封装§0§——§1§程序某个角落的代码块不应干扰其他块。看看这个：",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Look at the block where we calculate the volume of the cuboid using a local declaration of §0§. After the block exits, the interpreter will delete the §1§global§2§ §3§ variable. That ain’t right. When we exit the block, we should remove any variables declared inside the block, but if there is a variable with the same name declared outside of the block, §4§that’s a different variable§5§. It shouldn’t get touched.",
+      "translation": "看一下我们使用 §0§ 声明的局部计算长方体体积的块。块退出后，解释器将删除 §1§全局§2§ §3§ 变量。这是不对的。当我们退出块时，我们应该删除块内声明的所有变量，但如果在块外声明有一个同名的变量，§4§那就是一个不同的变量§5§。它不应该被触及。",
+      "placeholders": [
+        "<code>volume</code>",
+        "<em>",
+        "</em>",
+        "<code>volume</code>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "When a local variable has the same name as a variable in an enclosing scope, it §0§shadows§1§ the outer one. Code inside the block can’t see it any more§2§—§3§it is hidden in the “shadow” cast by the inner one§4§—§5§but it’s still there.",
+      "translation": "当局部变量与外围作用域中的变量同名时，它会§0§隐藏§1§外部变量。块内的代码再也看不到它§2§——§3§它隐藏在内部块投射的“遮蔽”中§4§——§5§但它仍然存在。",
+      "placeholders": [
+        "<strong>",
+        "</strong>",
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "When we enter a new block scope, we need to preserve variables defined in outer scopes so they are still around when we exit the inner block. We do that by defining a fresh environment for each block containing only the variables defined in that scope. When we exit the block, we discard its environment and restore the previous one.",
+      "translation": "当我们进入新块作用域时，我们需要保留外部作用域中定义的变量，以便当我们退出内部块时它们仍然存在。我们通过为每个仅包含作用域中定义的变量的块定义一个新的环境来实现这一点。当我们退出该块时，我们丢弃它的环境并恢复前一个。",
+      "placeholders": []
+    },
+    {
+      "source": "We also need to handle enclosing variables that are §0§not§1§ shadowed.",
+      "translation": "我们还需要处理外围作用域中§0§未§1§被遮蔽的变量。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Here, §0§ lives in the outer global environment and §1§ is defined inside the block’s environment. In that §2§ statement, both of those variables are in scope. In order to find them, the interpreter must search not only the current innermost environment, but also any enclosing ones.",
+      "translation": "这里，§0§ 位于外层的全局环境中，§1§ 则在块的环境中定义。在 §2§ 语句处，这两个变量都在作用域内。为了找到它们，解释器既要搜索当前最内层的环境，也要搜索所有外围环境。",
+      "placeholders": [
+        "<code>global</code>",
+        "<code>local</code>",
+        "<code>print</code>"
+      ]
+    },
+    {
+      "source": "We implement this by §0§chaining§1§ the environments together. Each environment has a reference to the environment of the immediately enclosing scope. When we look up a variable, we walk that chain from innermost out until we find the variable. Starting at the inner scope is how we make local variables shadow outer ones.",
+      "translation": "我们通过把环境§0§串联§1§起来实现这一点。每个环境都引用其直接外层作用域的环境。查找变量时，我们沿着这条链从最内层向外查找，直到找到变量。从内层作用域开始查找，就能让局部变量遮蔽外层变量。",
+      "placeholders": [
+        "<span name=\"cactus\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "While the interpreter is running, the environments form a linear list of objects, but consider the full set of environments created during the entire execution. An outer scope may have multiple blocks nested within it, and each will point to the outer one, giving a tree-like structure, though only one path through the tree exists at a time.",
+      "translation": "当解释器运行时，环境形成对象的线性列表，但请考虑在整个执行期间创建的完整环境集。外部作用域可能有多个嵌套在其中的块，并且每个块都将指向外部块，从而提供一种树状结构，尽管一次只有一条穿过树的路径存在。",
+      "placeholders": []
+    },
+    {
+      "source": "The boring name for this is a §0§§1§parent-pointer tree§2§§3§, but I much prefer the evocative §4§cactus stack§5§.",
+      "translation": "这个无聊的名字是§0§§1§parent-指针树§2§§3§，但我更喜欢令人回味的§4§仙人掌栈§5§。",
+      "placeholders": [
+        "<a href=\"https://en.wikipedia.org/wiki/Parent_pointer_tree\">",
+        "<strong>",
+        "</strong>",
+        "</a>",
+        "<strong>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "Before we add block syntax to the grammar, we’ll beef up our Environment class with support for this nesting. First, we give each environment a reference to its enclosing one.",
+      "translation": "在将块语法添加到文法之前，我们将通过对此嵌套的支持来增强 Environment 类。首先，我们为每个环境提供对其外围引用的引用。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Environment.java§1§§2§ in class §3§Environment§4§",
+      "translation": "§0§lox/Environment.java§1§§2§ 类 §3§Environment§4§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Environment.java§1§, in class §2§Environment§3§",
+      "translation": "§0§lox/Environment.java§1§，§2§Environment§3§ 类",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "This field needs to be initialized, so we add a couple of constructors.",
+      "translation": "这个字段需要初始化，所以我们添加了几个构造函数。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Environment.java§1§§2§ in class §3§Environment§4§",
+      "translation": "§0§lox/Environment.java§1§§2§ 类 §3§Environment§4§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Environment.java§1§, in class §2§Environment§3§",
+      "translation": "§0§lox/Environment.java§1§，§2§Environment§3§ 类",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The no-argument constructor is for the global scope’s environment, which ends the chain. The other constructor creates a new local scope nested inside the given outer one.",
+      "translation": "无实参构造函数用于全局作用域的环境，它是这条链的终点。另一个构造函数会创建一个新的局部作用域，嵌套在给定的外层作用域内。",
+      "placeholders": []
+    },
+    {
+      "source": "We don’t have to touch the §0§ method§1§—§2§a new variable is always declared in the current innermost scope. But variable lookup and assignment work with existing variables and they need to walk the chain to find them. First, lookup:",
+      "translation": "我们不必触及 §0§ 方法§1§——§2§新变量总是在当前最里面的作用域中声明。但是变量查找和赋值适用于现有变量，并且需要遍历链来查找它们。首先，查找：",
+      "placeholders": [
+        "<code>define()</code>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "§0§lox/Environment.java§1§§2§ in §3§get§4§()",
+      "translation": "§0§lox/Environment.java§1§ §2§ 在 §3§get§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Environment.java§1§, in §2§get§3§()",
+      "translation": "§0§lox/Environment.java§1§，在 §2§get§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "If the variable isn’t found in this environment, we simply try the enclosing one. That in turn does the same thing §0§recursively§1§, so this will ultimately walk the entire chain. If we reach an environment with no enclosing one and still don’t find the variable, then we give up and report an error as before.",
+      "translation": "如果在当前环境中找不到变量，就尝试在外围环境中查找。外围环境又会§0§递归地§1§做同样的事情，因此最终会遍历整条环境链。如果已经到达没有外围环境的环境，却仍未找到变量，就放弃查找，并像之前一样报告错误。",
+      "placeholders": [
+        "<span name=\"recurse\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Assignment works the same way.",
+      "translation": "赋值的工作方式相同。",
+      "placeholders": []
+    },
+    {
+      "source": "It’s likely faster to iteratively walk the chain, but I think the recursive solution is prettier. We’ll do something §0§much§1§ faster in clox.",
+      "translation": "用迭代方式沿着链查找可能更快，但我觉得递归的写法更漂亮。在 clox 中，我们会采用§0§快得多§1§的做法。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Environment.java§1§§2§ in §3§assign§4§()",
+      "translation": "§0§lox/Environment.java§1§ §2§ 在 §3§assign§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Environment.java§1§, in §2§assign§3§()",
+      "translation": "§0§lox/Environment.java§1§，在 §2§assign§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Again, if the variable isn’t in this environment, it checks the outer one, recursively.",
+      "translation": "同样，如果变量不在这个环境中，它会递归地检查外部变量。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§Block syntax and semantics§2§",
+      "translation": "§0§§1§块的语法与语义§2§",
+      "placeholders": [
+        "<a href=\"#block-syntax-and-semantics\" id=\"block-syntax-and-semantics\">",
+        "<small>8&#8202;.&#8202;5&#8202;.&#8202;2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Now that Environments nest, we’re ready to add blocks to the language. Behold the grammar:",
+      "translation": "现在环境嵌套完毕，我们准备向该语言添加块。看文法：",
+      "placeholders": []
+    },
+    {
+      "source": "A block is a (possibly empty) series of statements or declarations surrounded by curly braces. A block is itself a statement and can appear anywhere a statement is allowed. The §0§syntax tree§1§ node looks like this:",
+      "translation": "块是一系列（可能是空的）语句或用大括号括起来的声明。块本身就是语句，并且可以出现在允许语句的任何地方。 §0§语法树§1§ 节点如下所示：",
+      "placeholders": [
+        "<span name=\"block-ast\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "§0§tool/GenerateAst.java§1§§2§ in §3§main§4§()",
+      "translation": "§0§tool/GenerateAst.java§1§ §2§ 在 §3§main§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§tool/GenerateAst.java§1§, in §2§main§3§()",
+      "translation": "§0§tool/GenerateAst.java§1§，在 §2§main§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The generated code for the new node is in §0§Appendix II§1§.",
+      "translation": "新节点生成的代码位于§0§附录 II§1§中。",
+      "placeholders": [
+        "<a href=\"appendix-ii.html#block-statement\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§It§1§ contains the list of statements that are inside the block. Parsing is straightforward. Like other statements, we detect the beginning of a block by its leading token§2§—§3§in this case the §4§. In the §5§ method, we add:",
+      "translation": "§0§它§1§包含块内的语句列表。语法分析很直接。与其他语句一样，我们通过起始词法单元检测块的开始§2§——§3§这里就是 §4§。在 §5§ 方法中，加入：",
+      "placeholders": [
+        "<span name=\"generate\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>",
+        "<code>{</code>",
+        "<code>statement()</code>"
+      ]
+    },
+    {
+      "source": "As always, don’t forget to run “GenerateAst.java”.",
+      "translation": "一如既往，不要忘记运行“GenerateAst.java”。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Parser.java§1§§2§ in §3§statement§4§()",
+      "translation": "§0§lox/Parser.java§1§ §2§ 在 §3§statement§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Parser.java§1§, in §2§statement§3§()",
+      "translation": "§0§lox/Parser.java§1§，在 §2§statement§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "All the real work happens here:",
+      "translation": "所有真正的工作都发生在这里：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Parser.java§1§§2§ add after §3§expressionStatement§4§()",
+      "translation": "§0§lox/Parser.java§1§ §2§在§3§expressionStatement§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Parser.java§1§, add after §2§expressionStatement§3§()",
+      "translation": "§0§lox/Parser.java§1§，添加在 §2§expressionStatement§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "We §0§create§1§ an empty list and then parse statements and add them to the list until we reach the end of the block, marked by the closing §2§. Note that the loop also has an explicit check for §3§. We have to be careful to avoid infinite loops, even when parsing invalid code. If the user forgets a closing §4§, the parser needs to not get stuck.",
+      "translation": "我们§0§创建§1§一个空列表，然后解析语句并将它们添加到列表中，直到到达块的末尾，以结束 §2§ 为标记。请注意，该循环还对 §3§ 进行显式检查。我们必须小心避免无限循环，即使语法分析无效代码也是如此。如果用户忘记关闭 §4§，则语法分析器需要不被卡住。",
+      "placeholders": [
+        "<span name=\"list\">",
+        "</span>",
+        "<code>}</code>",
+        "<code>isAtEnd()</code>",
+        "<code>}</code>"
+      ]
+    },
+    {
+      "source": "Having §0§ return the raw list of statements and leaving it to §1§ to wrap the list in a Stmt.Block looks a little odd. I did it that way because we’ll reuse §2§ later for parsing function bodies and we don’t want that body wrapped in a Stmt.Block.",
+      "translation": "让 §0§ 返回语句的原始列表并将其留给 §1§ 将列表包装在 Stmt.Block 中看起来有点奇怪。我这样做是因为我们稍后将重用 §2§ 作为语法分析函数主体，并且我们不希望该主体包装在 Stmt.Block 中。",
+      "placeholders": [
+        "<code>block()</code>",
+        "<code>statement()</code>",
+        "<code>block()</code>"
+      ]
+    },
+    {
+      "source": "That’s it for syntax. For semantics, we add another visit method to Interpreter.",
+      "translation": "语法就是这样。对于语义，我们向 Interpreter 添加另一个访问方法。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Interpreter.java§1§§2§ add after §3§execute§4§()",
+      "translation": "§0§lox/Interpreter.java§1§ §2§在§3§execute§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Interpreter.java§1§, add after §2§execute§3§()",
+      "translation": "§0§lox/Interpreter.java§1§，添加在 §2§execute§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "To execute a block, we create a new environment for the block’s scope and pass it off to this other method:",
+      "translation": "为了执行一个块，我们为该块的作用域创建一个新的环境并将其传递给另一个方法：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Interpreter.java§1§§2§ add after §3§execute§4§()",
+      "translation": "§0§lox/Interpreter.java§1§ §2§在§3§execute§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Interpreter.java§1§, add after §2§execute§3§()",
+      "translation": "§0§lox/Interpreter.java§1§，添加在 §2§execute§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "This new method executes a list of statements in the context of a given §0§environment§1§. Up until now, the §2§ field in Interpreter always pointed to the same environment§3§—§4§the global one. Now, that field represents the §5§current§6§ environment. That’s the environment that corresponds to the innermost scope containing the code to be executed.",
+      "translation": "这个新的方法在给定 §0§环境§1§ 的上下文中执行语句列表。到目前为止，Interpreter 中的 §2§ 字段始终指向同一个环境§3§——§4§全局。现在，字段代表§5§当前§6§ 环境。这就是环境对应最里面的作用域包含要执行的代码。",
+      "placeholders": [
+        "<span\nname=\"param\">",
+        "</span>",
+        "<code>environment</code>",
+        "<span class=\"em\">",
+        "</span>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "To execute code within a given scope, this method updates the interpreter’s §0§ field, visits all of the statements, and then restores the previous value. As is always good practice in Java, it restores the previous environment using a finally clause. That way it gets restored even if an exception is thrown.",
+      "translation": "为了在给定的作用域内执行代码，这个方法更新解释器的 §0§ 字段，访问所有语句，然后恢复以前的值。正如 Java 中一贯的良好做法，它使用 finally 子句恢复以前的环境。这样，即使抛出异常，它也会恢复。",
+      "placeholders": [
+        "<code>environment</code>"
+      ]
+    },
+    {
+      "source": "Manually changing and restoring a mutable §0§ field feels inelegant. Another classic approach is to explicitly pass the environment as a parameter to each visit method. To “change” the environment, you pass a different one as you recurse down the tree. You don’t have to restore the old one, since the new one lives on the Java stack and is implicitly discarded when the interpreter returns from the block’s visit method.",
+      "translation": "手动更改和恢复可变的 §0§ 字段感觉不优雅。另一种经典方法是将环境作为形参显式传递给每次访问方法。要“更改”环境，你可以在递归树时传递一个不同的环境。你不必恢复旧的，因为新的位于 Java 栈上，并且当解释器从块的访问方法返回时被隐式丢弃。",
+      "placeholders": [
+        "<code>environment</code>"
+      ]
+    },
+    {
+      "source": "I considered that for jlox, but it’s kind of tedious and verbose adding an environment parameter to every single visit method. To keep the book a little simpler, I went with the mutable field.",
+      "translation": "我考虑过 jlox，但在每次访问方法中添加环境形参有点乏味且冗长。为了使本书更简单一些，我使用了可变的字段。",
+      "placeholders": []
+    },
+    {
+      "source": "Surprisingly, that’s all we need to do in order to fully support local variables, nesting, and shadowing. Go ahead and try this out:",
+      "translation": "令人惊讶的是，这就是我们需要做的全部工作，以便完全支持局部变量、嵌套和遮蔽。继续尝试一下：",
+      "placeholders": []
+    },
+    {
+      "source": "Our little interpreter can remember things now. We are inching closer to something resembling a full-featured programming language.",
+      "translation": "我们的小解释器现在可以记住事情了。我们正在慢慢接近一种功能齐全的编程语言。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§Challenges§1§",
+      "translation": "§0§练习§1§",
+      "placeholders": [
+        "<a href=\"#challenges\" id=\"challenges\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "The REPL no longer supports entering a single expression and automatically printing its result value. That’s a drag. Add support to the REPL to let users type in both statements and expressions. If they enter a statement, execute it. If they enter an expression, evaluate it and display the result value.",
+      "translation": "REPL 不再支持输入单个表达式并自动打印其结果值。这是一个拖累。添加对 REPL 的支持，以允许用户同时输入语句和表达式。如果他们输入语句，则执行它。如果他们输入表达式，则对其进行求值并显示结果值。",
+      "placeholders": []
+    },
+    {
+      "source": "Maybe you want Lox to be a little more explicit about variable initialization. Instead of implicitly initializing variables to §0§, make it a runtime error to access a variable that has not been initialized or assigned to, as in:",
+      "translation": "也许你希望 Lox 对变量初始化的要求更明确一些。不要隐式地将变量初始化为 §0§；对于尚未初始化或赋值的变量，一旦访问就报运行时错误，例如：",
+      "placeholders": [
+        "<code>nil</code>"
+      ]
+    },
+    {
+      "source": "What does the following program do?",
+      "translation": "下面的程序有什么作用？",
+      "placeholders": []
+    },
+    {
+      "source": "What did you §0§expect§1§ it to do? Is it what you think it should do? What does analogous code in other languages you are familiar with do? What do you think users will expect this to do?",
+      "translation": "你§0§期望§1§它做什么？这是你认为应该做的吗？你熟悉的其他语言中的类似代码会做什么？你认为用户会期望这样做做什么？",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§Design Note: Implicit Variable Declaration§1§",
+      "translation": "§0§设计札记：隐式变量声明§1§",
+      "placeholders": [
+        "<a href=\"#design-note\" id=\"design-note\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Lox has distinct syntax for declaring a new variable and assigning to an existing one. Some languages collapse those to only assignment syntax. Assigning to a non-existent variable automatically brings it into being. This is called §0§implicit variable declaration§1§ and exists in Python, Ruby, and CoffeeScript, among others. JavaScript has an explicit syntax to declare variables, but can also create new variables on assignment. Visual Basic has §2§an option to enable or disable implicit variables§3§.",
+      "translation": "Lox 具有不同的语法用于声明新变量并赋值给现有变量。有些语言将它们折叠为仅赋值语法。赋值给一个不存在的变量会自动使其生成。这称为§0§隐式变量声明§1§，存在于 Python、Ruby 和 CoffeeScript 等中。 JavaScript 有一个显式的语法来声明变量，但也可以在赋值时创建新变量。 Visual Basic 有§2§启用或禁用隐式变量的选项§3§。",
+      "placeholders": [
+        "<strong>",
+        "</strong>",
+        "<a href=\"https://msdn.microsoft.com/en-us/library/xe53dz5w(v=vs.100).aspx\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "When the same syntax can assign or create a variable, each language must decide what happens when it isn’t clear about which behavior the user intends. In particular, each language must choose how implicit declaration interacts with shadowing, and which scope an implicitly declared variable goes into.",
+      "translation": "当同一种语法既可以赋值、又可以创建变量时，每门语言都必须决定：如果用户想做哪一种操作并不明确，应该如何处理。尤其要决定隐式声明与遮蔽如何相互作用，以及隐式声明的变量属于哪个作用域。",
+      "placeholders": []
+    },
+    {
+      "source": "In Python, assignment always creates a variable in the current function’s scope, even if there is a variable with the same name declared outside of the function.",
+      "translation": "在 Python 中，赋值总是在当前函数的作用域中创建一个变量，即使在函数之外声明了一个同名的变量。",
+      "placeholders": []
+    },
+    {
+      "source": "Ruby avoids some ambiguity by having different naming rules for local and global variables. However, blocks in Ruby (which are more like closures than like “blocks” in C) have their own scope, so it still has the problem. Assignment in Ruby assigns to an existing variable outside of the current block if there is one with the same name. Otherwise, it creates a new variable in the current block’s scope.",
+      "translation": "Ruby 通过为局部和全局变量采用不同的命名规则来避免一些歧义。然而，Ruby 中的块（更像是闭包，而不是 C 中的“块”）有自己的作用域，所以它仍然存在问题。如果存在同名变量，则 Ruby 中的赋值会赋值给当前块外部的现有变量。否则，它会在当前块的作用域中创建一个新变量。",
+      "placeholders": []
+    },
+    {
+      "source": "CoffeeScript, which takes after Ruby in many ways, is similar. It explicitly disallows shadowing by saying that assignment always assigns to a variable in an outer scope if there is one, all the way up to the outermost global scope. Otherwise, it creates the variable in the current function scope.",
+      "translation": "CoffeeScript 在很多方面都与 Ruby 相似。它明确禁止遮蔽，表示赋值总是赋值给外部作用域中的变量（如果有的话），一直到最外部的全局作用域。否则，它在当前函数作用域中创建变量。",
+      "placeholders": []
+    },
+    {
+      "source": "In JavaScript, assignment modifies an existing variable in any enclosing scope, if found. If not, it implicitly creates a new variable in the §0§global§1§ scope.",
+      "translation": "在 JavaScript 中，如果在某个外围作用域找到了已有变量，赋值就会修改它。如果找不到，就会在§0§全局§1§作用域中隐式创建一个新变量。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The main advantage to implicit declaration is simplicity. There’s less syntax and no “declaration” concept to learn. Users can just start assigning stuff and the language figures it out.",
+      "translation": "隐式声明的主要优势是简单：语法更少，也不需要学习“声明”这个概念。用户可以直接开始赋值，语言会自行处理。",
+      "placeholders": []
+    },
+    {
+      "source": "Older, statically typed languages like C benefit from explicit declaration because they give the user a place to tell the compiler what type each variable has and how much storage to allocate for it. In a dynamically typed, garbage-collected language, that isn’t really necessary, so you can get away with making declarations implicit. It feels a little more “scripty”, more “you know what I mean”.",
+      "translation": "对于 C 之类较早出现的静态类型语言，显式声明很有用，因为它让用户有地方告诉编译器，每个变量是什么类型，以及需要为它分配多少存储空间。而在具有动态类型和垃圾回收的语言中，这并非必需，因此可以采用隐式声明。这种做法感觉更像“脚本”，更有一种“你明白我的意思”的味道。",
+      "placeholders": []
+    },
+    {
+      "source": "But is that a good idea? Implicit declaration has some problems.",
+      "translation": "但这是个好主意吗？隐式声明存在一些问题。",
+      "placeholders": []
+    },
+    {
+      "source": "A user may intend to assign to an existing variable, but may have misspelled it. The interpreter doesn’t know that, so it goes ahead and silently creates some new variable and the variable the user wanted to assign to still has its old value. This is particularly heinous in JavaScript where a typo will create a §0§global§1§ variable, which may in turn interfere with other code.",
+      "translation": "用户可能想给已有变量赋值，却拼错了名称。解释器不知道这一点，就悄悄创建了新变量，而用户想赋值的变量仍保留旧值。在 JavaScript 中，这尤其糟糕，因为拼写错误会创建一个§0§全局§1§变量，进而可能干扰其他代码。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "JS, Ruby, and CoffeeScript use the presence of an existing variable with the same name§0§—§1§even in an outer scope§2§—§3§to determine whether or not an assignment creates a new variable or assigns to an existing one. That means adding a new variable in a surrounding scope can change the meaning of existing code. What was once a local variable may silently turn into an assignment to that new outer variable.",
+      "translation": "JS、Ruby 和 CoffeeScript 根据是否已经存在同名变量§0§——§1§哪怕是在外层作用域中§2§——§3§来决定赋值是创建新变量，还是给已有变量赋值。这意味着，在外围作用域添加新变量，可能改变已有代码的含义。原本的局部变量可能悄然变成对这个新外层变量的赋值。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "In Python, you may §0§want§1§ to assign to some variable outside of the current function instead of creating a new variable in the current one, but you can’t.",
+      "translation": "在 Python 中，你可能§0§想§1§给当前函数之外的某个变量赋值，而不是在当前函数中创建新变量，但你做不到。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Over time, the languages I know with implicit variable declaration ended up adding more features and complexity to deal with these problems.",
+      "translation": "随着时间的推移，我所知道的带有隐式变量声明的语言最终增加了更多的功能和复杂性来处理这些问题。",
+      "placeholders": []
+    },
+    {
+      "source": "Implicit declaration of global variables in JavaScript is universally considered a mistake today. “Strict mode” disables it and makes it a compile error.",
+      "translation": "今天，在 JavaScript 中隐式声明全局变量被普遍认为是一个错误。 “严格模式”会禁用它并使其成为编译错误。",
+      "placeholders": []
+    },
+    {
+      "source": "Python added a §0§ statement to let you explicitly assign to a global variable from within a function. Later, as functional programming and nested functions became more popular, they added a similar §1§ statement to assign to variables in enclosing functions.",
+      "translation": "Python 添加了 §0§ 语句，以便你可以从函数中显式赋值给全局变量。后来，随着函数式编程和嵌套函数变得越来越流行，他们添加了类似的 §1§ 语句来给外围函数中的变量赋值。",
+      "placeholders": [
+        "<code>global</code>",
+        "<code>nonlocal</code>"
+      ]
+    },
+    {
+      "source": "Ruby extended its block syntax to allow declaring certain variables to be explicitly local to the block even if the same name exists in an outer scope.",
+      "translation": "Ruby 扩展了其块语法，以允许将某些变量显式声明为局部到该块，即使外部作用域中存在相同的名称。",
+      "placeholders": []
+    },
+    {
+      "source": "Given those, I think the simplicity argument is mostly lost. There is an argument that implicit declaration is the right §0§default§1§ but I personally find that less compelling.",
+      "translation": "考虑到这些，我认为简单性这个理由基本已经不成立了。也有人主张，隐式声明是正确的§0§默认做法§1§，但我个人觉得这种说法没那么有说服力。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "My opinion is that implicit declaration made sense in years past when most scripting languages were heavily imperative and code was pretty flat. As programmers have gotten more comfortable with deep nesting, functional programming, and closures, it’s become much more common to want access to variables in outer scopes. That makes it more likely that users will run into the tricky cases where it’s not clear whether they intend their assignment to create a new variable or reuse a surrounding one.",
+      "translation": "我认为，在过去，大多数脚本语言以命令式编程为主、代码结构比较平坦时，隐式声明有其道理。随着程序员越来越熟悉深层嵌套、函数式编程和闭包，访问外层作用域变量的需求也变得更常见。这使用户更容易遇到棘手的情况：无法判断一次赋值是想创建新变量，还是复用外围的变量。",
+      "placeholders": []
+    },
+    {
+      "source": "So I prefer explicitly declaring variables, which is why Lox requires it.",
+      "translation": "所以我更喜欢显式声明变量，这就是 Lox 需要它的原因。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§   Next Chapter: “Control Flow” → §1§ Handcrafted by Robert Nystrom — §2§© 2015 – 2021§3§",
+      "translation": "§0§   下一章： “控制流” → §1§ 由 Robert Nystrom 精心编写 — §2§© 2015 – 2021§3§",
+      "placeholders": [
+        "<a href=\"control-flow.html\" class=\"next\">",
+        "</a>",
+        "<a href=\"https://github.com/munificent/craftinginterpreters/blob/master/LICENSE\" target=\"_blank\">",
+        "</a>"
+      ]
+    }
+  ],
+  "attributes": [
+    {
+      "tag": "img",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Evaluating Expressions",
+      "translation": "表达式求值"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "A Tree-Walk Interpreter",
+      "translation": "树遍历解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Control Flow",
+      "translation": "控制流"
+    },
+    {
+      "tag": "img",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Evaluating Expressions",
+      "translation": "表达式求值"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Control Flow",
+      "translation": "控制流"
+    },
+    {
+      "tag": "img",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Evaluating Expressions",
+      "translation": "表达式求值"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "A Tree-Walk Interpreter",
+      "translation": "树遍历解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Control Flow",
+      "translation": "控制流"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "A brain, presumably remembering stuff.",
+      "translation": "一个大脑，大概正在记东西。"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "An environment containing two bindings.",
+      "translation": "包含两个绑定的环境。"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "An environment for each 'a'.",
+      "translation": "每个“a”都有一个环境。"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "Environments for each scope, linked together.",
+      "translation": "各个作用域的环境，相互连接。"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "Each branch points to its parent. The root is global scope.",
+      "translation": "每个分支都指向父分支。根是全局作用域。"
+    }
+  ],
+  "code_sha256": "9f6e2d52e7513fa1eca7eb6a18da695e41a40629c101926236c9e9fb3d8c95ef"
+}

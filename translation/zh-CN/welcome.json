@@ -1,0 +1,208 @@
+{
+  "version": 1,
+  "page": "welcome.html",
+  "source_revision": "4a840f70f69c6ddd17cfef4f6964f8e1bcd8c3d4",
+  "units": [
+    {
+      "source": "Welcome · Crafting Interpreters",
+      "translation": "欢迎 · 手写解释器",
+      "placeholders": []
+    },
+    {
+      "source": "§0§Welcome",
+      "translation": "§0§欢迎",
+      "placeholders": [
+        "<small>I</small>"
+      ]
+    },
+    {
+      "source": "§0§§1§Introduction§2§",
+      "translation": "§0§§1§引言§2§",
+      "placeholders": [
+        "<a href=\"introduction.html\">",
+        "<small>1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§A Map of the Territory§2§",
+      "translation": "§0§§1§全景图§2§",
+      "placeholders": [
+        "<a href=\"a-map-of-the-territory.html\">",
+        "<small>2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§The Lox Language§2§",
+      "translation": "§0§§1§Lox 语言§2§",
+      "placeholders": [
+        "<a href=\"the-lox-language.html\">",
+        "<small>3</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§← Previous§1§     §2§↑ Up§3§     §4§Next →§5§",
+      "translation": "§0§← 上一页§1§ §2§↑ 目录§3§ §4§下一页 →§5§",
+      "placeholders": [
+        "<a href=\"contents.html\" title=\"Table of Contents\" class=\"left\">",
+        "</a>",
+        "<a href=\"contents.html\" title=\"Table of Contents\">",
+        "</a>",
+        "<a href=\"introduction.html\" title=\"Introduction\" class=\"right\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§Welcome",
+      "translation": "§0§欢迎",
+      "placeholders": [
+        "<small>I</small>"
+      ]
+    },
+    {
+      "source": "§0§§1§Introduction§2§",
+      "translation": "§0§§1§引言§2§",
+      "placeholders": [
+        "<a href=\"introduction.html\">",
+        "<small>1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§A Map of the Territory§2§",
+      "translation": "§0§§1§全景图§2§",
+      "placeholders": [
+        "<a href=\"a-map-of-the-territory.html\">",
+        "<small>2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§The Lox Language§2§",
+      "translation": "§0§§1§Lox 语言§2§",
+      "placeholders": [
+        "<a href=\"the-lox-language.html\">",
+        "<small>3</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§← Previous§1§     §2§↑ Up§3§     §4§Next →§5§",
+      "translation": "§0§← 上一页§1§ §2§↑ 目录§3§ §4§下一页 →§5§",
+      "placeholders": [
+        "<a href=\"contents.html\" title=\"Table of Contents\" class=\"left\">",
+        "</a>",
+        "<a href=\"contents.html\" title=\"Table of Contents\">",
+        "</a>",
+        "<a href=\"introduction.html\" title=\"Introduction\" class=\"right\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "I",
+      "translation": "I",
+      "placeholders": []
+    },
+    {
+      "source": "Welcome",
+      "translation": "欢迎",
+      "placeholders": []
+    },
+    {
+      "source": "This may be the beginning of a grand adventure. Programming languages encompass a huge space to explore and play in. Plenty of room for your own creations to share with others or just enjoy yourself. Brilliant computer scientists and software engineers have spent entire careers traversing this land without ever reaching the end. If this book is your first entry into the country, welcome.",
+      "translation": "这也许是一场壮阔冒险的起点。编程语言的世界广阔无垠，足够你尽情探索和尝试，也有充足的空间让你创作自己的作品，与人分享，或独自欣赏。优秀的计算机科学家和软件工程师用一生探索这片土地，却始终没有走到尽头。如果这是你第一次踏入这片国度，欢迎你。",
+      "placeholders": []
+    },
+    {
+      "source": "The pages of this book give you a guided tour through some of the world of languages. But before we strap on our hiking boots and venture out, we should familiarize ourselves with the territory. The chapters in this part introduce you to the basic concepts used by programming languages and how those concepts are organized.",
+      "translation": "本书会带你游览编程语言世界的一部分。不过，在穿上登山鞋、踏上旅途之前，我们应该先熟悉这里的地形。这一部分的章节会介绍编程语言的基本概念，以及这些概念如何组织在一起。",
+      "placeholders": []
+    },
+    {
+      "source": "We will also get acquainted with Lox, the language we’ll spend the rest of the book implementing (twice).",
+      "translation": "我们还将熟悉 Lox，我们将在本书的其余部分中实现这种语言（两次）。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§   Next Chapter: “Introduction” → §1§ Handcrafted by Robert Nystrom — §2§© 2015 – 2021§3§",
+      "translation": "§0§   下一章： “引言” → §1§ 由 Robert Nystrom 精心编写 — §2§© 2015 – 2021§3§",
+      "placeholders": [
+        "<a href=\"introduction.html\" class=\"next\">",
+        "</a>",
+        "<a href=\"https://github.com/munificent/craftinginterpreters/blob/master/LICENSE\" target=\"_blank\">",
+        "</a>"
+      ]
+    }
+  ],
+  "attributes": [
+    {
+      "tag": "img",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Table of Contents",
+      "translation": "目录"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Table of Contents",
+      "translation": "目录"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Introduction",
+      "translation": "引言"
+    },
+    {
+      "tag": "img",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Table of Contents",
+      "translation": "目录"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Introduction",
+      "translation": "引言"
+    },
+    {
+      "tag": "img",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Table of Contents",
+      "translation": "目录"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Table of Contents",
+      "translation": "目录"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Introduction",
+      "translation": "引言"
+    }
+  ],
+  "code_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+}

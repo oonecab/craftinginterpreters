@@ -1,0 +1,216 @@
+{
+  "version": 1,
+  "page": "404.html",
+  "source_revision": "4a840f70f69c6ddd17cfef4f6964f8e1bcd8c3d4",
+  "units": [
+    {
+      "source": "404 Page Not Found · Crafting Interpreters",
+      "translation": "404 页面未找到 · 手写解释器",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§ Table of Contents§2§",
+      "translation": "§0§§1§目录§2§",
+      "placeholders": [
+        "<a href=\"#top\">",
+        "<small>&nbsp;</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Welcome§2§",
+      "translation": "§0§§1§欢迎§2§",
+      "placeholders": [
+        "<a href=\"#welcome\">",
+        "<small>I</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§A Tree-Walk Interpreter§2§",
+      "translation": "§0§§1§树遍历解释器§2§",
+      "placeholders": [
+        "<a href=\"#a-tree-walk-interpreter\">",
+        "<small>II</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§A Bytecode Virtual Machine§2§",
+      "translation": "§0§§1§字节码虚拟机§2§",
+      "placeholders": [
+        "<a href=\"#a-bytecode-virtual-machine\">",
+        "<small>III</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Backmatter§2§",
+      "translation": "§0§§1§书末资料§2§",
+      "placeholders": [
+        "<a href=\"#backmatter\">",
+        "<small>&#10087;</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§← Previous§1§         §2§↑ Up§3§         §4§Next →§5§",
+      "translation": "§0§← 上一页§1§ §2§↑ 首页§3§ §4§下一页 →§5§",
+      "placeholders": [
+        "<a href=\"index.html\" title=\"Crafting Interpreters\" class=\"left\">",
+        "</a>",
+        "<a href=\"index.html\" title=\"Crafting Interpreters\">",
+        "</a>",
+        "<a href=\"welcome.html\" title=\"Welcome\" class=\"right\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Table of Contents§2§",
+      "translation": "§0§§1§目录§2§",
+      "placeholders": [
+        "<a href=\"#top\">",
+        "<small>&nbsp;</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Welcome§2§",
+      "translation": "§0§§1§欢迎§2§",
+      "placeholders": [
+        "<a href=\"#welcome\">",
+        "<small>I</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§A Tree-Walk Interpreter§2§",
+      "translation": "§0§§1§树遍历解释器§2§",
+      "placeholders": [
+        "<a href=\"#a-tree-walk-interpreter\">",
+        "<small>II</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§A Bytecode Virtual Machine§2§",
+      "translation": "§0§§1§字节码虚拟机§2§",
+      "placeholders": [
+        "<a href=\"#a-bytecode-virtual-machine\">",
+        "<small>III</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Backmatter§2§",
+      "translation": "§0§§1§书末资料§2§",
+      "placeholders": [
+        "<a href=\"#backmatter\">",
+        "<small>&#10087;</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§← Previous§1§         §2§↑ Up§3§         §4§Next →§5§",
+      "translation": "§0§← 上一页§1§ §2§↑ 首页§3§ §4§下一页 →§5§",
+      "placeholders": [
+        "<a href=\"index.html\" title=\"Crafting Interpreters\" class=\"left\">",
+        "</a>",
+        "<a href=\"index.html\" title=\"Crafting Interpreters\">",
+        "</a>",
+        "<a href=\"welcome.html\" title=\"Welcome\" class=\"right\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "404 – Page Not Found",
+      "translation": "404 — 页面未找到",
+      "placeholders": []
+    },
+    {
+      "source": "You seem to have reached a dead end. Did you get lost? Did I mislead you? Either way, you probably want to §0§go back to the start.§1§",
+      "translation": "你似乎已经走到了死胡同。你迷路了吗？我误导你了吗？无论哪种方式，你可能都想§0§回到起点。§1§",
+      "placeholders": [
+        "<a href=\"/\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Hand-crafted by Robert Nystrom — §0§© 2015 – 2020§1§",
+      "translation": "由 Robert Nystrom 精心编写 — §0§© 2015 – 2020§1§",
+      "placeholders": [
+        "<a href=\"https://github.com/munificent/craftinginterpreters/blob/master/LICENSE\" target=\"_blank\">",
+        "</a>"
+      ]
+    }
+  ],
+  "attributes": [
+    {
+      "tag": "img",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Welcome",
+      "translation": "欢迎"
+    },
+    {
+      "tag": "img",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Welcome",
+      "translation": "欢迎"
+    },
+    {
+      "tag": "img",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Welcome",
+      "translation": "欢迎"
+    }
+  ],
+  "code_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+}

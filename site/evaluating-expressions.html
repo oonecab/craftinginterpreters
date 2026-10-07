@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-CN">
 <head>
 <meta http-equiv="Content-type" content="text/html;charset=UTF-8" />
-<title>Evaluating Expressions &middot; Crafting Interpreters</title>
+<title>表达式求值 · 手写解释器</title>
 
 <!-- Tell mobile browsers we're optimized for them and they don't need to crop
      the viewport. -->
@@ -27,61 +27,60 @@
   ga('send', 'pageview');
 </script>
 
+<link rel="stylesheet" href="language.css" />
+<script src="language-data/evaluating-expressions.js" defer></script>
+<script src="language.js" defer></script>
 </head>
 <body id="top">
 
 <!-- <div class="scrim"></div> -->
 <nav class="wide">
-  <a href="/"><img src="image/logotype.png" title="Crafting Interpreters"></a>
+  <a href="/"><img src="image/logotype.png" title="手写解释器"></a>
   <div class="contents">
-<h3><a href="#top">Evaluating Expressions<small>7</small></a></h3>
+<h3><a href="#top">表达式求值<small>7</small></a></h3>
 
 <ul>
-    <li><a href="#representing-values"><small>7.1</small> Representing Values</a></li>
-    <li><a href="#evaluating-expressions"><small>7.2</small> Evaluating Expressions</a></li>
-    <li><a href="#runtime-errors"><small>7.3</small> Runtime Errors</a></li>
-    <li><a href="#hooking-up-the-interpreter"><small>7.4</small> Hooking Up the Interpreter</a></li>
+    <li><a href="#representing-values"><small>7.1</small>表示值</a></li>
+    <li><a href="#evaluating-expressions"><small>7.2</small>表达式求值</a></li>
+    <li><a href="#runtime-errors"><small>7.3</small>运行时错误</a></li>
+    <li><a href="#hooking-up-the-interpreter"><small>7.4</small>接入解释器</a></li>
     <li class="divider"></li>
-    <li class="end-part"><a href="#challenges">Challenges</a></li>
-    <li class="end-part"><a href="#design-note"><small>note</small>Static and Dynamic Typing</a></li>
+    <li class="end-part"><a href="#challenges">练习</a></li>
+    <li class="end-part"><a href="#design-note"><small>札记</small>静态类型与动态类型</a></li>
 </ul>
 
 
 <div class="prev-next">
-    <a href="parsing-expressions.html" title="Parsing Expressions" class="left">&larr;&nbsp;Previous</a>
-    <a href="a-tree-walk-interpreter.html" title="A Tree-Walk Interpreter">&uarr;&nbsp;Up</a>
-    <a href="statements-and-state.html" title="Statements and State" class="right">Next&nbsp;&rarr;</a>
+    <a href="parsing-expressions.html" title="表达式的语法分析" class="left">← 上一页</a> <a href="a-tree-walk-interpreter.html" title="树遍历解释器">↑ 返回上级</a> <a href="statements-and-state.html" title="语句与状态" class="right">下一页 →</a>
 </div>  </div>
 </nav>
 
 <nav class="narrow">
-<a href="/"><img src="image/logotype.png" title="Crafting Interpreters"></a>
-<a href="parsing-expressions.html" title="Parsing Expressions" class="prev">←</a>
-<a href="statements-and-state.html" title="Statements and State" class="next">→</a>
+<a href="/"><img src="image/logotype.png" title="手写解释器"></a>
+<a href="parsing-expressions.html" title="表达式的语法分析" class="prev">←</a>
+<a href="statements-and-state.html" title="语句与状态" class="next">→</a>
 </nav>
 
 <div class="page">
 <div class="nav-wrapper">
 <nav class="floating">
-  <a href="/"><img src="image/logotype.png" title="Crafting Interpreters"></a>
+  <a href="/"><img src="image/logotype.png" title="手写解释器"></a>
   <div class="expandable">
-<h3><a href="#top">Evaluating Expressions<small>7</small></a></h3>
+<h3><a href="#top">表达式求值<small>7</small></a></h3>
 
 <ul>
-    <li><a href="#representing-values"><small>7.1</small> Representing Values</a></li>
-    <li><a href="#evaluating-expressions"><small>7.2</small> Evaluating Expressions</a></li>
-    <li><a href="#runtime-errors"><small>7.3</small> Runtime Errors</a></li>
-    <li><a href="#hooking-up-the-interpreter"><small>7.4</small> Hooking Up the Interpreter</a></li>
+    <li><a href="#representing-values"><small>7.1</small>表示值</a></li>
+    <li><a href="#evaluating-expressions"><small>7.2</small>表达式求值</a></li>
+    <li><a href="#runtime-errors"><small>7.3</small>运行时错误</a></li>
+    <li><a href="#hooking-up-the-interpreter"><small>7.4</small>接入解释器</a></li>
     <li class="divider"></li>
-    <li class="end-part"><a href="#challenges">Challenges</a></li>
-    <li class="end-part"><a href="#design-note"><small>note</small>Static and Dynamic Typing</a></li>
+    <li class="end-part"><a href="#challenges">练习</a></li>
+    <li class="end-part"><a href="#design-note"><small>札记</small>静态类型与动态类型</a></li>
 </ul>
 
 
 <div class="prev-next">
-    <a href="parsing-expressions.html" title="Parsing Expressions" class="left">&larr;&nbsp;Previous</a>
-    <a href="a-tree-walk-interpreter.html" title="A Tree-Walk Interpreter">&uarr;&nbsp;Up</a>
-    <a href="statements-and-state.html" title="Statements and State" class="right">Next&nbsp;&rarr;</a>
+    <a href="parsing-expressions.html" title="表达式的语法分析" class="left">← 上一页</a> <a href="a-tree-walk-interpreter.html" title="树遍历解释器">↑ 返回上级</a> <a href="statements-and-state.html" title="语句与状态" class="right">下一页 →</a>
 </div>  </div>
   <a id="expand-nav">≡</a>
 </nav>
@@ -90,72 +89,45 @@
 <article class="chapter">
 
   <div class="number">7</div>
-  <h1>Evaluating Expressions</h1>
+  <h1>表达式求值</h1>
 
 <blockquote>
-<p>You are my creator, but I am your master; Obey!</p>
-<p><cite>Mary Shelley, <em>Frankenstein</em></cite></p>
+<p>你是我的创造者，我却是你的主人；服从！</p>
+<p><cite>玛丽·雪莱，<em>弗兰肯斯坦</em></cite></p>
 </blockquote>
-<p>If you want to properly set the mood for this chapter, try to conjure up a
-thunderstorm, one of those swirling tempests that likes to yank open shutters at
-the climax of the story. Maybe toss in a few bolts of lightning. In this
-chapter, our interpreter will take breath, open its eyes, and execute some code.</p>
-<p><span name="spooky"></span></p><img src="image/evaluating-expressions/lightning.png" alt="A bolt of lightning strikes a Victorian mansion. Spooky!" />
+<p>如果想为本章营造恰当的氛围，就想象一场雷暴：那种会在故事高潮时猛然掀开百叶窗的狂风暴雨。也许再添几道闪电。在本章中，解释器将开始呼吸，睁开眼睛，并执行一些代码。</p>
+<p><span name="spooky"></span></p><img src="image/evaluating-expressions/lightning.png" alt="闪电击中了一座维多利亚式宅邸。真阴森！" />
 <aside name="spooky">
-<p>A decrepit Victorian mansion is optional, but adds to the ambiance.</p>
+<p>破旧的维多利亚式豪宅是可选的，但增添了氛围。</p>
 </aside>
-<p>There are all manner of ways that language implementations make a computer do
-what the user&rsquo;s source code commands. They can compile it to machine code,
-translate it to another high-level language, or reduce it to some bytecode
-format for a virtual machine to run. For our first interpreter, though, we are
-going to take the simplest, shortest path and execute the syntax tree itself.</p>
-<p>Right now, our parser only supports expressions. So, to &ldquo;execute&rdquo; code, we will
-evaluate an expression and produce a value. For each kind of expression syntax
-we can parse<span class="em">&mdash;</span>literal, operator, etc.<span class="em">&mdash;</span>we need a corresponding chunk of code
-that knows how to evaluate that tree and produce a result. That raises two
-questions:</p>
+<p>语言实现可以通过多种方式让计算机执行用户源代码的命令。他们可以将其编译为机器代码，将其翻译为另一种高级语言，或者将其简化为某种字节码格式以供虚拟机运行。不过，对于我们的第一个解释器，我们将采用最简单、最短的路径并执行语法树本身。</p>
+<p>目前我们的语法分析器仅支持表达式。因此，为了“执行”代码，我们将求值表达式并产生一个值。对于每种表达式语法，我们可以解析<span class="em">——</span>字面量、运算符等。<span class="em">——</span>我们需要相应的块代码，它知道如何求值该树并生成结果。这就提出了两个问题：</p>
 <ol>
 <li>
-<p>What kinds of values do we produce?</p>
+<p>我们会创建哪些类型的值？</p>
 </li>
 <li>
-<p>How do we organize those chunks of code?</p>
+<p>我们如何组织那些块的代码呢？</p>
 </li>
 </ol>
-<p>Taking them on one at a time<span class="ellipse">&thinsp;.&thinsp;.&thinsp;.&nbsp;</span></p>
-<h2><a href="#representing-values" id="representing-values"><small>7&#8202;.&#8202;1</small>Representing Values</a></h2>
-<p>In Lox, <span name="value">values</span> are created by literals, computed by
-expressions, and stored in variables. The user sees these as <em>Lox</em> objects, but
-they are implemented in the underlying language our interpreter is written in.
-That means bridging the lands of Lox&rsquo;s dynamic typing and Java&rsquo;s static types. A
-variable in Lox can store a value of any (Lox) type, and can even store values
-of different types at different points in time. What Java type might we use to
-represent that?</p>
+<p>一次对付一个<span class="ellipse"> …… </span></p>
+<h2><a href="#representing-values" id="representing-values"><small>7&#8202;.&#8202;1</small>表示值</a></h2>
+<p>在 Lox 中，<span name="value">值</span>由字面量创建，由表达式计算，并存储在变量中。用户将它们视为 <em>Lox</em> 对象，但它们是用我们编写解释器的底层语言实现的。这意味着桥接 Lox 的动态类型和 Java 的静态类型。 Lox 中的变量可以存储任意（Lox）类型的值，甚至可以存储不同时间点不同类型的值。我们可以使用什么 Java 类型来表示它？</p>
 <aside name="value">
-<p>Here, I&rsquo;m using &ldquo;value&rdquo; and &ldquo;object&rdquo; pretty much interchangeably.</p>
-<p>Later in the C interpreter we&rsquo;ll make a slight distinction between them, but
-that&rsquo;s mostly to have unique terms for two different corners of the
-implementation<span class="em">&mdash;</span>in-place versus heap-allocated data. From the user&rsquo;s
-perspective, the terms are synonymous.</p>
+<p>在这里，我几乎可以互换使用“值”和“对象”。</p>
+<p>稍后在 C 解释器中，我们将对它们进行细微的区分，但这主要是为了对实现的两个不同角落有独特的术语<span class="em">——</span>就地数据与堆分配的数据。从用户的角度来看，这些术语是同义词。</p>
 </aside>
-<p>Given a Java variable with that static type, we must also be able to determine
-which kind of value it holds at runtime. When the interpreter executes a <code>+</code>
-operator, it needs to tell if it is adding two numbers or concatenating two
-strings. Is there a Java type that can hold numbers, strings, Booleans, and
-more? Is there one that can tell us what its runtime type is? There is! Good old
-java.lang.Object.</p>
-<p>In places in the interpreter where we need to store a Lox value, we can use
-Object as the type. Java has boxed versions of its primitive types that all
-subclass Object, so we can use those for Lox&rsquo;s built-in types:</p><table>
+<p>给定一个具有该静态类型的 Java 变量，我们还必须能判断它在运行时保存的是哪种值。解释器执行 <code>+</code> 运算符时，需要分清是在把两个数字相加，还是在拼接两个字符串。有哪种 Java 类型能够保存数字、字符串、布尔值等各种值？又能告诉我们运行时类型是什么？有！就是熟悉的 java.lang.Object。</p>
+<p>在解释器中需要保存 Lox 值的地方，可以使用 Object 类型。Java 的基本类型都有装箱后的类型，它们都是 Object 的子类，因此可以用这些类型来表示 Lox 的内置类型：</p><table>
 <thead>
 <tr>
-  <td>Lox type</td>
-  <td>Java representation</td>
+  <td>Lox 类型</td>
+  <td>Java 表示</td>
 </tr>
 </thead>
 <tbody>
 <tr>
-  <td>Any Lox value</td>
+  <td>任何 Lox 值</td>
   <td>Object</td>
 </tr>
 <tr>
@@ -163,122 +135,76 @@ subclass Object, so we can use those for Lox&rsquo;s built-in types:</p><table>
   <td><code>null</code></td>
 </tr>
 <tr>
-  <td>Boolean</td>
+  <td>布尔值</td>
   <td>Boolean</td>
 </tr>
 <tr>
-  <td>number</td>
+  <td>数字</td>
   <td>Double</td>
 </tr>
 <tr>
-  <td>string</td>
+  <td>字符串</td>
   <td>String</td>
 </tr>
 </tbody>
 </table>
-<p>Given a value of static type Object, we can determine if the runtime value is a
-number or a string or whatever using Java&rsquo;s built-in <code>instanceof</code> operator. In
-other words, the <span name="jvm">JVM</span>&rsquo;s own object representation
-conveniently gives us everything we need to implement Lox&rsquo;s built-in types.
-We&rsquo;ll have to do a little more work later when we add Lox&rsquo;s notions of
-functions, classes, and instances, but Object and the boxed primitive classes
-are sufficient for the types we need right now.</p>
+<p>给定一个静态类型 Object 的值，我们可以使用 Java 的内置 <code>instanceof</code> 运算符来确定运行时值是数字还是字符串或其他任何值。换句话说，<span name="jvm">JVM</span>自己的对象表示方便地为我们提供了实现 Lox 内置类型所需的一切。稍后当我们添加 Lox 的函数、类和实例的概念时，我们还需要做更多的工作，但是 Object 和装箱的原始类足以满足我们现在需要的类型。</p>
 <aside name="jvm">
-<p>Another thing we need to do with values is manage their memory, and Java does
-that too. A handy object representation and a really nice garbage collector are
-the main reasons we&rsquo;re writing our first interpreter in Java.</p>
+<p>我们需要对值做的另一件事是管理它们的内存，Java 也做到了这一点。方便的对象表示和非常漂亮的垃圾回收器是我们在 Java 中编写第一个解释器的主要原因。</p>
 </aside>
-<h2><a href="#evaluating-expressions" id="evaluating-expressions"><small>7&#8202;.&#8202;2</small>Evaluating Expressions</a></h2>
-<p>Next, we need blobs of code to implement the evaluation logic for each kind of
-expression we can parse. We could stuff that code into the syntax tree classes
-in something like an <code>interpret()</code> method. In effect, we could tell each syntax
-tree node, &ldquo;Interpret thyself&rdquo;. This is the Gang of Four&rsquo;s
-<a href="https://en.wikipedia.org/wiki/Interpreter_pattern">Interpreter design pattern</a>. It&rsquo;s a neat pattern, but like I mentioned
-earlier, it gets messy if we jam all sorts of logic into the tree classes.</p>
-<p>Instead, we&rsquo;re going to reuse our groovy <a href="representing-code.html#the-visitor-pattern">Visitor pattern</a>. In the previous
-chapter, we created an AstPrinter class. It took in a syntax tree and
-recursively traversed it, building up a string which it ultimately returned.
-That&rsquo;s almost exactly what a real interpreter does, except instead of
-concatenating strings, it computes values.</p>
-<p>We start with a new class.</p>
-<div class="codehilite"><div class="source-file"><em>lox/Interpreter.java</em><br>
-create new file</div>
+<h2><a href="#evaluating-expressions" id="evaluating-expressions"><small>7&#8202;.&#8202;2</small>表达式求值</a></h2>
+<p>接下来，我们需要大量代码来为我们可以解析的每种表达式实现求值逻辑。我们可以将该代码填充到语法树类中，例如 <code>interpret()</code> 方法。实际上，我们可以告诉每个语法树节点“解释你自己”。这就是四人帮的<a href="https://en.wikipedia.org/wiki/Interpreter_pattern">Interpreter 设计模式</a>。这是一个简洁的模式，但就像我之前提到的，如果我们将各种逻辑塞进树类中，它就会变得混乱。</p>
+<p>相反，我们会复用出色的<a href="representing-code.html#the-visitor-pattern">访问者模式</a>。上一章创建了 AstPrinter 类，它接收语法树，递归遍历它，构建一个最终返回的字符串。这几乎就是真正的解释器所做的事，只是解释器计算值，而不是拼接字符串。</p>
+<p>我们先创建一个新类。</p>
+<div class="codehilite"><div class="source-file"><em>lox/Interpreter.java</em> <br>创建新文件</div>
 <pre><span class="k">package</span> <span class="i">com.craftinginterpreters.lox</span>;
 
 <span class="k">class</span> <span class="t">Interpreter</span> <span class="k">implements</span> <span class="t">Expr</span>.<span class="t">Visitor</span>&lt;<span class="t">Object</span>&gt; {
 }
 </pre></div>
-<div class="source-file-narrow"><em>lox/Interpreter.java</em>, create new file</div>
+<div class="source-file-narrow"><em>lox/Interpreter.java</em>，创建新文件</div>
 
-<p>The class declares that it&rsquo;s a visitor. The return type of the visit methods
-will be Object, the root class that we use to refer to a Lox value in our Java
-code. To satisfy the Visitor interface, we need to define visit methods for each
-of the four expression tree classes our parser produces. We&rsquo;ll start with the
-simplest<span class="ellipse">&thinsp;.&thinsp;.&thinsp;.&nbsp;</span></p>
-<h3><a href="#evaluating-literals" id="evaluating-literals"><small>7&#8202;.&#8202;2&#8202;.&#8202;1</small>Evaluating literals</a></h3>
-<p>The leaves of an expression tree<span class="em">&mdash;</span>the atomic bits of syntax that all other
-expressions are composed of<span class="em">&mdash;</span>are <span name="leaf">literals</span>. Literals
-are almost values already, but the distinction is important. A literal is a <em>bit
-of syntax</em> that produces a value. A literal always appears somewhere in the
-user&rsquo;s source code. Lots of values are produced by computation and don&rsquo;t exist
-anywhere in the code itself. Those aren&rsquo;t literals. A literal comes from the
-parser&rsquo;s domain. Values are an interpreter concept, part of the runtime&rsquo;s world.</p>
+<p>这个类声明自己是访问者。访问方法的返回类型是 Object，也就是 Java 代码中用于表示 Lox 值的根类。为了实现 Visitor 接口，我们需要为语法分析器生成的四种表达式树类分别定义访问方法。先从最简单的一种开始<span class="ellipse">……</span></p>
+<h3><a href="#evaluating-literals" id="evaluating-literals"><small>7&#8202;.&#8202;2&#8202;.&#8202;1</small>字面量求值</a></h3>
+<p>表达式树的叶子<span class="em">——</span>组成其他所有表达式的、不可再分的语法单元<span class="em">——</span>就是<span name="leaf">字面量</span>。字面量已经很接近值，但两者的区别很重要。字面量是产生值的<em>语法片段</em>，总会出现在用户源代码的某处。许多值通过计算产生，在代码本身中并不存在，它们就不是字面量。字面量属于语法分析器的领域，而值是解释器的概念，属于运行时的世界。</p>
 <aside name="leaf">
-<p>In the <a href="statements-and-state.html">next chapter</a>, when we implement variables, we&rsquo;ll add identifier
-expressions, which are also leaf nodes.</p>
+<p>在<a href="statements-and-state.html">下一章</a>中，当我们实现变量时，我们将添加标识符表达式，它们也是叶子节点。</p>
 </aside>
-<p>So, much like we converted a literal <em>token</em> into a literal <em>syntax tree node</em>
-in the parser, now we convert the literal tree node into a runtime value. That
-turns out to be trivial.</p>
-<div class="codehilite"><div class="source-file"><em>lox/Interpreter.java</em><br>
-in class <em>Interpreter</em></div>
+<p>因此，就像我们将字面量 <em>词法单元</em> 转换为语法分析器中的字面量 <em>语法树节点</em>一样，现在我们将字面量树节点转换为运行时值。事实证明这是微不足道的。</p>
+<div class="codehilite"><div class="source-file"><em>lox/Interpreter.java</em><br> 类 <em>Interpreter</em></div>
 <pre>  <span class="a">@Override</span>
   <span class="k">public</span> <span class="t">Object</span> <span class="i">visitLiteralExpr</span>(<span class="t">Expr</span>.<span class="t">Literal</span> <span class="i">expr</span>) {
     <span class="k">return</span> <span class="i">expr</span>.<span class="i">value</span>;
   }
 </pre></div>
-<div class="source-file-narrow"><em>lox/Interpreter.java</em>, in class <em>Interpreter</em></div>
+<div class="source-file-narrow"><em>lox/Interpreter.java</em>，<em>Interpreter</em> 类</div>
 
-<p>We eagerly produced the runtime value way back during scanning and stuffed it in
-the token. The parser took that value and stuck it in the literal tree node,
-so to evaluate a literal, we simply pull it back out.</p>
-<h3><a href="#evaluating-parentheses" id="evaluating-parentheses"><small>7&#8202;.&#8202;2&#8202;.&#8202;2</small>Evaluating parentheses</a></h3>
-<p>The next simplest node to evaluate is grouping<span class="em">&mdash;</span>the node you get as a result
-of using explicit parentheses in an expression.</p>
-<div class="codehilite"><div class="source-file"><em>lox/Interpreter.java</em><br>
-in class <em>Interpreter</em></div>
+<p>我们早在词法分析期间就迫不及待地制作了运行时值并将其塞进词法单元中。 语法分析器获取该值并将其粘贴在字面量树节点中，因此要求值字面量，我们只需将其拉出即可。</p>
+<h3><a href="#evaluating-parentheses" id="evaluating-parentheses"><small>7&#8202;.&#8202;2&#8202;.&#8202;2</small>括号表达式求值</a></h3>
+<p>要求值的下一个最简单的节点是分组<span class="em">——</span>由于在表达式中使用显式括号而获得的节点。</p>
+<div class="codehilite"><div class="source-file"><em>lox/Interpreter.java</em><br> 类 <em>Interpreter</em></div>
 <pre>  <span class="a">@Override</span>
   <span class="k">public</span> <span class="t">Object</span> <span class="i">visitGroupingExpr</span>(<span class="t">Expr</span>.<span class="t">Grouping</span> <span class="i">expr</span>) {
     <span class="k">return</span> <span class="i">evaluate</span>(<span class="i">expr</span>.<span class="i">expression</span>);
   }
 </pre></div>
-<div class="source-file-narrow"><em>lox/Interpreter.java</em>, in class <em>Interpreter</em></div>
+<div class="source-file-narrow"><em>lox/Interpreter.java</em>，<em>Interpreter</em> 类</div>
 
-<p>A <span name="grouping">grouping</span> node has a reference to an inner node
-for the expression contained inside the parentheses. To evaluate the grouping
-expression itself, we recursively evaluate that subexpression and return it.</p>
-<p>We rely on this helper method which simply sends the expression back into the
-interpreter&rsquo;s visitor implementation:</p>
+<p><span name="grouping">grouping</span> 节点具有对括号内包含的表达式的内部节点的引用。为了计算分组表达式本身，我们递归地计算该子表达式并返回它。</p>
+<p>我们使用这个辅助方法，它只是把表达式送回解释器的访问者实现：</p>
 <aside name="grouping">
-<p>Some parsers don&rsquo;t define tree nodes for parentheses. Instead, when parsing a
-parenthesized expression, they simply return the node for the inner expression.
-We do create a node for parentheses in Lox because we&rsquo;ll need it later to
-correctly handle the left-hand sides of assignment expressions.</p>
+<p>有些语法分析器没有定义括号的树节点。相反，当语法分析是带括号的表达式时，它们只是返回内部表达式的节点。我们确实为 Lox 中的括号创建了一个节点，因为稍后我们将需要它来正确处理赋值表达式的左侧。</p>
 </aside>
-<div class="codehilite"><div class="source-file"><em>lox/Interpreter.java</em><br>
-in class <em>Interpreter</em></div>
+<div class="codehilite"><div class="source-file"><em>lox/Interpreter.java</em><br> 类 <em>Interpreter</em></div>
 <pre>  <span class="k">private</span> <span class="t">Object</span> <span class="i">evaluate</span>(<span class="t">Expr</span> <span class="i">expr</span>) {
     <span class="k">return</span> <span class="i">expr</span>.<span class="i">accept</span>(<span class="k">this</span>);
   }
 </pre></div>
-<div class="source-file-narrow"><em>lox/Interpreter.java</em>, in class <em>Interpreter</em></div>
+<div class="source-file-narrow"><em>lox/Interpreter.java</em>，<em>Interpreter</em> 类</div>
 
-<h3><a href="#evaluating-unary-expressions" id="evaluating-unary-expressions"><small>7&#8202;.&#8202;2&#8202;.&#8202;3</small>Evaluating unary expressions</a></h3>
-<p>Like grouping, unary expressions have a single subexpression that we must
-evaluate first. The difference is that the unary expression itself does a little
-work afterwards.</p>
-<div class="codehilite"><div class="source-file"><em>lox/Interpreter.java</em><br>
-add after <em>visitLiteralExpr</em>()</div>
+<h3><a href="#evaluating-unary-expressions" id="evaluating-unary-expressions"><small>7&#8202;.&#8202;2&#8202;.&#8202;3</small>一元表达式求值</a></h3>
+<p>与分组一样，一元表达式有一个我们必须首先计算的子表达式。不同之处在于一元表达式本身随后做了一些工作。</p>
+<div class="codehilite"><div class="source-file"><em>lox/Interpreter.java</em> <br>在<em>visitLiteralExpr</em> ()后添加</div>
 <pre>  <span class="a">@Override</span>
   <span class="k">public</span> <span class="t">Object</span> <span class="i">visitUnaryExpr</span>(<span class="t">Expr</span>.<span class="t">Unary</span> <span class="i">expr</span>) {
     <span class="t">Object</span> <span class="i">right</span> = <span class="i">evaluate</span>(<span class="i">expr</span>.<span class="i">right</span>);
@@ -292,74 +218,46 @@ add after <em>visitLiteralExpr</em>()</div>
     <span class="k">return</span> <span class="k">null</span>;
   }
 </pre></div>
-<div class="source-file-narrow"><em>lox/Interpreter.java</em>, add after <em>visitLiteralExpr</em>()</div>
+<div class="source-file-narrow"><em>lox/Interpreter.java</em>，添加在 <em>visitLiteralExpr</em> () 之后</div>
 
-<p>First, we evaluate the operand expression. Then we apply the unary operator
-itself to the result of that. There are two different unary expressions,
-identified by the type of the operator token.</p>
-<p>Shown here is <code>-</code>, which negates the result of the subexpression. The
-subexpression must be a number. Since we don&rsquo;t <em>statically</em> know that in Java,
-we <span name="cast">cast</span> it before performing the operation. This type
-cast happens at runtime when the <code>-</code> is evaluated. That&rsquo;s the core of what makes
-a language dynamically typed right there.</p>
+<p>首先我们评测一下操作数表达式。然后我们将一元运算符本身应用于其结果。有两个不同的一元表达式，由运算符词法单元的类型标识。</p>
+<p>这里显示的是 <code>-</code>，它否定子表达式的结果。子表达式必须是数字。由于我们<em>静态</em>不知道 Java 中的情况，因此我们在执行操作之前<span name="cast">强制转换</span>它。当求值 <code>-</code> 时，这种类型转换发生在运行时。这就是动态类型的语言的核心。</p>
 <aside name="cast">
-<p>You&rsquo;re probably wondering what happens if the cast fails. Fear not, we&rsquo;ll get
-into that soon.</p>
+<p>你可能想知道如果转换失败会发生什么。别担心，我们很快就会讨论这个问题。</p>
 </aside>
-<p>You can start to see how evaluation recursively traverses the tree. We can&rsquo;t
-evaluate the unary operator itself until after we evaluate its operand
-subexpression. That means our interpreter is doing a <strong>post-order traversal</strong><span class="em">&mdash;</span>each node evaluates its children before doing its own work.</p>
-<p>The other unary operator is logical not.</p>
+<p>你可以开始看看求值是如何递归遍历树的。在计算一元操作数子表达式之前，我们无法计算一元运算符本身。这意味着我们的解释器正在进行<strong>后序遍历</strong><span class="em">——</span>每个节点在完成自己的工作之前求值其子节点。</p>
+<p>另一个一元运算符逻辑不是。</p>
 <div class="codehilite"><pre class="insert-before">    switch (expr.operator.type) {
-</pre><div class="source-file"><em>lox/Interpreter.java</em><br>
-in <em>visitUnaryExpr</em>()</div>
+</pre><div class="source-file"><em>lox/Interpreter.java</em> <br> 在 <em>visitUnaryExpr</em> ()</div>
 <pre class="insert">      <span class="k">case</span> <span class="i">BANG</span>:
         <span class="k">return</span> !<span class="i">isTruthy</span>(<span class="i">right</span>);
 </pre><pre class="insert-after">      case MINUS:
 </pre></div>
-<div class="source-file-narrow"><em>lox/Interpreter.java</em>, in <em>visitUnaryExpr</em>()</div>
+<div class="source-file-narrow"><em>lox/Interpreter.java</em>，在 <em>visitUnaryExpr</em> ()</div>
 
-<p>The implementation is simple, but what is this &ldquo;truthy&rdquo; thing about? We need to
-make a little side trip to one of the great questions of Western philosophy:
-<em>What is truth?</em></p>
-<h3><a href="#truthiness-and-falsiness" id="truthiness-and-falsiness"><small>7&#8202;.&#8202;2&#8202;.&#8202;4</small>Truthiness and falsiness</a></h3>
-<p>OK, maybe we&rsquo;re not going to really get into the universal question, but at
-least inside the world of Lox, we need to decide what happens when you use
-something other than <code>true</code> or <code>false</code> in a logic operation like <code>!</code> or any
-other place where a Boolean is expected.</p>
-<p>We <em>could</em> just say it&rsquo;s an error because we don&rsquo;t roll with implicit
-conversions, but most dynamically typed languages aren&rsquo;t that ascetic. Instead,
-they take the universe of values of all types and partition them into two sets,
-one of which they define to be &ldquo;true&rdquo;, or &ldquo;truthful&rdquo;, or (my favorite) &ldquo;truthy&rdquo;,
-and the rest which are &ldquo;false&rdquo; or &ldquo;falsey&rdquo;. This partitioning is somewhat
-arbitrary and gets <span name="weird">weird</span> in a few languages.</p>
+<p>实现很简单，但是这个“真值”是做什么用的呢？我们需要顺便探讨一下西方哲学的重大问题之一：<em>什么是真理？</em></p>
+<h3><a href="#truthiness-and-falsiness" id="truthiness-and-falsiness"><small>7&#8202;.&#8202;2&#8202;.&#8202;4</small>真值与假值</a></h3>
+<p>好吧，我们也许不打算深入讨论那个普遍性问题，但至少在 Lox 的世界里，需要决定：用 <code>true</code> 和 <code>false</code> 之外的值进行逻辑运算，比如 <code>!</code>，或者用在其他需要布尔值的地方，会发生什么。</p>
+<p>我们<em>可以</em>只是说这是一个错误，因为我们不支持隐式转换，但大多数动态类型的语言并不是那么禁欲。相反，他们将所有类型的值划分为两组，其中一组定义为“true”或“truthful”，或（我最喜欢的）“真值”，其余的为“false”或“假值”。这种划分有些随意，并且在某些语言中会变得<span name="weird">奇怪</span>。</p>
 <aside name="weird" class="bottom">
-<p>In JavaScript, strings are truthy, but empty strings are not. Arrays are truthy
-but empty arrays are<span class="ellipse">&thinsp;.&thinsp;.&thinsp;.&nbsp;</span>also truthy. The number <code>0</code> is falsey, but the <em>string</em>
-<code>"0"</code> is truthy.</p>
-<p>In Python, empty strings are falsey like in JS, but other empty sequences are
-falsey too.</p>
-<p>In PHP, both the number <code>0</code> and the string <code>"0"</code> are falsey. Most other
-non-empty strings are truthy.</p>
-<p>Get all that?</p>
+<p>在 JavaScript 中，字符串是真值，但空字符串不是。 数组是真值但空数组是<span class="ellipse"> …… </span>还有真值。数字 <code>0</code> 是假值，但<em>字符串</em> <code>"0"</code> 是真值。</p>
+<p>在 Python 中，空字符串是假值，就像 JS 一样，但其他空序列也是假值。</p>
+<p>在 PHP 中，数字 <code>0</code> 和字符串 <code>"0"</code> 都是假值。大多数其他非空字符串是真值。</p>
+<p>明白这一切了吗？</p>
 </aside>
-<p>Lox follows Ruby&rsquo;s simple rule: <code>false</code> and <code>nil</code> are falsey, and everything else
-is truthy. We implement that like so:</p>
-<div class="codehilite"><div class="source-file"><em>lox/Interpreter.java</em><br>
-add after <em>visitUnaryExpr</em>()</div>
+<p>Lox 遵循 Ruby 的简单规则：<code>false</code> 和 <code>nil</code> 是假值，其他一切都是真值。我们像这样实现：</p>
+<div class="codehilite"><div class="source-file"><em>lox/Interpreter.java</em> <br>在<em>visitUnaryExpr</em> ()后添加</div>
 <pre>  <span class="k">private</span> <span class="t">boolean</span> <span class="i">isTruthy</span>(<span class="t">Object</span> <span class="i">object</span>) {
     <span class="k">if</span> (<span class="i">object</span> == <span class="k">null</span>) <span class="k">return</span> <span class="k">false</span>;
     <span class="k">if</span> (<span class="i">object</span> <span class="k">instanceof</span> <span class="t">Boolean</span>) <span class="k">return</span> (<span class="t">boolean</span>)<span class="i">object</span>;
     <span class="k">return</span> <span class="k">true</span>;
   }
 </pre></div>
-<div class="source-file-narrow"><em>lox/Interpreter.java</em>, add after <em>visitUnaryExpr</em>()</div>
+<div class="source-file-narrow"><em>lox/Interpreter.java</em>，添加在 <em>visitUnaryExpr</em> () 之后</div>
 
-<h3><a href="#evaluating-binary-operators" id="evaluating-binary-operators"><small>7&#8202;.&#8202;2&#8202;.&#8202;5</small>Evaluating binary operators</a></h3>
-<p>On to the last expression tree class, binary operators. There&rsquo;s a handful of
-them, and we&rsquo;ll start with the arithmetic ones.</p>
-<div class="codehilite"><div class="source-file"><em>lox/Interpreter.java</em><br>
-add after <em>evaluate</em>()</div>
+<h3><a href="#evaluating-binary-operators" id="evaluating-binary-operators"><small>7&#8202;.&#8202;2&#8202;.&#8202;5</small>二元运算符求值</a></h3>
+<p>到最后一个表达式树类，二元运算符。其中有一些，我们将从算术开始。</p>
+<div class="codehilite"><div class="source-file"><em>lox/Interpreter.java</em> <br>在<em>evaluate</em> ()后添加</div>
 <pre>  <span class="a">@Override</span>
   <span class="k">public</span> <span class="t">Object</span> <span class="i">visitBinaryExpr</span>(<span class="t">Expr</span>.<span class="t">Binary</span> <span class="i">expr</span>) {
     <span class="t">Object</span> <span class="i">left</span> = <span class="i">evaluate</span>(<span class="i">expr</span>.<span class="i">left</span>);
@@ -378,24 +276,18 @@ add after <em>evaluate</em>()</div>
     <span class="k">return</span> <span class="k">null</span>;
   }
 </pre></div>
-<div class="source-file-narrow"><em>lox/Interpreter.java</em>, add after <em>evaluate</em>()</div>
+<div class="source-file-narrow"><em>lox/Interpreter.java</em>，添加在 <em>evaluate</em> () 之后</div>
 
 <aside name="left">
-<p>Did you notice we pinned down a subtle corner of the language semantics here?
-In a binary expression, we evaluate the operands in left-to-right order. If
-those operands have side effects, that choice is user visible, so this isn&rsquo;t
-simply an implementation detail.</p>
-<p>If we want our two interpreters to be consistent (hint: we do), we&rsquo;ll need to
-make sure clox does the same thing.</p>
+<p>你是否注意到我们在这里固定了语言语义的一个微妙角落？在二元表达式中，我们按从左到右的顺序求值操作数。如果这些操作数有副作用，则该选择是用户可见的，因此这不仅仅是一个实现细节。</p>
+<p>如果我们希望两个解释器保持一致（提示：我们确实这样做），我们需要确保 clox 做同样的事情。</p>
 </aside>
-<p>I think you can figure out what&rsquo;s going on here. The main difference from the
-unary negation operator is that we have two operands to evaluate.</p>
-<p>I left out one arithmetic operator because it&rsquo;s a little special.</p>
+<p>我想你可以弄清楚这里发生了什么。与一元取负运算符的主要区别在于我们有两个操作数来求值。</p>
+<p>我遗漏了一个算术运算符，因为它有点特殊。</p>
 <div class="codehilite"><pre class="insert-before">    switch (expr.operator.type) {
       case MINUS:
         return (double)left - (double)right;
-</pre><div class="source-file"><em>lox/Interpreter.java</em><br>
-in <em>visitBinaryExpr</em>()</div>
+</pre><div class="source-file"><em>lox/Interpreter.java</em> <br> 在 <em>visitBinaryExpr</em> ()</div>
 <pre class="insert">      <span class="k">case</span> <span class="i">PLUS</span>:
         <span class="k">if</span> (<span class="i">left</span> <span class="k">instanceof</span> <span class="t">Double</span> &amp;&amp; <span class="i">right</span> <span class="k">instanceof</span> <span class="t">Double</span>) {
           <span class="k">return</span> (<span class="t">double</span>)<span class="i">left</span> + (<span class="t">double</span>)<span class="i">right</span>;
@@ -408,25 +300,16 @@ in <em>visitBinaryExpr</em>()</div>
         <span class="k">break</span>;
 </pre><pre class="insert-after">      case SLASH:
 </pre></div>
-<div class="source-file-narrow"><em>lox/Interpreter.java</em>, in <em>visitBinaryExpr</em>()</div>
+<div class="source-file-narrow"><em>lox/Interpreter.java</em>，在 <em>visitBinaryExpr</em> ()</div>
 
-<p>The <code>+</code> operator can also be used to concatenate two strings. To handle that, we
-don&rsquo;t just assume the operands are a certain type and <em>cast</em> them, we
-dynamically <em>check</em> the type and choose the appropriate operation. This is why
-we need our object representation to support <code>instanceof</code>.</p>
+<p><code>+</code> 运算符也可用于连接两个字符串。为了解决这个问题，我们不只是假设操作数是某种类型并<em>转换</em>它们，我们动态地<em>检查</em>类型并选择适当的操作。这就是为什么我们需要对象表示来支持 <code>instanceof</code>。</p>
 <aside name="plus">
-<p>We could have defined an operator specifically for string concatenation. That&rsquo;s
-what Perl (<code>.</code>), Lua (<code>..</code>), Smalltalk (<code>,</code>), Haskell (<code>++</code>), and others do.</p>
-<p>I thought it would make Lox a little more approachable to use the same syntax as
-Java, JavaScript, Python, and others. This means that the <code>+</code> operator is
-<strong>overloaded</strong> to support both adding numbers and concatenating strings. Even in
-languages that don&rsquo;t use <code>+</code> for strings, they still often overload it for
-adding both integers and floating-point numbers.</p>
+<p>我们可以专门为字符串连接定义一个运算符。这就是 Perl (<code>.</code>)、Lua (<code>..</code>)、Smalltalk (<code>,</code>)、Haskell (<code>++</code>) 和其他语言所做的事情。</p>
+<p>我认为使用与 Java、JavaScript、Python 等相同的语法会让 Lox 更容易上手。这意味着 <code>+</code> 运算符已<strong>重载</strong>以支持添加数字和连接字符串。即使在不使用 <code>+</code> 表示字符串的语言中，它们仍然经常重载它以添加整数和浮点数。</p>
 </aside>
-<p>Next up are the comparison operators.</p>
+<p>接下来是对比运算符。</p>
 <div class="codehilite"><pre class="insert-before">    switch (expr.operator.type) {
-</pre><div class="source-file"><em>lox/Interpreter.java</em><br>
-in <em>visitBinaryExpr</em>()</div>
+</pre><div class="source-file"><em>lox/Interpreter.java</em> <br> 在 <em>visitBinaryExpr</em> ()</div>
 <pre class="insert">      <span class="k">case</span> <span class="i">GREATER</span>:
         <span class="k">return</span> (<span class="t">double</span>)<span class="i">left</span> &gt; (<span class="t">double</span>)<span class="i">right</span>;
       <span class="k">case</span> <span class="i">GREATER_EQUAL</span>:
@@ -437,29 +320,22 @@ in <em>visitBinaryExpr</em>()</div>
         <span class="k">return</span> (<span class="t">double</span>)<span class="i">left</span> &lt;= (<span class="t">double</span>)<span class="i">right</span>;
 </pre><pre class="insert-after">      case MINUS:
 </pre></div>
-<div class="source-file-narrow"><em>lox/Interpreter.java</em>, in <em>visitBinaryExpr</em>()</div>
+<div class="source-file-narrow"><em>lox/Interpreter.java</em>，在 <em>visitBinaryExpr</em> ()</div>
 
-<p>They are basically the same as arithmetic. The only difference is that where the
-arithmetic operators produce a value whose type is the same as the operands
-(numbers or strings), the comparison operators always produce a Boolean.</p>
-<p>The last pair of operators are equality.</p>
-<div class="codehilite"><div class="source-file"><em>lox/Interpreter.java</em><br>
-in <em>visitBinaryExpr</em>()</div>
+<p>它们与算术基本相同。唯一的区别是，算术运算符生成的值与操作数（数字或字符串）相同，而比较运算符始终生成布尔。</p>
+<p>最后一对运算符相等。</p>
+<div class="codehilite"><div class="source-file"><em>lox/Interpreter.java</em> <br> 在 <em>visitBinaryExpr</em> ()</div>
 <pre>      <span class="k">case</span> <span class="i">BANG_EQUAL</span>: <span class="k">return</span> !<span class="i">isEqual</span>(<span class="i">left</span>, <span class="i">right</span>);
       <span class="k">case</span> <span class="i">EQUAL_EQUAL</span>: <span class="k">return</span> <span class="i">isEqual</span>(<span class="i">left</span>, <span class="i">right</span>);
 </pre></div>
-<div class="source-file-narrow"><em>lox/Interpreter.java</em>, in <em>visitBinaryExpr</em>()</div>
+<div class="source-file-narrow"><em>lox/Interpreter.java</em>，在 <em>visitBinaryExpr</em> ()</div>
 
-<p>Unlike the comparison operators which require numbers, the equality operators
-support operands of any type, even mixed ones. You can&rsquo;t ask Lox if 3 is <em>less</em>
-than <code>"three"</code>, but you can ask if it&rsquo;s <span name="equal"><em>equal</em></span> to
-it.</p>
+<p>与需要数字的比较运算符不同，等式运算符支持任何类型的操作数，甚至是混合类型。你不能询问 Lox 3 是否<em>小于</em> <code>"three"</code>，但你可以询问它是否<span name="equal"><em>等于</em></span>。</p>
 <aside name="equal">
-<p>Spoiler alert: it&rsquo;s not.</p>
+<p>剧透警告：事实并非如此。</p>
 </aside>
-<p>Like truthiness, the equality logic is hoisted out into a separate method.</p>
-<div class="codehilite"><div class="source-file"><em>lox/Interpreter.java</em><br>
-add after <em>isTruthy</em>()</div>
+<p>与真实性一样，相等逻辑被提升到单独的方法中。</p>
+<div class="codehilite"><div class="source-file"><em>lox/Interpreter.java</em> <br>在<em>isTruthy</em> ()后添加</div>
 <pre>  <span class="k">private</span> <span class="t">boolean</span> <span class="i">isEqual</span>(<span class="t">Object</span> <span class="i">a</span>, <span class="t">Object</span> <span class="i">b</span>) {
     <span class="k">if</span> (<span class="i">a</span> == <span class="k">null</span> &amp;&amp; <span class="i">b</span> == <span class="k">null</span>) <span class="k">return</span> <span class="k">true</span>;
     <span class="k">if</span> (<span class="i">a</span> == <span class="k">null</span>) <span class="k">return</span> <span class="k">false</span>;
@@ -467,108 +343,57 @@ add after <em>isTruthy</em>()</div>
     <span class="k">return</span> <span class="i">a</span>.<span class="i">equals</span>(<span class="i">b</span>);
   }
 </pre></div>
-<div class="source-file-narrow"><em>lox/Interpreter.java</em>, add after <em>isTruthy</em>()</div>
+<div class="source-file-narrow"><em>lox/Interpreter.java</em>，添加在 <em>isTruthy</em> () 之后</div>
 
-<p>This is one of those corners where the details of how we represent Lox objects
-in terms of Java matter. We need to correctly implement <em>Lox&rsquo;s</em> notion of
-equality, which may be different from Java&rsquo;s.</p>
-<p>Fortunately, the two are pretty similar. Lox doesn&rsquo;t do implicit conversions in
-equality and Java does not either. We do have to handle <code>nil</code>/<code>null</code> specially
-so that we don&rsquo;t throw a NullPointerException if we try to call <code>equals()</code> on
-<code>null</code>. Otherwise, we&rsquo;re fine. Java&rsquo;s <span name="nan"><code>equals()</code></span> method
-on Boolean, Double, and String have the behavior we want for Lox.</p>
+<p>这是我们如何用 Java 表示 Lox 对象的细节很重要的角落之一。我们需要正确实现<em>Lox 的</em>平等概念，这可能与 Java 的不同。</p>
+<p>幸运的是，两者很相似。Lox 在相等判断中不进行隐式转换，Java 也不进行。我们需要特殊处理 <code>nil</code>/<code>null</code>，这样，尝试调用 <code>equals()</code> 时，即使接收者是 <code>null</code>，也不会抛出 NullPointerException。除此之外就没有问题了。Java 在 Boolean、Double 和 String 上的 <span name="nan"><code>equals()</code></span> 方法，具有我们希望 Lox 拥有的行为。</p>
 <aside name="nan">
-<p>What do you expect this to evaluate to:</p>
+<p>你期望这会求值什么：</p>
 <div class="codehilite"><pre>(<span class="n">0</span> / <span class="n">0</span>) == (<span class="n">0</span> / <span class="n">0</span>)
 </pre></div>
-<p>According to <a href="https://en.wikipedia.org/wiki/IEEE_754">IEEE 754</a>, which specifies the behavior of double-precision
-numbers, dividing a zero by zero gives you the special <strong>NaN</strong> (&ldquo;not a number&rdquo;)
-value. Strangely enough, NaN is <em>not</em> equal to itself.</p>
-<p>In Java, the <code>==</code> operator on primitive doubles preserves that behavior, but the
-<code>equals()</code> method on the Double class does not. Lox uses the latter, so doesn&rsquo;t
-follow IEEE. These kinds of subtle incompatibilities occupy a dismaying fraction
-of language implementers&rsquo; lives.</p>
+<p>根据规定双精度数行为的 <a href="https://en.wikipedia.org/wiki/IEEE_754">IEEE 754</a> 标准，零除以零会得到特殊值 <strong>NaN</strong>，即“非数”。奇怪的是，NaN 与它自身也<em>不</em>相等。</p>
+<p>在 Java 中，原始双精度数上的 <code>==</code> 运算符保留该行为，但 Double 类上的 <code>equals()</code> 方法则不会。 Lox 使用后者，因此不遵循 IEEE。这些微妙的不兼容性占据了语言实现者生活中令人沮丧的一小部分。</p>
 </aside>
-<p>And that&rsquo;s it! That&rsquo;s all the code we need to correctly interpret a valid Lox
-expression. But what about an <em>invalid</em> one? In particular, what happens when a
-subexpression evaluates to an object of the wrong type for the operation being
-performed?</p>
-<h2><a href="#runtime-errors" id="runtime-errors"><small>7&#8202;.&#8202;3</small>Runtime Errors</a></h2>
-<p>I was cavalier about jamming casts in whenever a subexpression produces an
-Object and the operator requires it to be a number or a string. Those casts can
-fail. Even though the user&rsquo;s code is erroneous, if we want to make a <span
-name="fail">usable</span> language, we are responsible for handling that error
-gracefully.</p>
+<p>就是这样！这就是我们正确解释有效的 Lox 表达式所需的全部代码。但是如果<em>无效</em>怎么办？特别是，当子表达式计算结果为正在执行的操作的错误类型的对象时，会发生什么？</p>
+<h2><a href="#runtime-errors" id="runtime-errors"><small>7&#8202;.&#8202;3</small>运行时错误</a></h2>
+<p>前面，每当子表达式产生一个 Object，而运算符要求它是数字或字符串时，我就随手塞入一个强制类型转换。这样的转换可能失败。即使用户的代码有错，要想提供一门<span
+name="fail">可用</span>的语言，我们也有责任妥善处理错误。</p>
 <aside name="fail">
-<p>We could simply not detect or report a type error at all. This is what C does if
-you cast a pointer to some type that doesn&rsquo;t match the data that is actually
-being pointed to. C gains flexibility and speed by allowing that, but is
-also famously dangerous. Once you misinterpret bits in memory, all bets are off.</p>
-<p>Few modern languages accept unsafe operations like that. Instead, most are
-<strong>memory safe</strong> and ensure<span class="em">&mdash;</span>through a combination of static and runtime checks<span class="em">&mdash;</span>that a program can never incorrectly interpret the value stored in a piece of
-memory.</p>
+<p>我们根本无法检测或报告类型错误。如果你将指针转换为与实际指向的数据不匹配的某种类型，这就是 C 所做的事情。 C 通过允许这样做获得了灵活性和速度，但也是众所周知的危险。一旦你误解了内存中的位，一切就都失败了。</p>
+<p>很少有现代语言接受这样的不安全操作。相反，大多数语言都是<strong>内存安全的</strong>，并且<span class="em">——</span>通过结合静态检查与运行时检查<span class="em">——</span>保证程序绝不会错误地解释某块内存中存储的值。</p>
 </aside>
-<p>It&rsquo;s time for us to talk about <strong>runtime errors</strong>. I spilled a lot of ink in the
-previous chapters talking about error handling, but those were all <em>syntax</em> or
-<em>static</em> errors. Those are detected and reported before <em>any</em> code is executed.
-Runtime errors are failures that the language semantics demand we detect and
-report while the program is running (hence the name).</p>
-<p>Right now, if an operand is the wrong type for the operation being performed,
-the Java cast will fail and the JVM will throw a ClassCastException. That
-unwinds the whole stack and exits the application, vomiting a Java stack trace
-onto the user. That&rsquo;s probably not what we want. The fact that Lox is
-implemented in Java should be a detail hidden from the user. Instead, we want
-them to understand that a <em>Lox</em> runtime error occurred, and give them an error
-message relevant to our language and their program.</p>
-<p>The Java behavior does have one thing going for it, though. It correctly stops
-executing any code when the error occurs. Let&rsquo;s say the user enters some
-expression like:</p>
+<p>是时候我们来谈谈<strong>运行时错误</strong>了。我在前几章谈论错误处理时花了很多笔墨，但这些都是<em>语法</em>或<em>静态</em>错误。这些在执行<em>任何</em>代码之前都会被检测到并报告。 运行时错误是语言语义要求我们在程序运行时检测和报告的故障（因此得名）。</p>
+<p>现在，如果操作数对于正在执行的操作来说是错误的类型，则 Java 转换将失败，并且 JVM 将抛出 ClassCastException。这将展开整个栈并退出应用程序，向用户吐出 Java 栈跟踪。这可能不是我们想要的。 Lox 是在 Java 中实现的事实应该是对用户隐藏的细节。相反，我们希望他们了解发生了 <em>Lox</em> 运行时错误，并向他们提供与我们的语言及其程序相关的错误消息。</p>
+<p>不过，Java 行为确实有其好处。当错误发生时，它会正确地停止执行任何代码。假设用户输入一些表达式，例如：</p>
 <div class="codehilite"><pre><span class="n">2</span> * (<span class="n">3</span> / -<span class="s">&quot;muffin&quot;</span>)
 </pre></div>
-<p>You can&rsquo;t negate a <span name="muffin">muffin</span>, so we need to report a
-runtime error at that inner <code>-</code> expression. That in turn means we can&rsquo;t evaluate
-the <code>/</code> expression since it has no meaningful right operand. Likewise for the
-<code>*</code>. So when a runtime error occurs deep in some expression, we need to escape
-all the way out.</p>
+<p>你无法否定<span name="muffin">松饼</span>，因此我们需要在内部 <code>-</code> 表达式处报告运行时错误。这反过来意味着我们无法求值 <code>/</code> 表达式，因为它没有有意义的权利操作数。 <code>*</code> 也是如此。所以当运行时错误出现在某个表达式深处时，我们需要一路逃出去。</p>
 <aside name="muffin">
-<p>I don&rsquo;t know, man, <em>can</em> you negate a muffin?</p><img src="image/evaluating-expressions/muffin.png" alt="A muffin, negated." />
+<p>我不知道，伙计，你<em>能</em>否定松饼吗？</p><img src="image/evaluating-expressions/muffin.png" alt="一个被取负的松饼。" />
 </aside>
-<p>We could print a runtime error and then abort the process and exit the
-application entirely. That has a certain melodramatic flair. Sort of the
-programming language interpreter equivalent of a mic drop.</p>
-<p>Tempting as that is, we should probably do something a little less cataclysmic.
-While a runtime error needs to stop evaluating the <em>expression</em>, it shouldn&rsquo;t
-kill the <em>interpreter</em>. If a user is running the REPL and has a typo in a line
-of code, they should still be able to keep the session going and enter more code
-after that.</p>
-<h3><a href="#detecting-runtime-errors" id="detecting-runtime-errors"><small>7&#8202;.&#8202;3&#8202;.&#8202;1</small>Detecting runtime errors</a></h3>
-<p>Our tree-walk interpreter evaluates nested expressions using recursive method
-calls, and we need to unwind out of all of those. Throwing an exception in Java
-is a fine way to accomplish that. However, instead of using Java&rsquo;s own cast
-failure, we&rsquo;ll define a Lox-specific one so that we can handle it how we want.</p>
-<p>Before we do the cast, we check the object&rsquo;s type ourselves. So, for unary <code>-</code>,
-we add:</p>
+<p>我们可以打印运行时错误，然后中止进程并完全退出应用程序。这有一定的戏剧性。类似于麦克风掉落的编程语言解释器。</p>
+<p>尽管这很诱人，但我们也许应该做一些不那么灾难性的事情。虽然运行时错误需要停止求值 <em>表达式</em>，但它不应该杀死 <em>解释器</em>。如果用户正在运行 REPL 并且在一行代码中出现拼写错误，他们仍然应该能够保持会话继续并在此之后输入更多代码。</p>
+<h3><a href="#detecting-runtime-errors" id="detecting-runtime-errors"><small>7&#8202;.&#8202;3&#8202;.&#8202;1</small>检测运行时错误</a></h3>
+<p>树遍历解释器通过递归调用方法来求值嵌套表达式，因此我们需要退出所有这些调用。在 Java 中，抛出异常是完成这项工作的好办法。不过，我们不使用 Java 自带的类型转换失败异常，而是定义一个 Lox 专用的异常，以便按自己的需要处理它。</p>
+<p>在进行强制转换之前，我们自己检查对象的类型。因此，对于一元 <code>-</code>，我们添加：</p>
 <div class="codehilite"><pre class="insert-before">      case MINUS:
-</pre><div class="source-file"><em>lox/Interpreter.java</em><br>
-in <em>visitUnaryExpr</em>()</div>
+</pre><div class="source-file"><em>lox/Interpreter.java</em> <br> 在 <em>visitUnaryExpr</em> ()</div>
 <pre class="insert">        <span class="i">checkNumberOperand</span>(<span class="i">expr</span>.<span class="i">operator</span>, <span class="i">right</span>);
 </pre><pre class="insert-after">        return -(double)right;
 </pre></div>
-<div class="source-file-narrow"><em>lox/Interpreter.java</em>, in <em>visitUnaryExpr</em>()</div>
+<div class="source-file-narrow"><em>lox/Interpreter.java</em>，在 <em>visitUnaryExpr</em> ()</div>
 
-<p>The code to check the operand is:</p>
-<div class="codehilite"><div class="source-file"><em>lox/Interpreter.java</em><br>
-add after <em>visitUnaryExpr</em>()</div>
+<p>检查操作数的代码是：</p>
+<div class="codehilite"><div class="source-file"><em>lox/Interpreter.java</em> <br>在<em>visitUnaryExpr</em> ()后添加</div>
 <pre>  <span class="k">private</span> <span class="t">void</span> <span class="i">checkNumberOperand</span>(<span class="t">Token</span> <span class="i">operator</span>, <span class="t">Object</span> <span class="i">operand</span>) {
     <span class="k">if</span> (<span class="i">operand</span> <span class="k">instanceof</span> <span class="t">Double</span>) <span class="k">return</span>;
     <span class="k">throw</span> <span class="k">new</span> <span class="t">RuntimeError</span>(<span class="i">operator</span>, <span class="s">&quot;Operand must be a number.&quot;</span>);
   }
 </pre></div>
-<div class="source-file-narrow"><em>lox/Interpreter.java</em>, add after <em>visitUnaryExpr</em>()</div>
+<div class="source-file-narrow"><em>lox/Interpreter.java</em>，添加在 <em>visitUnaryExpr</em> () 之后</div>
 
-<p>When the check fails, it throws one of these:</p>
-<div class="codehilite"><div class="source-file"><em>lox/RuntimeError.java</em><br>
-create new file</div>
+<p>当检查失败时，它会抛出以下错误之一：</p>
+<div class="codehilite"><div class="source-file"><em>lox/RuntimeError.java</em> <br>创建新文件</div>
 <pre><span class="k">package</span> <span class="i">com.craftinginterpreters.lox</span>;
 
 <span class="k">class</span> <span class="t">RuntimeError</span> <span class="k">extends</span> <span class="t">RuntimeException</span> {
@@ -580,87 +405,71 @@ create new file</div>
   }
 }
 </pre></div>
-<div class="source-file-narrow"><em>lox/RuntimeError.java</em>, create new file</div>
+<div class="source-file-narrow"><em>lox/RuntimeError.java</em>，创建新文件</div>
 
-<p>Unlike the Java cast exception, our <span name="class">class</span> tracks the
-token that identifies where in the user&rsquo;s code the runtime error came from. As
-with static errors, this helps the user know where to fix their code.</p>
+<p>与 Java 转换异常不同，我们的<span name="class">类</span>跟踪词法单元，它标识运行时错误在用户代码中的来源。与静态错误一样，这可以帮助用户知道在哪里修复其代码。</p>
 <aside name="class">
-<p>I admit the name &ldquo;RuntimeError&rdquo; is confusing since Java defines a
-RuntimeException class. An annoying thing about building interpreters is your
-names often collide with ones already taken by the implementation language. Just
-wait until we support Lox classes.</p>
+<p>我承认“RuntimeError”这个名字很令人困惑，因为 Java 定义了一个 RuntimeException 类。构建解释器的一个烦人的事情是你的名字经常与实现语言已经采用的名字相冲突。请等待我们支持 Lox 类。</p>
 </aside>
-<p>We need similar checking for the binary operators. Since I promised you every
-single line of code needed to implement the interpreters, I&rsquo;ll run through them
-all.</p>
-<p>Greater than:</p>
+<p>我们需要对二元运算符进行类似的检查。由于我向你承诺了实现解释器所需的每一行代码，因此我将全部运行一遍。</p>
+<p>大于：</p>
 <div class="codehilite"><pre class="insert-before">      case GREATER:
-</pre><div class="source-file"><em>lox/Interpreter.java</em><br>
-in <em>visitBinaryExpr</em>()</div>
+</pre><div class="source-file"><em>lox/Interpreter.java</em> <br> 在 <em>visitBinaryExpr</em> ()</div>
 <pre class="insert">        <span class="i">checkNumberOperands</span>(<span class="i">expr</span>.<span class="i">operator</span>, <span class="i">left</span>, <span class="i">right</span>);
 </pre><pre class="insert-after">        return (double)left &gt; (double)right;
 </pre></div>
-<div class="source-file-narrow"><em>lox/Interpreter.java</em>, in <em>visitBinaryExpr</em>()</div>
+<div class="source-file-narrow"><em>lox/Interpreter.java</em>，在 <em>visitBinaryExpr</em> ()</div>
 
-<p>Greater than or equal to:</p>
+<p>大于或等于：</p>
 <div class="codehilite"><pre class="insert-before">      case GREATER_EQUAL:
-</pre><div class="source-file"><em>lox/Interpreter.java</em><br>
-in <em>visitBinaryExpr</em>()</div>
+</pre><div class="source-file"><em>lox/Interpreter.java</em> <br> 在 <em>visitBinaryExpr</em> ()</div>
 <pre class="insert">        <span class="i">checkNumberOperands</span>(<span class="i">expr</span>.<span class="i">operator</span>, <span class="i">left</span>, <span class="i">right</span>);
 </pre><pre class="insert-after">        return (double)left &gt;= (double)right;
 </pre></div>
-<div class="source-file-narrow"><em>lox/Interpreter.java</em>, in <em>visitBinaryExpr</em>()</div>
+<div class="source-file-narrow"><em>lox/Interpreter.java</em>，在 <em>visitBinaryExpr</em> ()</div>
 
-<p>Less than:</p>
+<p>小于：</p>
 <div class="codehilite"><pre class="insert-before">      case LESS:
-</pre><div class="source-file"><em>lox/Interpreter.java</em><br>
-in <em>visitBinaryExpr</em>()</div>
+</pre><div class="source-file"><em>lox/Interpreter.java</em> <br> 在 <em>visitBinaryExpr</em> ()</div>
 <pre class="insert">        <span class="i">checkNumberOperands</span>(<span class="i">expr</span>.<span class="i">operator</span>, <span class="i">left</span>, <span class="i">right</span>);
 </pre><pre class="insert-after">        return (double)left &lt; (double)right;
 </pre></div>
-<div class="source-file-narrow"><em>lox/Interpreter.java</em>, in <em>visitBinaryExpr</em>()</div>
+<div class="source-file-narrow"><em>lox/Interpreter.java</em>，在 <em>visitBinaryExpr</em> ()</div>
 
-<p>Less than or equal to:</p>
+<p>小于或等于：</p>
 <div class="codehilite"><pre class="insert-before">      case LESS_EQUAL:
-</pre><div class="source-file"><em>lox/Interpreter.java</em><br>
-in <em>visitBinaryExpr</em>()</div>
+</pre><div class="source-file"><em>lox/Interpreter.java</em> <br> 在 <em>visitBinaryExpr</em> ()</div>
 <pre class="insert">        <span class="i">checkNumberOperands</span>(<span class="i">expr</span>.<span class="i">operator</span>, <span class="i">left</span>, <span class="i">right</span>);
 </pre><pre class="insert-after">        return (double)left &lt;= (double)right;
 </pre></div>
-<div class="source-file-narrow"><em>lox/Interpreter.java</em>, in <em>visitBinaryExpr</em>()</div>
+<div class="source-file-narrow"><em>lox/Interpreter.java</em>，在 <em>visitBinaryExpr</em> ()</div>
 
-<p>Subtraction:</p>
+<p>减法：</p>
 <div class="codehilite"><pre class="insert-before">      case MINUS:
-</pre><div class="source-file"><em>lox/Interpreter.java</em><br>
-in <em>visitBinaryExpr</em>()</div>
+</pre><div class="source-file"><em>lox/Interpreter.java</em> <br> 在 <em>visitBinaryExpr</em> ()</div>
 <pre class="insert">        <span class="i">checkNumberOperands</span>(<span class="i">expr</span>.<span class="i">operator</span>, <span class="i">left</span>, <span class="i">right</span>);
 </pre><pre class="insert-after">        return (double)left - (double)right;
 </pre></div>
-<div class="source-file-narrow"><em>lox/Interpreter.java</em>, in <em>visitBinaryExpr</em>()</div>
+<div class="source-file-narrow"><em>lox/Interpreter.java</em>，在 <em>visitBinaryExpr</em> ()</div>
 
-<p>Division:</p>
+<p>除法：</p>
 <div class="codehilite"><pre class="insert-before">      case SLASH:
-</pre><div class="source-file"><em>lox/Interpreter.java</em><br>
-in <em>visitBinaryExpr</em>()</div>
+</pre><div class="source-file"><em>lox/Interpreter.java</em> <br> 在 <em>visitBinaryExpr</em> ()</div>
 <pre class="insert">        <span class="i">checkNumberOperands</span>(<span class="i">expr</span>.<span class="i">operator</span>, <span class="i">left</span>, <span class="i">right</span>);
 </pre><pre class="insert-after">        return (double)left / (double)right;
 </pre></div>
-<div class="source-file-narrow"><em>lox/Interpreter.java</em>, in <em>visitBinaryExpr</em>()</div>
+<div class="source-file-narrow"><em>lox/Interpreter.java</em>，在 <em>visitBinaryExpr</em> ()</div>
 
-<p>Multiplication:</p>
+<p>乘法：</p>
 <div class="codehilite"><pre class="insert-before">      case STAR:
-</pre><div class="source-file"><em>lox/Interpreter.java</em><br>
-in <em>visitBinaryExpr</em>()</div>
+</pre><div class="source-file"><em>lox/Interpreter.java</em> <br> 在 <em>visitBinaryExpr</em> ()</div>
 <pre class="insert">        <span class="i">checkNumberOperands</span>(<span class="i">expr</span>.<span class="i">operator</span>, <span class="i">left</span>, <span class="i">right</span>);
 </pre><pre class="insert-after">        return (double)left * (double)right;
 </pre></div>
-<div class="source-file-narrow"><em>lox/Interpreter.java</em>, in <em>visitBinaryExpr</em>()</div>
+<div class="source-file-narrow"><em>lox/Interpreter.java</em>，在 <em>visitBinaryExpr</em> ()</div>
 
-<p>All of those rely on this validator, which is virtually the same as the unary
-one:</p>
-<div class="codehilite"><div class="source-file"><em>lox/Interpreter.java</em><br>
-add after <em>checkNumberOperand</em>()</div>
+<p>所有这些都依赖于这个验证器，它实际上与一元验证器相同：</p>
+<div class="codehilite"><div class="source-file"><em>lox/Interpreter.java</em> <br>在<em>checkNumberOperand</em> ()后添加</div>
 <pre>  <span class="k">private</span> <span class="t">void</span> <span class="i">checkNumberOperands</span>(<span class="t">Token</span> <span class="i">operator</span>,
                                    <span class="t">Object</span> <span class="i">left</span>, <span class="t">Object</span> <span class="i">right</span>) {
     <span class="k">if</span> (<span class="i">left</span> <span class="k">instanceof</span> <span class="t">Double</span> &amp;&amp; <span class="i">right</span> <span class="k">instanceof</span> <span class="t">Double</span>) <span class="k">return</span>;
@@ -668,43 +477,29 @@ add after <em>checkNumberOperand</em>()</div>
     <span class="k">throw</span> <span class="k">new</span> <span class="t">RuntimeError</span>(<span class="i">operator</span>, <span class="s">&quot;Operands must be numbers.&quot;</span>);
   }
 </pre></div>
-<div class="source-file-narrow"><em>lox/Interpreter.java</em>, add after <em>checkNumberOperand</em>()</div>
+<div class="source-file-narrow"><em>lox/Interpreter.java</em>，添加在 <em>checkNumberOperand</em> () 之后</div>
 
 <aside name="operand">
-<p>Another subtle semantic choice: We evaluate <em>both</em> operands before checking the
-type of <em>either</em>. Imagine we have a function <code>say()</code> that prints its argument
-then returns it. Using that, we write:</p>
+<p>另一个微妙的语义选择：我们在检查<em>任一</em>的类型之前求值<em>两者</em> 操作数。假设我们有一个函数 <code>say()</code> 打印它的实参然后返回它。使用它，我们写：</p>
 <div class="codehilite"><pre><span class="i">say</span>(<span class="s">&quot;left&quot;</span>) - <span class="i">say</span>(<span class="s">&quot;right&quot;</span>);
 </pre></div>
-<p>Our interpreter prints &ldquo;left&rdquo; and &ldquo;right&rdquo; before reporting the runtime error. We
-could have instead specified that the left operand is checked before even
-evaluating the right.</p>
+<p>解释器会先打印“left”和“right”，再报告运行时错误。我们本来也可以规定，在对右操作数求值之前，先检查左操作数。</p>
 </aside>
-<p>The last remaining operator, again the odd one out, is addition. Since <code>+</code> is
-overloaded for numbers and strings, it already has code to check the types. All
-we need to do is fail if neither of the two success cases match.</p>
+<p>最后剩下的运算符，又是奇数，是加法。由于 <code>+</code> 对数字和字符串进行了重载，因此它已经具有检查类型的代码。如果两个成功案例都不匹配，我们需要做的就是失败。</p>
 <div class="codehilite"><pre class="insert-before">          return (String)left + (String)right;
         }
 
-</pre><div class="source-file"><em>lox/Interpreter.java</em><br>
-in <em>visitBinaryExpr</em>()<br>
-replace 1 line</div>
+</pre><div class="source-file"><em>lox/Interpreter.java</em><br>中的<em>visitBinaryExpr</em>()<br>替换 1 行</div>
 <pre class="insert">        <span class="k">throw</span> <span class="k">new</span> <span class="t">RuntimeError</span>(<span class="i">expr</span>.<span class="i">operator</span>,
             <span class="s">&quot;Operands must be two numbers or two strings.&quot;</span>);
 </pre><pre class="insert-after">      case SLASH:
 </pre></div>
-<div class="source-file-narrow"><em>lox/Interpreter.java</em>, in <em>visitBinaryExpr</em>(), replace 1 line</div>
+<div class="source-file-narrow"><em>lox/Interpreter.java</em>，在<em>visitBinaryExpr</em>()中，替换 1 行</div>
 
-<p>That gets us detecting runtime errors deep in the innards of the evaluator. The
-errors are getting thrown. The next step is to write the code that catches them.
-For that, we need to wire up the Interpreter class into the main Lox class that
-drives it.</p>
-<h2><a href="#hooking-up-the-interpreter" id="hooking-up-the-interpreter"><small>7&#8202;.&#8202;4</small>Hooking Up the Interpreter</a></h2>
-<p>The visit methods are sort of the guts of the Interpreter class, where the real
-work happens. We need to wrap a skin around them to interface with the rest of
-the program. The Interpreter&rsquo;s public API is simply one method.</p>
-<div class="codehilite"><div class="source-file"><em>lox/Interpreter.java</em><br>
-in class <em>Interpreter</em></div>
+<p>这让我们在评估器的内部深处检测到运行时错误。错误正在被抛出。下一步是编写捕获它们的代码。为此，我们需要将 Interpreter 类连接到驱动它的主 Lox 类中。</p>
+<h2><a href="#hooking-up-the-interpreter" id="hooking-up-the-interpreter"><small>7&#8202;.&#8202;4</small>接入解释器</a></h2>
+<p>访问方法是 Interpreter 类的核心，真正的工作发生在其中。我们需要在它们周围包裹一个皮肤，以便与程序的其余部分进行交互。 Interpreter 的公共 API 只是一个方法。</p>
+<div class="codehilite"><div class="source-file"><em>lox/Interpreter.java</em><br> 类 <em>Interpreter</em></div>
 <pre>  <span class="t">void</span> <span class="i">interpret</span>(<span class="t">Expr</span> <span class="i">expression</span>) {<span name="void"> </span>
     <span class="k">try</span> {
       <span class="t">Object</span> <span class="i">value</span> = <span class="i">evaluate</span>(<span class="i">expression</span>);
@@ -714,14 +509,10 @@ in class <em>Interpreter</em></div>
     }
   }
 </pre></div>
-<div class="source-file-narrow"><em>lox/Interpreter.java</em>, in class <em>Interpreter</em></div>
+<div class="source-file-narrow"><em>lox/Interpreter.java</em>，<em>Interpreter</em> 类</div>
 
-<p>This takes in a syntax tree for an expression and evaluates it. If that
-succeeds, <code>evaluate()</code> returns an object for the result value. <code>interpret()</code>
-converts that to a string and shows it to the user. To convert a Lox value to a
-string, we rely on:</p>
-<div class="codehilite"><div class="source-file"><em>lox/Interpreter.java</em><br>
-add after <em>isEqual</em>()</div>
+<p>这会接收表达式的语法树并对其进行求值。如果成功，<code>evaluate()</code> 返回结果值的对象。 <code>interpret()</code> 将其转换为字符串并将其显示给用户。要将 Lox 值转换为字符串，我们依赖于：</p>
+<div class="codehilite"><div class="source-file"><em>lox/Interpreter.java</em> <br>在<em>isEqual</em> ()后添加</div>
 <pre>  <span class="k">private</span> <span class="t">String</span> <span class="i">stringify</span>(<span class="t">Object</span> <span class="i">object</span>) {
     <span class="k">if</span> (<span class="i">object</span> == <span class="k">null</span>) <span class="k">return</span> <span class="s">&quot;nil&quot;</span>;
 
@@ -736,188 +527,106 @@ add after <em>isEqual</em>()</div>
     <span class="k">return</span> <span class="i">object</span>.<span class="i">toString</span>();
   }
 </pre></div>
-<div class="source-file-narrow"><em>lox/Interpreter.java</em>, add after <em>isEqual</em>()</div>
+<div class="source-file-narrow"><em>lox/Interpreter.java</em>，添加在 <em>isEqual</em> () 之后</div>
 
-<p>This is another of those pieces of code like <code>isTruthy()</code> that crosses the
-membrane between the user&rsquo;s view of Lox objects and their internal
-representation in Java.</p>
-<p>It&rsquo;s pretty straightforward. Since Lox was designed to be familiar to someone
-coming from Java, things like Booleans look the same in both languages. The two
-edge cases are <code>nil</code>, which we represent using Java&rsquo;s <code>null</code>, and numbers.</p>
-<p>Lox uses double-precision numbers even for integer values. In that case, they
-should print without a decimal point. Since Java has both floating point and
-integer types, it wants you to know which one you&rsquo;re using. It tells you by
-adding an explicit <code>.0</code> to integer-valued doubles. We don&rsquo;t care about that, so
-we <span name="number">hack</span> it off the end.</p>
+<p>这是类似于 <code>isTruthy()</code> 的另一段代码，它跨越了 Lox 对象的用户视图与其在 Java 中的内部表示之间的界限。</p>
+<p>这非常简单。由于 Lox 的设计是为了让来自 Java 的人熟悉，所以布尔值之类的东西在两种语言中看起来都是一样的。这两种边缘情况是 <code>nil</code>，我们使用 Java 的 <code>null</code> 和数字来表示。</p>
+<p>Lox 即使对于整数值也使用双精度数字。在这种情况下，打印时应不带小数点。由于 Java 具有浮点和整数类型，因此它希望你知道你正在使用哪一种。它通过向整数值双精度值添加显式 <code>.0</code> 来告诉你。我们不关心这一点，所以我们<span name="number">破解</span>它的最后。</p>
 <aside name="number">
-<p>Yet again, we take care of this edge case with numbers to ensure that jlox and
-clox work the same. Handling weird corners of the language like this will drive
-you crazy but is an important part of the job.</p>
-<p>Users rely on these details<span class="em">&mdash;</span>either deliberately or inadvertently<span class="em">&mdash;</span>and if
-the implementations aren&rsquo;t consistent, their program will break when they run it
-on different interpreters.</p>
+<p>我们再次用数字来处理这种边缘情况，以确保 jlox 和 clox 的工作原理相同。像这样处理语言中奇怪的角落会让你发疯，但这是工作的重要组成部分。</p>
+<p>用户有意或无意地依赖这些细节<span class="em">——</span><span class="em">——</span>如果实现不一致，他们的程序在不同的解释器上运行时就会中断。</p>
 </aside>
-<h3><a href="#reporting-runtime-errors" id="reporting-runtime-errors"><small>7&#8202;.&#8202;4&#8202;.&#8202;1</small>Reporting runtime errors</a></h3>
-<p>If a runtime error is thrown while evaluating the expression, <code>interpret()</code>
-catches it. This lets us report the error to the user and then gracefully
-continue. All of our existing error reporting code lives in the Lox class, so we
-put this method there too:</p>
-<div class="codehilite"><div class="source-file"><em>lox/Lox.java</em><br>
-add after <em>error</em>()</div>
+<h3><a href="#reporting-runtime-errors" id="reporting-runtime-errors"><small>7&#8202;.&#8202;4&#8202;.&#8202;1</small>报告运行时错误</a></h3>
+<p>如果在求值表达式时抛出运行时错误，则 <code>interpret()</code> 会捕获它。这让我们可以向用户报告错误，然后正常地继续。我们所有现有的错误报告代码都位于 Lox 类中，因此我们也将方法放在那里：</p>
+<div class="codehilite"><div class="source-file"><em>lox/Lox.java</em> <br>在<em>error</em> ()后添加</div>
 <pre>  <span class="k">static</span> <span class="t">void</span> <span class="i">runtimeError</span>(<span class="t">RuntimeError</span> <span class="i">error</span>) {
     <span class="t">System</span>.<span class="i">err</span>.<span class="i">println</span>(<span class="i">error</span>.<span class="i">getMessage</span>() +
         <span class="s">&quot;</span><span class="e">\n</span><span class="s">[line &quot;</span> + <span class="i">error</span>.<span class="i">token</span>.<span class="i">line</span> + <span class="s">&quot;]&quot;</span>);
     <span class="i">hadRuntimeError</span> = <span class="k">true</span>;
   }
 </pre></div>
-<div class="source-file-narrow"><em>lox/Lox.java</em>, add after <em>error</em>()</div>
+<div class="source-file-narrow"><em>lox/Lox.java</em>，添加在 <em>error</em> () 之后</div>
 
-<p>We use the token associated with the RuntimeError to tell the user what line of
-code was executing when the error occurred. Even better would be to give the
-user an entire call stack to show how they <em>got</em> to be executing that code. But
-we don&rsquo;t have function calls yet, so I guess we don&rsquo;t have to worry about it.</p>
-<p>After showing the error, <code>runtimeError()</code> sets this field:</p>
+<p>我们使用 RuntimeError 对应的词法单元，告诉用户发生错误时正在执行哪一行代码。如果能提供完整的调用栈，让用户看到程序是怎样<em>走到</em>那行代码的，当然更好。不过，我们还没有实现函数调用，所以暂时不必考虑这个问题。</p>
+<p>显示错误后，<code>runtimeError()</code> 设置此字段：</p>
 <div class="codehilite"><pre class="insert-before">  static boolean hadError = false;
-</pre><div class="source-file"><em>lox/Lox.java</em><br>
-in class <em>Lox</em></div>
+</pre><div class="source-file"><em>lox/Lox.java</em><br> 类 <em>Lox</em></div>
 <pre class="insert">  <span class="k">static</span> <span class="t">boolean</span> <span class="i">hadRuntimeError</span> = <span class="k">false</span>;
 
 </pre><pre class="insert-after">  public static void main(String[] args) throws IOException {
 </pre></div>
-<div class="source-file-narrow"><em>lox/Lox.java</em>, in class <em>Lox</em></div>
+<div class="source-file-narrow"><em>lox/Lox.java</em>，<em>Lox</em> 类</div>
 
-<p>That field plays a small but important role.</p>
+<p>字段发挥着虽小但很重要的作用。</p>
 <div class="codehilite"><pre class="insert-before">    run(new String(bytes, Charset.defaultCharset()));
 
     // Indicate an error in the exit code.
     if (hadError) System.exit(65);
-</pre><div class="source-file"><em>lox/Lox.java</em><br>
-in <em>runFile</em>()</div>
+</pre><div class="source-file"><em>lox/Lox.java</em> <br> 在 <em>runFile</em> ()</div>
 <pre class="insert">    <span class="k">if</span> (<span class="i">hadRuntimeError</span>) <span class="t">System</span>.<span class="i">exit</span>(<span class="n">70</span>);
 </pre><pre class="insert-after">  }
 </pre></div>
-<div class="source-file-narrow"><em>lox/Lox.java</em>, in <em>runFile</em>()</div>
+<div class="source-file-narrow"><em>lox/Lox.java</em>，在 <em>runFile</em> ()</div>
 
-<p>If the user is running a Lox <span name="repl">script from a file</span> and a
-runtime error occurs, we set an exit code when the process quits to let the
-calling process know. Not everyone cares about shell etiquette, but we do.</p>
+<p>如果用户从文件运行 Lox <span name="repl">脚本</span>时发生运行时错误，我们会在进程退出时设置退出码，让调用进程知道出了问题。不是所有人都在意 shell 的这套礼节，但我们在意。</p>
 <aside name="repl">
-<p>If the user is running the REPL, we don&rsquo;t care about tracking runtime errors.
-After they are reported, we simply loop around and let them input new code and
-keep going.</p>
+<p>如果用户运行的是 REPL，我们不关心跟踪运行时错误。在他们被报告后，我们只需循环并让他们输入新代码并继续。</p>
 </aside>
-<h3><a href="#running-the-interpreter" id="running-the-interpreter"><small>7&#8202;.&#8202;4&#8202;.&#8202;2</small>Running the interpreter</a></h3>
-<p>Now that we have an interpreter, the Lox class can start using it.</p>
+<h3><a href="#running-the-interpreter" id="running-the-interpreter"><small>7&#8202;.&#8202;4&#8202;.&#8202;2</small>运行解释器</a></h3>
+<p>现在我们有了解释器，Lox 类就可以开始使用它了。</p>
 <div class="codehilite"><pre class="insert-before">public class Lox {
-</pre><div class="source-file"><em>lox/Lox.java</em><br>
-in class <em>Lox</em></div>
+</pre><div class="source-file"><em>lox/Lox.java</em><br> 类 <em>Lox</em></div>
 <pre class="insert">  <span class="k">private</span> <span class="k">static</span> <span class="k">final</span> <span class="t">Interpreter</span> <span class="i">interpreter</span> = <span class="k">new</span> <span class="t">Interpreter</span>();
 </pre><pre class="insert-after">  static boolean hadError = false;
 </pre></div>
-<div class="source-file-narrow"><em>lox/Lox.java</em>, in class <em>Lox</em></div>
+<div class="source-file-narrow"><em>lox/Lox.java</em>，<em>Lox</em> 类</div>
 
-<p>We make the field static so that successive calls to <code>run()</code> inside a REPL
-session reuse the same interpreter. That doesn&rsquo;t make a difference now, but it
-will later when the interpreter stores global variables. Those variables should
-persist throughout the REPL session.</p>
-<p>Finally, we remove the line of temporary code from the <a href="parsing-expressions.html">last chapter</a> for
-printing the syntax tree and replace it with this:</p>
+<p>我们将字段设为静态，以便在 REPL 会话内对 <code>run()</code> 的连续调用重用相同的解释器。现在这没有什么区别，但稍后当解释器存储全局变量时就会有区别。这些变量应在整个 REPL 会话中持续存在。</p>
+<p>最后，我们从<a href="parsing-expressions.html">最后一章</a>中删除用于打印语法树的临时代码行，并将其替换为：</p>
 <div class="codehilite"><pre class="insert-before">    // Stop if there was a syntax error.
     if (hadError) return;
 
-</pre><div class="source-file"><em>lox/Lox.java</em><br>
-in <em>run</em>()<br>
-replace 1 line</div>
+</pre><div class="source-file"><em>lox/Lox.java</em><br>中的<em>run</em>()<br>替换 1 行</div>
 <pre class="insert">    <span class="i">interpreter</span>.<span class="i">interpret</span>(<span class="i">expression</span>);
 </pre><pre class="insert-after">  }
 </pre></div>
-<div class="source-file-narrow"><em>lox/Lox.java</em>, in <em>run</em>(), replace 1 line</div>
+<div class="source-file-narrow"><em>lox/Lox.java</em>，在<em>run</em>()中，替换 1 行</div>
 
-<p>We have an entire language pipeline now: scanning, parsing, and
-execution. Congratulations, you now have your very own arithmetic calculator.</p>
-<p>As you can see, the interpreter is pretty bare bones. But the Interpreter class
-and the Visitor pattern we&rsquo;ve set up today form the skeleton that later chapters
-will stuff full of interesting guts<span class="em">&mdash;</span>variables, functions, etc. Right now, the
-interpreter doesn&rsquo;t do very much, but it&rsquo;s alive!</p><img src="image/evaluating-expressions/skeleton.png" alt="A skeleton waving hello." />
+<p>我们现在拥有完整的语言管道：词法分析、语法分析和执行。恭喜，你现在拥有了自己的算术计算器。</p>
+<p>如你所见，解释器还很简陋。不过，今天搭建的 Interpreter 类和访问者模式已经形成骨架，后续章节会给它填上有趣的内脏<span class="em">——</span>变量、函数等等。目前解释器做不了多少事情，但它已经活起来了！</p><img src="image/evaluating-expressions/skeleton.png" alt="一具挥手打招呼的骷髅。" />
 <div class="challenges">
-<h2><a href="#challenges" id="challenges">Challenges</a></h2>
+<h2><a href="#challenges" id="challenges">练习</a></h2>
 <ol>
 <li>
-<p>Allowing comparisons on types other than numbers could be useful. The
-operators might have a reasonable interpretation for strings. Even
-comparisons among mixed types, like <code>3 &lt; "pancake"</code> could be handy to enable
-things like ordered collections of heterogeneous types. Or it could simply
-lead to bugs and confusion.</p>
-<p>Would you extend Lox to support comparing other types? If so, which pairs of
-types do you allow and how do you define their ordering? Justify your
-choices and compare them to other languages.</p>
+<p>允许对数字以外的类型进行比较可能很有用。 运算符可能对字符串有合理的解释。即使是混合类型之间的比较（例如 <code>3 &lt; "pancake"</code>）也可以方便地实现异构类型的有序集合等功能。或者它可能只会导致错误和混乱。</p>
+<p>你会扩展 Lox 以支持比较其他类型吗？如果是这样，你允许哪些类型对以及如何定义它们的顺序？证明你的选择的合理性并将其与其他语言进行比较。</p>
 </li>
 <li>
-<p>Many languages define <code>+</code> such that if <em>either</em> operand is a string, the
-other is converted to a string and the results are then concatenated. For
-example, <code>"scone" + 4</code> would yield <code>scone4</code>. Extend the code in
-<code>visitBinaryExpr()</code> to support that.</p>
+<p>许多语言把 <code>+</code> 定义为：只要<em>任意一个</em>操作数是字符串，就把另一个操作数也转换成字符串，再拼接结果。例如，<code>"scone" + 4</code> 会得到 <code>scone4</code>。扩展 <code>visitBinaryExpr()</code> 中的代码，支持这种行为。</p>
 </li>
 <li>
-<p>What happens right now if you divide a number by zero? What do you think
-should happen? Justify your choice. How do other languages you know handle
-division by zero, and why do they make the choices they do?</p>
-<p>Change the implementation in <code>visitBinaryExpr()</code> to detect and report a
-runtime error for this case.</p>
+<p>如果将一个数字除以零，现在会发生什么？你认为应该发生什么？证明你的选择合理。你所知道的其他语言如何处理除零，以及它们为什么做出这样的选择？</p>
+<p>更改 <code>visitBinaryExpr()</code> 中的实现以检测并报告此情况的运行时错误。</p>
 </li>
 </ol>
 </div>
 <div class="design-note">
-<h2><a href="#design-note" id="design-note">Design Note: Static and Dynamic Typing</a></h2>
-<p>Some languages, like Java, are statically typed which means type errors are
-detected and reported at compile time before any code is run. Others, like Lox,
-are dynamically typed and defer checking for type errors until runtime right
-before an operation is attempted. We tend to consider this a black-and-white
-choice, but there is actually a continuum between them.</p>
-<p>It turns out even most statically typed languages do <em>some</em> type checks at
-runtime. The type system checks most type rules statically, but inserts runtime
-checks in the generated code for other operations.</p>
-<p>For example, in Java, the <em>static</em> type system assumes a cast expression will
-always safely succeed. After you cast some value, you can statically treat it as
-the destination type and not get any compile errors. But downcasts can fail,
-obviously. The only reason the static checker can presume that casts always
-succeed without violating the language&rsquo;s soundness guarantees, is because the
-cast is checked <em>at runtime</em> and throws an exception on failure.</p>
-<p>A more subtle example is <a href="https://en.wikipedia.org/wiki/Covariance_and_contravariance_(computer_science)#Covariant_arrays_in_Java_and_C.23">covariant arrays</a> in Java and C#. The static
-subtyping rules for arrays allow operations that are not sound. Consider:</p>
+<h2><a href="#design-note" id="design-note">设计札记：静态类型与动态类型</a></h2>
+<p>有些语言（例如 Java）是静态类型的，这意味着在运行任何代码之前会在编译时检测并报告类型错误。其他的，如 Lox，是动态类型的，并推迟检查类型错误，直到尝试操作之前的运行时。我们倾向于认为这是一个非黑即白的选择，但实际上它们之间存在一个连续体。</p>
+<p>事实证明，即使是大多数静态类型的语言也会在运行时进行<em>一些</em>类型检查。 类型系统静态检查大多数类型规则，但在生成的代码中插入运行时检查以进行其他操作。</p>
+<p>例如，Java 的<em>静态</em>类型系统假定强制类型转换表达式会安全地成功执行。转换之后，可以在静态类型层面把值当作目标类型使用，而不会出现编译错误。但显然，向下转型可能失败。静态检查器之所以能作出转换总会成功的假定，又不违背语言的类型健全性保证，是因为强制类型转换会<em>在运行时</em>接受检查，并在失败时抛出异常。</p>
+<p>一个更微妙的例子是 Java 和 C# 中的<a href="https://en.wikipedia.org/wiki/Covariance_and_contravariance_(computer_science)#Covariant_arrays_in_Java_and_C.23">协变数组</a>。 数组的静态子类型规则允许不健全的操作。考虑：</p>
 <div class="codehilite"><pre><span class="t">Object</span>[] <span class="i">stuff</span> = <span class="k">new</span> <span class="t">Integer</span>[<span class="n">1</span>];
 <span class="i">stuff</span>[<span class="n">0</span>] = <span class="s">&quot;not an int!&quot;</span>;
 </pre></div>
-<p>This code compiles without any errors. The first line upcasts the Integer array
-and stores it in a variable of type Object array. The second line stores a
-string in one of its cells. The Object array type statically allows that<span class="em">&mdash;</span>strings <em>are</em> Objects<span class="em">&mdash;</span>but the actual Integer array that <code>stuff</code> refers to
-at runtime should never have a string in it! To avoid that catastrophe, when you
-store a value in an array, the JVM does a <em>runtime</em> check to make sure it&rsquo;s an
-allowed type. If not, it throws an ArrayStoreException.</p>
-<p>Java could have avoided the need to check this at runtime by disallowing the
-cast on the first line. It could make arrays <em>invariant</em> such that an array of
-Integers is <em>not</em> an array of Objects. That&rsquo;s statically sound, but it prohibits
-common and safe patterns of code that only read from arrays. Covariance is safe
-if you never <em>write</em> to the array. Those patterns were particularly important
-for usability in Java 1.0 before it supported generics. James Gosling and the
-other Java designers traded off a little static safety and performance<span class="em">&mdash;</span>those
-array store checks take time<span class="em">&mdash;</span>in return for some flexibility.</p>
-<p>There are few modern statically typed languages that don&rsquo;t make that trade-off
-<em>somewhere</em>. Even Haskell will let you run code with non-exhaustive matches. If
-you find yourself designing a statically typed language, keep in mind that you
-can sometimes give users more flexibility without sacrificing <em>too</em> many of the
-benefits of static safety by deferring some type checks until runtime.</p>
-<p>On the other hand, a key reason users choose statically typed languages is
-because of the confidence the language gives them that certain kinds of errors
-can <em>never</em> occur when their program is run. Defer too many type checks until
-runtime, and you erode that confidence.</p>
+<p>这段代码编译没有任何错误。第一行向上转换 Integer 数组并将其存储在 Object 数组类型的变量中。第二行在其一个单元格中存储一个字符串。对象数组类型静态地允许<span class="em">——</span>字符串<em>是</em>对象<span class="em">——</span>，但 <code>stuff</code> 在运行时引用的实际整数数组中不应包含字符串！为了避免这种灾难，当你在数组中存储值时，JVM 会执行 <em>运行时</em> 检查以确保它是允许的类型。如果不是，则会抛出 ArrayStoreException。</p>
+<p>Java 本来可以通过禁止第一行的强制类型转换，避免运行时检查：让数组具有<em>不变性</em>，使 Integer 数组<em>不是</em> Object 数组。这样在静态类型层面是健全的，但也会禁止一些常见且安全的、只读取数组的代码模式。只要从不向数组<em>写入</em>数据，协变就是安全的。在尚未支持泛型的 Java 1.0 中，这些模式对易用性尤为重要。James Gosling 和其他 Java 设计者牺牲了少许静态安全性与性能<span class="em">——</span>数组存储检查需要时间<span class="em">——</span>来换取一定的灵活性。</p>
+<p>很少有现代静态类型的语言不会在<em>某处</em>进行这种权衡。甚至 Haskell <em>也</em>会让你运行具有非详尽匹配的代码。如果你发现自己在设计静态类型的语言，请记住，有时可以通过将某些类型检查推迟到运行时来为用户提供更大的灵活性，而不会牺牲太多静态安全的好处。</p>
+<p>另一方面，用户选择静态类型语言的一个重要原因，就是语言让他们相信：程序运行时，某些错误<em>绝不会</em>发生。如果把太多类型检查推迟到运行时，这份信心就会受到削弱。</p>
 </div>
 
 <footer>
-<a href="statements-and-state.html" class="next">
-  Next Chapter: &ldquo;Statements and State&rdquo; &rarr;
-</a>
-Handcrafted by Robert Nystrom&ensp;&mdash;&ensp;<a href="https://github.com/munificent/craftinginterpreters/blob/master/LICENSE" target="_blank">&copy; 2015&hairsp;&ndash;&hairsp;2021</a>
+<a href="statements-and-state.html" class="next">   下一章： “语句与状态” → </a> 由 Robert Nystrom 精心编写 — <a href="https://github.com/munificent/craftinginterpreters/blob/master/LICENSE" target="_blank">© 2015 – 2021</a>
 </footer>
 </article>
 

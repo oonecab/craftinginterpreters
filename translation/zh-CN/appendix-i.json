@@ -1,0 +1,282 @@
+{
+  "version": 1,
+  "page": "appendix-i.html",
+  "source_revision": "4a840f70f69c6ddd17cfef4f6964f8e1bcd8c3d4",
+  "units": [
+    {
+      "source": "Appendix I · Crafting Interpreters",
+      "translation": "附录 I · 手写解释器",
+      "placeholders": []
+    },
+    {
+      "source": "§0§Appendix I§1§§2§",
+      "translation": "§0§附录 I§1§§2§",
+      "placeholders": [
+        "<a href=\"#top\">",
+        "<small>A1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Syntax Grammar§2§",
+      "translation": "§0§§1§语法文法§2§",
+      "placeholders": [
+        "<a href=\"#syntax-grammar\">",
+        "<small>A1.1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Lexical Grammar§2§",
+      "translation": "§0§§1§词法文法§2§",
+      "placeholders": [
+        "<a href=\"#lexical-grammar\">",
+        "<small>A1.2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§← Previous§1§     §2§↑ Up§3§     §4§Next →§5§",
+      "translation": "§0§← 上一页§1§ §2§↑ 返回上级§3§ §4§下一页 →§5§",
+      "placeholders": [
+        "<a href=\"backmatter.html\" title=\"Backmatter\" class=\"left\">",
+        "</a>",
+        "<a href=\"backmatter.html\" title=\"Backmatter\">",
+        "</a>",
+        "<a href=\"appendix-ii.html\" title=\"Appendix II\" class=\"right\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§Appendix I§1§§2§",
+      "translation": "§0§附录 I§1§§2§",
+      "placeholders": [
+        "<a href=\"#top\">",
+        "<small>A1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Syntax Grammar§2§",
+      "translation": "§0§§1§语法文法§2§",
+      "placeholders": [
+        "<a href=\"#syntax-grammar\">",
+        "<small>A1.1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Lexical Grammar§2§",
+      "translation": "§0§§1§词法文法§2§",
+      "placeholders": [
+        "<a href=\"#lexical-grammar\">",
+        "<small>A1.2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§← Previous§1§     §2§↑ Up§3§     §4§Next →§5§",
+      "translation": "§0§← 上一页§1§ §2§↑ 返回上级§3§ §4§下一页 →§5§",
+      "placeholders": [
+        "<a href=\"backmatter.html\" title=\"Backmatter\" class=\"left\">",
+        "</a>",
+        "<a href=\"backmatter.html\" title=\"Backmatter\">",
+        "</a>",
+        "<a href=\"appendix-ii.html\" title=\"Appendix II\" class=\"right\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "A1",
+      "translation": "A1",
+      "placeholders": []
+    },
+    {
+      "source": "Appendix I",
+      "translation": "附录 I",
+      "placeholders": []
+    },
+    {
+      "source": "Here is a complete grammar for Lox. The chapters that introduce each part of the language include the grammar rules there, but this collects them all into one place.",
+      "translation": "这是 Lox 的完整文法。介绍该语言每个部分的章节都包含文法规则，但这将它们全部收集到一个地方。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§Syntax Grammar§2§",
+      "translation": "§0§§1§句法文法§2§",
+      "placeholders": [
+        "<a href=\"#syntax-grammar\" id=\"syntax-grammar\">",
+        "<small>A1&#8202;.&#8202;1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "The syntactic grammar is used to parse the linear sequence of tokens into the nested syntax tree structure. It starts with the first rule that matches an entire Lox program (or a single REPL entry).",
+      "translation": "语法文法用于将词法单元的线性序列解析为嵌套的语法树结构。它从匹配整个 Lox 程序（或单个 REPL 条目）的第一条规则开始。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§Declarations§2§",
+      "translation": "§0§§1§声明§2§",
+      "placeholders": [
+        "<a href=\"#declarations\" id=\"declarations\">",
+        "<small>A1&#8202;.&#8202;1&#8202;.&#8202;1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "A program is a series of declarations, which are the statements that bind new identifiers or any of the other statement types.",
+      "translation": "程序是一系列声明，它们是绑定新标识符或任何其他语句类型的语句。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§Statements§2§",
+      "translation": "§0§§1§语句§2§",
+      "placeholders": [
+        "<a href=\"#statements\" id=\"statements\">",
+        "<small>A1&#8202;.&#8202;1&#8202;.&#8202;2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "The remaining statement rules produce side effects, but do not introduce bindings.",
+      "translation": "其余的语句规则会产生副作用，但不引入绑定。",
+      "placeholders": []
+    },
+    {
+      "source": "Note that §0§ is a statement rule, but is also used as a nonterminal in a couple of other rules for things like function bodies.",
+      "translation": "请注意，§0§ 是语句规则，但在其他一些规则（例如函数主体）中也用作非终结符。",
+      "placeholders": [
+        "<code>block</code>"
+      ]
+    },
+    {
+      "source": "§0§§1§Expressions§2§",
+      "translation": "§0§§1§表达式§2§",
+      "placeholders": [
+        "<a href=\"#expressions\" id=\"expressions\">",
+        "<small>A1&#8202;.&#8202;1&#8202;.&#8202;3</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Expressions produce values. Lox has a number of unary and binary operators with different levels of precedence. Some grammars for languages do not directly encode the precedence relationships and specify that elsewhere. Here, we use a separate rule for each precedence level to make it explicit.",
+      "translation": "表达式产生值。 Lox 有多个一元和二元运算符以及不同级别的优先级。某些语言的文法不会直接编码优先级关系并在其他地方指定。在这里，我们对每个优先级级别使用单独的规则以使其明确。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§Utility rules§2§",
+      "translation": "§0§§1§辅助规则§2§",
+      "placeholders": [
+        "<a href=\"#utility-rules\" id=\"utility-rules\">",
+        "<small>A1&#8202;.&#8202;1&#8202;.&#8202;4</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "In order to keep the above rules a little cleaner, some of the grammar is split out into a few reused helper rules.",
+      "translation": "为了使上述规则更加简洁，一些文法被拆分成一些重用的辅助规则。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§Lexical Grammar§2§",
+      "translation": "§0§§1§词法文法§2§",
+      "placeholders": [
+        "<a href=\"#lexical-grammar\" id=\"lexical-grammar\">",
+        "<small>A1&#8202;.&#8202;2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "The lexical grammar is used by the scanner to group characters into tokens. Where the syntax is §0§context free§1§, the lexical grammar is §2§regular§3§§4§—§5§note that there are no recursive rules.",
+      "translation": "扫描器使用词法文法将字符组成词法单元。语法文法是§0§上下文无关的§1§，而词法文法是§2§正则的§3§§4§——§5§注意，其中没有递归规则。",
+      "placeholders": [
+        "<a href=\"https://en.wikipedia.org/wiki/Context-free_grammar\">",
+        "</a>",
+        "<a href=\"https://en.wikipedia.org/wiki/Regular_grammar\">",
+        "</a>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "§0§   Next Chapter: “Appendix II” → §1§ Handcrafted by Robert Nystrom — §2§© 2015 – 2021§3§",
+      "translation": "§0§   下一章： “附录 II” → §1§ 由 Robert Nystrom 精心编写 — §2§© 2015 – 2021§3§",
+      "placeholders": [
+        "<a href=\"appendix-ii.html\" class=\"next\">",
+        "</a>",
+        "<a href=\"https://github.com/munificent/craftinginterpreters/blob/master/LICENSE\" target=\"_blank\">",
+        "</a>"
+      ]
+    }
+  ],
+  "attributes": [
+    {
+      "tag": "img",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Backmatter",
+      "translation": "书末资料"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Backmatter",
+      "translation": "书末资料"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Appendix II",
+      "translation": "附录 II"
+    },
+    {
+      "tag": "img",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Backmatter",
+      "translation": "书末资料"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Appendix II",
+      "translation": "附录 II"
+    },
+    {
+      "tag": "img",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Backmatter",
+      "translation": "书末资料"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Backmatter",
+      "translation": "书末资料"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Appendix II",
+      "translation": "附录 II"
+    }
+  ],
+  "code_sha256": "faaaa4e7d92e8c7f1e444cbe1a362ef0ff61bb7297cb4e497e4ace2f81b4c9eb"
+}

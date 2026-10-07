@@ -1,0 +1,1651 @@
+{
+  "version": 1,
+  "page": "superclasses.html",
+  "source_revision": "4a840f70f69c6ddd17cfef4f6964f8e1bcd8c3d4",
+  "units": [
+    {
+      "source": "Superclasses · Crafting Interpreters",
+      "translation": "超类 · 手写解释器",
+      "placeholders": []
+    },
+    {
+      "source": "§0§Superclasses§1§§2§",
+      "translation": "§0§超类§1§§2§",
+      "placeholders": [
+        "<a href=\"#top\">",
+        "<small>29</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Inheriting Methods§2§",
+      "translation": "§0§§1§继承方法§2§",
+      "placeholders": [
+        "<a href=\"#inheriting-methods\">",
+        "<small>29.1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Storing Superclasses§2§",
+      "translation": "§0§§1§存储超类§2§",
+      "placeholders": [
+        "<a href=\"#storing-superclasses\">",
+        "<small>29.2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Super Calls§2§",
+      "translation": "§0§§1§super 调用§2§",
+      "placeholders": [
+        "<a href=\"#super-calls\">",
+        "<small>29.3</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ A Complete Virtual Machine§2§",
+      "translation": "§0§§1§完整的虚拟机§2§",
+      "placeholders": [
+        "<a href=\"#a-complete-virtual-machine\">",
+        "<small>29.4</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§Challenges§1§",
+      "translation": "§0§练习§1§",
+      "placeholders": [
+        "<a href=\"#challenges\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§← Previous§1§     §2§↑ Up§3§     §4§Next →§5§",
+      "translation": "§0§← 上一页§1§ §2§↑ 返回上级§3§ §4§下一页 →§5§",
+      "placeholders": [
+        "<a href=\"methods-and-initializers.html\" title=\"Methods and Initializers\" class=\"left\">",
+        "</a>",
+        "<a href=\"a-bytecode-virtual-machine.html\" title=\"A Bytecode Virtual Machine\">",
+        "</a>",
+        "<a href=\"optimization.html\" title=\"Optimization\" class=\"right\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§Superclasses§1§§2§",
+      "translation": "§0§超类§1§§2§",
+      "placeholders": [
+        "<a href=\"#top\">",
+        "<small>29</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Inheriting Methods§2§",
+      "translation": "§0§§1§继承方法§2§",
+      "placeholders": [
+        "<a href=\"#inheriting-methods\">",
+        "<small>29.1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Storing Superclasses§2§",
+      "translation": "§0§§1§存储超类§2§",
+      "placeholders": [
+        "<a href=\"#storing-superclasses\">",
+        "<small>29.2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Super Calls§2§",
+      "translation": "§0§§1§super 调用§2§",
+      "placeholders": [
+        "<a href=\"#super-calls\">",
+        "<small>29.3</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ A Complete Virtual Machine§2§",
+      "translation": "§0§§1§完整的虚拟机§2§",
+      "placeholders": [
+        "<a href=\"#a-complete-virtual-machine\">",
+        "<small>29.4</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§Challenges§1§",
+      "translation": "§0§练习§1§",
+      "placeholders": [
+        "<a href=\"#challenges\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§← Previous§1§     §2§↑ Up§3§     §4§Next →§5§",
+      "translation": "§0§← 上一页§1§ §2§↑ 返回上级§3§ §4§下一页 →§5§",
+      "placeholders": [
+        "<a href=\"methods-and-initializers.html\" title=\"Methods and Initializers\" class=\"left\">",
+        "</a>",
+        "<a href=\"a-bytecode-virtual-machine.html\" title=\"A Bytecode Virtual Machine\">",
+        "</a>",
+        "<a href=\"optimization.html\" title=\"Optimization\" class=\"right\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Superclasses",
+      "translation": "超类",
+      "placeholders": []
+    },
+    {
+      "source": "You can choose your friends but you sho’ can’t choose your family, an’ they’re still kin to you no matter whether you acknowledge ’em or not, and it makes you look right silly when you don’t.",
+      "translation": "你可以选择你的朋友，但你不能选择你的家人，无论你承认与否，他们仍然是你的亲人，如果你不承认他们，那会让你看起来很傻。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§Harper Lee, §1§To Kill a Mockingbird§2§§3§",
+      "translation": "§0§哈珀·李，§1§杀死一只知更鸟§2§§3§",
+      "placeholders": [
+        "<cite>",
+        "<em>",
+        "</em>",
+        "</cite>"
+      ]
+    },
+    {
+      "source": "This is the very last chapter where we add new functionality to our VM. We’ve packed almost the entire Lox language in there already. All that remains is inheriting methods and calling superclass methods. We have §0§another chapter§1§ after this one, but it introduces no new behavior. It §2§only§3§ makes existing stuff faster. Make it to the end of this one, and you’ll have a complete Lox implementation.",
+      "translation": "这是我们为虚拟机加入新功能的最后一章。我们已经实现了几乎整个 Lox 语言，剩下的只有继承方法和调用超类方法。在这一章之后，还有§0§一章§1§，但它不会引入新的行为，§2§只§3§会让已有的功能运行得更快。读到本章末尾，你就会得到一个完整的 Lox 实现。",
+      "placeholders": [
+        "<a href=\"optimization.html\">",
+        "</a>",
+        "<span name=\"faster\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "That “only” should not imply that making stuff faster isn’t important! After all, the whole purpose of our entire second virtual machine is better performance over jlox. You could argue that §0§all§1§ of the past fifteen chapters are “optimization”.",
+      "translation": "这个“唯一”并不意味着让东西变得更快不重要！毕竟，我们整个第二个虚拟机的全部目的是比 jlox 有更好的性能。你可能会说过去十五章§0§全部§1§都是“优化”。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Some of the material in this chapter will remind you of jlox. The way we resolve super calls is pretty much the same, though viewed through clox’s more complex mechanism for storing state on the stack. But we have an entirely different, much faster, way of handling inherited method calls this time around.",
+      "translation": "本章中的一些材料会让你想起 jlox。我们解决 super 调用的方式几乎是相同的，尽管通过 clox 在栈上存储状态的更复杂的机制来看。但这次我们有一种完全不同、更快的方式来处理继承的方法调用。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§Inheriting Methods§2§",
+      "translation": "§0§§1§继承方法§2§",
+      "placeholders": [
+        "<a href=\"#inheriting-methods\" id=\"inheriting-methods\">",
+        "<small>29&#8202;.&#8202;1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "We’ll kick things off with method inheritance since it’s the simpler piece. To refresh your memory, Lox inheritance syntax looks like this:",
+      "translation": "我们将从方法继承开始，因为它是更简单的部分。为了刷新你的记忆，Lox 继承语法看起来像这样：",
+      "placeholders": []
+    },
+    {
+      "source": "Here, the Cruller class inherits from Doughnut and thus, instances of Cruller inherit the §0§ method. I don’t know why I’m belaboring this. You know how inheritance works. Let’s start compiling the new syntax.",
+      "translation": "这里，Cruller 类继承自 Donut，因此 Cruller 的实例继承了 §0§ 方法。我不知道为什么我要大费周章。你知道继承的工作原理。让我们开始编译新的语法。",
+      "placeholders": [
+        "<code>cook()</code>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ in §3§classDeclaration§4§()",
+      "translation": "§0§compiler.c§1§ §2§ 在 §3§classDeclaration§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, in §2§classDeclaration§3§()",
+      "translation": "§0§compiler.c§1§，在 §2§classDeclaration§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "After we compile the class name, if the next token is a §0§, then we found a superclass clause. We consume the superclass’s identifier token, then call §1§. That function takes the previously consumed token, treats it as a variable reference, and emits code to load the variable’s value. In other words, it looks up the superclass by name and pushes it onto the stack.",
+      "translation": "当我们编译类名后，如果下一个词法单元是 §0§，那么我们找到了一个超类子句。我们消费超类的标识符词法单元，然后调用 §1§。 函数获取之前使用的词法单元，将其视为变量引用，并发出代码来加载变量的值。换句话说，它通过名称查找超类并将其推送到栈上。",
+      "placeholders": [
+        "<code>&lt;</code>",
+        "<code>variable()</code>"
+      ]
+    },
+    {
+      "source": "After that, we call §0§ to load the subclass doing the inheriting onto the stack, followed by an §1§ instruction. That instruction wires up the superclass to the new subclass. In the last chapter, we defined an §2§ instruction to mutate an existing class object by adding a method to its method table. This is similar§3§—§4§the §5§ instruction takes an existing class and applies the effect of inheritance to it.",
+      "translation": "之后，我们调用 §0§，把正在继承的子类压入栈，然后发出 §1§ 指令。这条指令将超类与新子类关联起来。上一章中，我们定义了 §2§ 指令，通过向方法表添加方法来修改已有的类对象。这里与之类似§3§——§4§§5§ 指令接收一个已有的类，并使继承关系在该类上生效。",
+      "placeholders": [
+        "<code>namedVariable()</code>",
+        "<code>OP_INHERIT</code>",
+        "<code>OP_METHOD</code>",
+        "<span class=\"em\">",
+        "</span>",
+        "<code>OP_INHERIT</code>"
+      ]
+    },
+    {
+      "source": "In the previous example, when the compiler works through this bit of syntax:",
+      "translation": "在上例中，当编译器通过语法的该位工作时：",
+      "placeholders": []
+    },
+    {
+      "source": "The result is this bytecode:",
+      "translation": "结果是这个字节码：",
+      "placeholders": []
+    },
+    {
+      "source": "Before we implement the new §0§ instruction, we have an edge case to detect.",
+      "translation": "在实现新的 §0§ 指令之前，我们需要检测一种边缘情况。",
+      "placeholders": [
+        "<code>OP_INHERIT</code>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ in §3§classDeclaration§4§()",
+      "translation": "§0§compiler.c§1§ §2§ 在 §3§classDeclaration§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, in §2§classDeclaration§3§()",
+      "translation": "§0§compiler.c§1§，在 §2§classDeclaration§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§A§1§ class cannot be its own superclass. Unless you have access to a deranged nuclear physicist and a very heavily modified DeLorean, you cannot inherit from yourself.",
+      "translation": "§0§一个§1§类不能是它自身的超类。除非你能找到一个疯狂的核物理学家和一辆经过大量改装的 DeLorean，否则就不能从自己继承。",
+      "placeholders": [
+        "<span name=\"cycle\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Interestingly, with the way we implement method inheritance, I don’t think allowing cycles would actually cause any problems in clox. It wouldn’t do anything §0§useful§1§, but I don’t think it would cause a crash or infinite loop.",
+      "translation": "有趣的是，按照我们实现方法继承的方式，我认为允许循环实际上不会在 clox 中造成任何问题。它不会做任何§0§有用§1§的事情，但我不认为它会导致崩溃或无限循环。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§§1§Executing inheritance§2§",
+      "translation": "§0§§1§执行继承§2§",
+      "placeholders": [
+        "<a href=\"#executing-inheritance\" id=\"executing-inheritance\">",
+        "<small>29&#8202;.&#8202;1&#8202;.&#8202;1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Now onto the new instruction.",
+      "translation": "现在开始新的指令。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§chunk.h§1§§2§ in enum §3§OpCode§4§",
+      "translation": "§0§chunk.h§1§ §2§ 枚举 §3§OpCode§4§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§chunk.h§1§, in enum §2§OpCode§3§",
+      "translation": "§0§chunk.h§1§，枚举 §2§OpCode§3§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "There are no operands to worry about. The two values we need§0§—§1§superclass and subclass§2§—§3§are both found on the stack. That means disassembling is easy.",
+      "translation": "无需担心操作数。我们需要的两个值§0§——§1§超类和子类§2§——§3§都可以在栈上找到。这意味着反汇编很容易。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "§0§debug.c§1§§2§ in §3§disassembleInstruction§4§()",
+      "translation": "§0§debug.c§1§ §2§ 在 §3§disassembleInstruction§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§debug.c§1§, in §2§disassembleInstruction§3§()",
+      "translation": "§0§debug.c§1§，在 §2§disassembleInstruction§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The interpreter is where the action happens.",
+      "translation": "解释器是操作发生的地方。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§vm.c§1§§2§ in §3§run§4§()",
+      "translation": "§0§vm.c§1§ §2§ 在 §3§run§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§, in §2§run§3§()",
+      "translation": "§0§vm.c§1§，在 §2§run§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "From the top of the stack down, we have the subclass then the superclass. We grab both of those and then do the inherit-y bit. This is where clox takes a different path than jlox. In our first interpreter, each subclass stored a reference to its superclass. On method access, if we didn’t find the method in the subclass’s method table, we recursed through the inheritance chain looking at each ancestor’s method table until we found it.",
+      "translation": "从栈的顶部向下，我们有子类，然后是超类。我们抓住这两个，然后进行继承。这是 clox 采取与 jlox 不同的路径的地方。在我们的第一个解释器中，每个子类都存储了对其超类的引用。在方法访问中，如果我们在子类的方法表中没有找到方法，我们会递归遍历继承链，查看每个祖先的方法表，直到找到它。",
+      "placeholders": []
+    },
+    {
+      "source": "For example, calling §0§ on an instance of Cruller sends jlox on this journey:",
+      "translation": "例如，在 Cruller 的实例上调用 §0§，会让 jlox 经历这样的查找过程：",
+      "placeholders": [
+        "<code>cook()</code>"
+      ]
+    },
+    {
+      "source": "That’s a lot of work to perform during method §0§invocation§1§ time. It’s slow, and worse, the farther an inherited method is up the ancestor chain, the slower it gets. Not a great performance story.",
+      "translation": "在方法§0§调用§1§时执行这些工作，开销很大。它很慢，而且继承的方法在祖先链上距离越远，调用就越慢。这样的性能表现并不好。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The new approach is much faster. When the subclass is declared, we copy all of the inherited class’s methods down into the subclass’s own method table. Later, when §0§calling§1§ a method, any method inherited from a superclass will be found right in the subclass’s own method table. There is no extra runtime work needed for inheritance at all. By the time the class is declared, the work is done. This means inherited method calls are exactly as fast as normal method calls§2§—§3§a §4§single§5§ hash table lookup.",
+      "translation": "新方法快得多。声明子类时，我们把被继承类的全部方法复制到子类自己的方法表中。之后§0§调用§1§方法时，从超类继承的任何方法都能直接在子类自己的方法表中找到。继承完全不需要额外的运行时工作。类声明完成时，这些工作就已经做完了。这意味着，调用继承的方法与调用普通方法一样快§2§——§3§都只需§4§一次§5§哈希表查找。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<span class=\"em\">",
+        "</span>",
+        "<span name=\"two\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Well, two hash table lookups, I guess. Because first we have to make sure a field on the instance doesn’t shadow the method.",
+      "translation": "嗯，我猜是两次哈希表查找。因为首先我们必须确保实例上的字段不会遮蔽方法。",
+      "placeholders": []
+    },
+    {
+      "source": "I’ve sometimes heard this technique called “copy-down inheritance”. It’s simple and fast, but, like most optimizations, you get to use it only under certain constraints. It works in Lox because Lox classes are §0§closed§1§. Once a class declaration is finished executing, the set of methods for that class can never change.",
+      "translation": "我有时听说这种技术称为“copy-down 继承”。它简单而快速，但是，像大多数优化一样，你只能在某些限制下使用它。它适用于 Lox，因为 Lox 类是§0§封闭§1§的。一旦类声明执行完毕，该类的方法集合就永远不会改变。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "In languages like Ruby, Python, and JavaScript, it’s possible to §0§crack§1§ open an existing class and jam some new methods into it or even remove them. That would break our optimization because if those modifications happened to a superclass §2§after§3§ the subclass declaration executed, the subclass would not pick up those changes. That breaks a user’s expectation that inheritance always reflects the current state of the superclass.",
+      "translation": "在 Ruby、Python 和 JavaScript 等语言中，可以§0§破解§1§现有类并将一些新的方法塞入其中，甚至删除它们。这会破坏我们的优化，因为如果这些修改发生在执行子类声明§2§之后§3§的超类上，则子类将不会接受这些更改。这打破了用户的期望，即继承始终反映超类的当前状态。",
+      "placeholders": [
+        "<span\nname=\"monkey\">",
+        "</span>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "As you can imagine, changing the set of methods a class defines imperatively at runtime can make it hard to reason about a program. It is a very powerful tool, but also a dangerous tool.",
+      "translation": "正如你可以想象的那样，更改类在运行时强制定义的方法集合可能会导致程序难以推理。它是一个非常强大的工具，但也是一个危险的工具。",
+      "placeholders": []
+    },
+    {
+      "source": "Those who find this tool maybe a little §0§too§1§ dangerous gave it the unbecoming name “monkey patching”, or the even less decorous “duck punching”.",
+      "translation": "那些认为这个工具可能有点§0§太§1§危险的人给它起了一个不恰当的名字“monkey patching”，或者更不雅观的“duckpunching”。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Fortunately for us (but not for users who like the feature, I guess), Lox doesn’t let you patch monkeys or punch ducks, so we can safely apply this optimization.",
+      "translation": "对我们来说幸运的是（但我猜对于喜欢该功能的用户来说不是），Lox 不允许你修补猴子或打孔鸭，因此我们可以安全地应用此优化。",
+      "placeholders": []
+    },
+    {
+      "source": "What about method overrides? Won’t copying the superclass’s methods into the subclass’s method table clash with the subclass’s own methods? Fortunately, no. We emit the §0§ after the §1§ instruction that creates the subclass but before any method declarations and §2§ instructions have been compiled. At the point that we copy the superclass’s methods down, the subclass’s method table is empty. Any methods the subclass overrides will overwrite those inherited entries in the table.",
+      "translation": "重写方法怎么办？把超类的方法复制进子类的方法表，会不会与子类自己的方法冲突？幸好不会。我们生成 §0§ 时，§1§ 指令已经创建了子类，但还没有编译任何方法声明与 §2§ 指令。复制超类方法时，子类的方法表仍然为空。子类重写的任何方法，都会覆盖表中相应的继承条目。",
+      "placeholders": [
+        "<code>OP_INHERIT</code>",
+        "<code>OP_CLASS</code>",
+        "<code>OP_METHOD</code>"
+      ]
+    },
+    {
+      "source": "§0§§1§Invalid superclasses§2§",
+      "translation": "§0§§1§无效的超类§2§",
+      "placeholders": [
+        "<a href=\"#invalid-superclasses\" id=\"invalid-superclasses\">",
+        "<small>29&#8202;.&#8202;1&#8202;.&#8202;2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Our implementation is simple and fast, which is just the way I like my VM code. But it’s not robust. Nothing prevents a user from inheriting from an object that isn’t a class at all:",
+      "translation": "我们的实现简单而快速，这正是我喜欢我的 VM 代码的方式。但它并不健壮。没有什么可以阻止用户从根本不是类的对象继承：",
+      "placeholders": []
+    },
+    {
+      "source": "Obviously, no self-respecting programmer would write that, but we have to guard against potential Lox users who have no self respect. A simple runtime check fixes that.",
+      "translation": "显然，任何有自尊心的程序员都不会这么写，但我们必须警惕那些没有自尊心的潜在 Lox 用户。一个简单的运行时检查可以解决这个问题。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§vm.c§1§§2§ in §3§run§4§()",
+      "translation": "§0§vm.c§1§ §2§ 在 §3§run§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§, in §2§run§3§()",
+      "translation": "§0§vm.c§1§，在 §2§run§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "If the value we loaded from the identifier in the superclass clause isn’t an ObjClass, we report a runtime error to let the user know what we think of them and their code.",
+      "translation": "如果我们从超类子句中的标识符加载的值不是 ObjClass，我们会报告运行时错误，让用户知道我们对它们及其代码的看法。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§Storing Superclasses§2§",
+      "translation": "§0§§1§存储超类§2§",
+      "placeholders": [
+        "<a href=\"#storing-superclasses\" id=\"storing-superclasses\">",
+        "<small>29&#8202;.&#8202;2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Did you notice that when we added method inheritance, we didn’t actually add any reference from a subclass to its superclass? After we copy the inherited methods over, we forget the superclass entirely. We don’t need to keep a handle on the superclass, so we don’t.",
+      "translation": "你是否注意到，当我们添加方法继承时，我们实际上并没有添加任何从子类到其超类的引用？当我们将继承的方法复制过来后，我们完全忘记了超类。我们不需要保留超类的句柄，所以我们不这样做。",
+      "placeholders": []
+    },
+    {
+      "source": "That won’t be sufficient to support super calls. Since a subclass §0§may§1§ override the superclass method, we need to be able to get our hands on superclass method tables. Before we get to that mechanism, I want  to refresh your memory on how super calls are statically resolved.",
+      "translation": "这不足以支持 super 调用。由于子类 §0§可能§1§覆盖超类方法，因此我们需要能够获取超类方法表。在我们讨论该机制之前，我想让你回忆一下 super 调用是如何静态解析的。",
+      "placeholders": [
+        "<span\nname=\"may\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "“May” might not be a strong enough word. Presumably the method §0§has§1§ been overridden. Otherwise, why are you bothering to use §2§ instead of just calling it directly?",
+      "translation": "“可能”一词也许还不够有力。这个方法很可能§0§已经§1§被重写了。否则，为什么还要费心使用 §2§，而不直接调用它呢？",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<code>super</code>"
+      ]
+    },
+    {
+      "source": "Back in the halcyon days of jlox, I showed you §0§this tricky example§1§ to explain the way super calls are dispatched:",
+      "translation": "回到 jlox 的太平岁月，我向你展示了§0§这个棘手的示例§1§来解释 super 调用的调度方式：",
+      "placeholders": [
+        "<a href=\"inheritance.html#semantics\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Inside the body of the §0§ method, §1§ is an instance of C. If super calls were resolved relative to the superclass of the §2§receiver§3§, then we would look in C’s superclass, B. But super calls are resolved relative to the superclass of the §4§surrounding class where the super call occurs§5§. In this case, we are in B’s §6§ method, so the superclass is A, and the program should print “A method”.",
+      "translation": "在 §0§ 方法体中，§1§ 是 C 的实例。如果 super 调用相对于§2§接收者§3§的超类解析，我们就会到 C 的超类 B 中查找。但 super 调用是相对于§4§该调用所在类§5§的超类解析的。这里我们位于 B 的 §6§ 方法中，因此超类是 A，程序应该打印“A method”。",
+      "placeholders": [
+        "<code>test()</code>",
+        "<code>this</code>",
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>",
+        "<code>test()</code>"
+      ]
+    },
+    {
+      "source": "This means that super calls are not resolved dynamically based on the runtime instance. The superclass used to look up the method is a static§0§—§1§practically lexical§2§—§3§property of where the call occurs. When we added inheritance to jlox, we took advantage of that static aspect by storing the superclass in the same Environment structure we used for all lexical scopes. Almost as if the interpreter saw the above program like this:",
+      "translation": "这意味着，super 调用并不根据运行时实例动态解析。查找方法时所用的超类，取决于调用发生的位置，是一种静态的§0§——§1§实际上几乎是词法上的§2§——§3§属性。为 jlox 加入继承时，我们利用了这种静态性质，把超类存放在用于所有词法作用域的同一种 Environment 结构中。这就好像解释器把上面的程序看成了下面这样：",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Each subclass has a hidden variable storing a reference to its superclass. Whenever we need to perform a super call, we access the superclass from that variable and tell the runtime to start looking for methods there.",
+      "translation": "每个子类都有一个隐藏变量，存储对其超类的引用。每当我们需要执行 super 调用时，我们都会从该变量访问超类并告诉运行时开始在那里查找方法。",
+      "placeholders": []
+    },
+    {
+      "source": "We’ll take the same path with clox. The difference is that instead of jlox’s heap-allocated Environment class, we have the bytecode VM’s value stack and upvalue system. The machinery is a little different, but the overall effect is the same.",
+      "translation": "我们将对 clox 采取相同的路径。不同之处在于，我们有字节码、VM 的值栈和上值系统，而不是 jlox 的堆分配的 Environment 类。机械略有不同，但总体效果是相同的。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§A superclass local variable§2§",
+      "translation": "§0§§1§保存超类的局部变量§2§",
+      "placeholders": [
+        "<a href=\"#a-superclass-local-variable\" id=\"a-superclass-local-variable\">",
+        "<small>29&#8202;.&#8202;2&#8202;.&#8202;1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Our compiler already emits code to load the superclass onto the stack. Instead of leaving that slot as a temporary, we create a new scope and make it a local variable.",
+      "translation": "我们的编译器已经发出代码将超类加载到栈上。我们没有将该槽保留为临时槽，而是创建一个新的作用域并将其设为局部变量。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ in §3§classDeclaration§4§()",
+      "translation": "§0§compiler.c§1§ §2§ 在 §3§classDeclaration§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, in §2§classDeclaration§3§()",
+      "translation": "§0§compiler.c§1§，在 §2§classDeclaration§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Creating a new lexical scope ensures that if we declare two classes in the same scope, each has a different local slot to store its superclass. Since we always name this variable “super”, if we didn’t make a scope for each subclass, the variables would collide.",
+      "translation": "创建一个新的词法作用域可确保如果我们在同一个作用域中声明两个类，则每个类都有一个不同的局部槽来存储其超类。由于我们总是将此变量命名为“super”，因此如果我们不为每个子类制作一个作用域，变量就会发生冲突。",
+      "placeholders": []
+    },
+    {
+      "source": "We name the variable “super” for the same reason we use “this” as the name of the hidden local variable that §0§ expressions resolve to: “super” is a reserved word, which guarantees the compiler’s hidden variable won’t collide with a user-defined one.",
+      "translation": "我们将变量命名为“super”，其原因与使用“this”作为 §0§ 表达式解析的隐藏变量局部变量的名称相同：“super”是一个保留字，它保证了编译器的隐藏变量不会与用户定义的变量发生冲突。",
+      "placeholders": [
+        "<code>this</code>"
+      ]
+    },
+    {
+      "source": "The difference is that when compiling §0§ expressions, we conveniently have a token sitting around whose lexeme is “this”. We aren’t so lucky here. Instead, we add a little helper function to create a synthetic token for the given §1§constant§2§ string.",
+      "translation": "区别在于，编译 §0§ 表达式时，我们恰好有一个词素为“this”的词法单元。这里就没有这么幸运了，因此添加一个小型辅助函数，为给定的§1§常量§2§字符串创建合成的词法单元。",
+      "placeholders": [
+        "<code>this</code>",
+        "<span\nname=\"constant\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ add after §3§variable§4§()",
+      "translation": "§0§compiler.c§1§ §2§在§3§variable§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, add after §2§variable§3§()",
+      "translation": "§0§compiler.c§1§，添加在 §2§variable§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "I say “constant string” because tokens don’t do any memory management of their lexeme. If we tried to use a heap-allocated string for this, we’d end up leaking memory because it never gets freed. But the memory for C string literals lives in the executable’s constant data section and never needs to be freed, so we’re fine.",
+      "translation": "我说“常量字符串”是因为词法单元不执行其词素的任何内存管理操作。如果我们尝试为此使用堆分配的字符串，我们最终会泄漏内存，因为它永远不会被释放。但是 C 字符串字面量的内存位于可执行文件的常量数据部分中，并且永远不需要释放，所以我们没问题。",
+      "placeholders": []
+    },
+    {
+      "source": "Since we opened a local scope for the superclass variable, we need to close it.",
+      "translation": "由于我们为超类变量打开了一个局部作用域，所以我们需要关闭它。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ in §3§classDeclaration§4§()",
+      "translation": "§0§compiler.c§1§ §2§ 在 §3§classDeclaration§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, in §2§classDeclaration§3§()",
+      "translation": "§0§compiler.c§1§，在 §2§classDeclaration§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "We pop the scope and discard the “super” variable after compiling the class body and its methods. That way, the variable is accessible in all of the methods of the subclass. It’s a somewhat pointless optimization, but we create the scope only if there §0§is§1§ a superclass clause. Thus we need to close the scope only if there is one.",
+      "translation": "在编译类主体及其方法后，我们弹出作用域并丢弃“super”变量。这样，该变量就可以在方法和子类的所有区域中访问。这§0§是§1§一种毫无意义的优化，但只有当存在超类子句时，我们才会创建作用域。因此，只有在有作用域的情况下，我们才需要关闭它。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "To track that, we could declare a little local variable in §0§. But soon, other functions in the compiler will need to know whether the surrounding class is a subclass or not. So we may as well give our future selves a hand and store this fact as a field in the ClassCompiler now.",
+      "translation": "为了跟踪这一点，我们可以在 §0§ 中声明一点局部变量。但很快，编译器中的其他函数将需要知道周围的类是否是子类。因此，我们不妨为未来的自己提供帮助，并将这一事实作为字段现在存储在 ClassCompiler 中。",
+      "placeholders": [
+        "<code>classDeclaration()</code>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ in struct §3§ClassCompiler§4§",
+      "translation": "§0§compiler.c§1§ §2§ 结构体 §3§ClassCompiler§4§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, in struct §2§ClassCompiler§3§",
+      "translation": "§0§compiler.c§1§，结构体 §2§ClassCompiler§3§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "When we first initialize a ClassCompiler, we assume it is not a subclass.",
+      "translation": "当我们第一次初始化 ClassCompiler 时，我们假设它不是子类。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ in §3§classDeclaration§4§()",
+      "translation": "§0§compiler.c§1§ §2§ 在 §3§classDeclaration§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, in §2§classDeclaration§3§()",
+      "translation": "§0§compiler.c§1§，在 §2§classDeclaration§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Then, if we see a superclass clause, we know we are compiling a subclass.",
+      "translation": "然后，如果我们看到超类子句，我们就知道我们正在编译子类。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ in §3§classDeclaration§4§()",
+      "translation": "§0§compiler.c§1§ §2§ 在 §3§classDeclaration§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, in §2§classDeclaration§3§()",
+      "translation": "§0§compiler.c§1§，在 §2§classDeclaration§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "This machinery gives us a mechanism at runtime to access the superclass object of the surrounding subclass from within any of the subclass’s methods§0§—§1§simply emit code to load the variable named “super”. That variable is a local outside of the method body, but our existing upvalue support enables the VM to capture that local inside the body of the method or even in functions nested inside that method.",
+      "translation": "这套机制让我们能够在运行时，从子类的任何方法内访问该子类的超类对象§0§——§1§只需生成加载名为“super”的变量的代码即可。这个变量是方法体外的局部变量，但现有的上值支持使虚拟机能在方法体内捕获它，甚至在方法内部嵌套的函数中也能捕获它。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "§0§§1§Super Calls§2§",
+      "translation": "§0§§1§super 调用§2§",
+      "placeholders": [
+        "<a href=\"#super-calls\" id=\"super-calls\">",
+        "<small>29&#8202;.&#8202;3</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "With that runtime support in place, we are ready to implement super calls. As usual, we go front to back, starting with the new syntax. A super call §0§begins§1§, naturally enough, with the §2§ keyword.",
+      "translation": "有了这些运行时支持，我们就可以实现 super 调用了。照例，我们从前端到后端，先处理新语法。super 调用§0§开头§1§自然是 §2§ 关键字。",
+      "placeholders": [
+        "<span\nname=\"last\">",
+        "</span>",
+        "<code>super</code>"
+      ]
+    },
+    {
+      "source": "This is it, friend. The very last entry you’ll add to the parsing table.",
+      "translation": "就是这样，朋友。你将添加到语法分析表中的最后一个条目。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ replace 1 line",
+      "translation": "§0§compiler.c§1§§2§ 替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, replace 1 line",
+      "translation": "§0§compiler.c§1§，替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "When the expression parser lands on a §0§ token, control jumps to a new parsing function which starts off like so:",
+      "translation": "当表达式语法分析器降落在 §0§ 词法单元上时，控制跳转到新的语法分析函数，如下所示：",
+      "placeholders": [
+        "<code>super</code>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ add after §3§syntheticToken§4§()",
+      "translation": "§0§compiler.c§1§ §2§在§3§syntheticToken§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, add after §2§syntheticToken§3§()",
+      "translation": "§0§compiler.c§1§，添加在 §2§syntheticToken§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "This is pretty different from how we compiled §0§ expressions. Unlike §1§, a §2§ §3§token§4§ is not a standalone expression. Instead, the dot and method name following it are inseparable parts of the syntax. However, the parenthesized argument list is separate. As with normal method access, Lox supports getting a reference to a superclass method as a closure without invoking it:",
+      "translation": "这与我们编译 §0§ 表达式的方式有很大不同。与 §1§ 不同，§2§ §3§词法单元§4§ 不是独立的表达式。相反，点及其后面的方法名称是语法不可分割的部分。但是，带括号的实参列表是单独的。与正常的方法访问一样，Lox 支持将超类方法的引用作为闭包获取，而无需调用它：",
+      "placeholders": [
+        "<code>this</code>",
+        "<code>this</code>",
+        "<code>super</code>",
+        "<span name=\"token\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Hypothetical question: If a bare §0§ token §1§was§2§ an expression, what kind of object would it evaluate to?",
+      "translation": "假设有这样一个问题：如果单独的 §0§ 词法单元§1§是§2§一个表达式，它会求值得到什么样的对象？",
+      "placeholders": [
+        "<code>super</code>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "In other words, Lox doesn’t really have super §0§call§1§ expressions, it has super §2§access§3§ expressions, which you can choose to immediately invoke if you want. So when the compiler hits a §4§ token, we consume the subsequent §5§ token and then look for a method name. Methods are looked up dynamically, so we use §6§ to take the lexeme of the method name token and store it in the constant table just like we do for property access expressions.",
+      "translation": "换句话说，Lox 实际上没有 super §0§调用§1§表达式，而是有 super §2§访问§3§表达式；如果愿意，你可以立即调用取得的方法。因此，编译器遇到 §4§ 词法单元时，会消费后面的 §5§ 词法单元，再查找方法名。方法是动态查找的，所以我们使用 §6§ 取出方法名词法单元的词素，将它存入常量表，就像处理属性访问表达式那样。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>",
+        "<code>super</code>",
+        "<code>.</code>",
+        "<code>identifierConstant()</code>"
+      ]
+    },
+    {
+      "source": "Here is what the compiler does after consuming those tokens:",
+      "translation": "以下是编译器在消耗这些词法单元后所做的事情：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ in §3§super_§4§()",
+      "translation": "§0§compiler.c§1§ §2§ 在 §3§super_§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, in §2§super_§3§()",
+      "translation": "§0§compiler.c§1§，在 §2§super_§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "In order to access a §0§superclass method§1§ on §2§the current instance§3§, the runtime needs both the receiver §4§and§5§ the superclass of the surrounding method’s class. The first §6§ call generates code to look up the current receiver stored in the hidden variable “this” and push it onto the stack. The second §7§ call emits code to look up the superclass from its “super” variable and push that on top.",
+      "translation": "要访问§0§超类方法§1§，并让它作用于§2§当前实例§3§，运行时需要接收者§4§和§5§该方法所在类的超类。第一次调用 §6§ 会生成代码，查找保存在隐藏变量“this”中的当前接收者，并将其压栈。第二次调用 §7§ 则生成代码，从“super”变量中查找超类，并把它压到栈顶。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>",
+        "<code>namedVariable()</code>",
+        "<code>namedVariable()</code>"
+      ]
+    },
+    {
+      "source": "Finally, we emit a new §0§ instruction with an operand for the constant table index of the method name. That’s a lot to hold in your head. To make it tangible, consider this example program:",
+      "translation": "最后，我们发出一条新的 §0§ 指令，其中操作数作为方法名称的常量表索引。你脑子里有很多东西要记住。为了使其具体化，请考虑以下示例程序：",
+      "placeholders": [
+        "<code>OP_GET_SUPER</code>"
+      ]
+    },
+    {
+      "source": "The bytecode emitted for the §0§ expression looks and works like this:",
+      "translation": "为 §0§ 表达式发出的字节码的外观和工作方式如下：",
+      "placeholders": [
+        "<code>super.finish(\"icing\")</code>"
+      ]
+    },
+    {
+      "source": "The first three instructions give the runtime access to the three pieces of information it needs to perform the super access:",
+      "translation": "前三个指令使运行时能够访问执行 super 访问所需的三条信息：",
+      "placeholders": []
+    },
+    {
+      "source": "The first instruction loads §0§the instance§1§ onto the stack.",
+      "translation": "第一条指令将§0§实例§1§加载到栈上。",
+      "placeholders": [
+        "<strong>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "The second instruction loads §0§the superclass where the method is resolved§1§.",
+      "translation": "第二条指令加载§0§解析了方法的超类§1§。",
+      "placeholders": [
+        "<strong>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "Then the new §0§ instuction encodes §1§the name of the method to access§2§ as an operand.",
+      "translation": "然后，新的 §0§ 指令将§1§要访问的方法的名称§2§编码为操作数。",
+      "placeholders": [
+        "<code>OP_GET_SUPER</code>",
+        "<strong>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "The remaining instructions are the normal bytecode for evaluating an argument list and calling a function.",
+      "translation": "其余指令是正常的字节码，用于求值实参列表并调用函数。",
+      "placeholders": []
+    },
+    {
+      "source": "We’re almost ready to implement the new §0§ instruction in the interpreter. But before we do, the compiler has some errors it is responsible for reporting.",
+      "translation": "我们几乎准备好在解释器中实现新的 §0§ 指令。但在我们这样做之前，编译器有一些它负责报告的错误。",
+      "placeholders": [
+        "<code>OP_GET_SUPER</code>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ in §3§super_§4§()",
+      "translation": "§0§compiler.c§1§ §2§ 在 §3§super_§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, in §2§super_§3§()",
+      "translation": "§0§compiler.c§1§，在 §2§super_§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "A super call is meaningful only inside the body of a method (or in a function nested inside a method), and only inside the method of a class that has a superclass. We detect both of these cases using the value of §0§. If that’s §1§ or points to a class with no superclass, we report those errors.",
+      "translation": "super 调用仅在方法的主体内（或在嵌套在方法内的函数中）以及仅在具有超类的类的方法内有意义。我们使用 §0§ 的值检测这两种情况。如果是 §1§ 或指向没有超类的类，我们会报告这些错误。",
+      "placeholders": [
+        "<code>currentClass</code>",
+        "<code>NULL</code>"
+      ]
+    },
+    {
+      "source": "§0§§1§Executing super accesses§2§",
+      "translation": "§0§§1§执行 super 访问§2§",
+      "placeholders": [
+        "<a href=\"#executing-super-accesses\" id=\"executing-super-accesses\">",
+        "<small>29&#8202;.&#8202;3&#8202;.&#8202;1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Assuming the user didn’t put a §0§ expression where it’s not allowed, their code passes from the compiler over to the runtime. We’ve got ourselves a new instruction.",
+      "translation": "只要用户没有把 §0§ 表达式放在不允许的位置，代码就能从编译器进入运行时。我们又有了一条新指令。",
+      "placeholders": [
+        "<code>super</code>"
+      ]
+    },
+    {
+      "source": "§0§chunk.h§1§§2§ in enum §3§OpCode§4§",
+      "translation": "§0§chunk.h§1§ §2§ 枚举 §3§OpCode§4§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§chunk.h§1§, in enum §2§OpCode§3§",
+      "translation": "§0§chunk.h§1§，枚举 §2§OpCode§3§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "We disassemble it like other opcodes that take a constant table index operand.",
+      "translation": "我们反汇编它像其他采用常量表索引操作数的操作码一样。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§debug.c§1§§2§ in §3§disassembleInstruction§4§()",
+      "translation": "§0§debug.c§1§ §2§ 在 §3§disassembleInstruction§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§debug.c§1§, in §2§disassembleInstruction§3§()",
+      "translation": "§0§debug.c§1§，在 §2§disassembleInstruction§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "You might anticipate something harder, but interpreting the new instruction is similar to executing a normal property access.",
+      "translation": "你可能会遇到更困难的事情，但解释新指令与执行正常的属性访问类似。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§vm.c§1§§2§ in §3§run§4§()",
+      "translation": "§0§vm.c§1§ §2§ 在 §3§run§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§, in §2§run§3§()",
+      "translation": "§0§vm.c§1§，在 §2§run§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "As with properties, we read the method name from the constant table. Then we pass that to §0§ which looks up the method in the given class’s method table and creates an ObjBoundMethod to bundle the resulting closure to the current instance.",
+      "translation": "与属性一样，我们从常量表中读取方法名称。然后我们将其传递给 §0§，方法在给定类的方法表中查找方法并创建一个 ObjBoundMethod 将生成的闭包捆绑到当前的实例。",
+      "placeholders": [
+        "<code>bindMethod()</code>"
+      ]
+    },
+    {
+      "source": "The key §0§difference§1§ is §2§which§3§ class we pass to §4§. With a normal property access, we use the ObjInstances’s own class, which gives us the dynamic dispatch we want. For a super call, we don’t use the instance’s class. Instead, we use the statically resolved superclass of the containing class, which the compiler has conveniently ensured is sitting on top of the stack waiting for us.",
+      "translation": "关键的§0§区别§1§在于§2§哪个§3§类被传给 §4§。普通属性访问使用 ObjInstance 自己的类，从而实现所需的动态分派。super 调用则不使用实例的类，而是使用静态解析得到的、所在类的超类。编译器已经替我们确保，它位于栈顶，等待使用。",
+      "placeholders": [
+        "<span name=\"field\">",
+        "</span>",
+        "<em>",
+        "</em>",
+        "<code>bindMethod()</code>"
+      ]
+    },
+    {
+      "source": "We pop that superclass and pass it to §0§, which correctly skips over any overriding methods in any of the subclasses between that superclass and the instance’s own class. It also correctly includes any methods inherited by the superclass from any of §1§its§2§ superclasses.",
+      "translation": "我们弹出这个超类，并将其传给 §0§。它会正确跳过该超类与实例自身的类之间所有子类中重写的方法，也会正确包含该超类从§1§它自己的§2§各个超类继承的方法。",
+      "placeholders": [
+        "<code>bindMethod()</code>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The rest of the behavior is the same. Popping the superclass leaves the instance at the top of the stack. When §0§ succeeds, it pops the instance and pushes the new bound method. Otherwise, it reports a runtime error and returns §1§. In that case, we abort the interpreter.",
+      "translation": "其余的行为是相同的。弹出超类会使实例位于栈的顶部。当 §0§ 成功时，它会弹出实例并推送新绑定的方法。否则，它会报告运行时错误并返回 §1§。在这种情况下，我们中止解释器。",
+      "placeholders": [
+        "<code>bindMethod()</code>",
+        "<code>false</code>"
+      ]
+    },
+    {
+      "source": "Another difference compared to §0§ is that we don’t try to look for a shadowing field first. Fields are not inherited, so §1§ expressions always resolve to methods.",
+      "translation": "与 §0§ 相比的另一个区别是，我们不会首先尝试寻找遮蔽字段。 字段不会被继承，因此 §1§ 表达式始终解析为方法。",
+      "placeholders": [
+        "<code>OP_GET_PROPERTY</code>",
+        "<code>super</code>"
+      ]
+    },
+    {
+      "source": "If Lox were a prototype-based language that used §0§delegation§1§ instead of §2§inheritance§3§, then instead of one §4§class§5§ inheriting from another §6§class§7§, instances would inherit from (“delegate to”) other instances. In that case, fields §8§could§9§ be inherited, and we would need to check for them here.",
+      "translation": "如果 Lox 是基于原型的语言，采用§0§委托§1§而不是§2§继承§3§，那么就不是一个§4§类§5§继承另一个§6§类§7§，而是实例继承其他实例（“委托给”其他实例）。在这种情况下，字段§8§可以§9§被继承，我们就需要在这里检查它们。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§§1§Faster super calls§2§",
+      "translation": "§0§§1§更快的 super 调用§2§",
+      "placeholders": [
+        "<a href=\"#faster-super-calls\" id=\"faster-super-calls\">",
+        "<small>29&#8202;.&#8202;3&#8202;.&#8202;2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "We have superclass method accesses working now. And since the returned object is an ObjBoundMethod that you can then invoke, we’ve got super §0§calls§1§ working too. Just like last chapter, we’ve reached a point where our VM has the complete, correct semantics.",
+      "translation": "现在，超类方法访问已经可以工作了。由于返回的是 ObjBoundMethod 对象，随后可以调用它，因此 super §0§调用§1§也能工作了。和上一章一样，我们的虚拟机已经实现了完整、正确的语义。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "But, also like last chapter, it’s pretty slow. Again, we’re heap allocating an ObjBoundMethod for each super call even though most of the time the very next instruction is an §0§ that immediately unpacks that bound method, invokes it, and then discards it. In fact, this is even more likely to be true for super calls than for regular method calls. At least with method calls there is a chance that the user is actually invoking a function stored in a field. With super calls, you’re §1§always§2§ looking up a method. The only question is whether you invoke it immediately or not.",
+      "translation": "但和上一章一样，这种做法相当慢。我们又一次为每个 super 调用在堆上分配一个 ObjBoundMethod，尽管大多数情况下，紧接着的下一条指令就是 §0§，它会立即取出绑定方法中的内容，调用方法，然后丢弃这个绑定方法。事实上，相比普通的方法调用，super 调用更可能出现这种情况。至少对于方法调用，用户还有可能是在调用存储于字段中的函数。而 super 调用§1§总是§2§在查找方法。唯一的问题是，是否立即调用它。",
+      "placeholders": [
+        "<code>OP_CALL</code>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The compiler can certainly answer that question for itself if it sees a left parenthesis after the superclass method name, so we’ll go ahead and perform the same optimization we did for method calls. Take out the two lines of code that load the superclass and emit §0§, and replace them with this:",
+      "translation": "如果编译器在超类方法名称后面看到左括号，它当然可以自己回答这个问题，因此我们将继续执行与方法调用相同的优化。取出加载超类并发出 §0§ 的两行代码，并将其替换为：",
+      "placeholders": [
+        "<code>OP_GET_SUPER</code>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ in §3§super_§4§()§5§ replace 2 lines",
+      "translation": "§0§compiler.c§1§ §2§中的§3§super_§4§()§5§替换 2 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, in §2§super_§3§(), replace 2 lines",
+      "translation": "§0§compiler.c§1§，在§2§super_§3§()中，替换 2 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Now before we emit anything, we look for a parenthesized argument list. If we find one, we compile that. Then we load the superclass. After that, we emit a new §0§ instruction. This §1§superinstruction§2§ combines the behavior of §3§ and §4§, so it takes two operands: the constant table index of the method name to look up and the number of arguments to pass to it.",
+      "translation": "现在，在发出任何内容之前，我们会查找带括号的实参列表。如果我们找到了，我们就会对其进行编译。然后我们加载超类。之后，我们发出一条新的 §0§ 指令。该§1§超级指令§2§结合了 §3§ 和 §4§ 的行为，因此需要两个操作数：要查找的方法名称的常量表索引和要传递给它的实参的编号。",
+      "placeholders": [
+        "<code>OP_SUPER_INVOKE</code>",
+        "<span\nname=\"superinstruction\">",
+        "</span>",
+        "<code>OP_GET_SUPER</code>",
+        "<code>OP_CALL</code>"
+      ]
+    },
+    {
+      "source": "This is a particularly §0§super§1§ superinstruction, if you get what I’m saying. I§2§ . . . §3§I’m sorry for this terrible joke.",
+      "translation": "如果你明白我的意思的话，这是一个特别§0§超级§1§的超级指令。我§2§ …… §3§我对这个可怕的笑话感到抱歉。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<span class=\"ellipse\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Otherwise, if we don’t find a §0§, we continue to compile the expression as a super access like we did before and emit an §1§.",
+      "translation": "否则，如果我们没有找到 §0§，我们将像之前一样继续将表达式编译为 super 访问，并发出 §1§。",
+      "placeholders": [
+        "<code>(</code>",
+        "<code>OP_GET_SUPER</code>"
+      ]
+    },
+    {
+      "source": "Drifting down the compilation pipeline, our first stop is a new instruction.",
+      "translation": "沿着编译管道向下漂移，我们的第一站是一条新指令。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§chunk.h§1§§2§ in enum §3§OpCode§4§",
+      "translation": "§0§chunk.h§1§ §2§ 枚举 §3§OpCode§4§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§chunk.h§1§, in enum §2§OpCode§3§",
+      "translation": "§0§chunk.h§1§，枚举 §2§OpCode§3§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "And just past that, its disassembler support.",
+      "translation": "刚刚过去的是它的反汇编器支持。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§debug.c§1§§2§ in §3§disassembleInstruction§4§()",
+      "translation": "§0§debug.c§1§ §2§ 在 §3§disassembleInstruction§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§debug.c§1§, in §2§disassembleInstruction§3§()",
+      "translation": "§0§debug.c§1§，在 §2§disassembleInstruction§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "A super invocation instruction has the same set of operands as §0§, so we reuse the same helper to disassemble it. Finally, the pipeline dumps us into the interpreter.",
+      "translation": "super 调用指令具有与 §0§ 相同的操作数集合，因此我们对反汇编重用相同的辅助函数。最后，管道将我们转储到解释器中。",
+      "placeholders": [
+        "<code>OP_INVOKE</code>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§§2§ in §3§run§4§()",
+      "translation": "§0§vm.c§1§ §2§ 在 §3§run§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§, in §2§run§3§()",
+      "translation": "§0§vm.c§1§，在 §2§run§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "This handful of code is basically our implementation of §0§ mixed together with a dash of §1§. There are some differences in how the stack is organized, though. With an unoptimized super call, the superclass is popped and replaced by the ObjBoundMethod for the resolved function §2§before§3§ the arguments to the call are executed. This ensures that by the time the §4§ is executed, the bound method is §5§under§6§ the argument list, where the runtime expects it to be for a closure call.",
+      "translation": "这几行代码基本上就是 §0§ 的实现，再混入一点 §1§。不过，栈的组织方式有些不同。对于未经优化的 super 调用，超类会在调用实参执行§2§之前§3§被弹出，并替换成已解析函数的 ObjBoundMethod。这保证了执行 §4§ 时，绑定方法位于实参列表§5§下方§6§，正好符合运行时对闭包调用的预期。",
+      "placeholders": [
+        "<code>OP_INVOKE</code>",
+        "<code>OP_GET_SUPER</code>",
+        "<em>",
+        "</em>",
+        "<code>OP_CALL</code>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "With our optimized instructions, things are shuffled a bit:",
+      "translation": "通过我们优化的指令，事情发生了一些变化：",
+      "placeholders": []
+    },
+    {
+      "source": "Now resolving the superclass method is part of the §0§invocation§1§, so the arguments need to already be on the stack at the point that we look up the method. This means the superclass object is on top of the arguments.",
+      "translation": "现在，解析超类方法已成为§0§调用§1§的一部分，因此查找方法时，实参必须已经在栈上。这意味着，超类对象位于实参之上。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Aside from that, the behavior is roughly the same as an §0§ followed by an §1§. First, we pull out the method name and argument count operands. Then we pop the superclass off the top of the stack so that we can look up the method in its method table. This conveniently leaves the stack set up just right for a method call.",
+      "translation": "除此之外，它的行为大致相当于先执行 §0§，再执行 §1§。首先取出方法名和实参个数操作数，然后从栈顶弹出超类，以便在它的方法表中查找方法。这样，栈恰好就处于适合方法调用的状态。",
+      "placeholders": [
+        "<code>OP_GET_SUPER</code>",
+        "<code>OP_CALL</code>"
+      ]
+    },
+    {
+      "source": "We pass the superclass, method name, and argument count to our existing §0§ function. That function looks up the given method on the given class and attempts to create a call to it with the given arity. If a method could not be found, it returns §1§, and we bail out of the interpreter. Otherwise, §2§ pushes a new CallFrame onto the call stack for the method’s closure. That invalidates the interpreter’s cached CallFrame pointer, so we refresh §3§.",
+      "translation": "我们把超类、方法名和实参个数传给现有的 §0§ 函数。它在给定类中查找指定方法，并尝试按给定元数调用。如果找不到方法，就返回 §1§，解释器随即退出。否则，§2§ 会为方法的闭包向调用栈压入一个新的 CallFrame。解释器缓存的 CallFrame 指针因此失效，需要刷新 §3§。",
+      "placeholders": [
+        "<code>invokeFromClass()</code>",
+        "<code>false</code>",
+        "<code>invokeFromClass()</code>",
+        "<code>frame</code>"
+      ]
+    },
+    {
+      "source": "§0§§1§A Complete Virtual Machine§2§",
+      "translation": "§0§§1§完整的虚拟机§2§",
+      "placeholders": [
+        "<a href=\"#a-complete-virtual-machine\" id=\"a-complete-virtual-machine\">",
+        "<small>29&#8202;.&#8202;4</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Take a look back at what we’ve created. By my count, we wrote around 2,500 lines of fairly clean, straightforward C. That little program contains a complete implementation of the§0§—§1§quite high-level!§2§—§3§Lox language, with a whole precedence table full of expression types and a suite of control flow statements. We implemented variables, functions, closures, classes, fields, methods, and inheritance.",
+      "translation": "回顾一下我们所创建的内容。据我统计，我们写了大约 2,500 行相当干净、简单的 C。这个小程序包含§0§——§1§相当高级的！§2§——§3§Lox 语言的完整实现，其中包含完整的优先级表，其中包含表达式类型和一套控制流语句。我们实现了变量函数、闭包，类字段、方法和继承。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Even more impressive, our implementation is portable to any platform with a C compiler, and is fast enough for real-world production use. We have a single-pass bytecode compiler, a tight virtual machine interpreter for our internal instruction set, compact object representations, a stack for storing variables without heap allocation, and a precise garbage collector.",
+      "translation": "更令人佩服的是，这个实现可以移植到任何有 C 编译器的平台，速度也足以用于实际生产环境。我们有单遍字节码编译器、紧凑的虚拟机解释器来执行内部指令集、紧凑的对象表示、无须堆分配即可保存变量的栈，以及精确的垃圾回收器。",
+      "placeholders": []
+    },
+    {
+      "source": "If you go out and start poking around in the implementations of Lua, Python, or Ruby, you will be surprised by how much of it now looks familiar to you. You have seriously leveled up your knowledge of how programming languages work, which in turn gives you a deeper understanding of programming itself. It’s like you used to be a race car driver, and now you can pop the hood and repair the engine too.",
+      "translation": "如果你出去开始研究 Lua、Python 或 Ruby 的实现，你会惊讶地发现其中有多少对你来说看起来很熟悉。你已经认真提高了对编程语言如何工作的知识，这反过来又使你对编程本身有了更深入的了解。就像你曾经是一名赛车手，现在你也可以打开引擎盖并修理发动机。",
+      "placeholders": []
+    },
+    {
+      "source": "You can stop here if you like. The two implementations of Lox you have are complete and full featured. You built the car and can drive it wherever you want now. But if you are looking to have more fun tuning and tweaking for even greater performance out on the track, there is one more chapter. We don’t add any new capabilities, but we roll in a couple of classic optimizations to squeeze even more perf out. If that sounds fun, §0§keep reading§1§§2§ . . . §3§",
+      "translation": "如果你愿意的话，你可以停在这里。你拥有的 Lox 的两个实现是完整且功能齐全的。你建造了汽车，现在可以驾驶它去任何你想去的地方。但是，如果你希望在赛道上进行更有趣的调校和调整，以获得更好的性能，那么还有一章。我们没有添加任何新功能，但我们引入了一些经典的优化来挤出更多的性能。如果这听起来很有趣，请§0§继续阅读§1§§2§ …… §3§",
+      "placeholders": [
+        "<a href=\"optimization.html\">",
+        "</a>",
+        "<span class=\"ellipse\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "§0§Challenges§1§",
+      "translation": "§0§练习§1§",
+      "placeholders": [
+        "<a href=\"#challenges\" id=\"challenges\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "A tenet of object-oriented programming is that a class should ensure new objects are in a valid state. In Lox, that means defining an initializer that populates the instance’s fields. Inheritance complicates invariants because the instance must be in a valid state according to all of the classes in the object’s inheritance chain.",
+      "translation": "面向对象编程的一个原则是类应该确保新对象处于有效状态。在 Lox 中，这意味着定义一个填充实例的字段的初始化器。 继承使不变量变得复杂，因为根据对象的继承链中的所有类，实例必须处于有效状态。",
+      "placeholders": []
+    },
+    {
+      "source": "The easy part is remembering to call §0§ in each subclass’s §1§ method. The harder part is fields. There is nothing preventing two classes in the inheritance chain from accidentally claiming the same field name. When this happens, they will step on each other’s fields and possibly leave you with an instance in a broken state.",
+      "translation": "简单的部分，是记得调用 §0§，在每个子类的 §1§ 方法中调用它。更困难的部分是字段。继承链中的两个类可能无意间使用同一个字段名，没有什么能阻止它们。这时，它们会相互影响彼此的字段，可能让实例陷入不正确的状态。",
+      "placeholders": [
+        "<code>super.init()</code>",
+        "<code>init()</code>"
+      ]
+    },
+    {
+      "source": "If Lox was your language, how would you address this, if at all? If you would change the language, implement your change.",
+      "translation": "如果 Lox 是你的语言，你将如何解决这个问题（如果有的话）？如果你要更改语言，请实施你的更改。",
+      "placeholders": []
+    },
+    {
+      "source": "Our copy-down inheritance optimization is valid only because Lox does not permit you to modify a class’s methods after its declaration. This means we don’t have to worry about the copied methods in the subclass getting out of sync with later changes to the superclass.",
+      "translation": "我们的复制继承优化仅有效，因为 Lox 不允许你在声明后修改类的方法。这意味着我们不必担心子类中复制的方法与超类的后续更改不同步。",
+      "placeholders": []
+    },
+    {
+      "source": "Other languages, like Ruby, §0§do§1§ allow classes to be modified after the fact. How do implementations of languages like that support class modification while keeping method resolution efficient?",
+      "translation": "其他语言，例如 Ruby，§0§确实§1§允许事后修改类。此类语言的实现如何支持类修改，同时保持方法解析效率？",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "In the §0§jlox chapter on inheritance§1§, we had a challenge to implement the BETA language’s approach to method overriding. Solve the challenge again, but this time in clox. Here’s the description of the previous challenge:",
+      "translation": "在关于继承的 §0§jlox 章节§1§中，我们面临着实现 BETA 语言的方法重写方法的挑战。再次解决挑战，但这次是在 clox。以下是之前挑战的描述：",
+      "placeholders": [
+        "<a href=\"inheritance.html\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "In Lox, as in most other object-oriented languages, when looking up a method, we start at the bottom of the class hierarchy and work our way up§0§—§1§a subclass’s method is preferred over a superclass’s. In order to get to the superclass method from within an overriding method, you use §2§.",
+      "translation": "在 Lox 中，与大多数其他面向对象语言一样，当查找方法时，我们从类层次结构的底部开始，然后向上§0§——§1§子类的方法优先于超类。为了从覆盖方法内部访问超类方法，你可以使用 §2§。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<code>super</code>"
+      ]
+    },
+    {
+      "source": "The language §0§BETA§1§ takes the §2§opposite approach§3§. When you call a method, it starts at the §4§top§5§ of the class hierarchy and works §6§down§7§. A superclass method wins over a subclass method. In order to get to the subclass method, the superclass method can call §8§, which is sort of like the inverse of §9§. It chains to the next method down the hierarchy.",
+      "translation": "语言§0§BETA§1§采用§2§相反的方法§3§。当你调用方法时，它从类层次结构的§4§顶部§5§开始，并§6§向下§7§工作。 超类方法战胜了子类方法。为了到达子类方法，超类方法可以调用 §8§，这有点像 §9§ 的逆过程。它链接到层次结构中的下一个方法。",
+      "placeholders": [
+        "<a href=\"https://beta.cs.au.dk/\">",
+        "</a>",
+        "<a href=\"http://journal.stuffwithstuff.com/2012/12/19/the-impoliteness-of-overriding-methods/\">",
+        "</a>",
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>",
+        "<code>inner</code>",
+        "<code>super</code>"
+      ]
+    },
+    {
+      "source": "The superclass method controls when and where the subclass is allowed to refine its behavior. If the superclass method doesn’t call §0§ at all, then the subclass has no way of overriding or modifying the superclass’s behavior.",
+      "translation": "超类方法控制允许子类何时何地改进其行为。如果超类方法根本不调用 §0§，则子类无法覆盖或修改超类的行为。",
+      "placeholders": [
+        "<code>inner</code>"
+      ]
+    },
+    {
+      "source": "Take out Lox’s current overriding and §0§ behavior, and replace it with BETA’s semantics. In short:",
+      "translation": "取出 Lox 当前的覆盖和 §0§ 行为，并将其替换为 BETA 的语义。简而言之：",
+      "placeholders": [
+        "<code>super</code>"
+      ]
+    },
+    {
+      "source": "When calling a method on a class, the method §0§highest§1§ on the class’s inheritance chain takes precedence.",
+      "translation": "当在类上调用方法时，该类的继承链上的方法 §0§最高§1§采用优先级。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Inside the body of a method, a call to §0§ looks for a method with the same name in the nearest subclass along the inheritance chain between the class containing the §1§ and the class of §2§. If there is no matching method, the §3§ call does nothing.",
+      "translation": "在方法的主体内，对 §0§ 的调用会在包含 §1§ 的类和 §2§ 的类之间的继承链上最近的子类中查找同名的方法。如果没有匹配的方法，则 §3§ 调用不执行任何操作。",
+      "placeholders": [
+        "<code>inner</code>",
+        "<code>inner</code>",
+        "<code>this</code>",
+        "<code>inner</code>"
+      ]
+    },
+    {
+      "source": "For example:",
+      "translation": "例如：",
+      "placeholders": []
+    },
+    {
+      "source": "This should print:",
+      "translation": "这应该打印：",
+      "placeholders": []
+    },
+    {
+      "source": "Since clox is about not just implementing Lox, but doing so with good performance, this time around try to solve the challenge with an eye towards efficiency.",
+      "translation": "由于 clox 不仅仅是实现 Lox，而且还具有良好的性能，因此这一次尝试着眼于效率来解决挑战。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§   Next Chapter: “Optimization” → §1§ Handcrafted by Robert Nystrom — §2§© 2015 – 2021§3§",
+      "translation": "§0§   下一章： “优化” → §1§ 由 Robert Nystrom 精心编写 — §2§© 2015 – 2021§3§",
+      "placeholders": [
+        "<a href=\"optimization.html\" class=\"next\">",
+        "</a>",
+        "<a href=\"https://github.com/munificent/craftinginterpreters/blob/master/LICENSE\" target=\"_blank\">",
+        "</a>"
+      ]
+    }
+  ],
+  "attributes": [
+    {
+      "tag": "img",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Methods and Initializers",
+      "translation": "方法与初始化器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "A Bytecode Virtual Machine",
+      "translation": "字节码虚拟机"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Optimization",
+      "translation": "优化"
+    },
+    {
+      "tag": "img",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Methods and Initializers",
+      "translation": "方法与初始化器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Optimization",
+      "translation": "优化"
+    },
+    {
+      "tag": "img",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Methods and Initializers",
+      "translation": "方法与初始化器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "A Bytecode Virtual Machine",
+      "translation": "字节码虚拟机"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Optimization",
+      "translation": "优化"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "The series of bytecode instructions for a Cruller class inheriting from Doughnut.",
+      "translation": "Cruller 类继承 Doughnut 时生成的一系列字节码指令。"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "Resolving a call to cook() in an instance of Cruller means walking the superclass chain.",
+      "translation": "在 Cruller 实例中解析 cook() 调用，需要沿超类链查找。"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "Resolving a call to cook() in an instance of Cruller which has the method in its own method table.",
+      "translation": "在 Cruller 实例中解析 cook() 调用，这个类自己的方法表中就有该方法。"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "A monkey with an eyepatch, naturally.",
+      "translation": "当然是一只戴眼罩的猴子。"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "The series of bytecode instructions for calling super.finish().",
+      "translation": "调用 super.finish() 的一系列字节码指令。"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "The series of bytecode instructions for calling super.finish() using OP_SUPER_INVOKE.",
+      "translation": "使用 OP_SUPER_INVOKE 调用 super.finish() 的一系列字节码指令。"
+    }
+  ],
+  "code_sha256": "2b467a74c2cf5e35b87cfb1201dc8d5b1381ff6ca72895596710bfa89148db81"
+}

@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-CN">
 <head>
 <meta http-equiv="Content-type" content="text/html;charset=UTF-8" />
-<title>Acknowledgements &middot; Crafting Interpreters</title>
+<title>致谢 · 手写解释器</title>
 
 <!-- Tell mobile browsers we're optimized for them and they don't need to crop
      the viewport. -->
@@ -27,41 +27,40 @@
   ga('send', 'pageview');
 </script>
 
+<link rel="stylesheet" href="language.css" />
+<script src="language-data/acknowledgements.js" defer></script>
+<script src="language.js" defer></script>
 </head>
 <body id="top">
 
 <!-- <div class="scrim"></div> -->
 <nav class="wide">
-  <a href="/"><img src="image/logotype.png" title="Crafting Interpreters"></a>
+  <a href="/"><img src="image/logotype.png" title="手写解释器"></a>
   <div class="contents">
-<h2><small></small>Acknowledgements</h2>
+<h2><small></small>致谢</h2>
 <hr>
 
 <div class="prev-next">
-    <a href="dedication.html" title="Dedication" class="left">&larr;&nbsp;Previous</a>
-    <a href="contents.html" title="Table of Contents">&uarr;&nbsp;Up</a>
-    <a href="contents.html" title="Table of Contents" class="right">Next&nbsp;&rarr;</a>
+    <a href="dedication.html" title="献辞" class="left">← 上一页</a> <a href="contents.html" title="目录">↑ 目录</a> <a href="contents.html" title="目录" class="right">下一页 →</a>
 </div>  </div>
 </nav>
 
 <nav class="narrow">
-<a href="/"><img src="image/logotype.png" title="Crafting Interpreters"></a>
-<a href="dedication.html" title="Dedication" class="prev">←</a>
-<a href="contents.html" title="Table of Contents" class="next">→</a>
+<a href="/"><img src="image/logotype.png" title="手写解释器"></a>
+<a href="dedication.html" title="献辞" class="prev">←</a>
+<a href="contents.html" title="目录" class="next">→</a>
 </nav>
 
 <div class="page">
 <div class="nav-wrapper">
 <nav class="floating">
-  <a href="/"><img src="image/logotype.png" title="Crafting Interpreters"></a>
+  <a href="/"><img src="image/logotype.png" title="手写解释器"></a>
   <div class="expandable">
-<h2><small></small>Acknowledgements</h2>
+<h2><small></small>致谢</h2>
 <hr>
 
 <div class="prev-next">
-    <a href="dedication.html" title="Dedication" class="left">&larr;&nbsp;Previous</a>
-    <a href="contents.html" title="Table of Contents">&uarr;&nbsp;Up</a>
-    <a href="contents.html" title="Table of Contents" class="right">Next&nbsp;&rarr;</a>
+    <a href="dedication.html" title="献辞" class="left">← 上一页</a> <a href="contents.html" title="目录">↑ 目录</a> <a href="contents.html" title="目录" class="right">下一页 →</a>
 </div>  </div>
   <a id="expand-nav">≡</a>
 </nav>
@@ -69,37 +68,16 @@
 
 <article class="chapter">
 
-  <h1 class="part">Acknowledgements</h1>
+  <h1 class="part">致谢</h1>
 
-<p>When the first copy of &ldquo;<a href="https://gameprogrammingpatterns.com/">Game Programming Patterns</a>&rdquo; sold, I guess I had
-the right to call myself an author. But it took time to feel comfortable with
-that label. Thank you to everyone who bought copies of my first book, and to the
-publishers and translators who brought it to other languages. You gave me the
-confidence to believe I could tackle a project of this scope. Well, that, and
-massively underestimating what I was getting myself into, but that&rsquo;s on me.</p>
-<p>A fear particular to technical writing is <em>getting stuff wrong</em>. Tests and
-static analysis only get you so far. Once the code and prose is in ink on paper,
-there&rsquo;s no fixing it. I am deeply grateful to the many people who filed issues
-and pull requests on the <a href="https://github.com/munificent/craftinginterpreters">open source repo</a> for the book. Special thanks
-go to cm1776, who filed 145 tactfully worded issues pointing out hundreds of
-code errors, typos, and unclear sentences. The book is more accurate and
-readable because of you all.</p>
-<p>I&rsquo;m grateful to my copy editor Kari Somerton who braved a heap of computer
-science jargon and an unfamilar workflow in order to fix my many grammar errors
-and stylistic inconsistencies.</p>
-<p>When the pandemic turned everyone&rsquo;s life upside down, a number of people reached
-out to tell me that my book provided a helpful distraction. This book that I
-spent six years writing forms a chapter in my own life&rsquo;s story and I&rsquo;m grateful
-to the readers who contacted me and made that chapter more meaningful.</p>
-<p>Finally, the deepest thanks go to my wife Megan and my daughters Lily and
-Gretchen. You patiently endured the time I had to sink into the book, and my
-stress while writing it. There&rsquo;s no one I&rsquo;d rather be stuck at home with.</p>
+<p>当第一本《<a href="https://gameprogrammingpatterns.com/">游戏编程模式</a>》售出时，我想我就有资格称自己为作家了。但要坦然接受这个称呼，还需要一段时间。感谢所有购买我第一本书的人，以及将它带到其他语言中的出版商和译者。你们给了我信心，让我相信自己能完成这样一个规模的项目。当然，另一个原因是我大大低估了自己要面对的工作，不过那就是我自己的问题了。</p>
+<p>技术写作特有的恐惧是<em>出错</em>。测试和静态分析只能让你到目前为止。一旦代码和散文被写在纸上，就无法修复了。我非常感谢许多在本书的<a href="https://github.com/munificent/craftinginterpreters">开源存储库</a>上提出问题和拉取请求的人。特别感谢 cm1776，他提交了 145 个措辞巧妙的问题，指出了数百个代码错误、拼写错误和不清楚的句子。因为你们，这本书变得更加准确和可读。</p>
+<p>感谢文字编辑 Kari Somerton。她克服了大量计算机科学术语和不熟悉的工作流程带来的困难，纠正了我许多语法错误和文风不一致的问题。</p>
+<p>当大流行使每个人的生活发生翻天覆地的变化时，许多人主动告诉我，我的书提供了有益的分散注意力的方法。我花了六年时间写的这本书构成了我自己人生故事的一个章节，我很感谢那些与我联系并让这一章变得更有意义的读者。</p>
+<p>最后，最深的感谢要献给我的妻子 Megan，以及我的女儿 Lily 和 Gretchen。你们耐心地承受了我投入这本书的时间，以及写作时的压力。如果要困在家里，我最愿意和你们一起。</p>
 
 <footer>
-<a href="contents.html" class="next">
-  Next Part: &ldquo;Table of Contents&rdquo; &rarr;
-</a>
-Handcrafted by Robert Nystrom&ensp;&mdash;&ensp;<a href="https://github.com/munificent/craftinginterpreters/blob/master/LICENSE" target="_blank">&copy; 2015&hairsp;&ndash;&hairsp;2021</a>
+<a href="contents.html" class="next">   下一部分： “目录” → </a> 由 Robert Nystrom 精心编写 — <a href="https://github.com/munificent/craftinginterpreters/blob/master/LICENSE" target="_blank">© 2015 – 2021</a>
 </footer>
 </article>
 

@@ -1,0 +1,2622 @@
+{
+  "version": 1,
+  "page": "resolving-and-binding.html",
+  "source_revision": "4a840f70f69c6ddd17cfef4f6964f8e1bcd8c3d4",
+  "units": [
+    {
+      "source": "Resolving and Binding · Crafting Interpreters",
+      "translation": "解析与绑定 · 手写解释器",
+      "placeholders": []
+    },
+    {
+      "source": "§0§Resolving and Binding§1§§2§",
+      "translation": "§0§解析与绑定§1§§2§",
+      "placeholders": [
+        "<a href=\"#top\">",
+        "<small>11</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Static Scope§2§",
+      "translation": "§0§§1§静态作用域§2§",
+      "placeholders": [
+        "<a href=\"#static-scope\">",
+        "<small>11.1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Semantic Analysis§2§",
+      "translation": "§0§§1§语义分析§2§",
+      "placeholders": [
+        "<a href=\"#semantic-analysis\">",
+        "<small>11.2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ A Resolver Class§2§",
+      "translation": "§0§§1§Resolver 类§2§",
+      "placeholders": [
+        "<a href=\"#a-resolver-class\">",
+        "<small>11.3</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Interpreting Resolved Variables§2§",
+      "translation": "§0§§1§解释执行已解析的变量§2§",
+      "placeholders": [
+        "<a href=\"#interpreting-resolved-variables\">",
+        "<small>11.4</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Resolution Errors§2§",
+      "translation": "§0§§1§解析错误§2§",
+      "placeholders": [
+        "<a href=\"#resolution-errors\">",
+        "<small>11.5</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§Challenges§1§",
+      "translation": "§0§练习§1§",
+      "placeholders": [
+        "<a href=\"#challenges\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§← Previous§1§     §2§↑ Up§3§     §4§Next →§5§",
+      "translation": "§0§← 上一页§1§ §2§↑ 返回上级§3§ §4§下一页 →§5§",
+      "placeholders": [
+        "<a href=\"functions.html\" title=\"Functions\" class=\"left\">",
+        "</a>",
+        "<a href=\"a-tree-walk-interpreter.html\" title=\"A Tree-Walk Interpreter\">",
+        "</a>",
+        "<a href=\"classes.html\" title=\"Classes\" class=\"right\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§Resolving and Binding§1§§2§",
+      "translation": "§0§解析与绑定§1§§2§",
+      "placeholders": [
+        "<a href=\"#top\">",
+        "<small>11</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Static Scope§2§",
+      "translation": "§0§§1§静态作用域§2§",
+      "placeholders": [
+        "<a href=\"#static-scope\">",
+        "<small>11.1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Semantic Analysis§2§",
+      "translation": "§0§§1§语义分析§2§",
+      "placeholders": [
+        "<a href=\"#semantic-analysis\">",
+        "<small>11.2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ A Resolver Class§2§",
+      "translation": "§0§§1§Resolver 类§2§",
+      "placeholders": [
+        "<a href=\"#a-resolver-class\">",
+        "<small>11.3</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Interpreting Resolved Variables§2§",
+      "translation": "§0§§1§解释执行已解析的变量§2§",
+      "placeholders": [
+        "<a href=\"#interpreting-resolved-variables\">",
+        "<small>11.4</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Resolution Errors§2§",
+      "translation": "§0§§1§解析错误§2§",
+      "placeholders": [
+        "<a href=\"#resolution-errors\">",
+        "<small>11.5</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§Challenges§1§",
+      "translation": "§0§练习§1§",
+      "placeholders": [
+        "<a href=\"#challenges\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§← Previous§1§     §2§↑ Up§3§     §4§Next →§5§",
+      "translation": "§0§← 上一页§1§ §2§↑ 返回上级§3§ §4§下一页 →§5§",
+      "placeholders": [
+        "<a href=\"functions.html\" title=\"Functions\" class=\"left\">",
+        "</a>",
+        "<a href=\"a-tree-walk-interpreter.html\" title=\"A Tree-Walk Interpreter\">",
+        "</a>",
+        "<a href=\"classes.html\" title=\"Classes\" class=\"right\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Resolving and Binding",
+      "translation": "解析与绑定",
+      "placeholders": []
+    },
+    {
+      "source": "Once in a while you find yourself in an odd situation. You get into it by degrees and in the most natural way but, when you are right in the midst of it, you are suddenly astonished and ask yourself how in the world it all came about.",
+      "translation": "有时你会发现自己处于一种奇怪的境地。你会以最自然的方式逐渐融入其中，但当你真正身处其中时，你会突然感到惊讶，并问自己这一切到底是如何发生的。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§Thor Heyerdahl, §1§Kon-Tiki§2§§3§",
+      "translation": "§0§托尔·海尔达尔，§1§Kon-Tiki§2§§3§",
+      "placeholders": [
+        "<cite>",
+        "<em>",
+        "</em>",
+        "</cite>"
+      ]
+    },
+    {
+      "source": "Oh, no! Our language implementation is taking on water! Way back when we §0§added variables and blocks§1§, we had scoping nice and tight. But when we §2§later added closures§3§, a hole opened in our formerly waterproof interpreter. Most real programs are unlikely to slip through this hole, but as language implementers, we take a sacred vow to care about correctness even in the deepest, dampest corners of the semantics.",
+      "translation": "哦，不！我们的语言实现正在陷入困境！早在我们§0§添加变量和块§1§时，我们就有了很好且严格的范围。但是当我们§2§后来添加闭包§3§时，我们之前防水的解释器上出现了一个洞。大多数真实的程序不太可能逃脱这个漏洞，但作为语言实现者，我们发誓即使在语义最深、最潮湿的角落也要关心正确性。",
+      "placeholders": [
+        "<a href=\"statements-and-state.html\">",
+        "</a>",
+        "<a href=\"functions.html\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "We will spend this entire chapter exploring that leak, and then carefully patching it up. In the process, we will gain a more rigorous understanding of lexical scoping as used by Lox and other languages in the C tradition. We’ll also get a chance to learn about §0§semantic analysis§1§§2§—§3§a powerful technique for extracting meaning from the user’s source code without having to run it.",
+      "translation": "我们将用整章的时间来探索这个漏洞，然后小心地修补它。在这个过程中，我们将对 Lox 以及 C 传统中的其他语言所使用的词法作用域有更严格的理解。我们还将有机会了解§0§语义分析§1§§2§——§3§一种强大的技术，无需运行即可从用户的源代码中提取含义。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "§0§§1§Static Scope§2§",
+      "translation": "§0§§1§静态作用域§2§",
+      "placeholders": [
+        "<a href=\"#static-scope\" id=\"static-scope\">",
+        "<small>11&#8202;.&#8202;1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "A quick refresher: Lox, like most modern languages, uses §0§lexical§1§ scoping. This means that you can figure out which declaration a variable name refers to just by reading the text of the program. For example:",
+      "translation": "简单回顾一下：与大多数现代语言一样，Lox 使用§0§词法§1§作用域。这意味着，仅仅阅读程序文本，就能判断一个变量名引用的是哪条声明。例如：",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Here, we know that the §0§ being printed is the variable declared on the previous line, and not the global one. Running the program doesn’t§1§—§2§§3§can’t§4§§5§—§6§affect this. The scope rules are part of the §7§static§8§ semantics of the language, which is why they’re also called §9§static scope§10§.",
+      "translation": "在这里，我们知道打印的 §0§ 是上一行声明的变量，而不是全局。运行程序不会§1§——§2§§3§不能§4§§5§——§6§影响这一点。 作用域规则是该语言的§7§静态§8§ 语义的一部分，这就是为什么它们也被称为§9§静态作用域§10§。",
+      "placeholders": [
+        "<code>a</code>",
+        "<span class=\"em\">",
+        "</span>",
+        "<em>",
+        "</em>",
+        "<span class=\"em\">",
+        "</span>",
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "I haven’t spelled out those scope rules, but now is the time for §0§precision§1§:",
+      "translation": "我还没有阐明那些作用域规则，但现在是§0§精度§1§的时候了：",
+      "placeholders": [
+        "<span\nname=\"precise\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "This is still nowhere near as precise as a real language specification. Those docs must be so explicit that even a Martian or an outright malicious programmer would be forced to implement the correct semantics provided they followed the letter of the spec.",
+      "translation": "这仍远不及真正的语言规范精确。规范文档必须明确到这种程度：即使是火星人，或者存心捣乱的程序员，只要严格遵守规范条文，也不得不实现正确的语义。",
+      "placeholders": []
+    },
+    {
+      "source": "That exactitude is important when a language may be implemented by competing companies who want their product to be incompatible with the others to lock customers onto their platform. For this book, we can thankfully ignore those kinds of shady shenanigans.",
+      "translation": "当一种语言可能由竞争公司实施，这些公司希望自己的产品与其他公司不兼容以将客户锁定在他们的平台上时，这种精确性就很重要。值得庆幸的是，对于这本书，我们可以忽略这些阴暗的恶作剧。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§A variable usage refers to the preceding declaration with the same name in the innermost scope that encloses the expression where the variable is used.§1§",
+      "translation": "§0§变量使用所引用的，是包含该使用表达式的最内层作用域中，此前出现的同名声明。§1§",
+      "placeholders": [
+        "<strong>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "There’s a lot to unpack in that:",
+      "translation": "其中有很多东西需要解开：",
+      "placeholders": []
+    },
+    {
+      "source": "I say “variable usage” instead of “variable expression” to cover both variable expressions and assignments. Likewise with “expression where the variable is used”.",
+      "translation": "我说“变量用法”而不是“变量表达式”来涵盖变量表达式和赋值。与“使用变量的表达式”类似。",
+      "placeholders": []
+    },
+    {
+      "source": "“Preceding” means appearing before §0§in the program text§1§.",
+      "translation": "“前面”是指出现在程序文本中§0§之前§1§。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Here, the §0§ being printed is the outer one since it appears §1§before§2§ the §3§ statement that uses it. In most cases, in straight line code, the declaration preceding in §4§text§5§ will also precede the usage in §6§time§7§. But that’s not always true. As we’ll see, functions may defer a chunk of code such that its §8§dynamic temporal§9§ execution no longer mirrors the §10§static textual§11§ ordering.",
+      "translation": "这里打印的 §0§ 是外层的那个，因为它出现在§1§之前§2§，早于使用它的 §3§ 语句。多数情况下，在顺序执行的代码中，§4§文本§5§上靠前的声明，也会在§6§时间§7§上先于使用。但并非总是如此。我们会看到，函数可能推迟某段代码的执行，使§8§动态的时间§9§顺序不再对应§10§静态的文本§11§顺序。",
+      "placeholders": [
+        "<code>a</code>",
+        "<span\nname=\"hoisting\">",
+        "</span>",
+        "<code>print</code>",
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "In JavaScript, variables declared using §0§ are implicitly “hoisted” to the beginning of the block. Any use of that name in the block will refer to that variable, even if the use appears before the declaration. When you write this in JavaScript:",
+      "translation": "在 JavaScript 中，使用 §0§ 声明的变量被隐式“提升”到块的开头。在块中对该名称的任何使用都将引用该变量，即使该使用出现在声明之前。当你在 JavaScript 中写入以下内容时：",
+      "placeholders": [
+        "<code>var</code>"
+      ]
+    },
+    {
+      "source": "It behaves like:",
+      "translation": "它的行为类似于：",
+      "placeholders": []
+    },
+    {
+      "source": "That means that in some cases you can read a variable before its initializer has run§0§—§1§an annoying source of bugs. The alternate §2§ syntax for declaring variables was added later to address this problem.",
+      "translation": "这意味着在某些情况下，你可以在初始化器运行之前读取变量§0§——§1§这是一个令人讨厌的错误来源。后来添加了用于声明变量的备用 §2§ 语法以解决此问题。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<code>let</code>"
+      ]
+    },
+    {
+      "source": "“Innermost” is there because of our good friend shadowing. There may be more than one variable with the given name in enclosing scopes, as in:",
+      "translation": "之所以强调“最内层”，是因为我们那位老朋友：遮蔽。外围作用域中可能有多个同名变量，例如：",
+      "placeholders": []
+    },
+    {
+      "source": "Our rule disambiguates this case by saying the innermost scope wins.",
+      "translation": "我们的规则通过说最里面的作用域获胜来消除这种情况的歧义。",
+      "placeholders": []
+    },
+    {
+      "source": "Since this rule makes no mention of any runtime behavior, it implies that a variable expression always refers to the same declaration through the entire execution of the program. Our interpreter so far §0§mostly§1§ implements the rule correctly. But when we added closures, an error snuck in.",
+      "translation": "这条规则没有涉及任何运行时行为，因此它意味着：在程序的整个执行过程中，一个变量表达式始终引用同一条声明。到目前为止，我们的解释器§0§基本上§1§正确实现了这条规则。但加入闭包时，一个错误悄悄混了进来。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§Before§1§ you type this in and run it, decide what you think it §2§should§3§ print.",
+      "translation": "§0§在§1§输入此内容并运行它之前，请确定你认为它§2§应该§3§打印的内容。",
+      "placeholders": [
+        "<span name=\"tricky\">",
+        "</span>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "I know, it’s a totally pathological, contrived program. It’s just §0§weird§1§. No reasonable person would ever write code like this. Alas, more of your life than you’d expect will be spent dealing with bizarro snippets of code like this if you stay in the programming language game for long.",
+      "translation": "我知道，这完全是一个病态的、人为的计划。这只是§0§奇怪§1§。任何有理智的人都不会编写这样的代码。唉，如果你长期从事编程语言游戏，那么你的生活将比你预期的更多的时间花在处理像这样的奇怪代码片段上。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "OK§0§ . . . §1§got it? If you’re familiar with closures in other languages, you’ll expect it to print “global” twice. The first call to §2§ should definitely print “global” since we haven’t even reached the declaration of the inner §3§ yet. And by our rule that a variable expression always resolves to the same variable, that implies the second call to §4§ should print the same thing.",
+      "translation": "好了§0§……§1§想清楚了吗？如果你熟悉其他语言的闭包，你会预期它打印两次“global”。第一次调用 §2§ 肯定应该打印“global”，因为我们甚至还没执行到内部 §3§ 的声明。按照变量表达式总是解析到同一个变量的规则，第二次调用 §4§ 也应该打印相同的内容。",
+      "placeholders": [
+        "<span class=\"ellipse\">",
+        "</span>",
+        "<code>showA()</code>",
+        "<code>a</code>",
+        "<code>showA()</code>"
+      ]
+    },
+    {
+      "source": "Alas, it prints:",
+      "translation": "唉，它打印了：",
+      "placeholders": []
+    },
+    {
+      "source": "Let me stress that this program never reassigns any variable and contains only a single §0§ statement. Yet, somehow, that §1§ statement for a never-assigned variable prints two different values at different points in time. We definitely broke something somewhere.",
+      "translation": "我要强调，这个程序没有对任何变量重新赋值，而且只有一条 §0§ 语句。但这条 §1§ 语句对于从未被赋值修改过的变量，竟然在不同时间打印出两个不同的值。我们肯定在什么地方出了问题。",
+      "placeholders": [
+        "<code>print</code>",
+        "<code>print</code>"
+      ]
+    },
+    {
+      "source": "§0§§1§Scopes and mutable environments§2§",
+      "translation": "§0§§1§作用域与可变环境§2§",
+      "placeholders": [
+        "<a href=\"#scopes-and-mutable-environments\" id=\"scopes-and-mutable-environments\">",
+        "<small>11&#8202;.&#8202;1&#8202;.&#8202;1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "In our interpreter, environments are the dynamic manifestation of static scopes. The two mostly stay in sync with each other§0§—§1§we create a new environment when we enter a new scope, and discard it when we leave the scope. There is one other operation we perform on environments: binding a variable in one. This is where our bug lies.",
+      "translation": "在解释器中，环境是静态作用域在运行时的体现。两者大体同步§0§——§1§进入新作用域时创建新环境，离开时丢弃它。不过，我们还会对环境执行另一种操作：在其中绑定变量。错误就出在这里。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Let’s walk through that problematic example and see what the environments look like at each step. First, we declare §0§ in the global scope.",
+      "translation": "让我们看一下这个有问题的示例，看看环境在每个步骤中是什么样子。首先，我们在全局作用域中声明 §0§。",
+      "placeholders": [
+        "<code>a</code>"
+      ]
+    },
+    {
+      "source": "That gives us a single environment with a single variable in it. Then we enter the block and execute the declaration of §0§.",
+      "translation": "这为我们提供了一个环境，其中包含一个变量。然后我们进入该块并执行 §0§ 的声明。",
+      "placeholders": [
+        "<code>showA()</code>"
+      ]
+    },
+    {
+      "source": "We get a new environment for the block. In that, we declare one name, §0§, which is bound to the LoxFunction object we create to represent the function. That object has a §1§ field that captures the environment where the function was declared, so it has a reference back to the environment for the block.",
+      "translation": "我们为该块获得了一个新的环境。其中，我们声明一个名称 §0§，它绑定到我们创建的 LoxFunction 对象来表示函数。该对象有一个 §1§ 字段，它捕获声明函数的环境，因此它具有对该块的环境的引用。",
+      "placeholders": [
+        "<code>showA</code>",
+        "<code>closure</code>"
+      ]
+    },
+    {
+      "source": "Now we call §0§.",
+      "translation": "现在调用 §0§。",
+      "placeholders": [
+        "<code>showA()</code>"
+      ]
+    },
+    {
+      "source": "The interpreter dynamically creates a new environment for the function body of §0§. It’s empty since that function doesn’t declare any variables. The parent of that environment is the function’s closure§1§—§2§the outer block environment.",
+      "translation": "解释器为 §0§ 的函数主体动态创建一个新的环境。它是空的，因为函数没有声明任何变量。 环境的父级是函数的闭包§1§——§2§外部块环境。",
+      "placeholders": [
+        "<code>showA()</code>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Inside the body of §0§, we print the value of §1§. The interpreter looks up this value by walking the chain of environments. It gets all the way to the global environment before finding it there and printing §2§. Great.",
+      "translation": "在 §0§ 的主体内，我们打印 §1§ 的值。 解释器通过遍历环境的链来查找该值。它一直到达全局环境，然后在那里找到它并打印 §2§。伟大的。",
+      "placeholders": [
+        "<code>showA()</code>",
+        "<code>a</code>",
+        "<code>\"global\"</code>"
+      ]
+    },
+    {
+      "source": "Next, we declare the second §0§, this time inside the block.",
+      "translation": "接下来，我们声明第二个 §0§，这次是在块内。",
+      "placeholders": [
+        "<code>a</code>"
+      ]
+    },
+    {
+      "source": "It’s in the same block§0§—§1§the same scope§2§—§3§as §4§, so it goes into the same environment, which is also the same environment §5§’s closure refers to. This is where it gets interesting. We call §6§ again.",
+      "translation": "它位于同一个块中§0§——§1§也就是同一个作用域§2§——§3§，与 §4§ 一样，所以进入同一个环境；§5§ 的闭包引用的也是这个环境。有趣的地方就在这里：再次调用 §6§。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>",
+        "<code>showA()</code>",
+        "<code>showA()</code>",
+        "<code>showA()</code>"
+      ]
+    },
+    {
+      "source": "We create a new empty environment for the body of §0§ again, wire it up to that closure, and run the body. When the interpreter walks the chain of environments to find §1§, it now discovers the §2§new§3§ §4§ in the block environment. Boo.",
+      "translation": "我们再次为 §0§ 的主体创建一个新的空环境，将其连接到闭包，然后运行主体。当解释器沿着环境的链查找 §1§ 时，它现在在区块环境中发现了§2§新§3§ §4§。嘘。",
+      "placeholders": [
+        "<code>showA()</code>",
+        "<code>a</code>",
+        "<em>",
+        "</em>",
+        "<code>a</code>"
+      ]
+    },
+    {
+      "source": "I chose to implement environments in a way that I hoped would agree with your informal intuition around scopes. We tend to consider all of the code within a block as being within the same scope, so our interpreter uses a single environment to represent that. Each environment is a mutable hash table. When a new local variable is declared, it gets added to the existing environment for that scope.",
+      "translation": "我选择以一种我希望与你对作用域的非正式直觉相一致的方式来实现环境。我们倾向于将块中的所有代码视为位于同一个作用域中，因此我们的解释器使用单个环境来表示。每个环境都是一个可变的哈希表。当声明新的局部变量时，它将添加到该作用域的现有环境中。",
+      "placeholders": []
+    },
+    {
+      "source": "That intuition, like many in life, isn’t quite right. A block is not necessarily all the same scope. Consider:",
+      "translation": "就像生活中的许多直觉一样，这种直觉并不完全正确。一个块不一定都是相同的作用域。考虑：",
+      "placeholders": []
+    },
+    {
+      "source": "At the first marked line, only §0§ is in scope. At the second line, both §1§ and §2§ are. If you define a “scope” to be a set of declarations, then those are clearly not the same scope§3§—§4§they don’t contain the same declarations. It’s like each §5§ statement §6§splits§7§ the block into two separate scopes, the scope before the variable is declared and the one after, which includes the new variable.",
+      "translation": "在第一行标记处，作用域中只有 §0§。第二行，§1§ 和 §2§ 都是。如果你将“作用域”定义为一组声明，那么它们显然不同于作用域§3§——§4§它们不包含相同的声明。就像每个 §5§ 语句将块§6§分割§7§为两个单独的作用域，声明变量之前的作用域和声明变量之后的作用域，其中包括新变量。",
+      "placeholders": [
+        "<code>a</code>",
+        "<code>a</code>",
+        "<code>b</code>",
+        "<span class=\"em\">",
+        "</span>",
+        "<code>var</code>",
+        "<span name=\"split\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Some languages make this split explicit. In Scheme and ML, when you declare a local variable using §0§, you also delineate the subsequent code where the new variable is in scope. There is no implicit “rest of the block”.",
+      "translation": "有些语言明确地说明了这种划分。在 Scheme 和 ML 中，当你使用 §0§ 声明局部变量时，你还将在后续代码中描述新变量位于作用域中。不存在隐含的“块的其余部分”。",
+      "placeholders": [
+        "<code>let</code>"
+      ]
+    },
+    {
+      "source": "But in our implementation, environments do act like the entire block is one scope, just a scope that changes over time. Closures do not like that. When a function is declared, it captures a reference to the current environment. The function §0§should§1§ capture a frozen snapshot of the environment §2§as it existed at the moment the function was declared§3§. But instead, in the Java code, it has a reference to the actual mutable environment object. When a variable is later declared in the scope that environment corresponds to, the closure sees the new variable, even though the declaration does §4§not§5§ precede the function.",
+      "translation": "但在我们的实现中，环境确实把整个块当成一个作用域，只是这个作用域会随时间变化。闭包不喜欢这样。声明函数时，它会捕获当前环境的引用。函数§0§应该§1§捕获一个冻结的环境快照，§2§反映函数声明那一刻的环境§3§。但 Java 代码实际保存的，却是可变环境对象的引用。之后在该环境对应的作用域中声明变量时，即使声明§4§不§5§在函数之前，闭包也会看到新变量。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§§1§Persistent environments§2§",
+      "translation": "§0§§1§持久化环境§2§",
+      "placeholders": [
+        "<a href=\"#persistent-environments\" id=\"persistent-environments\">",
+        "<small>11&#8202;.&#8202;1&#8202;.&#8202;2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "There is a style of programming that uses what are called §0§persistent data structures§1§. Unlike the squishy data structures you’re familiar with in imperative programming, a persistent data structure can never be directly modified. Instead, any “modification” to an existing structure produces a §2§brand§3§ new object that contains all of the original data and the new modification. The original is left unchanged.",
+      "translation": "有一种编程风格使用所谓的§0§持久数据结构§1§。与你在命令式编程中熟悉的模糊的数据结构不同，持久的数据结构永远不能直接修改。相反，对现有结构的任何“修改”都会产生一个§2§全新§3§新对象，其中包含所有原始数据和新修改。原件保持不变。",
+      "placeholders": [
+        "<strong>",
+        "</strong>",
+        "<span\nname=\"copy\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "This sounds like it might waste tons of memory and time copying the structure for each operation. In practice, persistent data structures share most of their data between the different “copies”.",
+      "translation": "这听起来可能会浪费大量内存和时间来复制每个操作的结构。实际上，持久性数据结构在不同的“副本”之间共享大部分数据。",
+      "placeholders": []
+    },
+    {
+      "source": "If we were to apply that technique to Environment, then every time you declared a variable it would return a §0§new§1§ environment that contained all of the previously declared variables along with the one new name. Declaring a variable would do the implicit “split” where you have an environment before the variable is declared and one after:",
+      "translation": "如果我们要将这一技术应用于 Environment，那么每次声明一个变量时，它都会返回一个§0§新的§1§ 环境，其中包含所有先前声明的变量以及一个新名称。声明一个变量会进行隐式“分割”，在声明变量之前有一个环境，在声明变量之后有一个环境：",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "A closure retains a reference to the Environment instance in play when the function was declared. Since any later declarations in that block would produce new Environment objects, the closure wouldn’t see the new variables and our bug would be fixed.",
+      "translation": "当声明函数时，闭包保留对正在运行的 Environment 实例的引用。由于该块中的任何后续声明都会生成新的 Environment 对象，因此闭包将看不到新变量，并且我们的错误将得到修复。",
+      "placeholders": []
+    },
+    {
+      "source": "This is a legit way to solve the problem, and it’s the classic way to implement environments in Scheme interpreters. We could do that for Lox, but it would mean going back and changing a pile of existing code.",
+      "translation": "这是解决问题的一种合理方式，也是 Scheme 解释器实现环境的经典做法。Lox 也可以这样做，但需要回头修改大量现有代码。",
+      "placeholders": []
+    },
+    {
+      "source": "I won’t drag you through that. We’ll keep the way we represent environments the same. Instead of making the data more statically structured, we’ll bake the static resolution into the access §0§operation§1§ itself.",
+      "translation": "我不会拉着你折腾这一套。我们会保留现有的环境表示方式。我们不去把数据结构变得更静态，而是把静态解析结果直接融入访问§0§操作§1§本身。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§§1§Semantic Analysis§2§",
+      "translation": "§0§§1§语义分析§2§",
+      "placeholders": [
+        "<a href=\"#semantic-analysis\" id=\"semantic-analysis\">",
+        "<small>11&#8202;.&#8202;2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Our interpreter §0§resolves§1§ a variable§2§—§3§tracks down which declaration it refers to§4§—§5§each and every time the variable expression is evaluated. If that variable is swaddled inside a loop that runs a thousand times, that variable gets re-resolved a thousand times.",
+      "translation": "我们的解释器 §0§解析§1§变量§2§——§3§跟踪它引用的声明§4§——§5§每次变量表达式被求值时。如果该变量被包裹在运行一千次的循环中，则该变量将被重新解析一千次。",
+      "placeholders": [
+        "<strong>",
+        "</strong>",
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "We know static scope means that a variable usage always resolves to the same declaration, which can be determined just by looking at the text. Given that, why are we doing it dynamically every time? Doing so doesn’t just open the hole that leads to our annoying bug, it’s also needlessly slow.",
+      "translation": "我们知道，静态作用域意味着变量使用总是解析到同一个声明，只需查看源代码文本就能确定。既然如此，为什么每次还要动态地查找？这样做不仅留下了导致这个烦人错误的漏洞，也带来了不必要的性能开销。",
+      "placeholders": []
+    },
+    {
+      "source": "A better solution is to resolve each variable use §0§once§1§. Write a chunk of code that inspects the user’s program, finds every variable mentioned, and figures out which declaration each refers to. This process is an example of a §2§semantic analysis§3§. Where a parser tells only if a program is grammatically correct (a §4§syntactic§5§ analysis), semantic analysis goes farther and starts to figure out what pieces of the program actually mean. In this case, our analysis will resolve variable bindings. We’ll know not just that an expression §6§is§7§ a variable, but §8§which§9§ variable it is.",
+      "translation": "更好的办法，是对变量的每处使用只解析§0§一次§1§。编写一段代码，检查用户程序，找到它提及的每个变量，确定每处引用对应的声明。这个过程就是§2§语义分析§3§的例子。语法分析器只判断程序的语法是否正确（§4§语法§5§分析），语义分析则更进一步，开始确定程序各部分的实际含义。这里，我们的分析会解析变量绑定：不仅知道某个表达式§6§是§7§变量，还知道它是§8§哪个§9§变量。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<strong>",
+        "</strong>",
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "There are a lot of ways we could store the binding between a variable and its declaration. When we get to the C interpreter for Lox, we’ll have a §0§much§1§ more efficient way of storing and accessing local variables. But for jlox, I want to minimize the collateral damage we inflict on our existing codebase. I’d hate to throw out a bunch of mostly fine code.",
+      "translation": "我们可以通过§0§多§1§种方式在变量及其声明之间存储绑定。当我们到达 Lox 的 C 解释器时，我们将拥有一种更有效的方式来存储和访问局部变量。但对于 jlox，我想尽量减少对现有代码库造成的附带损害。我不想扔掉一堆大部分都很好的代码。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Instead, we’ll store the resolution in a way that makes the most out of our existing Environment class. Recall how the accesses of §0§ are interpreted in the problematic example.",
+      "translation": "相反，我们将以充分利用现有 Environment 类的方式存储解析。回想一下在有问题的示例中如何解释 §0§ 的访问。",
+      "placeholders": [
+        "<code>a</code>"
+      ]
+    },
+    {
+      "source": "In the first (correct) evaluation, we look at three environments in the chain before finding the global declaration of §0§. Then, when the inner §1§ is later declared in a block scope, it shadows the global one.",
+      "translation": "在第一个（正确的）求值中，我们查看链中的三个环境，然后找到 §0§ 的全局声明。然后，当稍后在块作用域中声明内部 §1§ 时，它会隐藏全局块。",
+      "placeholders": [
+        "<code>a</code>",
+        "<code>a</code>"
+      ]
+    },
+    {
+      "source": "The next lookup walks the chain, finds §0§ in the §1§second§2§ environment and stops there. Each environment corresponds to a single lexical scope where variables are declared. If we could ensure a variable lookup always walked the §3§same§4§ number of links in the environment chain, that would ensure that it found the same variable in the same scope every time.",
+      "translation": "下一次查找沿环境链前进，找到 §0§，它位于§1§第二个§2§环境中，查找便在那里停止。每个环境对应一个声明变量的词法作用域。如果能保证变量查找总是沿环境链走过§3§相同§4§数量的链接，就能保证每次在同一作用域中找到同一个变量。",
+      "placeholders": [
+        "<code>a</code>",
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "To “resolve” a variable usage, we only need to calculate how many “hops” away the declared variable will be in the environment chain. The interesting question is §0§when§1§ to do this calculation§2§—§3§or, put differently, where in our interpreter’s implementation do we stuff the code for it?",
+      "translation": "要“解析”一次变量使用，只需计算声明该变量的环境在环境链上距离当前位置有多少“跳”。有趣的问题是§0§何时§1§计算§2§——§3§换句话说，应该把这段代码放在解释器实现的哪个位置？",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Since we’re calculating a static property based on the structure of the source code, the obvious answer is in the parser. That is the traditional home, and is where we’ll put it later in clox. It would work here too, but I want an excuse to show you another technique. We’ll write our resolver as a separate pass.",
+      "translation": "既然是根据源代码结构计算静态属性，显而易见的位置就是语法分析器。传统上这项工作就放在那里，稍后在 clox 中我们也会这样做。这里同样可行，不过我想借此展示另一种技术：把变量解析器写成一次独立的遍历。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§A variable resolution pass§2§",
+      "translation": "§0§§1§变量解析遍历§2§",
+      "placeholders": [
+        "<a href=\"#a-variable-resolution-pass\" id=\"a-variable-resolution-pass\">",
+        "<small>11&#8202;.&#8202;2&#8202;.&#8202;1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "After the parser produces the syntax tree, but before the interpreter starts executing it, we’ll do a single walk over the tree to resolve all of the variables it contains. Additional passes between parsing and execution are common. If Lox had static types, we could slide a type checker in there. Optimizations are often implemented in separate passes like this too. Basically, any work that doesn’t rely on state that’s only available at runtime can be done in this way.",
+      "translation": "在语法分析器生成语法树之后，但在解释器开始执行它之前，我们将对树进行一次遍历以解析它包含的所有变量。 语法分析和执行之间的额外传递很常见。如果 Lox 有静态类型，我们可以在其中滑动类型检查器。优化通常也像这样在单独的过程中实现。基本上，任何不依赖于仅在运行时可用的状态的工作都可以通过这种方式完成。",
+      "placeholders": []
+    },
+    {
+      "source": "Our variable resolution pass works like a sort of mini-interpreter. It walks the tree, visiting each node, but a static analysis is different from a dynamic execution:",
+      "translation": "变量解析遍历像一个小型解释器：遍历语法树，访问每个节点。不过，静态分析与动态执行有所不同：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§There are no side effects.§1§ When the static analysis visits a print statement, it doesn’t actually print anything. Calls to native functions or other operations that reach out to the outside world are stubbed out and have no effect.",
+      "translation": "§0§没有副作用。§1§静态分析访问打印语句时，并不会真的打印任何内容。对原生函数的调用，以及其他与外界交互的操作，都会用空实现替代，不产生任何效果。",
+      "placeholders": [
+        "<strong>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "§0§There is no control flow.§1§ Loops are visited only §2§once§3§. Both branches are visited in §4§ statements. Logic operators are not short-circuited.",
+      "translation": "§0§不存在控制流。§1§循环仅被访问§2§一次§3§。在 §4§ 语句中访问两个分支。逻辑运算符没有短路。",
+      "placeholders": [
+        "<strong>",
+        "</strong>",
+        "<span\nname=\"fix\">",
+        "</span>",
+        "<code>if</code>"
+      ]
+    },
+    {
+      "source": "Variable resolution touches each node once, so its performance is §0§O(n)§1§ where §2§n§3§ is the number of syntax tree nodes. More sophisticated analyses may have greater complexity, but most are carefully designed to be linear or not far from it. It’s an embarrassing faux pas if your compiler gets exponentially slower as the user’s program grows.",
+      "translation": "变量解析只访问每个节点一次，因此时间复杂度为 §0§O(n)§1§，其中 §2§n§3§ 是语法树节点数。更复杂的分析可能具有更高的复杂度，但多数都经过精心设计，保持线性或接近线性。如果用户程序增大时，编译器的耗时呈指数级增长，那可就是令人尴尬的失误了。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§§1§A Resolver Class§2§",
+      "translation": "§0§§1§Resolver 类§2§",
+      "placeholders": [
+        "<a href=\"#a-resolver-class\" id=\"a-resolver-class\">",
+        "<small>11&#8202;.&#8202;3</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Like everything in Java, our variable resolution pass is embodied in a class.",
+      "translation": "与 Java 中的所有内容一样，我们的变量解析过程体现在一个类中。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Resolver.java§1§§2§ create new file",
+      "translation": "§0§lox/Resolver.java§1§ §2§创建新文件",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§lox/Resolver.java§1§, create new file",
+      "translation": "§0§lox/Resolver.java§1§，创建新文件",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Since the resolver needs to visit every node in the syntax tree, it implements the visitor abstraction we already have in place. Only a few kinds of nodes are interesting when it comes to resolving variables:",
+      "translation": "由于解析器需要访问语法树中的每个节点，因此它实现了我们已有的访问者抽象。在解析变量时，只有几种节点是有趣的：",
+      "placeholders": []
+    },
+    {
+      "source": "A block statement introduces a new scope for the statements it contains.",
+      "translation": "块语句为其包含的语句引入了新的作用域。",
+      "placeholders": []
+    },
+    {
+      "source": "A function declaration introduces a new scope for its body and binds its parameters in that scope.",
+      "translation": "函数声明为其主体引入了新的作用域，并将其形参绑定在该作用域中。",
+      "placeholders": []
+    },
+    {
+      "source": "A variable declaration adds a new variable to the current scope.",
+      "translation": "变量声明将新变量添加到当前的作用域中。",
+      "placeholders": []
+    },
+    {
+      "source": "Variable and assignment expressions need to have their variables resolved.",
+      "translation": "变量和赋值表达式需要解析它们的变量。",
+      "placeholders": []
+    },
+    {
+      "source": "The rest of the nodes don’t do anything special, but we still need to implement visit methods for them that traverse into their subtrees. Even though a §0§ expression doesn’t §1§itself§2§ have any variables to resolve, either of its operands might.",
+      "translation": "其余节点没有什么特别的处理，但我们仍需为它们实现 visit 方法，以便遍历其子树。即使 §0§ 表达式§1§本身§2§没有需要解析的变量，它的任一操作数也可能有。",
+      "placeholders": [
+        "<code>+</code>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§§1§Resolving blocks§2§",
+      "translation": "§0§§1§解析块§2§",
+      "placeholders": [
+        "<a href=\"#resolving-blocks\" id=\"resolving-blocks\">",
+        "<small>11&#8202;.&#8202;3&#8202;.&#8202;1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "We start with blocks since they create the local scopes where all the magic happens.",
+      "translation": "先从块开始，因为块创建了局部作用域，而这些处理正是在局部作用域中发生的。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Resolver.java§1§§2§ add after §3§Resolver§4§()",
+      "translation": "§0§lox/Resolver.java§1§ §2§在§3§Resolver§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Resolver.java§1§, add after §2§Resolver§3§()",
+      "translation": "§0§lox/Resolver.java§1§，添加在 §2§Resolver§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "This begins a new scope, traverses into the statements inside the block, and then discards the scope. The fun stuff lives in those helper methods. We start with the simple one.",
+      "translation": "这会开始一个新的作用域，遍历到块内的语句，然后丢弃作用域。有趣的东西就在这些辅助方法中。我们从简单的开始。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Resolver.java§1§§2§ add after §3§Resolver§4§()",
+      "translation": "§0§lox/Resolver.java§1§ §2§在§3§Resolver§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Resolver.java§1§, add after §2§Resolver§3§()",
+      "translation": "§0§lox/Resolver.java§1§，添加在 §2§Resolver§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "This walks a list of statements and resolves each one. It in turn calls:",
+      "translation": "它遍历语句列表，逐条解析。随后会调用：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Resolver.java§1§§2§ add after §3§visitBlockStmt§4§()",
+      "translation": "§0§lox/Resolver.java§1§ §2§在§3§visitBlockStmt§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Resolver.java§1§, add after §2§visitBlockStmt§3§()",
+      "translation": "§0§lox/Resolver.java§1§，添加在 §2§visitBlockStmt§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "While we’re at it, let’s add another overload that we’ll need later for resolving an expression.",
+      "translation": "当我们这样做时，让我们添加另一个重载，稍后我们将需要它来解析表达式。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Resolver.java§1§§2§ add after §3§resolve§4§(Stmt stmt)",
+      "translation": "§0§lox/Resolver.java§1§§2§在§3§resolve§4§(Stmt stmt)后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Resolver.java§1§, add after §2§resolve§3§(Stmt stmt)",
+      "translation": "§0§lox/Resolver.java§1§，添加在§2§resolve§3§(Stmt stmt)之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "These methods are similar to the §0§ and §1§ methods in Interpreter§2§—§3§they turn around and apply the Visitor pattern to the given syntax tree node.",
+      "translation": "这些方法与 Interpreter 中的 §0§ 和 §1§ 方法类似§2§——§3§它们反过来并将访问者模式应用于给定的语法树节点。",
+      "placeholders": [
+        "<code>evaluate()</code>",
+        "<code>execute()</code>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "The real interesting behavior is around scopes. A new block scope is created like so:",
+      "translation": "真正有趣的行为是在作用域周围。创建一个新块作用域如下：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Resolver.java§1§§2§ add after §3§resolve§4§()",
+      "translation": "§0§lox/Resolver.java§1§ §2§在§3§resolve§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Resolver.java§1§, add after §2§resolve§3§()",
+      "translation": "§0§lox/Resolver.java§1§，添加在 §2§resolve§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Lexical scopes nest in both the interpreter and the resolver. They behave like a stack. The interpreter implements that stack using a linked list§0§—§1§the chain of Environment objects. In the resolver, we use an actual Java Stack.",
+      "translation": "词法作用域嵌套在解释器和解析器中。它们的行为类似于栈。 解释器使用链表§0§——§1§Environment 对象链来实现栈。在解析器中，我们使用实际的 Java 栈。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "§0§lox/Resolver.java§1§§2§ in class §3§Resolver§4§",
+      "translation": "§0§lox/Resolver.java§1§§2§ 类 §3§Resolver§4§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Resolver.java§1§, in class §2§Resolver§3§",
+      "translation": "§0§lox/Resolver.java§1§，§2§Resolver§3§ 类",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "This field keeps track of the stack of scopes currently, uh, in scope. Each element in the stack is a Map representing a single block scope. Keys, as in Environment, are variable names. The values are Booleans, for a reason I’ll explain soon.",
+      "translation": "这个字段当前在作用域中跟踪作用域的栈。 栈中的每个元素都是代表单个块作用域的 Map。键（如 Environment 中所示）是变量名称。这些值是布尔值，原因我很快就会解释。",
+      "placeholders": []
+    },
+    {
+      "source": "The scope stack is only used for local block scopes. Variables declared at the top level in the global scope are not tracked by the resolver since they are more dynamic in Lox. When resolving a variable, if we can’t find it in the stack of local scopes, we assume it must be global.",
+      "translation": "作用域栈仅用于局部块作用域。解析器不会跟踪在全局作用域中顶层声明的变量，因为它们在 Lox 中更加动态。当解析一个变量时，如果我们在局部作用域的栈中找不到它，我们就假设它一定是全局。",
+      "placeholders": []
+    },
+    {
+      "source": "Since scopes are stored in an explicit stack, exiting one is straightforward.",
+      "translation": "由于作用域存储在显式栈中，因此退出非常简单。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Resolver.java§1§§2§ add after §3§beginScope§4§()",
+      "translation": "§0§lox/Resolver.java§1§ §2§在§3§beginScope§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Resolver.java§1§, add after §2§beginScope§3§()",
+      "translation": "§0§lox/Resolver.java§1§，添加在 §2§beginScope§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Now we can push and pop a stack of empty scopes. Let’s put some things in them.",
+      "translation": "现在我们可以压入和弹出一个栈的空作用域。让我们在其中放入一些东西。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§Resolving variable declarations§2§",
+      "translation": "§0§§1§解析变量声明§2§",
+      "placeholders": [
+        "<a href=\"#resolving-variable-declarations\" id=\"resolving-variable-declarations\">",
+        "<small>11&#8202;.&#8202;3&#8202;.&#8202;2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Resolving a variable declaration adds a new entry to the current innermost scope’s map. That seems simple, but there’s a little dance we need to do.",
+      "translation": "解析变量声明会向当前最里面的作用域映射添加一个新条目。这看起来很简单，但我们需要做一点舞蹈。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Resolver.java§1§§2§ add after §3§visitBlockStmt§4§()",
+      "translation": "§0§lox/Resolver.java§1§ §2§在§3§visitBlockStmt§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Resolver.java§1§, add after §2§visitBlockStmt§3§()",
+      "translation": "§0§lox/Resolver.java§1§，添加在 §2§visitBlockStmt§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "We split binding into two steps, declaring then defining, in order to handle funny edge cases like this:",
+      "translation": "我们将绑定分为两个步骤，先声明然后定义，以便处理像这样的有趣的边缘情况：",
+      "placeholders": []
+    },
+    {
+      "source": "What happens when the initializer for a local variable refers to a variable with the same name as the variable being declared? We have a few options:",
+      "translation": "当局部变量的初始化器引用与所声明的变量同名的变量时，会发生什么情况？我们有几个选择：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§Run the initializer, then put the new variable in scope.§1§ Here, the new local §2§ would be initialized with “outer”, the value of the §3§global§4§ one. In other words, the previous declaration would desugar to:",
+      "translation": "§0§运行初始化器，然后将新变量放入作用域。§1§这里，新的局部 §2§ 将使用“outer”进行初始化，即§3§全局§4§的值。换句话说，之前的声明将脱糖为：",
+      "placeholders": [
+        "<strong>",
+        "</strong>",
+        "<code>a</code>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§Put the new variable in scope, then run the initializer.§1§ This means you could observe a variable before it’s initialized, so we would need to figure out what value it would have then. Probably §2§. That means the new local §3§ would be re-initialized to its own implicitly initialized value, §4§. Now the desugaring would look like:",
+      "translation": "§0§将新变量放入作用域，然后运行初始化器。§1§这意味着你可以在变量初始化之前观察它，因此我们需要弄清楚它的值。可能是 §2§。这意味着新的局部 §3§ 将重新初始化为其自己的隐式初始化值 §4§。现在脱糖看起来像：",
+      "placeholders": [
+        "<strong>",
+        "</strong>",
+        "<code>nil</code>",
+        "<code>a</code>",
+        "<code>nil</code>"
+      ]
+    },
+    {
+      "source": "§0§Make it an error to reference a variable in its initializer.§1§ Have the interpreter fail either at compile time or runtime if an initializer mentions the variable being initialized.",
+      "translation": "§0§在初始化器中引用变量会出错。§1§如果初始化器提及正在初始化的变量，则使解释器在编译时或运行时处失败。",
+      "placeholders": [
+        "<strong>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "Do either of those first two options look like something a user actually §0§wants§1§? Shadowing is rare and often an error, so initializing a shadowing variable based on the value of the shadowed one seems unlikely to be deliberate.",
+      "translation": "前两个选项中，有哪个看起来是用户真正§0§想要§1§的吗？变量遮蔽并不常见，而且经常是错误，因此用被遮蔽变量的值来初始化遮蔽它的变量，似乎不太可能是有意为之。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The second option is even less useful. The new variable will §0§always§1§ have the value §2§. There is never any point in mentioning it by name. You could use an explicit §3§ instead.",
+      "translation": "第二个选项的用处甚至更小。新变量的值§0§始终§1§为 §2§。直接提及它的名字是没有任何意义的。你可以使用显式的 §3§ 来代替。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<code>nil</code>",
+        "<code>nil</code>"
+      ]
+    },
+    {
+      "source": "Since the first two options are likely to mask user errors, we’ll take the third. Further, we’ll make it a compile error instead of a runtime one. That way, the user is alerted to the problem before any code is run.",
+      "translation": "由于前两个选项可能会掩盖用户错误，因此我们将采用第三个选项。此外，我们将其设置为编译错误，而不是运行时错误。这样，在运行任何代码之前，用户就会收到有关问题的警报。",
+      "placeholders": []
+    },
+    {
+      "source": "In order to do that, as we visit expressions, we need to know if we’re inside the initializer for some variable. We do that by splitting binding into two steps. The first is §0§declaring§1§ it.",
+      "translation": "为了做到这一点，当我们访问表达式时，我们需要知道我们是否在初始化器中的某个变量。我们通过将绑定分为两个步骤来做到这一点。首先是§0§声明§1§它。",
+      "placeholders": [
+        "<strong>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "§0§lox/Resolver.java§1§§2§ add after §3§endScope§4§()",
+      "translation": "§0§lox/Resolver.java§1§ §2§在§3§endScope§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Resolver.java§1§, add after §2§endScope§3§()",
+      "translation": "§0§lox/Resolver.java§1§，添加在 §2§endScope§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Declaration adds the variable to the innermost scope so that it shadows any outer one and so that we know the variable exists. We mark it as “not ready yet” by binding its name to §0§ in the scope map. The value associated with a key in the scope map represents whether or not we have finished resolving that variable’s initializer.",
+      "translation": "声明将变量添加到最里面的作用域，以便它遮盖任何外部变量，以便我们知道该变量存在。我们将其标记为“尚未准备好”，在作用域映射中将其名称绑定标记为 §0§。与作用域映射中的键关联的值表示我们是否已完成对该变量的初始化器的解析。",
+      "placeholders": [
+        "<code>false</code>"
+      ]
+    },
+    {
+      "source": "After declaring the variable, we resolve its initializer expression in that same scope where the new variable now exists but is unavailable. Once the initializer expression is done, the variable is ready for prime time. We do that by §0§defining§1§ it.",
+      "translation": "声明变量后，我们将其初始化器表达式解析为新变量现在存在但不可用的同一作用域中。一旦初始化器表达式完成，该变量就准备好进入黄金时间了。我们通过§0§定义§1§它来做到这一点。",
+      "placeholders": [
+        "<strong>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "§0§lox/Resolver.java§1§§2§ add after §3§declare§4§()",
+      "translation": "§0§lox/Resolver.java§1§ §2§在§3§declare§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Resolver.java§1§, add after §2§declare§3§()",
+      "translation": "§0§lox/Resolver.java§1§，添加在 §2§declare§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "We set the variable’s value in the scope map to §0§ to mark it as fully initialized and available for use. It’s alive!",
+      "translation": "我们将作用域映射中的变量值设置为 §0§ 以将其标记为完全初始化并可供使用。它还活着！",
+      "placeholders": [
+        "<code>true</code>"
+      ]
+    },
+    {
+      "source": "§0§§1§Resolving variable expressions§2§",
+      "translation": "§0§§1§解析变量表达式§2§",
+      "placeholders": [
+        "<a href=\"#resolving-variable-expressions\" id=\"resolving-variable-expressions\">",
+        "<small>11&#8202;.&#8202;3&#8202;.&#8202;3</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Variable declarations§0§—§1§and function declarations, which we’ll get to§2§—§3§write to the scope maps. Those maps are read when we resolve variable expressions.",
+      "translation": "变量声明§0§——§1§和函数声明，我们将§2§——§3§写入作用域映射。当我们解析变量表达式时，会读取这些映射。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "§0§lox/Resolver.java§1§§2§ add after §3§visitVarStmt§4§()",
+      "translation": "§0§lox/Resolver.java§1§ §2§在§3§visitVarStmt§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Resolver.java§1§, add after §2§visitVarStmt§3§()",
+      "translation": "§0§lox/Resolver.java§1§，添加在 §2§visitVarStmt§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "First, we check to see if the variable is being accessed inside its own initializer. This is where the values in the scope map come into play. If the variable exists in the current scope but its value is §0§, that means we have declared it but not yet defined it. We report that error.",
+      "translation": "首先，我们检查该变量是否在其自己的初始化器内部被访问。这就是作用域映射中的值发挥作用的地方。如果该变量存在于当前作用域中，但其值为 §0§，则说明我们已经声明了它，但还没有定义它。我们报告该错误。",
+      "placeholders": [
+        "<code>false</code>"
+      ]
+    },
+    {
+      "source": "After that check, we actually resolve the variable itself using this helper:",
+      "translation": "检查之后，我们实际上使用此辅助函数解析变量本身：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Resolver.java§1§§2§ add after §3§define§4§()",
+      "translation": "§0§lox/Resolver.java§1§ §2§在§3§define§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Resolver.java§1§, add after §2§define§3§()",
+      "translation": "§0§lox/Resolver.java§1§，添加在 §2§define§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "This looks, for good reason, a lot like the code in Environment for evaluating a variable. We start at the innermost scope and work outwards, looking in each map for a matching name. If we find the variable, we resolve it, passing in the number of scopes between the current innermost scope and the scope where the variable was found. So, if the variable was found in the current scope, we pass in 0. If it’s in the immediately enclosing scope, 1. You get the idea.",
+      "translation": "它看起来很像 Environment 中求值变量的代码，这是有原因的。我们从最内层作用域开始向外查找，在每个映射中寻找匹配的名称。找到变量后，就解析它，传入从当前最内层作用域到变量所在作用域之间的层数。因此，在当前作用域找到时传入 0；在紧邻的外层作用域找到时传入 1。以此类推。",
+      "placeholders": []
+    },
+    {
+      "source": "If we walk through all of the block scopes and never find the variable, we leave it unresolved and assume it’s global. We’ll get to the implementation of that §0§ method a little later. For now, let’s keep on cranking through the other syntax nodes.",
+      "translation": "如果我们遍历所有块作用域却从未找到该变量，我们就将其保留为未解析并假设它是全局。稍后我们将实现 §0§ 方法。现在，让我们继续检查其他语法节点。",
+      "placeholders": [
+        "<code>resolve()</code>"
+      ]
+    },
+    {
+      "source": "§0§§1§Resolving assignment expressions§2§",
+      "translation": "§0§§1§解析赋值表达式§2§",
+      "placeholders": [
+        "<a href=\"#resolving-assignment-expressions\" id=\"resolving-assignment-expressions\">",
+        "<small>11&#8202;.&#8202;3&#8202;.&#8202;4</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "The other expression that references a variable is assignment. Resolving one looks like this:",
+      "translation": "另一个引用变量的表达式是赋值。解析赋值表达式的代码如下：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Resolver.java§1§§2§ add after §3§visitVarStmt§4§()",
+      "translation": "§0§lox/Resolver.java§1§ §2§在§3§visitVarStmt§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Resolver.java§1§, add after §2§visitVarStmt§3§()",
+      "translation": "§0§lox/Resolver.java§1§，添加在 §2§visitVarStmt§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "First, we resolve the expression for the assigned value in case it also contains references to other variables. Then we use our existing §0§ method to resolve the variable that’s being assigned to.",
+      "translation": "首先，解析用于赋值的表达式，以处理其中可能包含的其他变量引用。随后，用已有的 §0§ 方法解析被赋值的变量。",
+      "placeholders": [
+        "<code>resolveLocal()</code>"
+      ]
+    },
+    {
+      "source": "§0§§1§Resolving function declarations§2§",
+      "translation": "§0§§1§解析函数声明§2§",
+      "placeholders": [
+        "<a href=\"#resolving-function-declarations\" id=\"resolving-function-declarations\">",
+        "<small>11&#8202;.&#8202;3&#8202;.&#8202;5</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Finally, functions. Functions both bind names and introduce a scope. The name of the function itself is bound in the surrounding scope where the function is declared. When we step into the function’s body, we also bind its parameters into that inner function scope.",
+      "translation": "最后，函数。 函数既绑定名称又引入一个作用域。 函数本身的名称绑定在声明函数的周围作用域中。当我们进入函数的主体时，我们还将其形参绑定到内部的函数作用域中。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Resolver.java§1§§2§ add after §3§visitBlockStmt§4§()",
+      "translation": "§0§lox/Resolver.java§1§ §2§在§3§visitBlockStmt§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Resolver.java§1§, add after §2§visitBlockStmt§3§()",
+      "translation": "§0§lox/Resolver.java§1§，添加在 §2§visitBlockStmt§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Similar to §0§, we declare and define the name of the function in the current scope. Unlike variables, though, we define the name eagerly, before resolving the function’s body. This lets a function recursively refer to itself inside its own body.",
+      "translation": "与 §0§ 类似，我们在当前的作用域中声明并定义了函数的名称。但与变量不同的是，我们在解析函数的主体之前急切地定义名称。这使得函数在其自身内部递归地引用自身。",
+      "placeholders": [
+        "<code>visitVariableStmt()</code>"
+      ]
+    },
+    {
+      "source": "Then we resolve the function’s body using this:",
+      "translation": "然后我们使用以下方法解析函数的主体：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Resolver.java§1§§2§ add after §3§resolve§4§()",
+      "translation": "§0§lox/Resolver.java§1§ §2§在§3§resolve§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Resolver.java§1§, add after §2§resolve§3§()",
+      "translation": "§0§lox/Resolver.java§1§，添加在 §2§resolve§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "It’s a separate method since we will also use it for resolving Lox methods when we add classes later. It creates a new scope for the body and then binds variables for each of the function’s parameters.",
+      "translation": "它是一个单独的方法，因为稍后添加类时我们还将使用它来解析 Lox 方法。它为主体创建一个新的作用域，然后为函数的每个形参绑定变量。",
+      "placeholders": []
+    },
+    {
+      "source": "Once that’s ready, it resolves the function body in that scope. This is different from how the interpreter handles function declarations. At §0§runtime§1§, declaring a function doesn’t do anything with the function’s body. The body doesn’t get touched until later when the function is called. In a §2§static§3§ analysis, we immediately traverse into the body right then and there.",
+      "translation": "准备就绪后，就在这个作用域中解析函数体。这与解释器处理函数声明的方式不同。在§0§运行时§1§，声明函数不会处理函数体，要等之后调用函数时才会执行。而§2§静态§3§分析会立即遍历函数体。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§§1§Resolving the other syntax tree nodes§2§",
+      "translation": "§0§§1§解析其他语法树节点§2§",
+      "placeholders": [
+        "<a href=\"#resolving-the-other-syntax-tree-nodes\" id=\"resolving-the-other-syntax-tree-nodes\">",
+        "<small>11&#8202;.&#8202;3&#8202;.&#8202;6</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "That covers the interesting corners of the grammars. We handle every place where a variable is declared, read, or written, and every place where a scope is created or destroyed. Even though they aren’t affected by variable resolution, we also need visit methods for all of the other syntax tree nodes in order to recurse into their subtrees. §0§Sorry§1§ this bit is boring, but bear with me. We’ll go kind of “top down” and start with statements.",
+      "translation": "这涵盖了文法的有趣角落。我们处理声明、读取或写入变量的每个位置，以及创建或销毁作用域的每个位置。即使它们不受变量解析的影响，我们也需要访问方法所有其他语法树节点，以便递归到它们的子树。 §0§抱歉§1§这有点无聊，但请耐心等待。我们将采取“自上而下”的方式，从语句开始。",
+      "placeholders": [
+        "<span name=\"boring\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "I did say the book would have every single line of code for these interpreters. I didn’t say they’d all be exciting.",
+      "translation": "我确实说过这本书将包含这些解释器的每一行代码。我并没有说它们都会令人兴奋。",
+      "placeholders": []
+    },
+    {
+      "source": "An expression statement contains a single expression to traverse.",
+      "translation": "表达式语句包含单个要遍历的表达式。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Resolver.java§1§§2§ add after §3§visitBlockStmt§4§()",
+      "translation": "§0§lox/Resolver.java§1§ §2§在§3§visitBlockStmt§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Resolver.java§1§, add after §2§visitBlockStmt§3§()",
+      "translation": "§0§lox/Resolver.java§1§，添加在 §2§visitBlockStmt§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "An if statement has an expression for its condition and one or two statements for the branches.",
+      "translation": "if 语句有一个表达式作为其条件，并有一个或两个语句作为分支。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Resolver.java§1§§2§ add after §3§visitFunctionStmt§4§()",
+      "translation": "§0§lox/Resolver.java§1§ §2§在§3§visitFunctionStmt§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Resolver.java§1§, add after §2§visitFunctionStmt§3§()",
+      "translation": "§0§lox/Resolver.java§1§，添加在 §2§visitFunctionStmt§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Here, we see how resolution is different from interpretation. When we resolve an §0§ statement, there is no control flow. We resolve the condition and §1§both§2§ branches. Where a dynamic execution steps only into the branch that §3§is§4§ run, a static analysis is conservative§5§—§6§it analyzes any branch that §7§could§8§ be run. Since either one could be reached at runtime, we resolve both.",
+      "translation": "这里可以看出，解析与解释执行有何不同。解析 §0§ 语句时，不涉及控制流。我们会解析条件以及§1§两个§2§分支。动态执行只会进入§3§实际§4§运行的分支，而静态分析采取保守策略§5§——§6§分析任何§7§可能§8§运行的分支。由于运行时两个分支都有可能被执行到，我们就解析两者。",
+      "placeholders": [
+        "<code>if</code>",
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>",
+        "<span class=\"em\">",
+        "</span>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Like expression statements, a §0§ statement contains a single subexpression.",
+      "translation": "与表达式语句类似，§0§ 语句包含单个子表达式。",
+      "placeholders": [
+        "<code>print</code>"
+      ]
+    },
+    {
+      "source": "§0§lox/Resolver.java§1§§2§ add after §3§visitIfStmt§4§()",
+      "translation": "§0§lox/Resolver.java§1§ §2§在§3§visitIfStmt§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Resolver.java§1§, add after §2§visitIfStmt§3§()",
+      "translation": "§0§lox/Resolver.java§1§，添加在 §2§visitIfStmt§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Same deal for return.",
+      "translation": "return 语句同理。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Resolver.java§1§§2§ add after §3§visitPrintStmt§4§()",
+      "translation": "§0§lox/Resolver.java§1§ §2§在§3§visitPrintStmt§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Resolver.java§1§, add after §2§visitPrintStmt§3§()",
+      "translation": "§0§lox/Resolver.java§1§，添加在 §2§visitPrintStmt§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "As in §0§ statements, with a §1§ statement, we resolve its condition and resolve the body exactly once.",
+      "translation": "就像在 §0§ 语句中一样，对于 §1§ 语句，我们解决了它的条件并解决了主体一次。",
+      "placeholders": [
+        "<code>if</code>",
+        "<code>while</code>"
+      ]
+    },
+    {
+      "source": "§0§lox/Resolver.java§1§§2§ add after §3§visitVarStmt§4§()",
+      "translation": "§0§lox/Resolver.java§1§ §2§在§3§visitVarStmt§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Resolver.java§1§, add after §2§visitVarStmt§3§()",
+      "translation": "§0§lox/Resolver.java§1§，添加在 §2§visitVarStmt§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "That covers all the statements. On to expressions§0§ . . . §1§",
+      "translation": "这涵盖了所有语句。转到表达式§0§ …… §1§",
+      "placeholders": [
+        "<span class=\"ellipse\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Our old friend the binary expression. We traverse into and resolve both operands.",
+      "translation": "又见到了我们的老朋友：二元表达式。我们会遍历并解析它的两个操作数。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Resolver.java§1§§2§ add after §3§visitAssignExpr§4§()",
+      "translation": "§0§lox/Resolver.java§1§ §2§在§3§visitAssignExpr§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Resolver.java§1§, add after §2§visitAssignExpr§3§()",
+      "translation": "§0§lox/Resolver.java§1§，添加在 §2§visitAssignExpr§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Calls are similar§0§—§1§we walk the argument list and resolve them all. The thing being called is also an expression (usually a variable expression), so that gets resolved too.",
+      "translation": "调用类似§0§——§1§我们遍历实参列表并解决所有问题。被调用的东西也是一个表达式（通常是一个变量表达式），所以它也得到了解决。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "§0§lox/Resolver.java§1§§2§ add after §3§visitBinaryExpr§4§()",
+      "translation": "§0§lox/Resolver.java§1§ §2§在§3§visitBinaryExpr§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Resolver.java§1§, add after §2§visitBinaryExpr§3§()",
+      "translation": "§0§lox/Resolver.java§1§，添加在 §2§visitBinaryExpr§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Parentheses are easy.",
+      "translation": "括号很容易。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Resolver.java§1§§2§ add after §3§visitCallExpr§4§()",
+      "translation": "§0§lox/Resolver.java§1§ §2§在§3§visitCallExpr§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Resolver.java§1§, add after §2§visitCallExpr§3§()",
+      "translation": "§0§lox/Resolver.java§1§，添加在 §2§visitCallExpr§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Literals are easiest of all.",
+      "translation": "字面量是最简单的。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Resolver.java§1§§2§ add after §3§visitGroupingExpr§4§()",
+      "translation": "§0§lox/Resolver.java§1§ §2§在§3§visitGroupingExpr§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Resolver.java§1§, add after §2§visitGroupingExpr§3§()",
+      "translation": "§0§lox/Resolver.java§1§，添加在 §2§visitGroupingExpr§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "A literal expression doesn’t mention any variables and doesn’t contain any subexpressions so there is no work to do.",
+      "translation": "字面量表达式未提及任何变量，也不包含任何子表达式，因此无需执行任何操作。",
+      "placeholders": []
+    },
+    {
+      "source": "Since a static analysis does no control flow or short-circuiting, logical expressions are exactly the same as other binary operators.",
+      "translation": "由于静态分析没有控制流或短路求值，逻辑表达式与其他二元运算符完全相同。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Resolver.java§1§§2§ add after §3§visitLiteralExpr§4§()",
+      "translation": "§0§lox/Resolver.java§1§ §2§在§3§visitLiteralExpr§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Resolver.java§1§, add after §2§visitLiteralExpr§3§()",
+      "translation": "§0§lox/Resolver.java§1§，添加在 §2§visitLiteralExpr§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "And, finally, the last node. We resolve its one operand.",
+      "translation": "最后，最后一个节点。我们解析其为操作数。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Resolver.java§1§§2§ add after §3§visitLogicalExpr§4§()",
+      "translation": "§0§lox/Resolver.java§1§ §2§在§3§visitLogicalExpr§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Resolver.java§1§, add after §2§visitLogicalExpr§3§()",
+      "translation": "§0§lox/Resolver.java§1§，添加在 §2§visitLogicalExpr§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "With all of these visit methods, the Java compiler should be satisfied that Resolver fully implements Stmt.Visitor and Expr.Visitor. Now is a good time to take a break, have a snack, maybe a little nap.",
+      "translation": "通过所有这些访问方法，Java 编译器应该满意 Resolver 完全实现了 Stmt.Visitor 和 Expr.Visitor。现在是休息的好时机，吃点零食，也许小睡一会儿。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§Interpreting Resolved Variables§2§",
+      "translation": "§0§§1§解释执行已解析的变量§2§",
+      "placeholders": [
+        "<a href=\"#interpreting-resolved-variables\" id=\"interpreting-resolved-variables\">",
+        "<small>11&#8202;.&#8202;4</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Let’s see what our resolver is good for. Each time it visits a variable, it tells the interpreter how many scopes there are between the current scope and the scope where the variable is defined. At runtime, this corresponds exactly to the number of §0§environments§1§ between the current one and the enclosing one where the interpreter can find the variable’s value. The resolver hands that number to the interpreter by calling this:",
+      "translation": "看看解析器有什么用处。每次访问变量时，它都会告诉解释器，从当前作用域到变量定义所在的作用域，需要经过多少层作用域。在运行时，这恰好对应于从当前§0§环境§1§到那个能找到变量值的外围环境所需经过的环境层数。解析器通过下面的调用，将这个数字交给解释器：",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Interpreter.java§1§§2§ add after §3§execute§4§()",
+      "translation": "§0§lox/Interpreter.java§1§ §2§在§3§execute§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Interpreter.java§1§, add after §2§execute§3§()",
+      "translation": "§0§lox/Interpreter.java§1§，添加在 §2§execute§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "We want to store the resolution information somewhere so we can use it when the variable or assignment expression is later executed, but where? One obvious place is right in the syntax tree node itself. That’s a fine approach, and that’s where many compilers store the results of analyses like this.",
+      "translation": "我们希望将解析信息存储在某个地方，以便稍后执行变量或赋值表达式时可以使用它，但是在哪里呢？一个明显的地方就在语法树节点本身。这是一个很好的方法，许多编译器都存储这样的分析结果。",
+      "placeholders": []
+    },
+    {
+      "source": "We could do that, but it would require mucking around with our syntax tree generator. Instead, we’ll take another common approach and store it off to the §0§side§1§ in a map that associates each syntax tree node with its resolved data.",
+      "translation": "我们可以做到这一点，但这需要使用我们的语法树生成器。相反，我们将采用另一种常见方法，并将其存储到映射中的§0§一侧§1§，该映射将每个语法树节点与其解析的数据相关联。",
+      "placeholders": [
+        "<span name=\"side\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "I §0§think§1§ I’ve heard this map called a “side table” since it’s a tabular data structure that stores data separately from the objects it relates to. But whenever I try to Google for that term, I get pages about furniture.",
+      "translation": "我§0§好像§1§听说过，这种映射叫作“辅助表”，因为它是一种表状数据结构，把数据存储在相关对象之外。不过，每当我在 Google 上搜索这个词，得到的却总是家具相关的页面。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Interactive tools like IDEs often incrementally reparse and re-resolve parts of the user’s program. It may be hard to find all of the bits of state that need recalculating when they’re hiding in the foliage of the syntax tree. A benefit of storing this data outside of the nodes is that it makes it easy to §0§discard§1§ it§2§—§3§simply clear the map.",
+      "translation": "像 IDEs 这样的交互式工具通常会增量地重新解析和重新解析用户程序的部分内容。当所有需要重新计算的状态位隐藏在语法树的叶子中时，可能很难找到它们。将此数据存储在节点外部的好处是可以轻松§0§丢弃§1§它§2§——§3§只需清除映射即可。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "§0§lox/Interpreter.java§1§§2§ in class §3§Interpreter§4§",
+      "translation": "§0§lox/Interpreter.java§1§§2§ 类 §3§Interpreter§4§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Interpreter.java§1§, in class §2§Interpreter§3§",
+      "translation": "§0§lox/Interpreter.java§1§，§2§Interpreter§3§ 类",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "You might think we’d need some sort of nested tree structure to avoid getting confused when there are multiple expressions that reference the same variable, but each expression node is its own Java object with its own unique identity. A single monolithic map doesn’t have any trouble keeping them separated.",
+      "translation": "当多个表达式引用同一个变量时，你可能觉得需要某种嵌套的树结构来避免混淆。但每个表达式节点都是独立的 Java 对象，有自己的唯一身份。一个统一的映射就能毫不费力地将它们区分开。",
+      "placeholders": []
+    },
+    {
+      "source": "As usual, using a collection requires us to import a couple of names.",
+      "translation": "像往常一样，使用集合需要我们导入几个名称。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Interpreter.java§1§",
+      "translation": "§0§lox/Interpreter.java§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Interpreter.java§1§",
+      "translation": "§0§lox/Interpreter.java§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "And:",
+      "translation": "并且：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Interpreter.java§1§",
+      "translation": "§0§lox/Interpreter.java§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Interpreter.java§1§",
+      "translation": "§0§lox/Interpreter.java§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§§1§Accessing a resolved variable§2§",
+      "translation": "§0§§1§访问已解析的变量§2§",
+      "placeholders": [
+        "<a href=\"#accessing-a-resolved-variable\" id=\"accessing-a-resolved-variable\">",
+        "<small>11&#8202;.&#8202;4&#8202;.&#8202;1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Our interpreter now has access to each variable’s resolved location. Finally, we get to make use of that. We replace the visit method for variable expressions with this:",
+      "translation": "我们的解释器现在可以访问每个变量的解析位置。最后，我们可以利用它。我们将变量表达式的访问方法替换为：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Interpreter.java§1§§2§ in §3§visitVariableExpr§4§()§5§ replace 1 line",
+      "translation": "§0§lox/Interpreter.java§1§§2§中的§3§visitVariableExpr§4§()§5§替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§lox/Interpreter.java§1§, in §2§visitVariableExpr§3§(), replace 1 line",
+      "translation": "§0§lox/Interpreter.java§1§，在§2§visitVariableExpr§3§()中，替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "That delegates to:",
+      "translation": "委托给：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Interpreter.java§1§§2§ add after §3§visitVariableExpr§4§()",
+      "translation": "§0§lox/Interpreter.java§1§ §2§在§3§visitVariableExpr§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Interpreter.java§1§, add after §2§visitVariableExpr§3§()",
+      "translation": "§0§lox/Interpreter.java§1§，添加在 §2§visitVariableExpr§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "There are a couple of things going on here. First, we look up the resolved distance in the map. Remember that we resolved only §0§local§1§ variables. Globals are treated specially and don’t end up in the map (hence the name §2§). So, if we don’t find a distance in the map, it must be global. In that case, we look it up, dynamically, directly in the global environment. That throws a runtime error if the variable isn’t defined.",
+      "translation": "这里发生了一些事情。首先，我们在映射中查找解析距离。请记住，我们仅解析了 §0§局部§1§ 变量。全局变量经过特殊处理，不会出现在映射中（因此得名 §2§）。所以，如果我们在映射上没有找到距离，那么它一定是全局。在这种情况下，我们直接在全局环境中动态查找它。如果未定义变量，则会抛出运行时错误。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<code>locals</code>"
+      ]
+    },
+    {
+      "source": "If we §0§do§1§ get a distance, we have a local variable, and we get to take advantage of the results of our static analysis. Instead of calling §2§, we call this new method on Environment:",
+      "translation": "如果我们§0§确实§1§得到了一个距离，我们就有了局部变量，并且我们可以利用静态分析的结果。我们不调用 §2§，而是在 Environment 上调用这个新的方法：",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<code>get()</code>"
+      ]
+    },
+    {
+      "source": "§0§lox/Environment.java§1§§2§ add after §3§define§4§()",
+      "translation": "§0§lox/Environment.java§1§ §2§在§3§define§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Environment.java§1§, add after §2§define§3§()",
+      "translation": "§0§lox/Environment.java§1§，添加在 §2§define§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The old §0§ method dynamically walks the chain of enclosing environments, scouring each one to see if the variable might be hiding in there somewhere. But now we know exactly which environment in the chain will have the variable. We reach it using this helper method:",
+      "translation": "原来的 §0§ 方法会动态遍历外围环境链，逐个搜索环境，看看变量是否藏在其中。但现在，我们已经确切地知道，链中的哪个环境包含这个变量。通过下面的辅助方法，就能直接到达它：",
+      "placeholders": [
+        "<code>get()</code>"
+      ]
+    },
+    {
+      "source": "§0§lox/Environment.java§1§§2§ add after §3§define§4§()",
+      "translation": "§0§lox/Environment.java§1§ §2§在§3§define§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Environment.java§1§, add after §2§define§3§()",
+      "translation": "§0§lox/Environment.java§1§，添加在 §2§define§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "This walks a fixed number of hops up the parent chain and returns the environment there. Once we have that, §0§ simply returns the value of the variable in that environment’s map. It doesn’t even have to check to see if the variable is there§1§—§2§we know it will be because the resolver already found it before.",
+      "translation": "这将在父链上行走固定数量的跳跃并在那里返回环境。一旦我们有了这个，§0§ 就简单地返回环境映射中变量的值。它甚至不需要检查变量是否存在§1§——§2§我们知道它会存在，因为解析器之前已经找到了它。",
+      "placeholders": [
+        "<code>getAt()</code>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "The way the interpreter assumes the variable is in that map feels like flying blind. The interpreter code trusts that the resolver did its job and resolved the variable correctly. This implies a deep coupling between these two classes. In the resolver, each line of code that touches a scope must have its exact match in the interpreter for modifying an environment.",
+      "translation": "解释器直接假定变量就在那个映射里，这让人感觉像在盲目飞行。解释器代码相信解析器已经完成任务，正确解析了变量。这意味着这两个类之间存在很深的耦合。在解析器中，每一行涉及作用域的代码，都必须在解释器中有与之完全对应的修改环境的代码。",
+      "placeholders": []
+    },
+    {
+      "source": "I felt that coupling firsthand because as I wrote the code for the book, I ran into a couple of subtle bugs where the resolver and interpreter code were slightly out of sync. Tracking those down was difficult. One tool to make that easier is to have the interpreter explicitly assert§0§—§1§using Java’s assert statements or some other validation tool§2§—§3§the contract it expects the resolver to have already upheld.",
+      "translation": "我亲身感受到了这种耦合，因为当我为这本书编写代码时，我遇到了一些微妙的错误，其中解析器和解释器代码稍微不同步。追踪这些人很困难。使这一过程变得更容易的一种工具是让解释器显式断言§0§——§1§使用 Java 的断言语句或其他一些验证工具§2§——§3§它期望解析器已经维护的合同。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "§0§§1§Assigning to a resolved variable§2§",
+      "translation": "§0§§1§给已解析的变量赋值§2§",
+      "placeholders": [
+        "<a href=\"#assigning-to-a-resolved-variable\" id=\"assigning-to-a-resolved-variable\">",
+        "<small>11&#8202;.&#8202;4&#8202;.&#8202;2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "We can also use a variable by assigning to it. The changes to visiting an assignment expression are similar.",
+      "translation": "我们还可以通过赋值来使用变量。访问赋值表达式的更改类似。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Interpreter.java§1§§2§ in §3§visitAssignExpr§4§()§5§ replace 1 line",
+      "translation": "§0§lox/Interpreter.java§1§§2§中的§3§visitAssignExpr§4§()§5§替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§lox/Interpreter.java§1§, in §2§visitAssignExpr§3§(), replace 1 line",
+      "translation": "§0§lox/Interpreter.java§1§，在§2§visitAssignExpr§3§()中，替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Again, we look up the variable’s scope distance. If not found, we assume it’s global and handle it the same way as before. Otherwise, we call this new method:",
+      "translation": "再次，我们查找变量的作用域距离。如果没有找到，我们假设它是全局，并以与之前相同的方式处理它。否则，我们将其称为新的方法：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Environment.java§1§§2§ add after §3§getAt§4§()",
+      "translation": "§0§lox/Environment.java§1§ §2§在§3§getAt§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Environment.java§1§, add after §2§getAt§3§()",
+      "translation": "§0§lox/Environment.java§1§，添加在 §2§getAt§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "As §0§ is to §1§, §2§ is to §3§. It walks a fixed number of environments, and then stuffs the new value in that map.",
+      "translation": "正如 §0§ 对应于 §1§，§2§ 对应于 §3§。它会遍历固定数量的环境，然后将新值填充到该映射中。",
+      "placeholders": [
+        "<code>getAt()</code>",
+        "<code>get()</code>",
+        "<code>assignAt()</code>",
+        "<code>assign()</code>"
+      ]
+    },
+    {
+      "source": "Those are the only changes to Interpreter. This is why I chose a representation for our resolved data that was minimally invasive. All of the rest of the nodes continue working as they did before. Even the code for modifying environments is unchanged.",
+      "translation": "这些是 Interpreter 的唯一更改。这就是为什么我为我们的解析数据选择了一种微创的表示形式。所有其余节点都像以前一样继续工作。甚至修改环境的代码也没有改变。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§Running the resolver§2§",
+      "translation": "§0§§1§运行解析器§2§",
+      "placeholders": [
+        "<a href=\"#running-the-resolver\" id=\"running-the-resolver\">",
+        "<small>11&#8202;.&#8202;4&#8202;.&#8202;3</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "We do need to actually §0§run§1§ the resolver, though. We insert the new pass after the parser does its magic.",
+      "translation": "不过，我们还需要真正§0§运行§1§变量解析器。在语法分析器完成工作后，插入这一次新的遍历。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Lox.java§1§§2§ in §3§run§4§()",
+      "translation": "§0§lox/Lox.java§1§ §2§ 在 §3§run§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Lox.java§1§, in §2§run§3§()",
+      "translation": "§0§lox/Lox.java§1§，在 §2§run§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "We don’t run the resolver if there are any parse errors. If the code has a syntax error, it’s never going to run, so there’s little value in resolving it. If the syntax is clean, we tell the resolver to do its thing. The resolver has a reference to the interpreter and pokes the resolution data directly into it as it walks over variables. When the interpreter runs next, it has everything it needs.",
+      "translation": "如果存在任何解析错误，我们不会运行解析器。如果代码有语法错误，它永远不会运行，所以解决它没有什么价值。如果语法是干净的，我们告诉解析器做它的事情。解析器引用了解释器，并在遍历变量时将解析数据直接插入其中。当解释器接下来运行时，它拥有所需的一切。",
+      "placeholders": []
+    },
+    {
+      "source": "At least, that’s true if the resolver §0§succeeds§1§. But what about errors during resolution?",
+      "translation": "至少，如果解析器§0§成功§1§，情况就是如此。但是解决过程中出现错误怎么办？",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§§1§Resolution Errors§2§",
+      "translation": "§0§§1§解析错误§2§",
+      "placeholders": [
+        "<a href=\"#resolution-errors\" id=\"resolution-errors\">",
+        "<small>11&#8202;.&#8202;5</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Since we are doing a semantic analysis pass, we have an opportunity to make Lox’s semantics more precise, and to help users catch bugs early before running their code. Take a look at this bad boy:",
+      "translation": "由于我们正在进行语义分析传递，因此我们有机会使 Lox 的语义更加精确，并帮助用户在运行代码之前尽早捕获错误。看看这个坏孩子：",
+      "placeholders": []
+    },
+    {
+      "source": "We do allow declaring multiple variables with the same name in the §0§global§1§ scope, but doing so in a local scope is probably a mistake. If they knew the variable already existed, they would have assigned to it instead of using §2§. And if they §3§didn’t§4§ know it existed, they probably didn’t intend to overwrite the previous one.",
+      "translation": "我们确实允许在 §0§全局§1§ 作用域中声明多个具有相同名称的变量，但在局部作用域中这样做可能是一个错误。如果他们知道该变量已经存在，他们就会赋值给它，而不是使用 §2§。如果他们§3§不§4§知道它的存在，他们可能不打算覆盖前一个。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<code>var</code>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "We can detect this mistake statically while resolving.",
+      "translation": "我们可以在解析时通过静态分析发现这个错误。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Resolver.java§1§§2§ in §3§declare§4§()",
+      "translation": "§0§lox/Resolver.java§1§ §2§ 在 §3§declare§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Resolver.java§1§, in §2§declare§3§()",
+      "translation": "§0§lox/Resolver.java§1§，在 §2§declare§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "When we declare a variable in a local scope, we already know the names of every variable previously declared in that same scope. If we see a collision, we report an error.",
+      "translation": "当我们在局部作用域中声明变量时，我们已经知道之前在同一作用域中声明的每个变量的名称。如果我们看到碰撞，我们会报告错误。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§Invalid return errors§2§",
+      "translation": "§0§§1§无效返回错误§2§",
+      "placeholders": [
+        "<a href=\"#invalid-return-errors\" id=\"invalid-return-errors\">",
+        "<small>11&#8202;.&#8202;5&#8202;.&#8202;1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Here’s another nasty little script:",
+      "translation": "这是另一个令人讨厌的小脚本：",
+      "placeholders": []
+    },
+    {
+      "source": "This executes a §0§ statement, but it’s not even inside a function at all. It’s top-level code. I don’t know what the user §1§thinks§2§ is going to happen, but I don’t think we want Lox to allow this.",
+      "translation": "这会执行 §0§ 语句，但它根本不在函数内部。这是顶级代码。我不知道用户§1§认为§2§会发生什么，但我认为我们不希望 Lox 允许这样做。",
+      "placeholders": [
+        "<code>return</code>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "We can extend the resolver to detect this statically. Much like we track scopes as we walk the tree, we can track whether or not the code we are currently visiting is inside a function declaration.",
+      "translation": "我们可以扩展解析器来静态检测这一点。就像我们在遍历树时跟踪作用域一样，我们可以跟踪当前正在访问的代码是否在函数声明内。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Resolver.java§1§§2§ in class §3§Resolver§4§",
+      "translation": "§0§lox/Resolver.java§1§§2§ 类 §3§Resolver§4§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Resolver.java§1§, in class §2§Resolver§3§",
+      "translation": "§0§lox/Resolver.java§1§，§2§Resolver§3§ 类",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Instead of a bare Boolean, we use this funny enum:",
+      "translation": "我们使用这个有趣的枚举，而不是裸露的布尔：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Resolver.java§1§§2§ add after §3§Resolver§4§()",
+      "translation": "§0§lox/Resolver.java§1§ §2§在§3§Resolver§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Resolver.java§1§, add after §2§Resolver§3§()",
+      "translation": "§0§lox/Resolver.java§1§，添加在 §2§Resolver§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "It seems kind of dumb now, but we’ll add a couple more cases to it later and then it will make more sense. When we resolve a function declaration, we pass that in.",
+      "translation": "现在看起来有点愚蠢，但我们稍后会添加更多案例，然后它就会更有意义。当我们解析函数声明时，我们将其传入。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Resolver.java§1§§2§ in §3§visitFunctionStmt§4§()§5§ replace 1 line",
+      "translation": "§0§lox/Resolver.java§1§§2§中的§3§visitFunctionStmt§4§()§5§替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§lox/Resolver.java§1§, in §2§visitFunctionStmt§3§(), replace 1 line",
+      "translation": "§0§lox/Resolver.java§1§，在§2§visitFunctionStmt§3§()中，替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Over in §0§, we take that parameter and store it in the field before resolving the body.",
+      "translation": "在 §0§ 中，我们在解析主体之前将形参存储在字段中。",
+      "placeholders": [
+        "<code>resolveFunction()</code>"
+      ]
+    },
+    {
+      "source": "§0§lox/Resolver.java§1§§2§ method §3§resolveFunction§4§()§5§ replace 1 line",
+      "translation": "§0§lox/Resolver.java§1§§2§ 方法 §3§resolveFunction§4§()§5§ 替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§lox/Resolver.java§1§, method §2§resolveFunction§3§(), replace 1 line",
+      "translation": "§0§lox/Resolver.java§1§、方法 §2§resolveFunction§3§()，替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "We stash the previous value of the field in a local variable first. Remember, Lox has local functions, so you can nest function declarations arbitrarily deeply. We need to track not just that we’re in a function, but §0§how many§1§ we’re in.",
+      "translation": "我们先把字段的旧值保存在一个局部变量中。记住，Lox 支持局部函数，因此函数声明可以任意深地嵌套。我们不仅需要跟踪是否身处函数中，还需要知道身处§0§多少层§1§函数中。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "We could use an explicit stack of FunctionType values for that, but instead we’ll piggyback on the JVM. We store the previous value in a local on the Java stack. When we’re done resolving the function body, we restore the field to that value.",
+      "translation": "为此，我们可以使用 FunctionType 值的显式栈，但我们将搭载 JVM。我们将之前的值存储在 Java 栈上的局部变量中。当我们完成函数主体的解析后，我们将字段恢复到该值。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Resolver.java§1§§2§ in §3§resolveFunction§4§()",
+      "translation": "§0§lox/Resolver.java§1§ §2§ 在 §3§resolveFunction§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Resolver.java§1§, in §2§resolveFunction§3§()",
+      "translation": "§0§lox/Resolver.java§1§，在 §2§resolveFunction§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Now that we can always tell whether or not we’re inside a function declaration, we check that when resolving a §0§ statement.",
+      "translation": "现在我们总能知道我们是否在函数声明中，我们在解析 §0§ 语句时检查这一点。",
+      "placeholders": [
+        "<code>return</code>"
+      ]
+    },
+    {
+      "source": "§0§lox/Resolver.java§1§§2§ in §3§visitReturnStmt§4§()",
+      "translation": "§0§lox/Resolver.java§1§ §2§ 在 §3§visitReturnStmt§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Resolver.java§1§, in §2§visitReturnStmt§3§()",
+      "translation": "§0§lox/Resolver.java§1§，在 §2§visitReturnStmt§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Neat, right?",
+      "translation": "很整洁，对吧？",
+      "placeholders": []
+    },
+    {
+      "source": "There’s one more piece. Back in the main Lox class that stitches everything together, we are careful to not run the interpreter if any parse errors are encountered. That check runs §0§before§1§ the resolver so that we don’t try to resolve syntactically invalid code.",
+      "translation": "还有一件。回到将所有内容缝合在一起的主 Lox 类，如果遇到任何解析错误，我们会小心不要运行解释器。该检查在解析器§0§之前§1§运行，这样我们就不会尝试解析语法无效的代码。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "But we also need to skip the interpreter if there are resolution errors, so we add §0§another§1§ check.",
+      "translation": "但如果解析时发生错误，我们也需要跳过解释器，因此还要加入§0§另一项§1§检查。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Lox.java§1§§2§ in §3§run§4§()",
+      "translation": "§0§lox/Lox.java§1§ §2§ 在 §3§run§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Lox.java§1§, in §2§run§3§()",
+      "translation": "§0§lox/Lox.java§1§，在 §2§run§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "You could imagine doing lots of other analysis in here. For example, if we added §0§ statements to Lox, we would probably want to ensure they are only used inside loops.",
+      "translation": "你可以想象在这里进行许多其他分析。例如，如果我们将 §0§ 语句添加到 Lox，我们可能希望确保它们仅在循环内部使用。",
+      "placeholders": [
+        "<code>break</code>"
+      ]
+    },
+    {
+      "source": "We could go farther and report warnings for code that isn’t necessarily §0§wrong§1§ but probably isn’t useful. For example, many IDEs will warn if you have unreachable code after a §2§ statement, or a local variable whose value is never read. All of that would be pretty easy to add to our static visiting pass, or as §3§separate§4§ passes.",
+      "translation": "我们还可以更进一步，对不一定§0§有错§1§、但可能没有用处的代码给出警告。例如，许多 IDE 会对 §2§ 语句之后不可达的代码，或值从未被读取的局部变量发出警告。这些功能都很容易加入我们的静态遍历过程，也可以作为§3§单独的§4§遍历过程实现。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<code>return</code>",
+        "<span name=\"separate\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "The choice of how many different analyses to lump into a single pass is difficult. Many small isolated passes, each with their own responsibility, are simpler to implement and maintain. However, there is a real runtime cost to traversing the syntax tree itself, so bundling multiple analyses into a single pass is usually faster.",
+      "translation": "选择将多少种不同的分析集中到一次中是很困难的。许多小的孤立通道，每个通道都有自己的责任，更易于实施和维护。然而，遍历语法树本身确实存在运行时成本，因此将多个分析捆绑到一次传递中通常会更快。",
+      "placeholders": []
+    },
+    {
+      "source": "But, for now, we’ll stick with that limited amount of analysis. The important part is that we fixed that one weird annoying edge case bug, though it might be surprising that it took this much work to do it.",
+      "translation": "但是，目前我们将坚持进行有限的分析。重要的是我们修复了一个奇怪的令人讨厌的边缘情况错误，尽管花费这么多工作来完成它可能会令人惊讶。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§Challenges§1§",
+      "translation": "§0§练习§1§",
+      "placeholders": [
+        "<a href=\"#challenges\" id=\"challenges\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Why is it safe to eagerly define the variable bound to a function’s name when other variables must wait until after they are initialized before they can be used?",
+      "translation": "当其他变量必须等到初始化后才能使用时，为什么急切地定义绑定到函数名称的变量是安全的？",
+      "placeholders": []
+    },
+    {
+      "source": "How do other languages you know handle local variables that refer to the same name in their initializer, like:",
+      "translation": "你知道的其他语言如何处理在初始化器中引用相同名称的局部变量，例如：",
+      "placeholders": []
+    },
+    {
+      "source": "Is it a runtime error? Compile error? Allowed? Do they treat global variables differently? Do you agree with their choices? Justify your answer.",
+      "translation": "是运行时错误吗？编译错误？允许吗？他们对待全局变量的方式不同吗？你同意他们的选择吗？证明你的答案合理。",
+      "placeholders": []
+    },
+    {
+      "source": "Extend the resolver to report an error if a local variable is never used.",
+      "translation": "如果从未使用过局部变量，则扩展解析器以报告错误。",
+      "placeholders": []
+    },
+    {
+      "source": "Our resolver calculates §0§which§1§ environment the variable is found in, but it’s still looked up by name in that map. A more efficient environment representation would store local variables in an array and look them up by index.",
+      "translation": "我们的解析器计算变量在§0§哪个§1§ 环境中找到，但仍然在该映射中按名称查找。更高效的环境表示形式会将局部变量存储在数组中，并按索引查找它们。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Extend the resolver to associate a unique index for each local variable declared in a scope. When resolving a variable access, look up both the scope the variable is in and its index and store that. In the interpreter, use that to quickly access a variable by its index instead of using a map.",
+      "translation": "扩展解析器以与作用域中声明的每个局部变量关联唯一索引。解析变量访问时，查找变量所在的作用域及其索引并将其存储。在解释器中，使用它通过索引快速访问变量，而不是使用映射。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§   Next Chapter: “Classes” → §1§ Handcrafted by Robert Nystrom — §2§© 2015 – 2021§3§",
+      "translation": "§0§   下一章： “类” → §1§ 由 Robert Nystrom 精心编写 — §2§© 2015 – 2021§3§",
+      "placeholders": [
+        "<a href=\"classes.html\" class=\"next\">",
+        "</a>",
+        "<a href=\"https://github.com/munificent/craftinginterpreters/blob/master/LICENSE\" target=\"_blank\">",
+        "</a>"
+      ]
+    }
+  ],
+  "attributes": [
+    {
+      "tag": "img",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Functions",
+      "translation": "函数"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "A Tree-Walk Interpreter",
+      "translation": "树遍历解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Classes",
+      "translation": "类"
+    },
+    {
+      "tag": "img",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Functions",
+      "translation": "函数"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Classes",
+      "translation": "类"
+    },
+    {
+      "tag": "img",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Functions",
+      "translation": "函数"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "A Tree-Walk Interpreter",
+      "translation": "树遍历解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Classes",
+      "translation": "类"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "The global environment with 'a' defined in it.",
+      "translation": "全局环境，其中定义了“a”。"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "A block environment linking to the global one.",
+      "translation": "连接到全局环境的块环境。"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "An empty environment for showA()'s body linking to the previous two. 'a' is resolved in the global environment.",
+      "translation": "showA() 函数体的空环境，连接到前面的两个环境。“a”在全局环境中解析。"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "The block environment has both 'a' and 'showA' now.",
+      "translation": "现在，块环境同时包含“a”和“showA”。"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "An empty environment for showA()'s body linking to the previous two. 'a' is resolved in the block environment.",
+      "translation": "showA() 函数体的空环境，连接到前面的两个环境。“a”在块环境中解析。"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "Separate environments before and after the variable is declared.",
+      "translation": "变量声明之前和之后使用不同的环境。"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "An empty environment for showA()'s body linking to the previous two. 'a' is resolved in the global environment.",
+      "translation": "showA() 函数体的空环境，连接到前面的两个环境。“a”在全局环境中解析。"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "An empty environment for showA()'s body linking to the previous two. 'a' is resolved in the block environment.",
+      "translation": "showA() 函数体的空环境，连接到前面的两个环境。“a”在块环境中解析。"
+    }
+  ],
+  "code_sha256": "2358514bc28af33c8a94a8f642939ea315658bab5bd98412bd0bfcb3e229a320"
+}

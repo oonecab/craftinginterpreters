@@ -1,0 +1,2231 @@
+{
+  "version": 1,
+  "page": "jumping-back-and-forth.html",
+  "source_revision": "4a840f70f69c6ddd17cfef4f6964f8e1bcd8c3d4",
+  "units": [
+    {
+      "source": "Jumping Back and Forth · Crafting Interpreters",
+      "translation": "来回跳转 · 手写解释器",
+      "placeholders": []
+    },
+    {
+      "source": "§0§Jumping Back and Forth§1§§2§",
+      "translation": "§0§来回跳转§1§§2§",
+      "placeholders": [
+        "<a href=\"#top\">",
+        "<small>23</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ If Statements§2§",
+      "translation": "§0§§1§if 语句§2§",
+      "placeholders": [
+        "<a href=\"#if-statements\">",
+        "<small>23.1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Logical Operators§2§",
+      "translation": "§0§§1§逻辑运算符§2§",
+      "placeholders": [
+        "<a href=\"#logical-operators\">",
+        "<small>23.2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ While Statements§2§",
+      "translation": "§0§§1§while 语句§2§",
+      "placeholders": [
+        "<a href=\"#while-statements\">",
+        "<small>23.3</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ For Statements§2§",
+      "translation": "§0§§1§for 语句§2§",
+      "placeholders": [
+        "<a href=\"#for-statements\">",
+        "<small>23.4</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§Challenges§1§",
+      "translation": "§0§练习§1§",
+      "placeholders": [
+        "<a href=\"#challenges\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§note§2§Considering Goto Harmful§3§",
+      "translation": "§0§§1§札记§2§认为 Goto 有害§3§",
+      "placeholders": [
+        "<a href=\"#design-note\">",
+        "<small>",
+        "</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§← Previous§1§     §2§↑ Up§3§     §4§Next →§5§",
+      "translation": "§0§← 上一页§1§ §2§↑ 返回上级§3§ §4§下一页 →§5§",
+      "placeholders": [
+        "<a href=\"local-variables.html\" title=\"Local Variables\" class=\"left\">",
+        "</a>",
+        "<a href=\"a-bytecode-virtual-machine.html\" title=\"A Bytecode Virtual Machine\">",
+        "</a>",
+        "<a href=\"calls-and-functions.html\" title=\"Calls and Functions\" class=\"right\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§Jumping Back and Forth§1§§2§",
+      "translation": "§0§来回跳转§1§§2§",
+      "placeholders": [
+        "<a href=\"#top\">",
+        "<small>23</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ If Statements§2§",
+      "translation": "§0§§1§if 语句§2§",
+      "placeholders": [
+        "<a href=\"#if-statements\">",
+        "<small>23.1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Logical Operators§2§",
+      "translation": "§0§§1§逻辑运算符§2§",
+      "placeholders": [
+        "<a href=\"#logical-operators\">",
+        "<small>23.2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ While Statements§2§",
+      "translation": "§0§§1§while 语句§2§",
+      "placeholders": [
+        "<a href=\"#while-statements\">",
+        "<small>23.3</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ For Statements§2§",
+      "translation": "§0§§1§for 语句§2§",
+      "placeholders": [
+        "<a href=\"#for-statements\">",
+        "<small>23.4</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§Challenges§1§",
+      "translation": "§0§练习§1§",
+      "placeholders": [
+        "<a href=\"#challenges\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§note§2§Considering Goto Harmful§3§",
+      "translation": "§0§§1§札记§2§认为 Goto 有害§3§",
+      "placeholders": [
+        "<a href=\"#design-note\">",
+        "<small>",
+        "</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§← Previous§1§     §2§↑ Up§3§     §4§Next →§5§",
+      "translation": "§0§← 上一页§1§ §2§↑ 返回上级§3§ §4§下一页 →§5§",
+      "placeholders": [
+        "<a href=\"local-variables.html\" title=\"Local Variables\" class=\"left\">",
+        "</a>",
+        "<a href=\"a-bytecode-virtual-machine.html\" title=\"A Bytecode Virtual Machine\">",
+        "</a>",
+        "<a href=\"calls-and-functions.html\" title=\"Calls and Functions\" class=\"right\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Jumping Back and Forth",
+      "translation": "来回跳转",
+      "placeholders": []
+    },
+    {
+      "source": "The order that our mind imagines is like a net, or like a ladder, built to attain something. But afterward you must throw the ladder away, because you discover that, even if it was useful, it was meaningless.",
+      "translation": "我们头脑想象的秩序就像一张网，或者像一个梯子，是为了实现某些目标而建造的。但事后你必须把梯子扔掉，因为你发现，即使它有用，它也毫无意义。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§Umberto Eco, §1§The Name of the Rose§2§§3§",
+      "translation": "§0§翁贝托·艾柯，§1§玫瑰之名§2§§3§",
+      "placeholders": [
+        "<cite>",
+        "<em>",
+        "</em>",
+        "</cite>"
+      ]
+    },
+    {
+      "source": "It’s taken a while to get here, but we’re finally ready to add control flow to our virtual machine. In the tree-walk interpreter we built for jlox, we implemented Lox’s control flow in terms of Java’s. To execute a Lox §0§ statement, we used a Java §1§ statement to run the chosen branch. That works, but isn’t entirely satisfying. By what magic does the §2§JVM itself§3§ or a native CPU implement §4§ statements? Now that we have our own bytecode VM to hack on, we can answer that.",
+      "translation": "花了不少时间，我们终于准备好为虚拟机加入控制流了。在为 jlox 构建的树遍历解释器中，我们借助 Java 的控制流实现了 Lox 的控制流。执行 Lox 的 §0§ 语句时，我们用 Java 的 §1§ 语句执行选中的分支。这样做可行，却不完全令人满意：§2§JVM 本身§3§或者真实的 CPU 究竟通过什么机制实现 §4§ 语句？现在，我们有了自己的字节码虚拟机，可以动手探索并回答这个问题。",
+      "placeholders": [
+        "<code>if</code>",
+        "<code>if</code>",
+        "<em>",
+        "</em>",
+        "<code>if</code>"
+      ]
+    },
+    {
+      "source": "When we talk about “control flow”, what are we referring to? By “flow” we mean the way execution moves through the text of the program. Almost like there is a little robot inside the computer wandering through our code, executing bits and pieces here and there. Flow is the path that robot takes, and by §0§controlling§1§ the robot, we drive which pieces of code it executes.",
+      "translation": "说“控制流”时，我们指的是什么？“流”表示执行过程如何沿着程序文本前进，就像计算机里有一个小机器人，在代码中四处走动，执行这里或那里的片段。流就是它经过的路线，而§0§控制§1§这个机器人，就能决定它执行哪些代码。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "In jlox, the robot’s locus of attention§0§—§1§the §2§current§3§ bit of code§4§—§5§was implicit based on which AST nodes were stored in various Java variables and what Java code we were in the middle of running. In clox, it is much more explicit. The VM’s §6§ field stores the address of the current bytecode instruction. The value of that field is exactly “where we are” in the program.",
+      "translation": "在 jlox 中，机器人的注意力§0§——§1§§2§当前§3§代码位§4§——§5§是隐含的，基于哪些 AST 节点存储在各种 Java 变量中以及我们正在运行的 Java 代码。在 clox 中，它更加明确。 VM 的 §6§ 字段存储的是当前字节码指令的地址。 字段的值正是程序中的“我们所在的位置”。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<em>",
+        "</em>",
+        "<span class=\"em\">",
+        "</span>",
+        "<code>ip</code>"
+      ]
+    },
+    {
+      "source": "Execution proceeds normally by incrementing the §0§. But we can mutate that variable however we want to. In order to implement control flow, all that’s necessary is to change the §1§ in more interesting ways. The simplest control flow construct is an §2§ statement with no §3§ clause:",
+      "translation": "通常，执行通过递增 §0§ 向前推进。但我们可以按需要修改这个变量。要实现控制流，只需用更有意思的方式改变 §1§。最简单的控制流结构是 §2§ 语句，不带 §3§ 子句：",
+      "placeholders": [
+        "<code>ip</code>",
+        "<code>ip</code>",
+        "<code>if</code>",
+        "<code>else</code>"
+      ]
+    },
+    {
+      "source": "The VM evaluates the bytecode for the condition expression. If the result is truthy, then it continues along and executes the §0§ statement in the body. The interesting case is when the condition is falsey. When that happens, execution skips over the then branch and proceeds to the next statement.",
+      "translation": "VM 求值字节码的条件表达式。如果结果是真值，则继续执行主体中的 §0§ 语句。有趣的情况是当条件为假值时。发生这种情况时，执行会跳过 then 分支并继续执行下一个语句。",
+      "placeholders": [
+        "<code>print</code>"
+      ]
+    },
+    {
+      "source": "To skip over a chunk of code, we simply set the §0§ field to the address of the bytecode instruction following that code. To §1§conditionally§2§ skip over some code, we need an instruction that looks at the value on top of the stack. If it’s falsey, it adds a given offset to the §3§ to jump over a range of instructions. Otherwise, it does nothing and lets execution proceed to the next instruction as usual.",
+      "translation": "要跳过一段代码，只要把 §0§ 字段设为紧接在这段代码之后的字节码指令地址即可。要§1§有条件地§2§跳过代码，就需要一条检查栈顶值的指令。如果该值是假值，就给 §3§ 加上给定偏移量，跳过一段指令；否则不做任何操作，照常继续执行下一条指令。",
+      "placeholders": [
+        "<code>ip</code>",
+        "<em>",
+        "</em>",
+        "<code>ip</code>"
+      ]
+    },
+    {
+      "source": "When we compile to bytecode, the explicit nested block structure of the code evaporates, leaving only a flat series of instructions behind. Lox is a §0§structured programming§1§ language, but clox bytecode isn’t. The right§2§—§3§or wrong, depending on how you look at it§4§—§5§set of bytecode instructions could jump into the middle of a block, or from one scope into another.",
+      "translation": "编译为字节码时，代码中显式的嵌套块结构就消失了，只剩下一串平铺的指令。Lox 是§0§结构化编程§1§语言，但 clox 字节码不是。一组恰当§2§——§3§或者说不恰当，取决于你怎么看§4§——§5§的字节码指令，可以跳进某个代码块的中间，也可以从一个作用域跳到另一个作用域。",
+      "placeholders": [
+        "<a href=\"https://en.wikipedia.org/wiki/Structured_programming\">",
+        "</a>",
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "The VM will happily execute that, even if the result leaves the stack in an unknown, inconsistent state. So even though the bytecode is unstructured, we’ll take care to ensure that our compiler only generates clean code that maintains the same structure and nesting that Lox itself does.",
+      "translation": "VM 会愉快地执行该操作，即使结果使栈处于未知的、不一致的状态。因此，即使字节码是非结构化的，我们也会注意确保我们的编译器只生成干净的代码，保持与 Lox 本身相同的结构和嵌套。",
+      "placeholders": []
+    },
+    {
+      "source": "This is exactly how real CPUs behave. Even though we might program them using higher-level languages that mandate structured control flow, the compiler lowers that down to raw jumps. At the bottom, it turns out goto is the only real control flow.",
+      "translation": "真实 CPU 的工作方式正是如此。即使我们使用要求结构化控制流的高级语言编程，编译器也会把它转为最基本的跳转。在最底层，goto 才是唯一真正的控制流。",
+      "placeholders": []
+    },
+    {
+      "source": "Anyway, I didn’t mean to get all philosophical. The important bit is that if we have that one conditional jump instruction, that’s enough to implement Lox’s §0§ statement, as long as it doesn’t have an §1§ clause. So let’s go ahead and get started with that.",
+      "translation": "总之，我并不是想大谈哲学。关键在于，只要有一条条件跳转指令，就足以实现 Lox 的 §0§ 语句，前提是它不带 §1§ 子句。那么，开始吧。",
+      "placeholders": [
+        "<code>if</code>",
+        "<code>else</code>"
+      ]
+    },
+    {
+      "source": "§0§§1§If Statements§2§",
+      "translation": "§0§§1§if 语句§2§",
+      "placeholders": [
+        "<a href=\"#if-statements\" id=\"if-statements\">",
+        "<small>23&#8202;.&#8202;1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "This many chapters in, you know the drill. Any new feature starts in the front end and works its way through the pipeline. An §0§ statement is, well, a statement, so that’s where we hook it into the parser.",
+      "translation": "读到这里，你已经熟悉流程了。任何新功能都从前端开始，一路经过整个流水线。§0§ 语句终究也是语句，因此我们从语法分析器中处理语句的地方接入它。",
+      "placeholders": [
+        "<code>if</code>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ in §3§statement§4§()",
+      "translation": "§0§compiler.c§1§ §2§ 在 §3§statement§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, in §2§statement§3§()",
+      "translation": "§0§compiler.c§1§，在 §2§statement§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "When we see an §0§ keyword, we hand off compilation to this function:",
+      "translation": "当我们看到 §0§ 关键字时，我们将编译交给这个函数：",
+      "placeholders": [
+        "<code>if</code>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ add after §3§expressionStatement§4§()",
+      "translation": "§0§compiler.c§1§ §2§在§3§expressionStatement§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, add after §2§expressionStatement§3§()",
+      "translation": "§0§compiler.c§1§，添加在 §2§expressionStatement§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Have you ever noticed that the §0§ after the §1§ keyword doesn’t actually do anything useful? The language would be just as unambiguous and easy to parse without it, like:",
+      "translation": "你有没有注意到，§0§ 其实没什么用，它就在 §1§ 关键字后面？即使没有它，语言也同样没有歧义、容易解析，比如：",
+      "placeholders": [
+        "<code>(</code>",
+        "<code>if</code>"
+      ]
+    },
+    {
+      "source": "The closing §0§ is useful because it separates the condition expression from the body. Some languages use a §1§ keyword instead. But the opening §2§ doesn’t do anything. It’s just there because unmatched parentheses look bad to us humans.",
+      "translation": "结束 §0§ 很有用，因为它将条件表达式与主体分开。有些语言使用 §1§ 关键字代替。但打开的 §2§ 没有任何作用。它之所以存在，是因为不匹配的括号对我们人类来说看起来很糟糕。",
+      "placeholders": [
+        "<code>)</code>",
+        "<code>then</code>",
+        "<code>(</code>"
+      ]
+    },
+    {
+      "source": "First we compile the condition expression, bracketed by parentheses. At runtime, that will leave the condition value on top of the stack. We’ll use that to determine whether to execute the then branch or skip it.",
+      "translation": "首先编译括号中的条件表达式。运行时，它会把条件值留在栈顶。我们根据这个值，决定执行还是跳过 then 分支。",
+      "placeholders": []
+    },
+    {
+      "source": "Then we emit a new §0§ instruction. It has an operand for how much to offset the §1§§2§—§3§how many bytes of code to skip. If the condition is falsey, it adjusts the §4§ by that amount. Something like this:",
+      "translation": "然后我们发出一条新的 §0§ 指令。它有一个操作数来指示偏移 §1§§2§——§3§要跳过多少字节的代码。如果条件是假值，则将 §4§ 调整该量。像这样的东西：",
+      "placeholders": [
+        "<code>OP_JUMP_IF_FALSE</code>",
+        "<code>ip</code>",
+        "<span class=\"em\">",
+        "</span>",
+        "<code>ip</code>"
+      ]
+    },
+    {
+      "source": "The boxes with the torn edges here represent the blob of bytecode generated by compiling some sub-clause of a control flow construct. So the “condition expression” box is all of the instructions emitted when we compiled that expression.",
+      "translation": "这里带有撕裂边缘的框代表通过编译控制流构造的某些子条款生成的字节码的斑点。因此，“条件表达式”框是我们编译表达式时发出的所有指令。",
+      "placeholders": []
+    },
+    {
+      "source": "But we have a problem. When we’re writing the §0§ instruction’s operand, how do we know how far to jump? We haven’t compiled the then branch yet, so we don’t know how much bytecode it contains.",
+      "translation": "但我们有一个问题。当我们编写 §0§ 指令的操作数时，我们如何知道要跳转多远？我们还没有编译 then 分支，所以我们不知道它包含多少字节码。",
+      "placeholders": [
+        "<code>OP_JUMP_IF_FALSE</code>"
+      ]
+    },
+    {
+      "source": "To fix that, we use a classic trick called §0§backpatching§1§. We emit the jump instruction first with a placeholder offset operand. We keep track of where that half-finished instruction is. Next, we compile the then body. Once that’s done, we know how far to jump. So we go back and replace that placeholder offset with the real one now that we can calculate it. Sort of like sewing a patch onto the existing fabric of the compiled code.",
+      "translation": "为了解决这个问题，我们使用了一个名为§0§backpatching§1§的经典技巧。我们首先发出带有占位符偏移量操作数的跳转指令。我们跟踪半完成的指令在哪里。接下来，我们编译 then 主体。一旦完成，我们就知道要跳多远。现在我们可以计算它了，我们返回并用真实的偏移量替换该占位符偏移量。有点像将补丁缝到已编译代码的现有结构上。",
+      "placeholders": [
+        "<strong>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "We encode this trick into two helper functions.",
+      "translation": "我们将此技巧编码为两个辅助函数。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ add after §3§emitBytes§4§()",
+      "translation": "§0§compiler.c§1§ §2§在§3§emitBytes§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, add after §2§emitBytes§3§()",
+      "translation": "§0§compiler.c§1§，添加在 §2§emitBytes§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The first emits a bytecode instruction and writes a placeholder operand for the jump offset. We pass in the opcode as an argument because later we’ll have two different instructions that use this helper. We use two bytes for the jump offset operand. A 16-bit §0§offset§1§ lets us jump over up to 65,535 bytes of code, which should be plenty for our needs.",
+      "translation": "第一个发出字节码指令并为跳转偏移量写入占位符操作数。我们将操作码作为实参传递，因为稍后我们将有两个使用此帮助程序的不同指令。我们使用两个字节作为跳转偏移量操作数。 16 位 §0§offset§1§ 允许我们跳过最多 65,535 字节的代码，这应该足以满足我们的需求。",
+      "placeholders": [
+        "<span name=\"offset\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Some instruction sets have separate “long” jump instructions that take larger operands for when you need to jump a greater distance.",
+      "translation": "某些指令集具有单独的“长”跳转指令，当你需要跳转更远的距离时，这些指令需要更大的操作数。",
+      "placeholders": []
+    },
+    {
+      "source": "The function returns the offset of the emitted instruction in the chunk. After compiling the then branch, we take that offset and pass it to this:",
+      "translation": "函数返回字节码块中发出的指令的偏移量。编译 then 分支后，我们获取该偏移量并将其传递给以下内容：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ add after §3§emitConstant§4§()",
+      "translation": "§0§compiler.c§1§ §2§在§3§emitConstant§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, add after §2§emitConstant§3§()",
+      "translation": "§0§compiler.c§1§，添加在 §2§emitConstant§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "This goes back into the bytecode and replaces the operand at the given location with the calculated jump offset. We call §0§ right before we emit the next instruction that we want the jump to land on, so it uses the current bytecode count to determine how far to jump. In the case of an §1§ statement, that means right after we compile the then branch and before we compile the next statement.",
+      "translation": "这将返回到字节码并用计算出的跳转偏移量替换给定位置的操作数。我们在发出希望跳转着陆的下一条指令之前调用 §0§，因此它使用当前的字节码计数来确定跳转多远。对于 §1§ 语句，这意味着在我们编译 then 分支之后和编译下一个语句之前。",
+      "placeholders": [
+        "<code>patchJump()</code>",
+        "<code>if</code>"
+      ]
+    },
+    {
+      "source": "That’s all we need at compile time. Let’s define the new instruction.",
+      "translation": "这就是编译时所需要的。让我们定义新指令。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§chunk.h§1§§2§ in enum §3§OpCode§4§",
+      "translation": "§0§chunk.h§1§ §2§ 枚举 §3§OpCode§4§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§chunk.h§1§, in enum §2§OpCode§3§",
+      "translation": "§0§chunk.h§1§，枚举 §2§OpCode§3§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Over in the VM, we get it working like so:",
+      "translation": "在 VM 中，我们让它像这样工作：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§vm.c§1§§2§ in §3§run§4§()",
+      "translation": "§0§vm.c§1§ §2§ 在 §3§run§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§, in §2§run§3§()",
+      "translation": "§0§vm.c§1§，在 §2§run§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "This is the first instruction we’ve added that takes a 16-bit operand. To read that from the chunk, we use a new macro.",
+      "translation": "这是我们添加的第一条采用 16 位操作数的指令。为了从字节码块读取该内容，我们使用一个新宏。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§vm.c§1§§2§ in §3§run§4§()",
+      "translation": "§0§vm.c§1§ §2§ 在 §3§run§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§, in §2§run§3§()",
+      "translation": "§0§vm.c§1§，在 §2§run§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "It yanks the next two bytes from the chunk and builds a 16-bit unsigned integer out of them. As usual, we clean up our macro when we’re done with it.",
+      "translation": "它从字节码块中取出接下来的两个字节，并从中构建一个 16 位无符号整数。像往常一样，我们在完成宏后会清理它。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§vm.c§1§§2§ in §3§run§4§()",
+      "translation": "§0§vm.c§1§ §2§ 在 §3§run§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§, in §2§run§3§()",
+      "translation": "§0§vm.c§1§，在 §2§run§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "After reading the offset, we check the condition value on top of the stack. §0§If§1§ it’s falsey, we apply this jump offset to the §2§. Otherwise, we leave the §3§ alone and execution will automatically proceed to the next instruction following the jump instruction.",
+      "translation": "读取偏移量后，我们检查栈顶部的条件值。 §0§如果§1§是假值，我们将这个跳转偏移量应用到 §2§。否则，我们保留 §3§，执行将自动继续执行跳转指令后的下一条指令。",
+      "placeholders": [
+        "<span name=\"if\">",
+        "</span>",
+        "<code>ip</code>",
+        "<code>ip</code>"
+      ]
+    },
+    {
+      "source": "In the case where the condition is falsey, we don’t need to do any other work. We’ve offset the §0§, so when the outer instruction dispatch loop turns again, it will pick up execution at that new instruction, past all of the code in the then branch.",
+      "translation": "当条件为假值的情况下，我们不需要做任何其他工作。我们已经偏移了 §0§，因此当外部指令调度循环再次转动时，它将在该新指令处继续执行，超越 then 分支中的所有代码。",
+      "placeholders": [
+        "<code>ip</code>"
+      ]
+    },
+    {
+      "source": "I said we wouldn’t use C’s §0§ statement to implement Lox’s control flow, but we do use one here to determine whether or not to offset the instruction pointer. But we aren’t really using C for §1§control flow§2§. If we wanted to, we could do the same thing purely arithmetically. Let’s assume we have a function §3§ that takes a Lox Value and returns 1 if it’s falsey or 0 otherwise. Then we could implement the jump instruction like:",
+      "translation": "我说过我们不会用 C 的 §0§ 语句来实现 Lox 的控制流，但我们这里确实用了一个来确定是否偏移指令指针。但我们并没有真正将 C 用于 §1§控制流§2§。如果我们愿意，我们可以纯粹用算术来做同样的事情。假设我们有一个函数 §3§，它接受 Lox Value，如果是假值，则返回 1，否则返回 0。然后我们可以实现跳转指令，如下所示：",
+      "placeholders": [
+        "<code>if</code>",
+        "<em>",
+        "</em>",
+        "<code>falsey()</code>"
+      ]
+    },
+    {
+      "source": "The §0§ function would probably use some control flow to handle the different value types, but that’s an implementation detail of that function and doesn’t affect how our VM does its own control flow.",
+      "translation": "§0§ 函数可能会使用一些控制流来处理不同的值类型，但这是函数的实现细节，不会影响我们的 VM 如何执行自己的控制流。",
+      "placeholders": [
+        "<code>falsey()</code>"
+      ]
+    },
+    {
+      "source": "Note that the jump instruction doesn’t pop the condition value off the stack. So we aren’t totally done here, since this leaves an extra value floating around on the stack. We’ll clean that up soon. Ignoring that for the moment, we do have a working §0§ statement in Lox now, with only one little instruction required to support it at runtime in the VM.",
+      "translation": "注意，跳转指令不会弹出栈上的条件值。因此还没有完全完成，栈上仍留着一个多余的值，稍后会清理它。暂且忽略这一点，Lox 中的 §0§ 语句已经能工作了，而 VM 运行时只需一条小指令来支持它。",
+      "placeholders": [
+        "<code>if</code>"
+      ]
+    },
+    {
+      "source": "§0§§1§Else clauses§2§",
+      "translation": "§0§§1§else 子句§2§",
+      "placeholders": [
+        "<a href=\"#else-clauses\" id=\"else-clauses\">",
+        "<small>23&#8202;.&#8202;1&#8202;.&#8202;1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "An §0§ statement without support for §1§ clauses is like Morticia Addams without Gomez. So, after we compile the then branch, we look for an §2§ keyword. If we find one, we compile the else branch.",
+      "translation": "§0§ 语句如果不支持 §1§ 子句，就像 Morticia Addams 身边没有 Gomez。因此，编译完 then 分支后，我们寻找 §2§ 关键字。如果找到，就编译 else 分支。",
+      "placeholders": [
+        "<code>if</code>",
+        "<code>else</code>",
+        "<code>else</code>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ in §3§ifStatement§4§()",
+      "translation": "§0§compiler.c§1§ §2§ 在 §3§ifStatement§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, in §2§ifStatement§3§()",
+      "translation": "§0§compiler.c§1§，在 §2§ifStatement§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "When the condition is falsey, we’ll jump over the then branch. If there’s an else branch, the §0§ will land right at the beginning of its code. But that’s not enough, though. Here’s the flow that leads to:",
+      "translation": "当条件为假值时，我们将跳过 then 分支。如果有 else 分支，§0§ 将位于其代码的开头。但这还不够。以下是导致的流程：",
+      "placeholders": [
+        "<code>ip</code>"
+      ]
+    },
+    {
+      "source": "If the condition is truthy, we execute the then branch like we want. But after that, execution rolls right on through into the else branch. Oops! When the condition is true, after we run the then branch, we need to jump over the else branch. That way, in either case, we only execute a single branch, like this:",
+      "translation": "如果条件是真值，我们就按照我们想要的方式执行 then 分支。但之后，执行会直接进入 else 分支。哎呀！当条件为真时，运行 then 分支后，我们需要跳过 else 分支。这样，无论哪种情况，我们都只执行一个分支，如下所示：",
+      "placeholders": []
+    },
+    {
+      "source": "To implement that, we need another jump from the end of the then branch.",
+      "translation": "为了实现这一点，我们需要从 then 分支的末尾进行另一次跳转。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ in §3§ifStatement§4§()",
+      "translation": "§0§compiler.c§1§ §2§ 在 §3§ifStatement§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, in §2§ifStatement§3§()",
+      "translation": "§0§compiler.c§1§，在 §2§ifStatement§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "We patch that offset after the end of the else body.",
+      "translation": "我们在 else 主体结束后修补该偏移量。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ in §3§ifStatement§4§()",
+      "translation": "§0§compiler.c§1§ §2§ 在 §3§ifStatement§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, in §2§ifStatement§3§()",
+      "translation": "§0§compiler.c§1§，在 §2§ifStatement§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "After executing the then branch, this jumps to the next statement after the else branch. Unlike the other jump, this jump is unconditional. We always take it, so we need another instruction that expresses that.",
+      "translation": "执行 then 分支后，跳转到 else 分支之后的下一个语句。与其他跳转不同，此跳转是无条件的。我们总是接受它，所以我们需要另一个指令来表达这一点。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§chunk.h§1§§2§ in enum §3§OpCode§4§",
+      "translation": "§0§chunk.h§1§ §2§ 枚举 §3§OpCode§4§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§chunk.h§1§, in enum §2§OpCode§3§",
+      "translation": "§0§chunk.h§1§，枚举 §2§OpCode§3§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "We interpret it like so:",
+      "translation": "我们这样解释它：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§vm.c§1§§2§ in §3§run§4§()",
+      "translation": "§0§vm.c§1§ §2§ 在 §3§run§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§, in §2§run§3§()",
+      "translation": "§0§vm.c§1§，在 §2§run§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Nothing too surprising here§0§—§1§the only difference is that it doesn’t check a condition and always applies the offset.",
+      "translation": "这里没有什么太令人惊讶的§0§——§1§唯一的区别是它不检查条件并始终应用偏移量。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "We have then and else branches working now, so we’re close. The last bit is to clean up that condition value we left on the stack. Remember, each statement is required to have zero stack effect§0§—§1§after the statement is finished executing, the stack should be as tall as it was before.",
+      "translation": "then 和 else 分支现在都能正常工作，离完成已经很近了。最后还要清理留在栈上的条件值。记住，每条语句的栈效应都必须为零§0§——§1§执行结束后，栈的高度应该与执行前相同。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "We could have the §0§ instruction pop the condition itself, but soon we’ll use that same instruction for the logical operators where we don’t want the condition popped. Instead, we’ll have the compiler emit a couple of explicit §1§ instructions when compiling an §2§ statement. We need to take care that every execution path through the generated code pops the condition.",
+      "translation": "我们本可以让 §0§ 指令自己弹出条件，但很快还要把这条指令用于逻辑运算符，那时我们不希望弹出条件。因此，让编译器生成几条显式的 §1§ 指令，在编译 §2§ 语句时使用。必须确保，生成代码的每条执行路径都会弹出条件。",
+      "placeholders": [
+        "<code>OP_JUMP_IF_FALSE</code>",
+        "<code>OP_POP</code>",
+        "<code>if</code>"
+      ]
+    },
+    {
+      "source": "When the condition is truthy, we pop it right before the code inside the then branch.",
+      "translation": "条件为真时，我们在执行 then 分支代码之前弹出条件值。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ in §3§ifStatement§4§()",
+      "translation": "§0§compiler.c§1§ §2§ 在 §3§ifStatement§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, in §2§ifStatement§3§()",
+      "translation": "§0§compiler.c§1§，在 §2§ifStatement§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Otherwise, we pop it at the beginning of the else branch.",
+      "translation": "否则，我们将其弹出到 else 分支的开头。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ in §3§ifStatement§4§()",
+      "translation": "§0§compiler.c§1§ §2§ 在 §3§ifStatement§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, in §2§ifStatement§3§()",
+      "translation": "§0§compiler.c§1§，在 §2§ifStatement§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "This little instruction here also means that every §0§ statement has an implicit else branch even if the user didn’t write an §1§ clause. In the case where they left it off, all the branch does is discard the condition value.",
+      "translation": "这里的这条小指令还意味着每个 §0§ 语句都有一个隐式的 else 分支，即使用户没有编写 §1§ 子句。在他们不这样做的情况下，分支所做的就是丢弃条件值。",
+      "placeholders": [
+        "<code>if</code>",
+        "<code>else</code>"
+      ]
+    },
+    {
+      "source": "The full correct flow looks like this:",
+      "translation": "完整的正确流程如下所示：",
+      "placeholders": []
+    },
+    {
+      "source": "If you trace through, you can see that it always executes a single branch and ensures the condition is popped first. All that remains is a little disassembler support.",
+      "translation": "如果你跟踪，你可以看到它总是执行单个分支并确保首先弹出条件。剩下的只是一点反汇编器支持。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§debug.c§1§§2§ in §3§disassembleInstruction§4§()",
+      "translation": "§0§debug.c§1§ §2§ 在 §3§disassembleInstruction§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§debug.c§1§, in §2§disassembleInstruction§3§()",
+      "translation": "§0§debug.c§1§，在 §2§disassembleInstruction§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "These two instructions have a new format with a 16-bit operand, so we add a new utility function to disassemble them.",
+      "translation": "这两条指令具有 16 位操作数的新格式，因此我们向反汇编添加了新的实用程序函数。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§debug.c§1§§2§ add after §3§byteInstruction§4§()",
+      "translation": "§0§debug.c§1§ §2§在§3§byteInstruction§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§debug.c§1§, add after §2§byteInstruction§3§()",
+      "translation": "§0§debug.c§1§，添加在 §2§byteInstruction§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "There we go, that’s one complete control flow construct. If this were an ’80s movie, the montage music would kick in and the rest of the control flow syntax would take care of itself. Alas, the §0§’80s§1§ are long over, so we’ll have to grind it out ourselves.",
+      "translation": "好了，这是一个完整的控制流构造。如果这是一部 80 年代的电影，蒙太奇音乐就会响起，控制流语法的其余部分就会自行处理。唉，§0§80 年代§1§已经过去很久了，所以我们必须自己解决这个问题。",
+      "placeholders": [
+        "<span name=\"80s\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "My enduring love of Depeche Mode notwithstanding.",
+      "translation": "尽管我对 Depeche Mode 有着持久的热爱。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§Logical Operators§2§",
+      "translation": "§0§§1§逻辑运算符§2§",
+      "placeholders": [
+        "<a href=\"#logical-operators\" id=\"logical-operators\">",
+        "<small>23&#8202;.&#8202;2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "You probably remember this from jlox, but the logical operators §0§ and §1§ aren’t just another pair of binary operators like §2§ and §3§. Because they short-circuit and may not evaluate their right operand depending on the value of the left one, they work more like control flow expressions.",
+      "translation": "你可能还记得 jlox 中的这一点，但逻辑运算符 §0§ 和 §1§ 不仅仅是另一对二元运算符，如 §2§ 和 §3§。因为它们会短路，并且可能不会根据左侧操作数的值来求值右侧操作数，所以它们的工作方式更像是控制流表达式。",
+      "placeholders": [
+        "<code>and</code>",
+        "<code>or</code>",
+        "<code>+</code>",
+        "<code>-</code>"
+      ]
+    },
+    {
+      "source": "They’re basically a little variation on an §0§ statement with an §1§ clause. The easiest way to explain them is to just show you the compiler code and the control flow it produces in the resulting bytecode. Starting with §2§, we hook it into the expression parsing table here:",
+      "translation": "它们基本上是 §0§ 语句的一点变化，带有 §1§ 子句。解释它们的最简单方法是只向你显示编译器代码以及它在结果字节码中生成的控制流。从 §2§ 开始，我们将其挂接到表达式语法分析表中：",
+      "placeholders": [
+        "<code>if</code>",
+        "<code>else</code>",
+        "<code>and</code>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ replace 1 line",
+      "translation": "§0§compiler.c§1§§2§ 替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, replace 1 line",
+      "translation": "§0§compiler.c§1§，替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "That hands off to a new parser function.",
+      "translation": "这将交给新的语法分析器函数。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ add after §3§defineVariable§4§()",
+      "translation": "§0§compiler.c§1§ §2§在§3§defineVariable§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, add after §2§defineVariable§3§()",
+      "translation": "§0§compiler.c§1§，添加在 §2§defineVariable§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "At the point this is called, the left-hand side expression has already been compiled. That means at runtime, its value will be on top of the stack. If that value is falsey, then we know the entire §0§ must be false, so we skip the right operand and leave the left-hand side value as the result of the entire expression. Otherwise, we discard the left-hand value and evaluate the right operand which becomes the result of the whole §1§ expression.",
+      "translation": "调用这个函数时，左侧表达式已经编译完成。这意味着运行时，它的值会位于栈顶。如果它是假值，就知道整个 §0§ 必定为假，因此跳过右操作数，将左侧的值保留为整个表达式的结果。否则，丢弃左侧的值，对右操作数求值，并将其作为整个 §1§ 表达式的结果。",
+      "placeholders": [
+        "<code>and</code>",
+        "<code>and</code>"
+      ]
+    },
+    {
+      "source": "Those four lines of code right there produce exactly that. The flow looks like this:",
+      "translation": "这四行代码正是产生的。流程如下所示：",
+      "placeholders": []
+    },
+    {
+      "source": "Now you can see why §0§ §1§leaves§2§ the value on top of the stack. When the left-hand side of the §3§ is falsey, that value sticks around to become the result of the entire expression.",
+      "translation": "现在你知道为什么 §0§ 会把值§1§留§2§在栈顶了。§3§ 左侧的值为假值时，会保留下来，成为整个表达式的结果。",
+      "placeholders": [
+        "<code>OP_JUMP_IF_FALSE</code>",
+        "<span name=\"instr\">",
+        "</span>",
+        "<code>and</code>"
+      ]
+    },
+    {
+      "source": "We’ve got plenty of space left in our opcode range, so we could have separate instructions for conditional jumps that implicitly pop and those that don’t, I suppose. But I’m trying to keep things minimal for the book. In your bytecode VM, it’s worth exploring adding more specialized instructions and seeing how they affect performance.",
+      "translation": "操作码范围还留有很多空间，所以也可以为会隐式弹出条件值和不会弹出条件值的条件跳转分别设置指令。不过，本书希望尽量保持简洁。在你自己的字节码 VM 中，值得尝试添加更专门的指令，看看它们如何影响性能。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§Logical or operator§2§",
+      "translation": "§0§§1§逻辑或运算符§2§",
+      "placeholders": [
+        "<a href=\"#logical-or-operator\" id=\"logical-or-operator\">",
+        "<small>23&#8202;.&#8202;2&#8202;.&#8202;1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "The §0§ operator is a little more complex. First we add it to the parse table.",
+      "translation": "§0§ 运算符稍微复杂一些。首先我们将它添加到解析表中。",
+      "placeholders": [
+        "<code>or</code>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ replace 1 line",
+      "translation": "§0§compiler.c§1§§2§ 替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, replace 1 line",
+      "translation": "§0§compiler.c§1§，替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "When that parser consumes an infix §0§ token, it calls this:",
+      "translation": "当语法分析器消耗中缀 §0§ 词法单元时，它会调用：",
+      "placeholders": [
+        "<code>or</code>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ add after §3§number§4§()",
+      "translation": "§0§compiler.c§1§ §2§在§3§number§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, add after §2§number§3§()",
+      "translation": "§0§compiler.c§1§，添加在 §2§number§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "In an §0§ expression, if the left-hand side is §1§truthy§2§, then we skip over the right operand. Thus we need to jump when a value is truthy. We could add a separate instruction, but just to show how our compiler is free to map the language’s semantics to whatever instruction sequence it wants, I implemented it in terms of the jump instructions we already have.",
+      "translation": "在 §0§ 表达式中，如果左侧是 §1§真值§2§，那么我们会跳过右侧的操作数。因此，当值为真值时，我们需要跳转。我们可以添加一条单独的指令，但只是为了展示我们的编译器如何自由地将语言的语义映射到它想要的任何指令序列，我根据我们已有的跳转指令来实现它。",
+      "placeholders": [
+        "<code>or</code>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "When the left-hand side is falsey, it does a tiny jump over the next statement. That statement is an unconditional jump over the code for the right operand. This little dance effectively does a jump when the value is truthy. The flow looks like this:",
+      "translation": "左操作数是假值时，会进行一次小跳转，越过下一条语句。被越过的语句是一条无条件跳转，会跳过右操作数的代码。这样绕一下，就等效于在值为真值时跳转。流程如下：",
+      "placeholders": []
+    },
+    {
+      "source": "If I’m honest with you, this isn’t the best way to do this. There are more instructions to dispatch and more overhead. There’s no good reason why §0§ should be slower than §1§. But it is kind of fun to see that it’s possible to implement both operators without adding any new instructions. Forgive me my indulgences.",
+      "translation": "老实说，这不是最好的方法。有更多的指令需要调度和更多的开销。没有充分的理由说明为什么 §0§ 应该比 §1§ 慢。但很有趣的是，可以在不添加任何新指令的情况下实现运算符。原谅我的放纵。",
+      "placeholders": [
+        "<code>or</code>",
+        "<code>and</code>"
+      ]
+    },
+    {
+      "source": "OK, those are the three §0§branching§1§ constructs in Lox. By that, I mean, these are the control flow features that only jump §2§forward§3§ over code. Other languages often have some kind of multi-way branching statement like §4§ and maybe a conditional expression like §5§, but Lox keeps it simple.",
+      "translation": "OK，这些是 Lox 中的三个§0§分支§1§结构。我的意思是，这些控制流功能仅§2§向前§3§跳过代码。其他语言通常具有某种多路分支语句（如 §4§），并且可能有条件表达式（如 §5§），但 Lox 保持简单。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>",
+        "<code>switch</code>",
+        "<code>?:</code>"
+      ]
+    },
+    {
+      "source": "§0§§1§While Statements§2§",
+      "translation": "§0§§1§while 语句§2§",
+      "placeholders": [
+        "<a href=\"#while-statements\" id=\"while-statements\">",
+        "<small>23&#8202;.&#8202;3</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "That takes us to the §0§looping§1§ statements, which jump §2§backward§3§ so that code can be executed more than once. Lox only has two loop constructs, §4§ and §5§. A §6§ loop is (much) simpler, so we start the party there.",
+      "translation": "接下来是§0§循环§1§语句，它们§2§向后§3§跳转，让代码可以执行多次。Lox 只有两种循环结构：§4§ 和 §5§。§6§ 循环简单得多，因此就从它开始。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>",
+        "<code>while</code>",
+        "<code>for</code>",
+        "<code>while</code>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ in §3§statement§4§()",
+      "translation": "§0§compiler.c§1§ §2§ 在 §3§statement§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, in §2§statement§3§()",
+      "translation": "§0§compiler.c§1§，在 §2§statement§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "When we reach a §0§ token, we call:",
+      "translation": "当我们到达 §0§ 词法单元时，我们调用：",
+      "placeholders": [
+        "<code>while</code>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ add after §3§printStatement§4§()",
+      "translation": "§0§compiler.c§1§ §2§在§3§printStatement§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, add after §2§printStatement§3§()",
+      "translation": "§0§compiler.c§1§，添加在 §2§printStatement§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Most of this mirrors §0§ statements§1§—§2§we compile the condition expression, surrounded by mandatory parentheses. That’s followed by a jump instruction that skips over the subsequent body statement if the condition is falsey.",
+      "translation": "其中大部分镜像 §0§ 语句§1§——§2§我们编译条件表达式，用强制括号括起来。接下来是一条跳转指令，如果条件是假值，则跳过后续主体语句。",
+      "placeholders": [
+        "<code>if</code>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "We patch the jump after compiling the body and take care to §0§pop§1§ the condition value from the stack on either path. The only difference from an §2§ statement is the loop. That looks like this:",
+      "translation": "我们在编译主体后修补跳转，并注意从任一路径上的栈中§0§弹出§1§条件值。与 §2§ 语句的唯一区别是循环。看起来像这样：",
+      "placeholders": [
+        "<span\nname=\"pop\">",
+        "</span>",
+        "<code>if</code>"
+      ]
+    },
+    {
+      "source": "Really starting to second-guess my decision to use the same jump instructions for the logical operators.",
+      "translation": "我真的开始重新审视我对逻辑运算符使用相同跳转指令的决定。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ in §3§whileStatement§4§()",
+      "translation": "§0§compiler.c§1§ §2§ 在 §3§whileStatement§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, in §2§whileStatement§3§()",
+      "translation": "§0§compiler.c§1§，在 §2§whileStatement§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "After the body, we call this function to emit a “loop” instruction. That instruction needs to know how far back to jump. When jumping forward, we had to emit the instruction in two stages since we didn’t know how far we were going to jump until after we emitted the jump instruction. We don’t have that problem now. We’ve already compiled the point in code that we want to jump back to§0§—§1§it’s right before the condition expression.",
+      "translation": "在主体之后，我们调用函数来发出“循环”指令。该指令需要知道要跳多远。当向前跳跃时，我们必须分两个阶段发出指令，因为在发出跳跃指令之前我们不知道要跳多远。我们现在没有这个问题了。我们已经在代码中编译了要跳转回的点§0§——§1§它就在条件表达式之前。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "All we need to do is capture that location as we compile it.",
+      "translation": "我们需要做的就是在编译时捕获该位置。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ in §3§whileStatement§4§()",
+      "translation": "§0§compiler.c§1§ §2§ 在 §3§whileStatement§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, in §2§whileStatement§3§()",
+      "translation": "§0§compiler.c§1§，在 §2§whileStatement§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "After executing the body of a §0§ loop, we jump all the way back to before the condition. That way, we re-evaluate the condition expression on each iteration. We store the chunk’s current instruction count in §1§ to record the offset in the bytecode right before the condition expression we’re about to compile. Then we pass that into this helper function:",
+      "translation": "执行完 §0§ 循环体后，我们一路跳回到条件之前。这样，我们在每次迭代时重新求值条件表达式。我们将字节码块的当前指令计数存储在 §1§ 中，以记录我们要编译的条件表达式之前字节码中的偏移量。然后我们将其传递给这个辅助函数：",
+      "placeholders": [
+        "<code>while</code>",
+        "<code>loopStart</code>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ add after §3§emitBytes§4§()",
+      "translation": "§0§compiler.c§1§ §2§在§3§emitBytes§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, add after §2§emitBytes§3§()",
+      "translation": "§0§compiler.c§1§，添加在 §2§emitBytes§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "It’s a bit like §0§ and §1§ combined. It emits a new loop instruction, which unconditionally jumps §2§backwards§3§ by a given offset. Like the jump instructions, after that we have a 16-bit operand. We calculate the offset from the instruction we’re currently at to the §4§ point that we want to jump back to. The §5§ is to take into account the size of the §6§ instruction’s own operands which we also need to jump over.",
+      "translation": "它有点像 §0§ 和 §1§ 的组合：生成一条新的循环指令，按指定偏移量无条件§2§向后§3§跳转。与其他跳转指令一样，后面跟着一个 16 位操作数。我们计算从当前指令到目标 §4§ 位置的偏移量。其中的 §5§ 用来计入 §6§ 指令自身操作数所占的空间，因为这部分也必须跳过。",
+      "placeholders": [
+        "<code>emitJump()</code>",
+        "<code>patchJump()</code>",
+        "<em>",
+        "</em>",
+        "<code>loopStart</code>",
+        "<code>+ 2</code>",
+        "<code>OP_LOOP</code>"
+      ]
+    },
+    {
+      "source": "From the VM’s perspective, there really is no semantic difference between §0§ and §1§. Both just add an offset to the §2§. We could have used a single instruction for both and given it a signed offset operand. But I figured it was a little easier to sidestep the annoying bit twiddling required to manually pack a signed 16-bit integer into two bytes, and we’ve got the opcode space available, so why not use it?",
+      "translation": "从 VM 的角度来看，§0§ 和 §1§ 之间确实没有语义差异。两者都只是向 §2§ 添加偏移量。我们可以对两者使用一条指令，并给它一个带符号的偏移量操作数。但我认为，避开手动将带符号的 16 位整数打包成两个字节所需的烦人的位操作会更容易一些，而且我们已经有了操作码空间可用，所以为什么不使用它呢？",
+      "placeholders": [
+        "<code>OP_LOOP</code>",
+        "<code>OP_JUMP</code>",
+        "<code>ip</code>"
+      ]
+    },
+    {
+      "source": "The new instruction is here:",
+      "translation": "新指令在这里：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§chunk.h§1§§2§ in enum §3§OpCode§4§",
+      "translation": "§0§chunk.h§1§ §2§ 枚举 §3§OpCode§4§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§chunk.h§1§, in enum §2§OpCode§3§",
+      "translation": "§0§chunk.h§1§，枚举 §2§OpCode§3§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "And in the VM, we implement it thusly:",
+      "translation": "而在 VM 中，我们是这样实现的：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§vm.c§1§§2§ in §3§run§4§()",
+      "translation": "§0§vm.c§1§ §2§ 在 §3§run§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§, in §2§run§3§()",
+      "translation": "§0§vm.c§1§，在 §2§run§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The only difference from §0§ is a subtraction instead of an addition. Disassembly is similar too.",
+      "translation": "与 §0§ 的唯一区别是减法而不是加法。 反汇编也类似。",
+      "placeholders": [
+        "<code>OP_JUMP</code>"
+      ]
+    },
+    {
+      "source": "§0§debug.c§1§§2§ in §3§disassembleInstruction§4§()",
+      "translation": "§0§debug.c§1§ §2§ 在 §3§disassembleInstruction§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§debug.c§1§, in §2§disassembleInstruction§3§()",
+      "translation": "§0§debug.c§1§，在 §2§disassembleInstruction§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "That’s our §0§ statement. It contains two jumps§1§—§2§a conditional forward one to escape the loop when the condition is not met, and an unconditional loop backward after we have executed the body. The flow looks like this:",
+      "translation": "这就是我们的 §0§ 语句。它包含两个跳转§1§——§2§一个有条件的向前跳转，用于在不满足条件时退出循环，以及一个在执行主体后无条件向后循环。流程如下所示：",
+      "placeholders": [
+        "<code>while</code>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "§0§§1§For Statements§2§",
+      "translation": "§0§§1§for 语句§2§",
+      "placeholders": [
+        "<a href=\"#for-statements\" id=\"for-statements\">",
+        "<small>23&#8202;.&#8202;4</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "The other looping statement in Lox is the venerable §0§ loop, inherited from C. It’s got a lot more going on with it compared to a §1§ loop. It has three clauses, all of which are optional:",
+      "translation": "Lox 中的另一个循环语句是古老的 §0§ 循环，继承自 C。与 §1§ 循环相比，它有更多的功能。它具有三个子句，所有子句都是可选的：",
+      "placeholders": [
+        "<code>for</code>",
+        "<code>while</code>"
+      ]
+    },
+    {
+      "source": "The initializer can be a variable declaration or an expression. It runs once at the beginning of the statement.",
+      "translation": "初始化器可以是变量声明或表达式。它在语句的开头运行一次。",
+      "placeholders": []
+    },
+    {
+      "source": "The condition clause is an expression. Like in a §0§ loop, we exit the loop when it evaluates to something falsey.",
+      "translation": "条件子句是一个表达式。和 §0§ 循环一样，当它求值为假值时，就退出循环。",
+      "placeholders": [
+        "<code>while</code>"
+      ]
+    },
+    {
+      "source": "The increment expression runs once at the end of each loop iteration.",
+      "translation": "增量表达式在每次循环迭代结束时运行一次。",
+      "placeholders": []
+    },
+    {
+      "source": "If you want a refresher, the corresponding chapter in part II goes through the semantics §0§in more detail§1§.",
+      "translation": "如果你想复习一下，II 部分的相应章节将§0§更详细地介绍§1§ 语义。",
+      "placeholders": [
+        "<a href=\"control-flow.html#for-loops\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "In jlox, the parser desugared a §0§ loop to a synthesized AST for a §1§ loop with some extra stuff before it and at the end of the body. We’ll do something similar, though we won’t go through anything like an AST. Instead, our bytecode compiler will use the jump and loop instructions we already have.",
+      "translation": "在 jlox 中，语法分析器将 §0§ 循环脱糖为 §1§ 循环的合成 AST，并在其之前和主体末尾添加一些额外的内容。我们会做类似的事情，尽管我们不会经历类似 AST 的事情。相反，我们的字节码编译器将使用我们已有的跳转和循环指令。",
+      "placeholders": [
+        "<code>for</code>",
+        "<code>while</code>"
+      ]
+    },
+    {
+      "source": "We’ll work our way through the implementation a piece at a time, starting with the §0§ keyword.",
+      "translation": "我们将从 §0§ 关键字开始，一次完成一个部分的实现。",
+      "placeholders": [
+        "<code>for</code>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ in §3§statement§4§()",
+      "translation": "§0§compiler.c§1§ §2§ 在 §3§statement§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, in §2§statement§3§()",
+      "translation": "§0§compiler.c§1§，在 §2§statement§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "It calls a helper function. If we only supported §0§ loops with empty clauses like §1§, then we could implement it like this:",
+      "translation": "它调用一个辅助函数。如果我们只支持子句为空的 §0§ 循环，比如 §1§，就可以这样实现：",
+      "placeholders": [
+        "<code>for</code>",
+        "<code>for (;;)</code>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ add after §3§expressionStatement§4§()",
+      "translation": "§0§compiler.c§1§ §2§在§3§expressionStatement§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, add after §2§expressionStatement§3§()",
+      "translation": "§0§compiler.c§1§，添加在 §2§expressionStatement§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "There’s a bunch of mandatory punctuation at the top. Then we compile the body. Like we did for §0§ loops, we record the bytecode offset at the top of the body and emit a loop to jump back to that point after it. We’ve got a working implementation of §1§infinite§2§ loops now.",
+      "translation": "顶部有一堆强制标点符号。然后我们编译主体。就像我们对 §0§ 循环所做的那样，我们在主体顶部记录字节码偏移量，并发出一个循环以跳回其后的该点。我们现在已经有了§1§无限§2§循环的有效实现。",
+      "placeholders": [
+        "<code>while</code>",
+        "<span name=\"infinite\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Alas, without §0§ statements, there isn’t any way to terminate it short of a runtime error.",
+      "translation": "可惜，没有 §0§ 语句时，除非发生运行时错误，否则无法终止它。",
+      "placeholders": [
+        "<code>return</code>"
+      ]
+    },
+    {
+      "source": "§0§§1§Initializer clause§2§",
+      "translation": "§0§§1§初始化子句§2§",
+      "placeholders": [
+        "<a href=\"#initializer-clause\" id=\"initializer-clause\">",
+        "<small>23&#8202;.&#8202;4&#8202;.&#8202;1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Now we’ll add the first clause, the initializer. It executes only once, before the body, so compiling is straightforward.",
+      "translation": "现在我们将添加第一个子句初始化器。它只在主体之前执行一次，因此编译很简单。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ in §3§forStatement§4§()§5§ replace 1 line",
+      "translation": "§0§compiler.c§1§§2§中的§3§forStatement§4§()§5§替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, in §2§forStatement§3§(), replace 1 line",
+      "translation": "§0§compiler.c§1§，在§2§forStatement§3§()中，替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The syntax is a little complex since we allow either a variable declaration or an expression. We use the presence of the §0§ keyword to tell which we have. For the expression case, we call §1§ instead of §2§. That looks for a semicolon, which we need here too, and also emits an §3§ instruction to discard the value. We don’t want the initializer to leave anything on the stack.",
+      "translation": "语法略显复杂，因为初始化部分既可以是变量声明，也可以是表达式。我们根据是否出现 §0§ 关键字来区分。对于表达式，调用 §1§，而不是 §2§：前者会寻找此处也需要的分号，并生成一条 §3§ 指令丢弃表达式的值。我们不希望初始化部分在栈上留下内容。",
+      "placeholders": [
+        "<code>var</code>",
+        "<code>expressionStatement()</code>",
+        "<code>expression()</code>",
+        "<code>OP_POP</code>"
+      ]
+    },
+    {
+      "source": "If a §0§ statement declares a variable, that variable should be scoped to the loop body. We ensure that by wrapping the whole statement in a scope.",
+      "translation": "如果 §0§ 语句声明了一个变量，则该变量的作用域应为循环体。我们通过将整个语句包装在作用域中来确保这一点。",
+      "placeholders": [
+        "<code>for</code>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ in §3§forStatement§4§()",
+      "translation": "§0§compiler.c§1§ §2§ 在 §3§forStatement§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, in §2§forStatement§3§()",
+      "translation": "§0§compiler.c§1§，在 §2§forStatement§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Then we close it at the end.",
+      "translation": "然后我们最后关闭它。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ in §3§forStatement§4§()",
+      "translation": "§0§compiler.c§1§ §2§ 在 §3§forStatement§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, in §2§forStatement§3§()",
+      "translation": "§0§compiler.c§1§，在 §2§forStatement§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§§1§Condition clause§2§",
+      "translation": "§0§§1§条件子句§2§",
+      "placeholders": [
+        "<a href=\"#condition-clause\" id=\"condition-clause\">",
+        "<small>23&#8202;.&#8202;4&#8202;.&#8202;2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Next, is the condition expression that can be used to exit the loop.",
+      "translation": "接下来是可用于退出循环的条件表达式。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ in §3§forStatement§4§()§5§ replace 1 line",
+      "translation": "§0§compiler.c§1§§2§中的§3§forStatement§4§()§5§替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, in §2§forStatement§3§(), replace 1 line",
+      "translation": "§0§compiler.c§1§，在§2§forStatement§3§()中，替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Since the clause is optional, we need to see if it’s actually present. If the clause is omitted, the next token must be a semicolon, so we look for that to tell. If there isn’t a semicolon, there must be a condition expression.",
+      "translation": "由于该子句是可选的，因此我们需要查看它是否确实存在。如果省略该子句，则下一个词法单元必须是分号，因此我们寻找它来说明。如果没有分号，则必须有条件表达式。",
+      "placeholders": []
+    },
+    {
+      "source": "In that case, we compile it. Then, just like with while, we emit a conditional jump that exits the loop if the condition is falsey. Since the jump leaves the value on the stack, we pop it before executing the body. That ensures we discard the value when the condition is true.",
+      "translation": "在这种情况下，我们编译它。然后，就像 while 一样，我们发出一个条件跳转，如果条件是假值，则退出循环。由于跳转将值保留在栈上，因此我们在执行主体之前将其弹出。这确保我们在条件为真时丢弃该值。",
+      "placeholders": []
+    },
+    {
+      "source": "After the loop body, we need to patch that jump.",
+      "translation": "在循环体之后，我们需要修补该跳转。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ in §3§forStatement§4§()",
+      "translation": "§0§compiler.c§1§ §2§ 在 §3§forStatement§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, in §2§forStatement§3§()",
+      "translation": "§0§compiler.c§1§，在 §2§forStatement§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "We do this only when there is a condition clause. If there isn’t, there’s no jump to patch and no condition value on the stack to pop.",
+      "translation": "只有存在条件子句时才这样做。如果没有，就没有需要修补的跳转，栈上也没有需要弹出的条件值。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§Increment clause§2§",
+      "translation": "§0§§1§增量子句§2§",
+      "placeholders": [
+        "<a href=\"#increment-clause\" id=\"increment-clause\">",
+        "<small>23&#8202;.&#8202;4&#8202;.&#8202;3</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "I’ve saved the best for last, the increment clause. It’s pretty convoluted. It appears textually before the body, but executes §0§after§1§ it. If we parsed to an AST and generated code in a separate pass, we could simply traverse into and compile the §2§ statement AST’s body field before its increment clause.",
+      "translation": "我把最精彩的增量子句留到最后。它相当曲折：在源代码中位于循环体之前，却在循环体§0§之后§1§执行。如果先解析为 AST，再单独遍历一遍生成代码，就可以先遍历并编译 §2§ 语句 AST 的循环体字段，再处理增量子句。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<code>for</code>"
+      ]
+    },
+    {
+      "source": "Unfortunately, we can’t compile the increment clause later, since our compiler only makes a single pass over the code. Instead, we’ll §0§jump over§1§ the increment, run the body, jump §2§back§3§ up to the increment, run it, and then go to the next iteration.",
+      "translation": "可惜，不能等到后面再编译增量子句，因为编译器只遍历代码一遍。我们会先§0§跳过§1§增量部分，执行循环体，然后向§2§后§3§跳转到增量部分，执行它，再开始下一次迭代。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "I know, a little weird, but hey, it beats manually managing ASTs in memory in C, right? Here’s the code:",
+      "translation": "我知道，这有点古怪，但总比用 C 手动管理内存中的 AST 好，对吧？代码如下：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ in §3§forStatement§4§()§5§ replace 1 line",
+      "translation": "§0§compiler.c§1§§2§中的§3§forStatement§4§()§5§替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, in §2§forStatement§3§(), replace 1 line",
+      "translation": "§0§compiler.c§1§，在§2§forStatement§3§()中，替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Again, it’s optional. Since this is the last clause, when omitted, the next token will be the closing parenthesis. When an increment is present, we need to compile it now, but it shouldn’t execute yet. So, first, we emit an unconditional jump that hops over the increment clause’s code to the body of the loop.",
+      "translation": "再说一次，它是可选的。由于这是最后一个子句，因此省略时，下一个词法单元将是右括号。当存在增量时，我们现在需要编译它，但它还不应该执行。因此，首先，我们发出一个无条件跳转，它跳过增量子句的代码到循环体。",
+      "placeholders": []
+    },
+    {
+      "source": "Next, we compile the increment expression itself. This is usually an assignment. Whatever it is, we only execute it for its side effect, so we also emit a pop to discard its value.",
+      "translation": "接着编译递增表达式本身，它通常是一个赋值表达式。无论是什么，我们只需要它的副作用，因此还要生成弹出指令，丢弃它的值。",
+      "placeholders": []
+    },
+    {
+      "source": "The last part is a little tricky. First, we emit a loop instruction. This is the main loop that takes us back to the top of the §0§ loop§1§—§2§right before the condition expression if there is one. That loop happens right after the increment, since the increment executes at the end of each loop iteration.",
+      "translation": "最后一部分有点棘手。首先，我们发出一条循环指令。这是主循环，它带我们回到 §0§ 循环的顶部§1§——§2§就在条件表达式之前（如果有的话）。该循环发生在增量之后，因为增量在每次循环迭代结束时执行。",
+      "placeholders": [
+        "<code>for</code>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Then we change §0§ to point to the offset where the increment expression begins. Later, when we emit the loop instruction after the body statement, this will cause it to jump up to the §1§increment§2§ expression instead of the top of the loop like it does when there is no increment. This is how we weave the increment in to run after the body.",
+      "translation": "然后我们将 §0§ 更改为指向增量表达式开始的偏移量。稍后，当我们在主体语句之后发出循环指令时，这将导致它跳转到§1§增量§2§ 表达式，而不是像没有增量时那样跳转到循环顶部。这就是我们如何编织增量以跟随主体运行。",
+      "placeholders": [
+        "<code>loopStart</code>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "It’s convoluted, but it all works out. A complete loop with all the clauses compiles to a flow like this:",
+      "translation": "虽然很复杂，但一切都很顺利。包含所有子句的完整循环编译为如下所示的流程：",
+      "placeholders": []
+    },
+    {
+      "source": "As with implementing §0§ loops in jlox, we didn’t need to touch the runtime. It all gets compiled down to primitive control flow operations the VM already supports. In this chapter, we’ve taken a big §1§leap§2§ forward§3§—§4§clox is now Turing complete. We’ve also covered quite a bit of new syntax: three statements and two expression forms. Even so, it only took three new simple instructions. That’s a pretty good effort-to-reward ratio for the architecture of our VM.",
+      "translation": "与在 jlox 中实现 §0§ 循环一样，我们不需要接触运行时。它全部被编译为 VM 已经支持的原始控制流操作。在本章中，我们§1§向前迈出了一大步§2§§3§——§4§clox 现在已经是图灵完备的了。我们还介绍了相当多的新语法：三个语句和两个表达式形式。即便如此，也只需要三个新的简单指令。对于我们的 VM 架构来说，这是一个相当不错的努力回报比。",
+      "placeholders": [
+        "<code>for</code>",
+        "<span name=\"leap\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "I couldn’t resist the pun. I regret nothing.",
+      "translation": "我无法抗拒这个双关语。我没有什么后悔的。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§Challenges§1§",
+      "translation": "§0§练习§1§",
+      "placeholders": [
+        "<a href=\"#challenges\" id=\"challenges\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "In addition to §0§ statements, most C-family languages have a multi-way §1§ statement. Add one to clox. The grammar is:",
+      "translation": "除了 §0§ 语句，大多数 C 家族语言还具有多路选择的 §1§ 语句。给 clox 添加这种语句。文法如下：",
+      "placeholders": [
+        "<code>if</code>",
+        "<code>switch</code>"
+      ]
+    },
+    {
+      "source": "To execute a §0§ statement, first evaluate the parenthesized switch value expression. Then walk the cases. For each case, evaluate its value expression. If the case value is equal to the switch value, execute the statements under the case and then exit the §1§ statement. Otherwise, try the next case. If no case matches and there is a §2§ clause, execute its statements.",
+      "translation": "执行 §0§ 语句时，先求值括号中的 switch 值表达式，再逐个检查 case 分支。对每个分支求值其值表达式。如果分支的值等于 switch 的值，就执行该分支中的语句，然后退出 §1§ 语句；否则尝试下一个分支。如果没有匹配的分支，但存在 §2§ 子句，就执行其中的语句。",
+      "placeholders": [
+        "<code>switch</code>",
+        "<code>switch</code>",
+        "<code>default</code>"
+      ]
+    },
+    {
+      "source": "To keep things simpler, we’re omitting fallthrough and §0§ statements. Each case automatically jumps to the end of the switch statement after its statements are done.",
+      "translation": "为了保持简单，我们省略分支贯穿和 §0§ 语句。每个 case 分支执行完自己的语句后，都会自动跳到 switch 语句末尾。",
+      "placeholders": [
+        "<code>break</code>"
+      ]
+    },
+    {
+      "source": "In jlox, we had a challenge to add support for §0§ statements. This time, let’s do §1§:",
+      "translation": "在 jlox 中，我们面临添加对 §0§ 语句的支持的挑战。这次，我们做 §1§：",
+      "placeholders": [
+        "<code>break</code>",
+        "<code>continue</code>"
+      ]
+    },
+    {
+      "source": "A §0§ statement jumps directly to the top of the nearest enclosing loop, skipping the rest of the loop body. Inside a §1§ loop, a §2§ jumps to the increment clause, if there is one. It’s a compile-time error to have a §3§ statement not enclosed in a loop.",
+      "translation": "§0§ 语句会直接跳到包含它的最近一层循环的顶部，跳过循环体剩余部分。在 §1§ 循环中，如果存在增量子句，§2§ 就跳到该子句。§3§ 语句若不在任何循环内，就属于编译时错误。",
+      "placeholders": [
+        "<code>continue</code>",
+        "<code>for</code>",
+        "<code>continue</code>",
+        "<code>continue</code>"
+      ]
+    },
+    {
+      "source": "Make sure to think about scope. What should happen to local variables declared inside the body of the loop or in blocks nested inside the loop when a §0§ is executed?",
+      "translation": "务必考虑作用域。执行 §0§ 时，在循环体内或循环内嵌套块中声明的局部变量应该怎样处理？",
+      "placeholders": [
+        "<code>continue</code>"
+      ]
+    },
+    {
+      "source": "Control flow constructs have been mostly unchanged since Algol 68. Language evolution since then has focused on making code more declarative and high level, so imperative control flow hasn’t gotten much attention.",
+      "translation": "自 Algol 68 以来，控制流结构基本上没有变化。从那时起，语言的演变就专注于使代码更具声明性和更高层次，因此命令式控制流并没有得到太多关注。",
+      "placeholders": []
+    },
+    {
+      "source": "For fun, try to invent a useful novel control flow feature for Lox. It can be a refinement of an existing form or something entirely new. In practice, it’s hard to come up with something useful enough at this low expressiveness level to outweigh the cost of forcing a user to learn an unfamiliar notation and behavior, but it’s a good chance to practice your design skills.",
+      "translation": "为了好玩，尝试为 Lox 发明一个有用的新颖的控制流功能。它可以是现有形式的改进，也可以是全新的形式。在实践中，在如此低的表达水平下，很难想出足够有用的东西来抵消强迫用户学习不熟悉的符号和行为的成本，但这是练习设计技能的好机会。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§Design Note: Considering Goto Harmful§1§",
+      "translation": "§0§设计札记：认为 Goto 有害§1§",
+      "placeholders": [
+        "<a href=\"#design-note\" id=\"design-note\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Discovering that all of our beautiful structured control flow in Lox is actually compiled to raw unstructured jumps is like the moment in Scooby Doo when the monster rips the mask off their face. It was goto all along! Except in this case, the monster is §0§under§1§ the mask. We all know goto is evil. But§2§ . . . §3§why?",
+      "translation": "发现 Lox 中漂亮的结构化控制流，最终都编译成了原始的非结构化跳转，就像在《史酷比》中，怪物摘下面具的那一刻：原来一直都是 goto！只不过这里的怪物反而在面具§0§下面§1§。大家都知道 goto 很邪恶。但§2§……§3§为什么呢？",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<span class=\"ellipse\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "It is true that you can write outrageously unmaintainable code using goto. But I don’t think most programmers around today have seen that first hand. It’s been a long time since that style was common. These days, it’s a boogie man we invoke in scary stories around the campfire.",
+      "translation": "确实，你可以使用 goto 编写极其难以维护的代码。但我认为当今的大多数程序员都没有亲眼目睹过这一点。这种风格已经很长时间没有流行了。如今，我们在篝火旁的恐怖故事中引用的是一个布吉人。",
+      "placeholders": []
+    },
+    {
+      "source": "The reason we rarely confront that monster in person is because Edsger Dijkstra slayed it with his famous letter “Go To Statement Considered Harmful”, published in §0§Communications of the ACM§1§ (March, 1968). Debate around structured programming had been fierce for some time with adherents on both sides, but I think Dijkstra deserves the most credit for effectively ending it. Most new languages today have no unstructured jump statements.",
+      "translation": "我们很少亲自面对这头怪兽，是因为 Edsger Dijkstra 用著名的信件《Go To 语句有害论》将它斩杀了。这封信发表于 §0§Communications of the ACM§1§（1968 年 3 月）。围绕结构化编程的激烈争论已经持续了一段时间，双方都有拥护者，但我认为，Dijkstra 对这场争论的有效终结功不可没。如今，大多数新语言都没有非结构化跳转语句。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "A one-and-a-half page letter that almost single-handedly destroyed a language feature must be pretty impressive stuff. If you haven’t read it, I encourage you to do so. It’s a seminal piece of computer science lore, one of our tribe’s ancestral songs. Also, it’s a nice, short bit of practice for reading academic CS §0§writing§1§, which is a useful skill to develop.",
+      "translation": "一封一页半的信几乎单枪匹马地摧毁了一种语言功能，这一定是非常令人印象深刻的东西。如果你还没有阅读过，我鼓励你阅读。这是计算机科学传说中的开创性作品，也是我们部落的祖歌之一。此外，对于阅读学术 CS §0§写作§1§来说，这是一个很好的简短练习，这是一项值得培养的有用技能。",
+      "placeholders": [
+        "<span name=\"style\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "That is, if you can get past Dijkstra’s insufferable faux-modest self-aggrandizing writing style:",
+      "translation": "也就是说，如果你能克服 Dijkstra 令人难以忍受的假谦虚、自我夸大的写作风格：",
+      "placeholders": []
+    },
+    {
+      "source": "More recently I discovered why the use of the go to statement has such disastrous effects. §0§ . . . §1§At that time I did not attach too much importance to this discovery; I now submit my considerations for publication because in very recent discussions in which the subject turned up, I have been urged to do so.",
+      "translation": "最近，我发现了使用 go to 语句为何会产生如此灾难性的影响。§0§……§1§当时，我并未过分看重这个发现；现在把这些想法提交发表，是因为在最近几次涉及这一主题的讨论中，有人敦促我这样做。",
+      "placeholders": [
+        "<span class=\"ellipse\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Ah, yet another one of my many discoveries. I couldn’t even be bothered to write it up until the clamoring masses begged me to.",
+      "translation": "啊，这又是我的众多发现之一。我甚至懒得把它写下来，直到喧嚷的人群苦苦请求才动笔。",
+      "placeholders": []
+    },
+    {
+      "source": "I’ve read it through a number of times, along with a few critiques, responses, and commentaries. I ended up with mixed feelings, at best. At a very high level, I’m with him. His general argument is something like this:",
+      "translation": "我把它读过多次，也读了一些批评、回应和评论。最终，充其量只能说感受复杂。从宏观观点看，我赞同他。他的总体论点大致如下：",
+      "placeholders": []
+    },
+    {
+      "source": "As programmers, we write programs§0§—§1§static text§2§—§3§but what we care about is the actual running program§4§—§5§its dynamic behavior.",
+      "translation": "作为程序员，我们编写程序§0§——§1§静态文本§2§——§3§，但我们关心的是实际运行的程序§4§——§5§它的动态行为。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "We’re better at reasoning about static things than dynamic things. (He doesn’t provide any evidence to support this claim, but I accept it.)",
+      "translation": "我们更擅长推理静态事物而不是动态事物。 （他没有提供任何证据来支持这一说法，但我接受。）",
+      "placeholders": []
+    },
+    {
+      "source": "Thus, the more we can make the dynamic execution of the program reflect its textual structure, the better.",
+      "translation": "因此，我们能让程序的动态执行越能体现其文本结构越好。",
+      "placeholders": []
+    },
+    {
+      "source": "This is a good start. Drawing our attention to the separation between the code we write and the code as it runs inside the machine is an interesting insight. Then he tries to define a “correspondence” between program text and execution. For someone who spent literally his entire career advocating greater rigor in programming, his definition is pretty hand-wavey. He says:",
+      "translation": "这是一个好的开始。让我们注意我们编写的代码和机器内部运行的代码之间的分离是一个有趣的见解。然后他尝试定义程序文本和执行之间的“对应关系”。对于一个在整个职业生涯中都在提倡更加严格的编程的人来说，他的定义相当随意。他说：",
+      "placeholders": []
+    },
+    {
+      "source": "Let us now consider how we can characterize the progress of a process. (You may think about this question in a very concrete manner: suppose that a process, considered as a time succession of actions, is stopped after an arbitrary action, what data do we have to fix in order that we can redo the process until the very same point?)",
+      "translation": "现在让我们考虑如何描述流程的进展。 （你可能会以非常具体的方式思考这个问题：假设一个过程被视为一系列动作的时间序列，在任意动作之后停止，我们必须修复哪些数据才能重做该过程直到同一点？）",
+      "placeholders": []
+    },
+    {
+      "source": "Imagine it like this. You have two computers with the same program running on the exact same inputs§0§—§1§so totally deterministic. You pause one of them at an arbitrary point in its execution. What data would you need to send to the other computer to be able to stop it exactly as far along as the first one was?",
+      "translation": "想象一下它是这样的。你有两台计算机，它们的相同程序在完全相同的输入上运行§0§——§1§因此完全是确定性的。你可以在执行过程中的任意时刻暂停其中一个。你需要向另一台计算机发送哪些数据才能使其像第一台计算机一样停止？",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "If your program allows only simple statements like assignment, it’s easy. You just need to know the point after the last statement you executed. Basically a breakpoint, the §0§ in our VM, or the line number in an error message. Adding branching control flow like §1§ and §2§ doesn’t add any more to this. Even if the marker points inside a branch, we can still tell where we are.",
+      "translation": "如果你的程序只允许简单的语句之类的赋值，那就很容易了。你只需要知道最后执行的语句之后的点即可。基本上是一个断点，VM 中的 §0§，或者错误消息中的行号。添加分支控制流像 §1§ 和 §2§ 不会再添加任何内容。即使标记指向分支内部，我们仍然可以知道我们在哪里。",
+      "placeholders": [
+        "<code>ip</code>",
+        "<code>if</code>",
+        "<code>switch</code>"
+      ]
+    },
+    {
+      "source": "Once you add function calls, you need something more. You could have paused the first computer in the middle of a function, but that function may be called from multiple places. To pause the second machine at exactly the same point in §0§the entire program’s§1§ execution, you need to pause it on the §2§right§3§ call to that function.",
+      "translation": "加入函数调用后，就需要更多信息。第一台计算机也许暂停在某个函数内部，但那个函数可能从多个位置被调用。要让第二台机器暂停在§0§整个程序§1§执行过程中的同一个位置，就必须停在对该函数的§2§那一次正确的§3§调用上。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "So you need to know not just the current statement, but, for function calls that haven’t returned yet, you need to know the locations of the callsites. In other words, a call stack, though I don’t think that term existed when Dijkstra wrote this. Groovy.",
+      "translation": "因此，你不仅需要知道当前的语句，而且对于尚未返回的函数调用，你需要知道调用点的位置。换句话说，调用栈，尽管我认为 Dijkstra 写这篇文章时这个术语还不存在。好极了。",
+      "placeholders": []
+    },
+    {
+      "source": "He notes that loops make things harder. If you pause in the middle of a loop body, you don’t know how many iterations have run. So he says you also need to keep an iteration count. And, since loops can nest, you need a stack of those (presumably interleaved with the call stack pointers since you can be in loops in outer calls too).",
+      "translation": "他指出，循环让事情变得更加困难。如果你在循环体中间暂停，你将不知道已经运行了多少次迭代。所以他说你还需要保留迭代计数。而且，由于循环可以嵌套，因此你需要其中的栈 （可能与调用栈指针交错，因为你也可以在外部调用中处于循环中）。",
+      "placeholders": []
+    },
+    {
+      "source": "This is where it gets weird. So we’re really building to something now, and you expect him to explain how goto breaks all of this. Instead, he just says:",
+      "translation": "这就是奇怪的地方。所以我们现在确实正在做一些事情，你期望他解释 goto 如何打破这一切。相反，他只是说：",
+      "placeholders": []
+    },
+    {
+      "source": "The unbridled use of the go to statement has an immediate consequence that it becomes terribly hard to find a meaningful set of coordinates in which to describe the process progress.",
+      "translation": "肆意使用 go to 语句的直接后果，是很难找到一组有意义的坐标来描述程序的执行进度。",
+      "placeholders": []
+    },
+    {
+      "source": "He doesn’t prove that this is hard, or say why. He just says it. He does say that one approach is unsatisfactory:",
+      "translation": "他没有证明这很难，也没有说明原因。他只是说说而已。他确实说有一种方法并不令人满意：",
+      "placeholders": []
+    },
+    {
+      "source": "With the go to statement one can, of course, still describe the progress uniquely by a counter counting the number of actions performed since program start (viz. a kind of normalized clock). The difficulty is that such a coordinate, although unique, is utterly unhelpful.",
+      "translation": "当然，有了 go to 语句，仍然可以用一个计数器，统计程序启动以来执行的动作数（即某种标准化的时钟），从而唯一地描述执行进度。困难在于，这个坐标虽然唯一，却完全没有帮助。",
+      "placeholders": []
+    },
+    {
+      "source": "But§0§ . . . §1§that’s effectively what loop counters do, and he was fine with those. It’s not like every loop is a simple “for every integer from 0 to 10” incrementing count. Many are §2§ loops with complex conditionals.",
+      "translation": "但是§0§ …… §1§这实际上就是循环计数器的作用，他对此很满意。并不是每个循环都是简单的“对于从 0 到 10 的每个整数”递增计数。许多是带有复杂条件的 §2§ 循环。",
+      "placeholders": [
+        "<span class=\"ellipse\">",
+        "</span>",
+        "<code>while</code>"
+      ]
+    },
+    {
+      "source": "Taking an example close to home, consider the core bytecode execution loop at the heart of clox. Dijkstra argues that that loop is tractable because we can simply count how many times the loop has run to reason about its progress. But that loop runs once for each executed instruction in some user’s compiled Lox program. Does knowing that it executed 6,201 bytecode instructions really tell us VM maintainers §0§anything§1§ edifying about the state of the interpreter?",
+      "translation": "举一个身边的例子：clox 核心的字节码执行循环。Dijkstra 认为，这种循环容易分析，因为只要数出它运行了多少次，就能推断执行进度。但这个循环每执行一次，对应的都是用户编译后的 Lox 程序中的一条指令。知道它执行了 6,201 条字节码指令，真的能让维护虚拟机的我们，对解释器状态获得§0§什么§1§有启发的认识吗？",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "In fact, this particular example points to a deeper truth. Böhm and Jacopini §0§proved§1§ that §2§any§3§ control flow using goto can be transformed into one using just sequencing, loops, and branches. Our bytecode interpreter loop is a living example of that proof: it implements the unstructured control flow of the clox bytecode instruction set without using any gotos itself.",
+      "translation": "事实上，这个例子揭示了一个更深的事实。Böhm 和 Jacopini §0§证明§1§，§2§任何§3§使用 goto 的控制流，都可以转成只使用顺序执行、循环和分支的控制流。我们的字节码解释器循环就是这个证明的实例：它实现了 clox 字节码指令集的非结构化控制流，自身却没有使用任何 goto。",
+      "placeholders": [
+        "<a href=\"https://en.wikipedia.org/wiki/Structured_program_theorem\">",
+        "</a>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "That seems to offer a counter-argument to Dijkstra’s claim: you §0§can§1§ define a correspondence for a program using gotos by transforming it to one that doesn’t and then use the correspondence from that program, which§2§—§3§according to him§4§—§5§is acceptable because it uses only branches and loops.",
+      "translation": "这似乎反驳了 Dijkstra 的说法：对于使用 goto 的程序，你§0§可以§1§先把它转换成不使用 goto 的程序，再使用后者的对应关系。这种对应关系§2§——§3§按照他的说法§4§——§5§是可以接受的，因为转换后的程序只使用分支和循环。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "But, honestly, my argument here is also weak. I think both of us are basically doing pretend math and using fake logic to make what should be an empirical, human-centered argument. Dijkstra is right that some code using goto is really bad. Much of that could and should be turned into clearer code by using structured control flow.",
+      "translation": "但坦白说，我这里的论证也不够有力。我觉得我们两人都在假装做数学，用似是而非的逻辑讨论本应依靠实证、以人为中心的问题。Dijkstra 说得对，有些使用 goto 的代码确实很糟，其中许多可以、也应该用结构化控制流改写得更清晰。",
+      "placeholders": []
+    },
+    {
+      "source": "By eliminating goto completely from languages, you’re definitely prevented from writing bad code using gotos. It may be that forcing users to use structured control flow and making it an uphill battle to write goto-like code using those constructs is a net win for all of our productivity.",
+      "translation": "通过从语言中完全消除 goto，你绝对可以防止使用 goto 编写糟糕的代码。强迫用户使用结构化的控制流并使使用这些结构编写类似 goto 的代码成为一场艰苦的战斗可能是我们所有生产力的净胜利。",
+      "placeholders": []
+    },
+    {
+      "source": "But I do wonder sometimes if we threw out the baby with the bathwater. In the absence of goto, we often resort to more complex structured patterns. The “switch inside a loop” is a classic one. Another is using a guard variable to exit out of a series of nested loops:",
+      "translation": "但有时我也会想，我们是不是把婴儿和洗澡水一起倒掉了。没有 goto 时，我们常常要借助更复杂的结构化模式。“循环内的 switch”就是一个经典例子。另一个例子是用守卫变量退出一连串嵌套循环：",
+      "placeholders": []
+    },
+    {
+      "source": "Is that really better than:",
+      "translation": "这真的比：",
+      "placeholders": []
+    },
+    {
+      "source": "You could do this without §0§ statements§1§—§2§themselves a limited goto-ish construct§3§—§4§by inserting §5§ at the beginning of the condition clause of each loop.",
+      "translation": "即使不使用 §0§ 语句§1§——§2§它本身就是一种受限制的、类似 goto 的结构§3§——§4§也能实现这个效果：在每个循环的条件子句开头插入 §5§。",
+      "placeholders": [
+        "<code>break</code>",
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>",
+        "<code>!found &amp;&amp;</code>"
+      ]
+    },
+    {
+      "source": "I guess what I really don’t like is that we’re making language design and engineering decisions today based on fear. Few people today have any subtle understanding of the problems and benefits of goto. Instead, we just think it’s “considered harmful”. Personally, I’ve never found dogma a good starting place for quality creative work.",
+      "translation": "我真正不喜欢的，大概是今天仍有人基于恐惧做出语言设计和工程决策。如今，很少有人细致理解 goto 的问题和优点，只知道它“被认为有害”。就我而言，教条从来不是高质量创造性工作的好起点。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§   Next Chapter: “Calls and Functions” → §1§ Handcrafted by Robert Nystrom — §2§© 2015 – 2021§3§",
+      "translation": "§0§   下一章： “调用与函数” → §1§ 由 Robert Nystrom 精心编写 — §2§© 2015 – 2021§3§",
+      "placeholders": [
+        "<a href=\"calls-and-functions.html\" class=\"next\">",
+        "</a>",
+        "<a href=\"https://github.com/munificent/craftinginterpreters/blob/master/LICENSE\" target=\"_blank\">",
+        "</a>"
+      ]
+    }
+  ],
+  "attributes": [
+    {
+      "tag": "img",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Local Variables",
+      "translation": "局部变量"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "A Bytecode Virtual Machine",
+      "translation": "字节码虚拟机"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Calls and Functions",
+      "translation": "调用与函数"
+    },
+    {
+      "tag": "img",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Local Variables",
+      "translation": "局部变量"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Calls and Functions",
+      "translation": "调用与函数"
+    },
+    {
+      "tag": "img",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Local Variables",
+      "translation": "局部变量"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "A Bytecode Virtual Machine",
+      "translation": "字节码虚拟机"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Calls and Functions",
+      "translation": "调用与函数"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "Flowchart of the compiled bytecode of an if statement.",
+      "translation": "if 语句编译后的字节码流程图。"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "A patch containing a number being sewn onto a sheet of bytecode.",
+      "translation": "一块带有数字的补丁，正在缝到字节码上。"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "Flowchart of the compiled bytecode with the then branch incorrectly falling through to the else branch.",
+      "translation": "编译后的字节码流程图，then 分支错误地继续执行到了 else 分支。"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "Flowchart of the compiled bytecode for an if with an else clause.",
+      "translation": "带 else 子句的 if 语句编译后的字节码流程图。"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "Flowchart of the compiled bytecode including necessary pop instructions.",
+      "translation": "编译后的字节码流程图，包含必要的弹出指令。"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "Flowchart of the compiled bytecode of an 'and' expression.",
+      "translation": "and 表达式编译后的字节码流程图。"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "Flowchart of the compiled bytecode of a logical or expression.",
+      "translation": "逻辑或表达式编译后的字节码流程图。"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "Flowchart of the compiled bytecode of a while statement.",
+      "translation": "while 语句编译后的字节码流程图。"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "Flowchart of the compiled bytecode of a for statement.",
+      "translation": "for 语句编译后的字节码流程图。"
+    }
+  ],
+  "code_sha256": "0411c9c6b9eb923d8ead5fe6a9d7f363d3243a1dacfe24de8bc75c20c41baf4a"
+}

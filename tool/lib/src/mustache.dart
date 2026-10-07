@@ -52,6 +52,7 @@ class Mustache {
       "is_part": part == null && page.title != null && !isFrontmatter,
       "is_frontmatter": isFrontmatter,
       "title": page.title,
+      "file_name": page.fileName,
       "part": part,
       "body": body,
       "sections": _makeSections(page),

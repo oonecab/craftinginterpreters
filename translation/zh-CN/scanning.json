@@ -1,0 +1,2247 @@
+{
+  "version": 1,
+  "page": "scanning.html",
+  "source_revision": "4a840f70f69c6ddd17cfef4f6964f8e1bcd8c3d4",
+  "units": [
+    {
+      "source": "Scanning · Crafting Interpreters",
+      "translation": "词法分析 · 手写解释器",
+      "placeholders": []
+    },
+    {
+      "source": "§0§Scanning§1§§2§",
+      "translation": "§0§词法分析§1§§2§",
+      "placeholders": [
+        "<a href=\"#top\">",
+        "<small>4</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ The Interpreter Framework§2§",
+      "translation": "§0§§1§解释器框架§2§",
+      "placeholders": [
+        "<a href=\"#the-interpreter-framework\">",
+        "<small>4.1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Lexemes and Tokens§2§",
+      "translation": "§0§§1§词素与词法单元§2§",
+      "placeholders": [
+        "<a href=\"#lexemes-and-tokens\">",
+        "<small>4.2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Regular Languages and Expressions§2§",
+      "translation": "§0§§1§正则语言与正则表达式§2§",
+      "placeholders": [
+        "<a href=\"#regular-languages-and-expressions\">",
+        "<small>4.3</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ The Scanner Class§2§",
+      "translation": "§0§§1§Scanner 类§2§",
+      "placeholders": [
+        "<a href=\"#the-scanner-class\">",
+        "<small>4.4</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Recognizing Lexemes§2§",
+      "translation": "§0§§1§识别词素§2§",
+      "placeholders": [
+        "<a href=\"#recognizing-lexemes\">",
+        "<small>4.5</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Longer Lexemes§2§",
+      "translation": "§0§§1§更长的词素§2§",
+      "placeholders": [
+        "<a href=\"#longer-lexemes\">",
+        "<small>4.6</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Reserved Words and Identifiers§2§",
+      "translation": "§0§§1§保留字与标识符§2§",
+      "placeholders": [
+        "<a href=\"#reserved-words-and-identifiers\">",
+        "<small>4.7</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§Challenges§1§",
+      "translation": "§0§练习§1§",
+      "placeholders": [
+        "<a href=\"#challenges\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§note§2§Implicit Semicolons§3§",
+      "translation": "§0§§1§札记§2§隐式分号§3§",
+      "placeholders": [
+        "<a href=\"#design-note\">",
+        "<small>",
+        "</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§← Previous§1§     §2§↑ Up§3§     §4§Next →§5§",
+      "translation": "§0§← 上一页§1§ §2§↑ 返回上级§3§ §4§下一页 →§5§",
+      "placeholders": [
+        "<a href=\"a-tree-walk-interpreter.html\" title=\"A Tree-Walk Interpreter\" class=\"left\">",
+        "</a>",
+        "<a href=\"a-tree-walk-interpreter.html\" title=\"A Tree-Walk Interpreter\">",
+        "</a>",
+        "<a href=\"representing-code.html\" title=\"Representing Code\" class=\"right\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§Scanning§1§§2§",
+      "translation": "§0§词法分析§1§§2§",
+      "placeholders": [
+        "<a href=\"#top\">",
+        "<small>4</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ The Interpreter Framework§2§",
+      "translation": "§0§§1§解释器框架§2§",
+      "placeholders": [
+        "<a href=\"#the-interpreter-framework\">",
+        "<small>4.1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Lexemes and Tokens§2§",
+      "translation": "§0§§1§词素与词法单元§2§",
+      "placeholders": [
+        "<a href=\"#lexemes-and-tokens\">",
+        "<small>4.2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Regular Languages and Expressions§2§",
+      "translation": "§0§§1§正则语言与正则表达式§2§",
+      "placeholders": [
+        "<a href=\"#regular-languages-and-expressions\">",
+        "<small>4.3</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ The Scanner Class§2§",
+      "translation": "§0§§1§Scanner 类§2§",
+      "placeholders": [
+        "<a href=\"#the-scanner-class\">",
+        "<small>4.4</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Recognizing Lexemes§2§",
+      "translation": "§0§§1§识别词素§2§",
+      "placeholders": [
+        "<a href=\"#recognizing-lexemes\">",
+        "<small>4.5</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Longer Lexemes§2§",
+      "translation": "§0§§1§更长的词素§2§",
+      "placeholders": [
+        "<a href=\"#longer-lexemes\">",
+        "<small>4.6</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Reserved Words and Identifiers§2§",
+      "translation": "§0§§1§保留字与标识符§2§",
+      "placeholders": [
+        "<a href=\"#reserved-words-and-identifiers\">",
+        "<small>4.7</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§Challenges§1§",
+      "translation": "§0§练习§1§",
+      "placeholders": [
+        "<a href=\"#challenges\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§note§2§Implicit Semicolons§3§",
+      "translation": "§0§§1§札记§2§隐式分号§3§",
+      "placeholders": [
+        "<a href=\"#design-note\">",
+        "<small>",
+        "</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§← Previous§1§     §2§↑ Up§3§     §4§Next →§5§",
+      "translation": "§0§← 上一页§1§ §2§↑ 返回上级§3§ §4§下一页 →§5§",
+      "placeholders": [
+        "<a href=\"a-tree-walk-interpreter.html\" title=\"A Tree-Walk Interpreter\" class=\"left\">",
+        "</a>",
+        "<a href=\"a-tree-walk-interpreter.html\" title=\"A Tree-Walk Interpreter\">",
+        "</a>",
+        "<a href=\"representing-code.html\" title=\"Representing Code\" class=\"right\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Scanning",
+      "translation": "词法分析",
+      "placeholders": []
+    },
+    {
+      "source": "Take big bites. Anything worth doing is worth overdoing.",
+      "translation": "咬一大口。任何值得做的事情都值得过度去做。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§Robert A. Heinlein, §1§Time Enough for Love§2§§3§",
+      "translation": "§0§罗伯特·A·海因莱因 (Robert A. Heinlein)，§1§有足够的时间去爱§2§§3§",
+      "placeholders": [
+        "<cite>",
+        "<em>",
+        "</em>",
+        "</cite>"
+      ]
+    },
+    {
+      "source": "The first step in any compiler or interpreter is §0§scanning§1§. The scanner takes in raw source code as a series of characters and groups it into a series of chunks we call §2§tokens§3§. These are the meaningful “words” and “punctuation” that make up the language’s grammar.",
+      "translation": "任何编译器或解释器的第一步都是§0§词法分析§1§。扫描器接收一串字符组成的原始源代码，将其分组为一系列片段，称为§2§词法单元§3§。它们就是构成语言文法的、有意义的“单词”和“标点符号”。",
+      "placeholders": [
+        "<span\nname=\"lexing\">",
+        "</span>",
+        "<strong>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "This task has been variously called “scanning” and “lexing” (short for “lexical analysis”) over the years. Way back when computers were as big as Winnebagos but had less memory than your watch, some people used “scanner” only to refer to the piece of code that dealt with reading raw source code characters from disk and buffering them in memory. Then “lexing” was the subsequent phase that did useful stuff with the characters.",
+      "translation": "多年来，这项工作既被称为“scanning”，也被称为“lexing”（“lexical analysis”，即词法分析的简称）。很早以前，计算机大得像 Winnebago 房车，内存却还不如你的手表，有些人用“scanner”专指从磁盘读取原始源代码字符、将其缓冲到内存的那段代码。随后，对这些字符进行实际处理的阶段才叫“lexing”。",
+      "placeholders": []
+    },
+    {
+      "source": "These days, reading a source file into memory is trivial, so it’s rarely a distinct phase in the compiler. Because of that, the two terms are basically interchangeable.",
+      "translation": "如今，将源文件读入内存是微不足道的，因此它很少成为编译器中的一个独特阶段。因此，这两个术语基本上可以互换。",
+      "placeholders": []
+    },
+    {
+      "source": "Scanning is a good starting point for us too because the code isn’t very hard§0§—§1§pretty much a §2§ statement with delusions of grandeur. It will help us warm up before we tackle some of the more interesting material later. By the end of this chapter, we’ll have a full-featured, fast scanner that can take any string of Lox source code and produce the tokens that we’ll feed into the parser in the next chapter.",
+      "translation": "词法分析对我们来说也是一个很好的起点，因为代码并不是很难§0§——§1§几乎就是一个带有宏伟幻想的 §2§ 语句。在我们稍后处理一些更有趣的材料之前，它将帮助我们热身。到本章结束时，我们将拥有一个功能齐全、快速的扫描器，它可以获取 Lox 源代码的任何字符串并生成词法单元，我们将在下一章中将其输入到语法分析器中。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<code>switch</code>"
+      ]
+    },
+    {
+      "source": "§0§§1§The Interpreter Framework§2§",
+      "translation": "§0§§1§解释器框架§2§",
+      "placeholders": [
+        "<a href=\"#the-interpreter-framework\" id=\"the-interpreter-framework\">",
+        "<small>4&#8202;.&#8202;1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Since this is our first real chapter, before we get to actually scanning some code we need to sketch out the basic shape of our interpreter, jlox. Everything starts with a class in Java.",
+      "translation": "因为这是我们的第一个真正的章节，所以在我们实际编写词法分析一些代码之前，我们需要勾勒出解释器、jlox 的基本形状。一切都从 Java 中的一个类开始。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Lox.java§1§§2§ create new file",
+      "translation": "§0§lox/Lox.java§1§ §2§创建新文件",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§lox/Lox.java§1§, create new file",
+      "translation": "§0§lox/Lox.java§1§，创建新文件",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "For exit codes, I’m using the conventions defined in the UNIX §0§“sysexits.h”§1§ header. It’s the closest thing to a standard I could find.",
+      "translation": "对于退出代码，我使用 UNIX §0§“sysexits.h”§1§ 标头中定义的约定。这是我能找到的最接近标准的东西。",
+      "placeholders": [
+        "<a href=\"https://www.freebsd.org/cgi/man.cgi?query=sysexits&amp;apropos=0&amp;sektion=0&amp;manpath=FreeBSD+4.3-RELEASE&amp;format=html\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Stick that in a text file, and go get your IDE or Makefile or whatever set up. I’ll be right here when you’re ready. Good? OK!",
+      "translation": "将其保存在文本文件中，然后去获取 IDE 或 Makefile 或其他设置。当你准备好时我就在这里。好的？ OK！",
+      "placeholders": []
+    },
+    {
+      "source": "Lox is a scripting language, which means it executes directly from source. Our interpreter supports two ways of running code. If you start jlox from the command line and give it a path to a file, it reads the file and executes it.",
+      "translation": "Lox 是一种脚本语言，这意味着它直接从源代码执行。我们的解释器支持两种运行代码的方式。如果你从命令行启动 jlox 并为其提供文件路径，它将读取该文件并执行它。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Lox.java§1§§2§ add after §3§main§4§()",
+      "translation": "§0§lox/Lox.java§1§ §2§在§3§main§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Lox.java§1§, add after §2§main§3§()",
+      "translation": "§0§lox/Lox.java§1§，添加在 §2§main§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "If you want a more intimate conversation with your interpreter, you can also run it interactively. Fire up jlox without any arguments, and it drops you into a prompt where you can enter and execute code one line at a time.",
+      "translation": "如果你想与你的解释器进行更亲密的对话，你也可以交互式地运行它。在没有任何实参的情况下启动 jlox，它会让你进入一个提示符，你可以在其中一次输入并执行一行代码。",
+      "placeholders": []
+    },
+    {
+      "source": "An interactive prompt is also called a “REPL” (pronounced like “rebel” but with a “p”). The name comes from Lisp where implementing one is as simple as wrapping a loop around a few built-in functions:",
+      "translation": "交互式提示也称为“REPL”（发音类似“rebel”，但带有“p”）。这个名字来自 Lisp，其中实现它就像在几个内置的函数周围包裹一个循环一样简单：",
+      "placeholders": []
+    },
+    {
+      "source": "Working outwards from the most nested call, you §0§R§1§ead a line of input, §2§E§3§valuate it, §4§P§5§rint the result, then §6§L§7§oop and do it all over again.",
+      "translation": "从最嵌套的调用向外工作，你§0§R§1§读取一行输入，§2§E§3§对其求值，§4§P§5§打印结果，然后§6§L§7§循环并重复一遍。",
+      "placeholders": [
+        "<strong>",
+        "</strong>",
+        "<strong>",
+        "</strong>",
+        "<strong>",
+        "</strong>",
+        "<strong>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "§0§lox/Lox.java§1§§2§ add after §3§runFile§4§()",
+      "translation": "§0§lox/Lox.java§1§ §2§在§3§runFile§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Lox.java§1§, add after §2§runFile§3§()",
+      "translation": "§0§lox/Lox.java§1§，添加在 §2§runFile§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The §0§ function, as the name so helpfully implies, reads a line of input from the user on the command line and returns the result. To kill an interactive command-line app, you usually type Control-D. Doing so signals an “end-of-file” condition to the program. When that happens §1§ returns §2§, so we check for that to exit the loop.",
+      "translation": "顾名思义，§0§ 从命令行读取用户输入的一行文本并返回。要结束交互式命令行应用，通常可以按 Control-D，向程序发出“文件结束”信号。这时，§1§ 返回 §2§，我们检测到它便退出循环。",
+      "placeholders": [
+        "<code>readLine()</code>",
+        "<code>readLine()</code>",
+        "<code>null</code>"
+      ]
+    },
+    {
+      "source": "Both the prompt and the file runner are thin wrappers around this core function:",
+      "translation": "提示符和文件运行程序都是围绕此核心函数的薄包装：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Lox.java§1§§2§ add after §3§runPrompt§4§()",
+      "translation": "§0§lox/Lox.java§1§ §2§在§3§runPrompt§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Lox.java§1§, add after §2§runPrompt§3§()",
+      "translation": "§0§lox/Lox.java§1§，添加在 §2§runPrompt§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "It’s not super useful yet since we haven’t written the interpreter, but baby steps, you know? Right now, it prints out the tokens our forthcoming scanner will emit so that we can see if we’re making progress.",
+      "translation": "由于我们还没有编写解释器，它还不是非常有用，但只是小步骤，你知道吗？现在，它打印出我们即将发布的扫描器将发出的词法单元，以便我们可以看到我们是否正在取得进展。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§Error handling§2§",
+      "translation": "§0§§1§错误处理§2§",
+      "placeholders": [
+        "<a href=\"#error-handling\" id=\"error-handling\">",
+        "<small>4&#8202;.&#8202;1&#8202;.&#8202;1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "While we’re setting things up, another key piece of infrastructure is §0§error handling§1§. Textbooks sometimes gloss over this because it’s more a practical matter than a formal computer science-y problem. But if you care about making a language that’s actually §2§usable§3§, then handling errors gracefully is vital.",
+      "translation": "在搭建这些基础设施时，还有一个关键部分是§0§错误处理§1§。教材有时会一带而过，因为这更偏向实际问题，而不是形式化的计算机科学问题。但如果你希望语言真的§2§能用§3§，妥善处理错误就至关重要。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The tools our language provides for dealing with errors make up a large portion of its user interface. When the user’s code is working, they aren’t thinking about our language at all§0§—§1§their headspace is all about §2§their program§3§. It’s usually only when things go wrong that they notice our implementation.",
+      "translation": "语言提供的错误处理工具，构成了用户界面的很大一部分。用户代码正常工作时，他们根本不会考虑我们的语言§0§——§1§满脑子想的都是§2§自己的程序§3§。通常只有出错时，他们才会注意到我们的实现。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§When§1§ that happens, it’s up to us to give the user all the information they need to understand what went wrong and guide them gently back to where they are trying to go. Doing that well means thinking about error handling all through the implementation of our interpreter, starting now.",
+      "translation": "§0§当发生这种情况§1§时，我们需要向用户提供他们需要的所有信息，以了解出了什么问题，并引导他们温和地回到他们想要去的地方。做好这一点意味着从现在开始，在我们的解释器的实现过程中考虑错误处理。",
+      "placeholders": [
+        "<span name=\"errors\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Having said all that, for §0§this§1§ interpreter, what we’ll build is pretty bare bones. I’d love to talk about interactive debuggers, static analyzers, and other fun stuff, but there’s only so much ink in the pen.",
+      "translation": "话虽如此，对于§0§这个§1§ 解释器，我们将构建的只是非常简单的框架。我很想谈论交互式调试器、静态分析器和其他有趣的东西，但笔下的墨水就这么多。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Lox.java§1§§2§ add after §3§run§4§()",
+      "translation": "§0§lox/Lox.java§1§ §2§在§3§run§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Lox.java§1§, add after §2§run§3§()",
+      "translation": "§0§lox/Lox.java§1§，添加在 §2§run§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "This §0§ function and its §1§ helper tells the user some syntax error occurred on a given line. That is really the bare minimum to be able to claim you even §2§have§3§ error reporting. Imagine if you accidentally left a dangling comma in some function call and the interpreter printed out:",
+      "translation": "§0§ 函数及其辅助函数 §1§ 会告诉用户，某一行发生了语法错误。要声称自己§2§具备§3§错误报告功能，这已经是最低限度。想象一下，你不小心在某次函数调用中多留了一个逗号，而解释器打印出：",
+      "placeholders": [
+        "<code>error()</code>",
+        "<code>report()</code>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "That’s not very helpful. We need to at least point them to the right line. Even better would be the beginning and end column so they know §0§where§1§ in the line. Even better than §2§that§3§ is to §4§show§5§ the user the offending line, like:",
+      "translation": "这没什么帮助。我们至少应该指出错误所在的行。更好的做法是给出起止列号，让用户知道错误在该行的§0§哪个位置§1§。比§2§这§3§还好的做法，是向用户§4§显示§5§有问题的那一行，例如：",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "I’d love to implement something like that in this book but the honest truth is that it’s a lot of grungy string manipulation code. Very useful for users, but not super fun to read in a book and not very technically interesting. So we’ll stick with just a line number. In your own interpreters, please do as I say and not as I do.",
+      "translation": "我很想在本书中实现类似的东西，但诚实的事实是，它有很多蹩脚的字符串操作代码。对于用户来说非常有用，但在书中阅读并不是非常有趣，而且技术上也不是很有趣。所以我们将只使用行号。在你自己的解释器中，请按照我说的做，而不是按照我做的做。",
+      "placeholders": []
+    },
+    {
+      "source": "The primary reason we’re sticking this error reporting function in the main Lox class is because of that §0§ field. It’s defined here:",
+      "translation": "我们将这个错误报告函数保留在主 Lox 类中的主要原因是 §0§ 字段。它的定义在这里：",
+      "placeholders": [
+        "<code>hadError</code>"
+      ]
+    },
+    {
+      "source": "§0§lox/Lox.java§1§§2§ in class §3§Lox§4§",
+      "translation": "§0§lox/Lox.java§1§§2§ 类 §3§Lox§4§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Lox.java§1§, in class §2§Lox§3§",
+      "translation": "§0§lox/Lox.java§1§，§2§Lox§3§ 类",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "We’ll use this to ensure we don’t try to execute code that has a known error. Also, it lets us exit with a non-zero exit code like a good command line citizen should.",
+      "translation": "我们将使用它来确保我们不会尝试执行具有已知错误的代码。此外，它还允许我们以非零退出代码退出，就像一个好的命令行公民应该做的那样。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Lox.java§1§§2§ in §3§runFile§4§()",
+      "translation": "§0§lox/Lox.java§1§ §2§ 在 §3§runFile§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Lox.java§1§, in §2§runFile§3§()",
+      "translation": "§0§lox/Lox.java§1§，在 §2§runFile§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "We need to reset this flag in the interactive loop. If the user makes a mistake, it shouldn’t kill their entire session.",
+      "translation": "我们需要在交互循环中重置该标志。如果用户犯了错误，不应该终止他们的整个会话。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Lox.java§1§§2§ in §3§runPrompt§4§()",
+      "translation": "§0§lox/Lox.java§1§ §2§ 在 §3§runPrompt§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Lox.java§1§, in §2§runPrompt§3§()",
+      "translation": "§0§lox/Lox.java§1§，在 §2§runPrompt§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The other reason I pulled the error reporting out here instead of stuffing it into the scanner and other phases where the error might occur is to remind you that it’s good engineering practice to separate the code that §0§generates§1§ the errors from the code that §2§reports§3§ them.",
+      "translation": "我将错误报告拉出这里而不是将其填充到扫描器和其他可能发生错误的阶段的另一个原因是提醒你，将§0§生成§1§错误的代码与§2§报告§3§错误的代码分开是良好的工程实践。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Various phases of the front end will detect errors, but it’s not really their job to know how to present that to a user. In a full-featured language implementation, you will likely have multiple ways errors get displayed: on stderr, in an IDE’s error window, logged to a file, etc. You don’t want that code smeared all over your scanner and parser.",
+      "translation": "前端的各个阶段都会检测错误，但如何向用户呈现错误，并不是这些阶段本身的职责。在功能齐全的语言实现中，错误很可能有多种显示方式：输出到 stderr、显示在 IDE 的错误窗口中、记录到文件中等。你不会希望这些代码散布在扫描器和语法分析器的各处。",
+      "placeholders": []
+    },
+    {
+      "source": "Ideally, we would have an actual abstraction, some kind of §0§“ErrorReporter”§1§ interface that gets passed to the scanner and parser so that we can swap out different reporting strategies. For our simple interpreter here, I didn’t do that, but I did at least move the code for error reporting into a different class.",
+      "translation": "理想情况下，我们会有一个实际的抽象，某种§0§“ErrorReporter”§1§接口，它被传递到扫描器和语法分析器，以便我们可以交换不同的报告策略。对于我们这里的简单解释器，我没有这样做，但我至少将错误报告的代码移到了不同​​的类中。",
+      "placeholders": [
+        "<span\nname=\"reporter\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "I had exactly that when I first implemented jlox. I ended up tearing it out because it felt over-engineered for the minimal interpreter in this book.",
+      "translation": "当我第一次实现 jlox 时，我正是这样的。我最终把它撕掉了，因为它感觉对于本书中最小的解释器来说是过度设计的。",
+      "placeholders": []
+    },
+    {
+      "source": "With some rudimentary error handling in place, our application shell is ready. Once we have a Scanner class with a §0§ method, we can start running it. Before we get to that, let’s get more precise about what tokens are.",
+      "translation": "完成一些基本的错误处理后，我们的应用程序 shell 就准备好了。一旦我们有了带有 §0§ 方法的 Scanner 类，我们就可以开始运行它了。在此之前，让我们更准确地了解一下词法单元是什么。",
+      "placeholders": [
+        "<code>scanTokens()</code>"
+      ]
+    },
+    {
+      "source": "§0§§1§Lexemes and Tokens§2§",
+      "translation": "§0§§1§词素与词法单元§2§",
+      "placeholders": [
+        "<a href=\"#lexemes-and-tokens\" id=\"lexemes-and-tokens\">",
+        "<small>4&#8202;.&#8202;2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Here’s a line of Lox code:",
+      "translation": "这是一行 Lox 代码：",
+      "placeholders": []
+    },
+    {
+      "source": "Here, §0§ is the keyword for declaring a variable. That three-character sequence “v-a-r” means something. But if we yank three letters out of the middle of §1§, like “g-u-a”, those don’t mean anything on their own.",
+      "translation": "这里，§0§ 是用于声明变量的关键字。这个三字符序列“v-a-r”有一定的意义。但如果我们从 §1§ 中间拉出三个字母，比如“g-u-a”，它们本身就没有任何意义。",
+      "placeholders": [
+        "<code>var</code>",
+        "<code>language</code>"
+      ]
+    },
+    {
+      "source": "That’s what lexical analysis is about. Our job is to scan through the list of characters and group them together into the smallest sequences that still represent something. Each of these blobs of characters is called a §0§lexeme§1§. In that example line of code, the lexemes are:",
+      "translation": "这就是词法分析的意义所在。我们的工作是扫描字符列表并将它们组合成仍然代表某些内容的最小序列。这些字符块中的每一个都称为 §0§词素§1§。在该示例代码行中，词素是：",
+      "placeholders": [
+        "<strong>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "The lexemes are only the raw substrings of the source code. However, in the process of grouping character sequences into lexemes, we also stumble upon some other useful information. When we take the lexeme and bundle it together with that other data, the result is a token. It includes useful stuff like:",
+      "translation": "词素只是源代码的原始子字符串。然而，在将字符序列分组为词素的过程中，我们还偶然发现了一些其他有用的信息。当我们将词素并将其与其他数据捆绑在一起时，结果是词法单元。它包括有用的东西，例如：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§Token type§2§",
+      "translation": "§0§§1§词法单元类型§2§",
+      "placeholders": [
+        "<a href=\"#token-type\" id=\"token-type\">",
+        "<small>4&#8202;.&#8202;2&#8202;.&#8202;1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Keywords are part of the shape of the language’s grammar, so the parser often has code like, “If the next token is §0§ then do§1§ . . . §2§” That means the parser wants to know not just that it has a lexeme for some identifier, but that it has a §3§reserved§4§ word, and §5§which§6§ keyword it is.",
+      "translation": "关键字是语言文法形状的一部分，因此语法分析器通常具有类似这样的代码：“如果下一个词法单元是 §0§，则执行§1§ …… §2§”，这意味着语法分析器不仅想知道它对于某些标识符有一个词素，而且想知道它有一个§3§保留§4§字，以及§5§哪个§6§ 关键字。",
+      "placeholders": [
+        "<code>while</code>",
+        "<span class=\"ellipse\">",
+        "</span>",
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The §0§parser§1§ could categorize tokens from the raw lexeme by comparing the strings, but that’s slow and kind of ugly. Instead, at the point that we recognize a lexeme, we also remember which §2§kind§3§ of lexeme it represents. We have a different type for each keyword, operator, bit of punctuation, and literal type.",
+      "translation": "§0§语法分析器§1§可以比较字符串，根据原始词素来判断词法单元的类别，但这样既慢又不够简洁。因此，我们在识别出词素时，也会记录它代表哪一§2§类§3§词素。每个关键字、运算符、标点符号和字面量类别，都有各自的类型。",
+      "placeholders": [
+        "<span name=\"ugly\">",
+        "</span>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "After all, string comparison ends up looking at individual characters, and isn’t that the scanner’s job?",
+      "translation": "毕竟，字符串比较最终会查看单个字符，这不是扫描器的工作吗？",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/TokenType.java§1§§2§ create new file",
+      "translation": "§0§lox/TokenType.java§1§ §2§创建新文件",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§lox/TokenType.java§1§, create new file",
+      "translation": "§0§lox/TokenType.java§1§，创建新文件",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§§1§Literal value§2§",
+      "translation": "§0§§1§字面量值§2§",
+      "placeholders": [
+        "<a href=\"#literal-value\" id=\"literal-value\">",
+        "<small>4&#8202;.&#8202;2&#8202;.&#8202;2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "There are lexemes for literal values§0§—§1§numbers and strings and the like. Since the scanner has to walk each character in the literal to correctly identify it, it can also convert that textual representation of a value to the living runtime object that will be used by the interpreter later.",
+      "translation": "字面量值有词素§0§——§1§数字和字符串等。由于扫描器必须遍历字面量中的每个字符才能正确识别它，因此它还可以将该值的文本表示转换为活动的运行时对象，该对象稍后将由解释器使用。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "§0§§1§Location information§2§",
+      "translation": "§0§§1§位置信息§2§",
+      "placeholders": [
+        "<a href=\"#location-information\" id=\"location-information\">",
+        "<small>4&#8202;.&#8202;2&#8202;.&#8202;3</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Back when I was preaching the gospel about error handling, we saw that we need to tell users §0§where§1§ errors occurred. Tracking that starts here. In our simple interpreter, we note only which line the token appears on, but more sophisticated implementations include the column and length too.",
+      "translation": "之前大谈错误处理时，我们已经看到，需要告诉用户错误发生在§0§哪里§1§。位置跟踪从这里开始。我们的简单解释器只记录词法单元出现在哪一行，而更复杂的实现还会记录列号和长度。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Some token implementations store the location as two numbers: the offset from the beginning of the source file to the beginning of the lexeme, and the length of the lexeme. The scanner needs to know these anyway, so there’s no overhead to calculate them.",
+      "translation": "一些词法单元实现将位置存储为两个数字：从源文件开头到词素开头的偏移量，以及词素的长度。无论如何，扫描器都需要知道这些，因此没有计算它们的开销。",
+      "placeholders": []
+    },
+    {
+      "source": "An offset can be converted to line and column positions later by looking back at the source file and counting the preceding newlines. That sounds slow, and it is. However, you need to do it §0§only when you need to actually display a line and column to the user§1§. Most tokens never appear in an error message. For those, the less time you spend calculating position information ahead of time, the better.",
+      "translation": "之后可以重新查看源文件，统计偏移量之前的换行符，将偏移量转换为行号和列号。这听起来很慢，也确实慢。不过，§0§只有真正需要向用户显示行号和列号时§1§，才需要这样做。大多数词法单元从来不会出现在错误消息中。对这些词法单元，提前计算位置信息所花的时间越少越好。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "We take all of this data and wrap it in a class.",
+      "translation": "我们获取所有这些数据并将其包装在一个类中。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Token.java§1§§2§ create new file",
+      "translation": "§0§lox/Token.java§1§ §2§创建新文件",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§lox/Token.java§1§, create new file",
+      "translation": "§0§lox/Token.java§1§，创建新文件",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Now we have an object with enough structure to be useful for all of the later phases of the interpreter.",
+      "translation": "现在我们有了一个具有足够结构的对象，可用于解释器的所有后续阶段。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§Regular Languages and Expressions§2§",
+      "translation": "§0§§1§正则语言与正则表达式§2§",
+      "placeholders": [
+        "<a href=\"#regular-languages-and-expressions\" id=\"regular-languages-and-expressions\">",
+        "<small>4&#8202;.&#8202;3</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Now that we know what we’re trying to produce, let’s, well, produce it. The core of the scanner is a loop. Starting at the first character of the source code, the scanner figures out what lexeme the character belongs to, and consumes it and any following characters that are part of that lexeme. When it reaches the end of that lexeme, it emits a token.",
+      "translation": "既然我们知道我们要生产什么，那么我们就开始生产它吧。 扫描器的核心是一个循环。从源代码的第一个字符开始，扫描器找出该字符所属的词素，并使用它以及属于该词素一部分的任何后续字符。当它到达词素的末尾时，它会发出词法单元。",
+      "placeholders": []
+    },
+    {
+      "source": "Then it loops back and does it again, starting from the very next character in the source code. It keeps doing that, eating characters and occasionally, uh, excreting tokens, until it reaches the end of the input.",
+      "translation": "然后它循环返回并再次执行，从源代码中的下一个字符开始。它不断地这样做，吃掉字符，偶尔，呃，排泄词法单元，直到到达输入的末尾。",
+      "placeholders": []
+    },
+    {
+      "source": "Lexical analygator.",
+      "translation": "词法分析鳄。",
+      "placeholders": []
+    },
+    {
+      "source": "The part of the loop where we look at a handful of characters to figure out which kind of lexeme it “matches” may sound familiar. If you know regular expressions, you might consider defining a regex for each kind of lexeme and using those to match characters. For example, Lox has the same rules as C for identifiers (variable names and the like). This regex matches one:",
+      "translation": "循环中，我们会查看几个字符，判断它们“匹配”哪一种词素；这一过程听起来可能很熟悉。如果你了解正则表达式，可能会考虑为每一种词素定义一个正则表达式，用它们来匹配字符。例如，Lox 的标识符（变量名等）规则与 C 相同。下面这个正则表达式可以匹配一个标识符：",
+      "placeholders": []
+    },
+    {
+      "source": "If you did think of regular expressions, your intuition is a deep one. The rules that determine how a particular language groups characters into lexemes are called its §0§§1§lexical grammar§2§§3§. In Lox, as in most programming languages, the rules of that grammar are simple enough for the language to be classified a §4§§5§regular language§6§§7§. That’s the same “regular” as in regular expressions.",
+      "translation": "如果你确实想到了正则表达式，那么你的直觉触及了问题的深处。规定一门语言如何将字符组合为词素的规则，称为它的§0§§1§词法文法§2§§3§。Lox 和大多数编程语言一样，其词法文法足够简单，所描述的语言可以归类为§4§§5§正则语言§6§§7§。这里的“正则”，与正则表达式中的“正则”是同一个概念。",
+      "placeholders": [
+        "<span name=\"theory\">",
+        "<strong>",
+        "</strong>",
+        "</span>",
+        "<strong>",
+        "<a href=\"https://en.wikipedia.org/wiki/Regular_language\">",
+        "</a>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "It pains me to gloss over the theory so much, especially when it’s as interesting as I think the §0§Chomsky hierarchy§1§ and §2§finite-state machines§3§ are. But the honest truth is other books cover this better than I could. §4§§5§Compilers: Principles, Techniques, and Tools§6§§7§ (universally known as “the dragon book”) is the canonical reference.",
+      "translation": "如此掩饰这个理论让我很痛苦，尤其是当它像我认为的§0§乔姆斯基层次结构§1§和§2§有限状态机§3§一样有趣时。但诚实的事实是，其他书籍比我更好地阐述了这一点。 §4§§5§编译器：原理、技术和工具§6§§7§（俗称“龙书”）是规范参考。",
+      "placeholders": [
+        "<a href=\"https://en.wikipedia.org/wiki/Chomsky_hierarchy\">",
+        "</a>",
+        "<a href=\"https://en.wikipedia.org/wiki/Finite-state_machine\">",
+        "</a>",
+        "<a href=\"https://en.wikipedia.org/wiki/Compilers:_Principles,_Techniques,_and_Tools\">",
+        "<em>",
+        "</em>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "You very precisely §0§can§1§ recognize all of the different lexemes for Lox using regexes if you want to, and there’s a pile of interesting theory underlying why that is and what it means. Tools like §2§Lex§3§ or §4§Flex§5§ are designed expressly to let you do this§6§—§7§throw a handful of regexes at them, and they give you a complete scanner §8§back§9§.",
+      "translation": "如果你愿意，你§0§可以§1§非常准确地使用正则表达式识别 Lox 的所有不同的词素，并且有一堆有趣的理论来解释其原因及其含义。 §2§Lex§3§ 或 §4§Flex§5§ 之类的工具专门设计用于让你执行此操作§6§——§7§向它们扔一些正则表达式，它们就会为你提供完整的扫描器 §8§返回§9§。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<a href=\"http://dinosaur.compilertools.net/lex/\">",
+        "</a>",
+        "<a href=\"https://github.com/westes/flex\">",
+        "</a>",
+        "<span class=\"em\">",
+        "</span>",
+        "<span name=\"lex\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Lex was created by Mike Lesk and Eric Schmidt. Yes, the same Eric Schmidt who was executive chairman of Google. I’m not saying programming languages are a surefire path to wealth and fame, but we §0§can§1§ count at least one mega billionaire among us.",
+      "translation": "Lex 由 Mike Lesk 和 Eric Schmidt 创建。是的，就是担任谷歌执行董事长的埃里克·施密特。我并不是说编程语言是通往财富和名誉的必经之路，但我们§0§可以§1§算出我们当中至少有一位超级亿万富翁。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Since our goal is to understand how a scanner does what it does, we won’t be delegating that task. We’re about handcrafted goods.",
+      "translation": "由于我们的目标是了解扫描器如何执行其操作，因此我们不会委派该任务。我们经营的是手工制品。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§The Scanner Class§2§",
+      "translation": "§0§§1§Scanner 类§2§",
+      "placeholders": [
+        "<a href=\"#the-scanner-class\" id=\"the-scanner-class\">",
+        "<small>4&#8202;.&#8202;4</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Without further ado, let’s make ourselves a scanner.",
+      "translation": "话不多说，我们来实现一个扫描器。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Scanner.java§1§§2§ create new file",
+      "translation": "§0§lox/Scanner.java§1§ §2§创建新文件",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§lox/Scanner.java§1§, create new file",
+      "translation": "§0§lox/Scanner.java§1§，创建新文件",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "I know static imports are considered bad style by some, but they save me from having to sprinkle §0§ all over the scanner and parser. Forgive me, but every character counts in a book.",
+      "translation": "我知道静态导入被一些人认为是不好的风格，但它们使我不必在扫描器和语法分析器上撒满 §0§。请原谅我，但书中的每个字符都很重要。",
+      "placeholders": [
+        "<code>TokenType.</code>"
+      ]
+    },
+    {
+      "source": "We store the raw source code as a simple string, and we have a list ready to fill with tokens we’re going to generate. The aforementioned loop that does that looks like this:",
+      "translation": "我们将原始源代码存储为一个简单的字符串，并且我们准备好了一个列表，可以用我们将要生成的词法单元来填充。前面提到的循环看起来像这样：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Scanner.java§1§§2§ add after §3§Scanner§4§()",
+      "translation": "§0§lox/Scanner.java§1§ §2§在§3§Scanner§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Scanner.java§1§, add after §2§Scanner§3§()",
+      "translation": "§0§lox/Scanner.java§1§，添加在 §2§Scanner§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The scanner works its way through the source code, adding tokens until it runs out of characters. Then it appends one final “end of file” token. That isn’t strictly needed, but it makes our parser a little cleaner.",
+      "translation": "扫描器通过源代码工作，添加词法单元直到用完字符。然后它附加最后一个“文件结尾”词法单元。这并不是严格需要的，但它使我们的语法分析器更干净一些。",
+      "placeholders": []
+    },
+    {
+      "source": "This loop depends on a couple of fields to keep track of where the scanner is in the source code.",
+      "translation": "该循环依赖于几个字段来跟踪扫描器在源代码中的位置。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Scanner.java§1§§2§ in class §3§Scanner§4§",
+      "translation": "§0§lox/Scanner.java§1§§2§ 类 §3§Scanner§4§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Scanner.java§1§, in class §2§Scanner§3§",
+      "translation": "§0§lox/Scanner.java§1§，§2§Scanner§3§ 类",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The §0§ and §1§ fields are offsets that index into the string. The §2§ field points to the first character in the lexeme being scanned, and §3§ points at the character currently being considered. The §4§ field tracks what source line §5§ is on so we can produce tokens that know their location.",
+      "translation": "§0§ 和 §1§ 字段是索引到字符串中的偏移量。 §2§ 字段指向正在扫描的词素中的第一个字符，§3§ 指向当前正在考虑的字符。 §4§ 字段跟踪 §5§ 所在的源代码行，以便我们可以生成知道其位置的词法单元。",
+      "placeholders": [
+        "<code>start</code>",
+        "<code>current</code>",
+        "<code>start</code>",
+        "<code>current</code>",
+        "<code>line</code>",
+        "<code>current</code>"
+      ]
+    },
+    {
+      "source": "Then we have one little helper function that tells us if we’ve consumed all the characters.",
+      "translation": "然后我们有一个小辅助函数来告诉我们是否已经消耗了所有字符。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Scanner.java§1§§2§ add after §3§scanTokens§4§()",
+      "translation": "§0§lox/Scanner.java§1§ §2§在§3§scanTokens§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Scanner.java§1§, add after §2§scanTokens§3§()",
+      "translation": "§0§lox/Scanner.java§1§，添加在 §2§scanTokens§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§§1§Recognizing Lexemes§2§",
+      "translation": "§0§§1§识别词素§2§",
+      "placeholders": [
+        "<a href=\"#recognizing-lexemes\" id=\"recognizing-lexemes\">",
+        "<small>4&#8202;.&#8202;5</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "In each turn of the loop, we scan a single token. This is the real heart of the scanner. We’ll start simple. Imagine if every lexeme were only a single character long. All you would need to do is consume the next character and pick a token type for it. Several lexemes §0§are§1§ only a single character in Lox, so let’s start with those.",
+      "translation": "每轮循环，我们扫描一个词法单元。这是扫描器真正的核心。先从简单的情况开始。假设每个词素都只有一个字符长，你只需消耗下一个字符，再为它选择词法单元类型即可。Lox 中有些词素§0§确实§1§只有一个字符，我们就从它们开始。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Scanner.java§1§§2§ add after §3§scanTokens§4§()",
+      "translation": "§0§lox/Scanner.java§1§ §2§在§3§scanTokens§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Scanner.java§1§, add after §2§scanTokens§3§()",
+      "translation": "§0§lox/Scanner.java§1§，添加在 §2§scanTokens§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Wondering why §0§ isn’t in here? Don’t worry, we’ll get to it.",
+      "translation": "想知道为什么 §0§ 不在这里？别担心，我们会解决的。",
+      "placeholders": [
+        "<code>/</code>"
+      ]
+    },
+    {
+      "source": "Again, we need a couple of helper methods.",
+      "translation": "同样，我们需要几个辅助方法。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Scanner.java§1§§2§ add after §3§isAtEnd§4§()",
+      "translation": "§0§lox/Scanner.java§1§ §2§在§3§isAtEnd§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Scanner.java§1§, add after §2§isAtEnd§3§()",
+      "translation": "§0§lox/Scanner.java§1§，添加在 §2§isAtEnd§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The §0§ method consumes the next character in the source file and returns it. Where §1§ is for input, §2§ is for output. It grabs the text of the current lexeme and creates a new token for it. We’ll use the other overload to handle tokens with literal values soon.",
+      "translation": "§0§ 方法消耗源文件中的下一个字符并返回它。其中 §1§ 为输入，§2§ 为输出。它获取当前词素的文本并为其创建一个新的词法单元。我们很快将使用其他重载来处理词法单元和字面量值。",
+      "placeholders": [
+        "<code>advance()</code>",
+        "<code>advance()</code>",
+        "<code>addToken()</code>"
+      ]
+    },
+    {
+      "source": "§0§§1§Lexical errors§2§",
+      "translation": "§0§§1§词法错误§2§",
+      "placeholders": [
+        "<a href=\"#lexical-errors\" id=\"lexical-errors\">",
+        "<small>4&#8202;.&#8202;5&#8202;.&#8202;1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Before we get too far in, let’s take a moment to think about errors at the lexical level. What happens if a user throws a source file containing some characters Lox doesn’t use, like §0§, at our interpreter? Right now, those characters get silently discarded. They aren’t used by the Lox language, but that doesn’t mean the interpreter can pretend they aren’t there. Instead, we report an error.",
+      "translation": "在深入讨论之前，让我们花点时间考虑一下词法层面的错误。如果用户在我们的解释器中抛出包含 Lox 不使用的某些字符（例如 §0§）的源文件，会发生什么情况？现在，这些字符被默默地丢弃了。 Lox 语言不使用它们，但这并不意味着解释器可以假装它们不存在。相反，我们会报告错误。",
+      "placeholders": [
+        "<code>@#^</code>"
+      ]
+    },
+    {
+      "source": "§0§lox/Scanner.java§1§§2§ in §3§scanToken§4§()",
+      "translation": "§0§lox/Scanner.java§1§ §2§ 在 §3§scanToken§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Scanner.java§1§, in §2§scanToken§3§()",
+      "translation": "§0§lox/Scanner.java§1§，在 §2§scanToken§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Note that the erroneous character is still §0§consumed§1§ by the earlier call to §2§. That’s important so that we don’t get stuck in an infinite loop.",
+      "translation": "注意，错误的字符仍然已被§0§消耗§1§，这是之前调用 §2§ 时完成的。这很重要，才能避免陷入死循环。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<code>advance()</code>"
+      ]
+    },
+    {
+      "source": "Note also that we §0§§1§keep scanning§2§§3§. There may be other errors later in the program. It gives our users a better experience if we detect as many of those as possible in one go. Otherwise, they see one tiny error and fix it, only to have the next error appear, and so on. Syntax error Whac-A-Mole is no fun.",
+      "translation": "另请注意，我们§0§§1§保留词法分析§2§§3§。程序稍后可能还会出现其他错误。如果我们一次性检测到尽可能多的问题，它会给我们的用户带来更好的体验。否则，他们会看到一个微小的错误并修复它，但只会出现下一个错误，依此类推。 语法错误打地鼠并不好玩。",
+      "placeholders": [
+        "<span name=\"shotgun\">",
+        "<em>",
+        "</em>",
+        "</span>"
+      ]
+    },
+    {
+      "source": "(Don’t worry. Since §0§ gets set, we’ll never try to §1§execute§2§ any of the code, even though we keep going and scan the rest of it.)",
+      "translation": "（别担心。由于 §0§ 已设置，我们永远不会尝试§1§执行§2§任何代码，即使我们继续扫描其余部分。）",
+      "placeholders": [
+        "<code>hadError</code>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The code reports each invalid character separately, so this shotguns the user with a blast of errors if they accidentally paste a big blob of weird text. Coalescing a run of invalid characters into a single error would give a nicer user experience.",
+      "translation": "该代码分别报告每个无效字符，因此如果用户不小心粘贴了一大块奇怪的文本，就会给用户带来一系列错误。将一系列无效字符合并为一个错误将提供更好的用户体验。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§Operators§2§",
+      "translation": "§0§§1§运算符§2§",
+      "placeholders": [
+        "<a href=\"#operators\" id=\"operators\">",
+        "<small>4&#8202;.&#8202;5&#8202;.&#8202;2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "We have single-character lexemes working, but that doesn’t cover all of Lox’s operators. What about §0§? It’s a single character, right? Sometimes, yes, but if the very next character is an equals sign, then we should instead create a §1§ lexeme. Note that the §2§ and §3§ are §4§not§5§ two independent operators. You can’t write §6§ in Lox and have it behave like an inequality operator. That’s why we need to scan §7§ as a single lexeme. Likewise, §8§, §9§, and §10§ can all be followed by §11§ to create the other equality and comparison operators.",
+      "translation": "单字符词素已经能用了，但还没有覆盖 Lox 的全部运算符。§0§ 呢？它是单个字符，对吧？有时确实如此，但如果紧接着的字符是等号，我们就应该生成 §1§ 词素。注意，§2§ 和 §3§ §4§不是§5§两个独立的运算符。在 Lox 中，不能写成 §6§ 并指望它像不等运算符一样工作。因此，我们必须将 §7§ 扫描为单个词素。同样，§8§、§9§ 和 §10§ 后面也都可以接 §11§，组成其他相等和比较运算符。",
+      "placeholders": [
+        "<code>!</code>",
+        "<code>!=</code>",
+        "<code>!</code>",
+        "<code>=</code>",
+        "<em>",
+        "</em>",
+        "<code>!   =</code>",
+        "<code>!=</code>",
+        "<code>&lt;</code>",
+        "<code>&gt;</code>",
+        "<code>=</code>",
+        "<code>=</code>"
+      ]
+    },
+    {
+      "source": "For all of these, we need to look at the second character.",
+      "translation": "对于所有这些，我们需要看看第二个字符。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Scanner.java§1§§2§ in §3§scanToken§4§()",
+      "translation": "§0§lox/Scanner.java§1§ §2§ 在 §3§scanToken§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Scanner.java§1§, in §2§scanToken§3§()",
+      "translation": "§0§lox/Scanner.java§1§，在 §2§scanToken§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Those cases use this new method:",
+      "translation": "这些分支使用下面这个新方法：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Scanner.java§1§§2§ add after §3§scanToken§4§()",
+      "translation": "§0§lox/Scanner.java§1§ §2§在§3§scanToken§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Scanner.java§1§, add after §2§scanToken§3§()",
+      "translation": "§0§lox/Scanner.java§1§，添加在 §2§scanToken§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "It’s like a conditional §0§. We only consume the current character if it’s what we’re looking for.",
+      "translation": "它就像一个带条件的 §0§。只有当前字符符合我们的要求时，才会消耗它。",
+      "placeholders": [
+        "<code>advance()</code>"
+      ]
+    },
+    {
+      "source": "Using §0§, we recognize these lexemes in two stages. When we reach, for example, §1§, we jump to its switch case. That means we know the lexeme §2§starts§3§ with §4§. Then we look at the next character to determine if we’re on a §5§ or merely a §6§.",
+      "translation": "利用 §0§，我们分两步识别这些词素。例如，遇到 §1§ 时，就跳到对应的 switch 分支。这说明词素§2§始于§3§ §4§。随后，查看下一个字符，判断是 §5§，还是仅仅一个 §6§。",
+      "placeholders": [
+        "<code>match()</code>",
+        "<code>!</code>",
+        "<em>",
+        "</em>",
+        "<code>!</code>",
+        "<code>!=</code>",
+        "<code>!</code>"
+      ]
+    },
+    {
+      "source": "§0§§1§Longer Lexemes§2§",
+      "translation": "§0§§1§更长的词素§2§",
+      "placeholders": [
+        "<a href=\"#longer-lexemes\" id=\"longer-lexemes\">",
+        "<small>4&#8202;.&#8202;6</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "We’re still missing one operator: §0§ for division. That character needs a little special handling because comments begin with a slash too.",
+      "translation": "我们仍然缺少一个运算符：§0§ 用于除法。该字符需要一些特殊处理，因为注释也以斜杠开头。",
+      "placeholders": [
+        "<code>/</code>"
+      ]
+    },
+    {
+      "source": "§0§lox/Scanner.java§1§§2§ in §3§scanToken§4§()",
+      "translation": "§0§lox/Scanner.java§1§ §2§ 在 §3§scanToken§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Scanner.java§1§, in §2§scanToken§3§()",
+      "translation": "§0§lox/Scanner.java§1§，在 §2§scanToken§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "This is similar to the other two-character operators, except that when we find a second §0§, we don’t end the token yet. Instead, we keep consuming characters until we reach the end of the line.",
+      "translation": "这与其他双字符运算符类似，只不过当我们找到第二个 §0§ 时，我们还没有结束词法单元。相反，我们会继续消耗字符，直到到达行尾。",
+      "placeholders": [
+        "<code>/</code>"
+      ]
+    },
+    {
+      "source": "This is our general strategy for handling longer lexemes. After we detect the beginning of one, we shunt over to some lexeme-specific code that keeps eating characters until it sees the end.",
+      "translation": "这就是处理较长词素的一般策略。检测到词素的开头后，就转到针对该词素的代码，持续消耗字符，直到遇到它的结尾。",
+      "placeholders": []
+    },
+    {
+      "source": "We’ve got another helper:",
+      "translation": "我们还有一个辅助方法：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Scanner.java§1§§2§ add after §3§match§4§()",
+      "translation": "§0§lox/Scanner.java§1§ §2§在§3§match§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Scanner.java§1§, add after §2§match§3§()",
+      "translation": "§0§lox/Scanner.java§1§，添加在 §2§match§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "It’s sort of like §0§, but doesn’t consume the character. This is called §1§§2§lookahead§3§§4§. Since it only looks at the current unconsumed character, we have §5§one character of lookahead§6§. The smaller this number is, generally, the faster the scanner runs. The rules of the lexical grammar dictate how much lookahead we need. Fortunately, most languages in wide use peek only one or two characters ahead.",
+      "translation": "它有点像 §0§，但不会消耗字符。这叫作§1§§2§向前看§3§§4§。因为它只查看当前尚未消耗的字符，所以我们的§5§向前看距离是一个字符§6§。通常，这个距离越小，扫描器运行得越快。词法文法的规则决定了需要向前看多远。好在，大多数广泛使用的语言只需向前看一两个字符。",
+      "placeholders": [
+        "<code>advance()</code>",
+        "<span name=\"match\">",
+        "<strong>",
+        "</strong>",
+        "</span>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Technically, §0§ is doing lookahead too. §1§ and §2§ are the fundamental operators and §3§ combines them.",
+      "translation": "从技术上讲，§0§ 也在进行前瞻。 §1§ 和 §2§ 是运算符的基础，§3§ 将它们结合起来。",
+      "placeholders": [
+        "<code>match()</code>",
+        "<code>advance()</code>",
+        "<code>peek()</code>",
+        "<code>match()</code>"
+      ]
+    },
+    {
+      "source": "Comments are lexemes, but they aren’t meaningful, and the parser doesn’t want to deal with them. So when we reach the end of the comment, we §0§don’t§1§ call §2§. When we loop back around to start the next lexeme, §3§ gets reset and the comment’s lexeme disappears in a puff of smoke.",
+      "translation": "注释也是词素，但没有语义，语法分析器不想处理它们。因此，到达注释末尾时，我们§0§不§1§调用 §2§。下一轮循环开始扫描下一个词素时，§3§ 会重置，注释的词素便消失得无影无踪。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<code>addToken()</code>",
+        "<code>start</code>"
+      ]
+    },
+    {
+      "source": "While we’re at it, now’s a good time to skip over those other meaningless characters: newlines and whitespace.",
+      "translation": "当我们这样做时，现在是跳过那些其他无意义字符的好时机：换行符和空格。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Scanner.java§1§§2§ in §3§scanToken§4§()",
+      "translation": "§0§lox/Scanner.java§1§ §2§ 在 §3§scanToken§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Scanner.java§1§, in §2§scanToken§3§()",
+      "translation": "§0§lox/Scanner.java§1§，在 §2§scanToken§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "When encountering whitespace, we simply go back to the beginning of the scan loop. That starts a new lexeme §0§after§1§ the whitespace character. For newlines, we do the same thing, but we also increment the line counter. (This is why we used §2§ to find the newline ending a comment instead of §3§. We want that newline to get us here so we can update §4§.)",
+      "translation": "遇到空白时，我们直接回到扫描循环的开头。这样，会在空白字符§0§之后§1§开始一个新的词素。对于换行符，也做同样的处理，但还会递增行计数器。（这就是为什么用 §2§ 查找结束注释的换行符，而不是 §3§。我们希望那个换行符能进入这里，从而更新 §4§。）",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<code>peek()</code>",
+        "<code>match()</code>",
+        "<code>line</code>"
+      ]
+    },
+    {
+      "source": "Our scanner is getting smarter. It can handle fairly free-form code like:",
+      "translation": "我们的扫描器变得越来越聪明。它可以处理相当自由格式的代码，例如：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§String literals§2§",
+      "translation": "§0§§1§字符串字面量§2§",
+      "placeholders": [
+        "<a href=\"#string-literals\" id=\"string-literals\">",
+        "<small>4&#8202;.&#8202;6&#8202;.&#8202;1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Now that we’re comfortable with longer lexemes, we’re ready to tackle literals. We’ll do strings first, since they always begin with a specific character, §0§.",
+      "translation": "现在我们已经习惯了更长的词素，我们准备好处理字面量了。我们将首先处理字符串，因为它们总是以特定字符 §0§ 开头。",
+      "placeholders": [
+        "<code>\"</code>"
+      ]
+    },
+    {
+      "source": "§0§lox/Scanner.java§1§§2§ in §3§scanToken§4§()",
+      "translation": "§0§lox/Scanner.java§1§ §2§ 在 §3§scanToken§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Scanner.java§1§, in §2§scanToken§3§()",
+      "translation": "§0§lox/Scanner.java§1§，在 §2§scanToken§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "That calls:",
+      "translation": "它会调用：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Scanner.java§1§§2§ add after §3§scanToken§4§()",
+      "translation": "§0§lox/Scanner.java§1§ §2§在§3§scanToken§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Scanner.java§1§, add after §2§scanToken§3§()",
+      "translation": "§0§lox/Scanner.java§1§，添加在 §2§scanToken§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Like with comments, we consume characters until we hit the §0§ that ends the string. We also gracefully handle running out of input before the string is closed and report an error for that.",
+      "translation": "与注释一样，我们会消耗字符，直到到达字符串结尾的 §0§。我们还会在字符串关闭之前优雅地处理输入不足的情况，并为此报告错误。",
+      "placeholders": [
+        "<code>\"</code>"
+      ]
+    },
+    {
+      "source": "For no particular reason, Lox supports multi-line strings. There are pros and cons to that, but prohibiting them was a little more complex than allowing them, so I left them in. That does mean we also need to update §0§ when we hit a newline inside a string.",
+      "translation": "没有特殊原因，Lox 支持多行字符串。这有优点和缺点，但禁止它们比允许它们更复杂一些，所以我把它们留在了里面。这确实意味着当我们在字符串中遇到换行符时，我们还需要更新 §0§。",
+      "placeholders": [
+        "<code>line</code>"
+      ]
+    },
+    {
+      "source": "Finally, the last interesting bit is that when we create the token, we also produce the actual string §0§value§1§ that will be used later by the interpreter. Here, that conversion only requires a §2§ to strip off the surrounding quotes. If Lox supported escape sequences like §3§, we’d unescape those here.",
+      "translation": "最后，最后一个有趣的地方是，当我们创建词法单元时，我们还会生成实际的字符串 §0§value§1§，稍后将由解释器使用。在这里，该转换仅需要 §2§ 来去掉周围的引号。如果 Lox 支持像 §3§ 这样的转义序列，我们会在这里取消转义它们。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<code>substring()</code>",
+        "<code>\\n</code>"
+      ]
+    },
+    {
+      "source": "§0§§1§Number literals§2§",
+      "translation": "§0§§1§数字字面量§2§",
+      "placeholders": [
+        "<a href=\"#number-literals\" id=\"number-literals\">",
+        "<small>4&#8202;.&#8202;6&#8202;.&#8202;2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "All numbers in Lox are floating point at runtime, but both integer and decimal literals are supported. A number literal is a series of §0§digits§1§ optionally followed by a §2§ and one or more trailing digits.",
+      "translation": "Lox 中的所有数字在运行时都是浮点，但支持整数和小数字面量。数字字面量是一系列§0§数字§1§（可选地后跟 §2§ 和一个或多个尾随数字）。",
+      "placeholders": [
+        "<span\nname=\"minus\">",
+        "</span>",
+        "<code>.</code>"
+      ]
+    },
+    {
+      "source": "Since we look only for a digit to start a number, that means §0§ is not a number §1§literal§2§. Instead, §3§, is an §4§expression§5§ that applies §6§ to the number literal §7§. In practice, the result is the same, though it has one interesting edge case if we were to add method calls on numbers. Consider:",
+      "translation": "因为只有遇到数字字符才开始扫描数字，所以 §0§ 并不是数字§1§字面量§2§。§3§ 实际上是一个§4§表达式§5§，将 §6§ 作用于数字字面量 §7§。实际结果相同，不过，如果增加对数字的方法调用，就会出现一个有趣的边界情况。考虑：",
+      "placeholders": [
+        "<code>-123</code>",
+        "<em>",
+        "</em>",
+        "<code>-123</code>",
+        "<em>",
+        "</em>",
+        "<code>-</code>",
+        "<code>123</code>"
+      ]
+    },
+    {
+      "source": "This prints §0§ because negation has lower precedence than method calls. We could fix that by making §1§ part of the number literal. But then consider:",
+      "translation": "这将打印 §0§，因为否定的优先级低于方法调用。我们可以通过将 §1§ 作为数字字面量的一部分来解决这个问题。但随后考虑一下：",
+      "placeholders": [
+        "<code>-123</code>",
+        "<code>-</code>"
+      ]
+    },
+    {
+      "source": "This still produces §0§, so now the language seems inconsistent. No matter what you do, some case ends up weird.",
+      "translation": "这仍然会产生 §0§，所以现在语言看起来不一致。无论你做什么，有些情况最终都会变得奇怪。",
+      "placeholders": [
+        "<code>-123</code>"
+      ]
+    },
+    {
+      "source": "We don’t allow a leading or trailing decimal point, so these are both invalid:",
+      "translation": "我们不允许有前导或尾随小数点，因此这些都是无效的：",
+      "placeholders": []
+    },
+    {
+      "source": "We could easily support the former, but I left it out to keep things simple. The latter gets weird if we ever want to allow methods on numbers like §0§.",
+      "translation": "我们可以轻松支持前者，但为了简单起见，我将其省略。如果我们想要在 §0§ 这样的数字上允许方法，后者会变得很奇怪。",
+      "placeholders": [
+        "<code>123.sqrt()</code>"
+      ]
+    },
+    {
+      "source": "To recognize the beginning of a number lexeme, we look for any digit. It’s kind of tedious to add cases for every decimal digit, so we’ll stuff it in the default case instead.",
+      "translation": "要识别数字词素的开头，就查找数字字符。为每个十进制数字分别添加分支有点繁琐，所以我们把它放到 default 分支中处理。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Scanner.java§1§§2§ in §3§scanToken§4§()§5§ replace 1 line",
+      "translation": "§0§lox/Scanner.java§1§§2§中的§3§scanToken§4§()§5§替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§lox/Scanner.java§1§, in §2§scanToken§3§(), replace 1 line",
+      "translation": "§0§lox/Scanner.java§1§，在§2§scanToken§3§()中，替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "This relies on this little utility:",
+      "translation": "这依赖于这个小实用程序：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Scanner.java§1§§2§ add after §3§peek§4§()",
+      "translation": "§0§lox/Scanner.java§1§ §2§在§3§peek§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Scanner.java§1§, add after §2§peek§3§()",
+      "translation": "§0§lox/Scanner.java§1§，添加在 §2§peek§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The Java standard library provides §0§§1§§2§, which seems like a good fit. Alas, that method allows things like Devanagari digits, full-width numbers, and other funny stuff we don’t want.",
+      "translation": "Java 标准库提供了 §0§§1§§2§，这看起来很合适。唉，方法允许使用梵文数字、全角数字和其他我们不想要的有趣的东西。",
+      "placeholders": [
+        "<a href=\"http://docs.oracle.com/javase/7/docs/api/java/lang/Character.html#isDigit(char)\">",
+        "<code>Character.isDigit()</code>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Once we know we are in a number, we branch to a separate method to consume the rest of the literal, like we do with strings.",
+      "translation": "一旦我们知道我们在一个数字中，我们就会分支到一个单独的方法来消耗字面量的其余部分，就像我们处理字符串一样。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Scanner.java§1§§2§ add after §3§scanToken§4§()",
+      "translation": "§0§lox/Scanner.java§1§ §2§在§3§scanToken§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Scanner.java§1§, add after §2§scanToken§3§()",
+      "translation": "§0§lox/Scanner.java§1§，添加在 §2§scanToken§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "We consume as many digits as we find for the integer part of the literal. Then we look for a fractional part, which is a decimal point (§0§) followed by at least one digit. If we do have a fractional part, again, we consume as many digits as we can find.",
+      "translation": "对于字面量的整数部分，我们使用了尽可能多的数字。然后我们寻找小数部分，它是小数点（§0§）后跟至少一位数字。如果我们确实有小数部分，我们会再次消耗尽可能多的数字。",
+      "placeholders": [
+        "<code>.</code>"
+      ]
+    },
+    {
+      "source": "Looking past the decimal point requires a second character of lookahead since we don’t want to consume the §0§ until we’re sure there is a digit §1§after§2§ it. So we add:",
+      "translation": "要看到小数点后面的字符，就必须向前看第二个字符，因为我们不希望消耗 §0§，直到确认它§1§后面§2§确实有一个数字。因此，加入：",
+      "placeholders": [
+        "<code>.</code>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Scanner.java§1§§2§ add after §3§peek§4§()",
+      "translation": "§0§lox/Scanner.java§1§ §2§在§3§peek§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Scanner.java§1§, add after §2§peek§3§()",
+      "translation": "§0§lox/Scanner.java§1§，添加在 §2§peek§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "I could have made §0§ take a parameter for the number of characters ahead to look instead of defining two functions, but that would allow §1§arbitrarily§2§ far lookahead. Providing these two functions makes it clearer to a reader of the code that our scanner looks ahead at most two characters.",
+      "translation": "我本可以给 §0§ 增加一个形参，指定向前查看多少个字符，而不是定义两个函数；但这样就允许向前查看§1§任意§2§远的位置。提供这两个函数，可以让代码读者明确知道：扫描器最多向前查看两个字符。",
+      "placeholders": [
+        "<code>peek()</code>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Finally, we convert the lexeme to its numeric value. Our interpreter uses Java’s §0§ type to represent numbers, so we produce a value of that type. We’re using Java’s own parsing method to convert the lexeme to a real Java double. We could implement that ourselves, but, honestly, unless you’re trying to cram for an upcoming programming interview, it’s not worth your time.",
+      "translation": "最后，我们将词素转换为其数值。我们的解释器使用 Java 的 §0§ 类型来表示数字，因此我们生成该类型的值。我们使用 Java 自己的语法分析方法将词素转换为真正的 Java 双精度。我们可以自己实现这一点，但是，说实话，除非你想临时抱佛脚准备即将到来的编程面试，否则这不值得你花时间。",
+      "placeholders": [
+        "<code>Double</code>"
+      ]
+    },
+    {
+      "source": "The remaining literals are Booleans and §0§, but we handle those as keywords, which gets us to§1§ . . . §2§",
+      "translation": "剩余的字面量是布尔值和 §0§，但我们将它们处理为关键字，这使我们能够§1§ …… §2§",
+      "placeholders": [
+        "<code>nil</code>",
+        "<span class=\"ellipse\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "§0§§1§Reserved Words and Identifiers§2§",
+      "translation": "§0§§1§保留字与标识符§2§",
+      "placeholders": [
+        "<a href=\"#reserved-words-and-identifiers\" id=\"reserved-words-and-identifiers\">",
+        "<small>4&#8202;.&#8202;7</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Our scanner is almost done. The only remaining pieces of the lexical grammar to implement are identifiers and their close cousins, the reserved words. You might think we could match keywords like §0§ in the same way we handle multiple-character operators like §1§.",
+      "translation": "我们的扫描器快完成了。词法文法中唯一要实现的剩余部分是标识符及其近亲，即保留字。你可能认为我们可以像处理 §0§ 那样匹配关键字，就像处理 §1§ 那样的多字符运算符一样。",
+      "placeholders": [
+        "<code>or</code>",
+        "<code>&lt;=</code>"
+      ]
+    },
+    {
+      "source": "Consider what would happen if a user named a variable §0§. The scanner would see the first two letters, §1§, and immediately emit an §2§ keyword token. This gets us to an important principle called §3§§4§maximal munch§5§§6§. When two lexical grammar rules can both match a chunk of code that the scanner is looking at, §7§whichever one matches the most characters wins§8§.",
+      "translation": "考虑用户把变量命名为 §0§ 时会发生什么。扫描器会看到前两个字母 §1§，立即生成一个 §2§ 关键字词法单元。这引出了一个重要原则，称为§3§§4§最长匹配§5§§6§：当两条词法文法规则都能匹配扫描器正在查看的代码片段时，§7§匹配字符最多的规则获胜§8§。",
+      "placeholders": [
+        "<code>orchid</code>",
+        "<code>or</code>",
+        "<code>or</code>",
+        "<span\nname=\"maximal\">",
+        "<strong>",
+        "</strong>",
+        "</span>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "That rule states that if we can match §0§ as an identifier and §1§ as a keyword, then the former wins. This is also why we tacitly assumed, previously, that §2§ should be scanned as a single §3§ token and not §4§ followed by §5§.",
+      "translation": "该规则规定，如果我们可以将 §0§ 匹配为标识符，将 §1§ 匹配为关键字，则前者获胜。这也是为什么我们之前默认 §2§ 应被扫描为单个 §3§ 词法单元，而不是 §4§ 后跟 §5§。",
+      "placeholders": [
+        "<code>orchid</code>",
+        "<code>or</code>",
+        "<code>&lt;=</code>",
+        "<code>&lt;=</code>",
+        "<code>&lt;</code>",
+        "<code>=</code>"
+      ]
+    },
+    {
+      "source": "Consider this nasty bit of C code:",
+      "translation": "考虑一下 C 这段令人讨厌的代码：",
+      "placeholders": []
+    },
+    {
+      "source": "Is it valid? That depends on how the scanner splits the lexemes. What if the scanner sees it like this:",
+      "translation": "有效吗？这取决于扫描器如何拆分词素。如果扫描器看到的是这样的怎么办：",
+      "placeholders": []
+    },
+    {
+      "source": "Then it could be parsed. But that would require the scanner to know about the grammatical structure of the surrounding code, which entangles things more than we want. Instead, the maximal munch rule says that it is §0§always§1§ scanned like:",
+      "translation": "然后就可以解析了。但这需要扫描器了解周围代码的语法结构，这比我们想要的更复杂。相反，最大咀嚼规则表示它§0§总是§1§被扫描，如下所示：",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "It scans it that way even though doing so leads to a syntax error later in the parser.",
+      "translation": "它会以这种方式扫描它，即使这样做会导致语法错误稍后出现在语法分析器中。",
+      "placeholders": []
+    },
+    {
+      "source": "Maximal munch means we can’t easily detect a reserved word until we’ve reached the end of what might instead be an identifier. After all, a reserved word §0§is§1§ an identifier, it’s just one that has been claimed by the language for its own use. That’s where the term §2§reserved word§3§ comes from.",
+      "translation": "最大咀嚼意味着我们无法轻易检测到保留字，直到我们到达可能是标识符的末尾。毕竟，保留字§0§是§1§一个标识符，它只是该语言已声明供自己使用的一个。这就是术语§2§保留词§3§的由来。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<strong>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "So we begin by assuming any lexeme starting with a letter or underscore is an identifier.",
+      "translation": "因此，我们首先假设任何以字母或下划线开头的词素都是标识符。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Scanner.java§1§§2§ in §3§scanToken§4§()",
+      "translation": "§0§lox/Scanner.java§1§ §2§ 在 §3§scanToken§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Scanner.java§1§, in §2§scanToken§3§()",
+      "translation": "§0§lox/Scanner.java§1§，在 §2§scanToken§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The rest of the code lives over here:",
+      "translation": "其余代码位于此处：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Scanner.java§1§§2§ add after §3§scanToken§4§()",
+      "translation": "§0§lox/Scanner.java§1§ §2§在§3§scanToken§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Scanner.java§1§, add after §2§scanToken§3§()",
+      "translation": "§0§lox/Scanner.java§1§，添加在 §2§scanToken§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "We define that in terms of these helpers:",
+      "translation": "我们根据这些助手来定义：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Scanner.java§1§§2§ add after §3§peekNext§4§()",
+      "translation": "§0§lox/Scanner.java§1§ §2§在§3§peekNext§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Scanner.java§1§, add after §2§peekNext§3§()",
+      "translation": "§0§lox/Scanner.java§1§，添加在 §2§peekNext§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "That gets identifiers working. To handle keywords, we see if the identifier’s lexeme is one of the reserved words. If so, we use a token type specific to that keyword. We define the set of reserved words in a map.",
+      "translation": "这使得标识符正常工作。为了处理关键字，我们看看标识符的词素是否是保留字之一。如果是这样，我们使用特定于该关键字的词法单元类型。我们在映射中定义保留字集。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Scanner.java§1§§2§ in class §3§Scanner§4§",
+      "translation": "§0§lox/Scanner.java§1§§2§ 类 §3§Scanner§4§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§lox/Scanner.java§1§, in class §2§Scanner§3§",
+      "translation": "§0§lox/Scanner.java§1§，§2§Scanner§3§ 类",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Then, after we scan an identifier, we check to see if it matches anything in the map.",
+      "translation": "然后，在扫描标识符后，我们检查它是否与映射中的任何内容匹配。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Scanner.java§1§§2§ in §3§identifier§4§()§5§ replace 1 line",
+      "translation": "§0§lox/Scanner.java§1§§2§中的§3§identifier§4§()§5§替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§lox/Scanner.java§1§, in §2§identifier§3§(), replace 1 line",
+      "translation": "§0§lox/Scanner.java§1§，在§2§identifier§3§()中，替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "If so, we use that keyword’s token type. Otherwise, it’s a regular user-defined identifier.",
+      "translation": "如果是这样，我们使用关键字的词法单元类型。否则，它是常规的用户定义的标识符。",
+      "placeholders": []
+    },
+    {
+      "source": "And with that, we now have a complete scanner for the entire Lox lexical grammar. Fire up the REPL and type in some valid and invalid code. Does it produce the tokens you expect? Try to come up with some interesting edge cases and see if it handles them as it should.",
+      "translation": "这样，我们现在就有了整个 Lox 词法文法的完整扫描器。启动 REPL 并输入一些有效和无效的代码。它会产生你期望的词法单元吗？尝试提出一些有趣的边缘情况，看看它是否能按应有的方式处理它们。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§Challenges§1§",
+      "translation": "§0§练习§1§",
+      "placeholders": [
+        "<a href=\"#challenges\" id=\"challenges\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "The lexical grammars of Python and Haskell are not §0§regular§1§. What does that mean, and why aren’t they?",
+      "translation": "Python 和 Haskell 的词法文法不是§0§正则§1§。这意味着什么？为什么不是呢？",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Aside from separating tokens§0§—§1§distinguishing §2§ from §3§§4§—§5§spaces aren’t used for much in most languages. However, in a couple of dark corners, a space §6§does§7§ affect how code is parsed in CoffeeScript, Ruby, and the C preprocessor. Where and what effect does it have in each of those languages?",
+      "translation": "除了分隔词法单元§0§——§1§区分 §2§ 和 §3§§4§——§5§，空格在大多数语言中并没有太多使用。然而，在一些黑暗的角落，空格§6§确实§7§会影响 CoffeeScript、Ruby 和 C 预处理器中代码的解析方式。它对每种语言有什么影响？",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<code>print foo</code>",
+        "<code>printfoo</code>",
+        "<span class=\"em\">",
+        "</span>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Our scanner here, like most, discards comments and whitespace since those aren’t needed by the parser. Why might you want to write a scanner that does §0§not§1§ discard those? What would it be useful for?",
+      "translation": "和大多数扫描器一样，这里的扫描器会丢弃注释和空白，因为语法分析器不需要它们。为什么你可能想编写一个§0§不§1§丢弃它们的扫描器？它会有什么用途？",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Add support to Lox’s scanner for C-style §0§ block comments. Make sure to handle newlines in them. Consider allowing them to nest. Is adding support for nesting more work than you expected? Why?",
+      "translation": "为 Lox 的扫描器添加 C 风格的 §0§ 块注释支持。确保处理注释中的换行符。考虑允许注释嵌套。支持嵌套所需的工作是否比你预期的更多？为什么？",
+      "placeholders": [
+        "<code>/* ... */</code>"
+      ]
+    },
+    {
+      "source": "§0§Design Note: Implicit Semicolons§1§",
+      "translation": "§0§设计札记：隐式分号§1§",
+      "placeholders": [
+        "<a href=\"#design-note\" id=\"design-note\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Programmers today are spoiled for choice in languages and have gotten picky about syntax. They want their language to look clean and modern. One bit of syntactic lichen that almost every new language scrapes off (and some ancient ones like BASIC never had) is §0§ as an explicit statement terminator.",
+      "translation": "今天的程序员对语言的选择感到眼花缭乱，并对语法变得挑剔。他们希望自己的语言看起来干净、现代。几乎所有新语言都刮掉了一点句法地衣（而一些古老的语言，如 BASIC 从未有过），就是 §0§ 作为显式的语句终止符。",
+      "placeholders": [
+        "<code>;</code>"
+      ]
+    },
+    {
+      "source": "Instead, they treat a newline as a statement terminator where it makes sense to do so. The “where it makes sense” part is the challenging bit. While §0§most§1§ statements are on their own line, sometimes you need to spread a single statement across a couple of lines. Those intermingled newlines should not be treated as terminators.",
+      "translation": "相反，他们将换行符视为语句终止符，这样做是有意义的。 “有意义的地方”部分是具有挑战性的部分。虽然§0§大多数§1§ 语句都在自己的线路上，但有时你需要将单个语句分布在几条线路上。那些混合的换行符不应被视为终止符。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Most of the obvious cases where the newline should be ignored are easy to detect, but there are a handful of nasty ones:",
+      "translation": "大多数应忽略换行符的明显情况很容易检测到，但也有一些令人讨厌的情况：",
+      "placeholders": []
+    },
+    {
+      "source": "A return value on the next line:",
+      "translation": "下一行返回值：",
+      "placeholders": []
+    },
+    {
+      "source": "Is “value” the value being returned, or do we have a §0§ statement with   no value followed by an expression statement containing a string literal?",
+      "translation": "“value”是返回的值，还是我们有一个没有值的 §0§ 语句，后跟一个包含字符串字面量的表达式语句？",
+      "placeholders": [
+        "<code>return</code>"
+      ]
+    },
+    {
+      "source": "A parenthesized expression on the next line:",
+      "translation": "下一行带括号的表达式：",
+      "placeholders": []
+    },
+    {
+      "source": "Is this a call to §0§, or two expression statements, one   for §1§ and one for a parenthesized expression?",
+      "translation": "这是对 §0§ 的调用，还是两个表达式语句的调用，一个用于 §1§，一个用于带括号的表达式？",
+      "placeholders": [
+        "<code>func(parenthesized)</code>",
+        "<code>func</code>"
+      ]
+    },
+    {
+      "source": "A §0§ on the next line:",
+      "translation": "下一行是 §0§：",
+      "placeholders": [
+        "<code>-</code>"
+      ]
+    },
+    {
+      "source": "Is this §0§§1§—§2§an infix subtraction§3§—§4§or two expression   statements, one for §5§ and one to negate §6§?",
+      "translation": "这是 §0§§1§——§2§中缀减法§3§——§4§还是两个表达式语句，一个用于 §5§，另一个用于否定 §6§？",
+      "placeholders": [
+        "<code>first - second</code>",
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>",
+        "<code>first</code>",
+        "<code>second</code>"
+      ]
+    },
+    {
+      "source": "In all of these, either treating the newline as a separator or not would both produce valid code, but possibly not the code the user wants. Across languages, there is an unsettling variety of rules used to decide which newlines are separators. Here are a couple:",
+      "translation": "在所有这些中，无论是否将换行符视为分隔符都会产生有效的代码，但可能不是用户想要的代码。在各种语言中，有各种各样的规则用于决定哪些换行符是分隔符。这里有几个：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§Lua§1§ completely ignores newlines, but carefully controls its grammar such that no separator between statements is needed at all in most cases. This is perfectly legit:",
+      "translation": "§0§Lua§1§ 完全忽略换行符，但仔细控制其文法，以便在大多数情况下语句之间根本不需要分隔符。这是完全合法的：",
+      "placeholders": [
+        "<a href=\"https://www.lua.org/pil/1.1.html\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Lua avoids the §0§ problem by requiring a §1§ statement to be the very last statement in a block. If there is a value after §2§ before the keyword §3§, it §4§must§5§ be for the §6§. For the other two cases, they allow an explicit §7§ and expect users to use that. In practice, that almost never happens because there’s no point in a parenthesized or unary negation expression statement.",
+      "translation": "Lua 通过要求 §0§ 语句成为块中的最后一个语句来避免 §1§ 问题。如果 §2§ 之后、关键字 §3§ 之前有一个值，则它§4§必须§5§适用于 §6§。对于其他两种情况，它们允许显式 §7§ 并希望用户使用它。实际上，这种情况几乎不会发生，因为带括号或一元取负表达式语句没有意义。",
+      "placeholders": [
+        "<code>return</code>",
+        "<code>return</code>",
+        "<code>return</code>",
+        "<code>end</code>",
+        "<em>",
+        "</em>",
+        "<code>return</code>",
+        "<code>;</code>"
+      ]
+    },
+    {
+      "source": "§0§Go§1§ handles newlines in the scanner. If a newline appears following one of a handful of token types that are known to potentially end a statement, the newline is treated like a semicolon. Otherwise it is ignored. The Go team provides a canonical code formatter, §2§gofmt§3§, and the ecosystem is fervent about its use, which ensures that idiomatic styled code works well with this simple rule.",
+      "translation": "§0§Go§1§ 处理扫描器中的换行符。如果换行符出现在已知可能结束语句的少数词法单元类型之一之后，则换行符将被视为分号。否则它会被忽略。 Go 团队提供了一个规范的代码格式化程序 §2§gofmt§3§，并且生态系统热衷于使用它，这确保了惯用风格的代码能够很好地遵循这个简单的规则。",
+      "placeholders": [
+        "<a href=\"https://golang.org/ref/spec#Semicolons\">",
+        "</a>",
+        "<a href=\"https://golang.org/cmd/gofmt/\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§Python§1§ treats all newlines as significant unless an explicit backslash is used at the end of a line to continue it to the next line. However, newlines anywhere inside a pair of brackets (§2§, §3§, or §4§) are ignored. Idiomatic style strongly prefers the latter.",
+      "translation": "§0§Python§1§ 将所有换行符视为有效，除非在行末尾使用显式反斜杠以将其延续到下一行。但是，一对括号（§2§、§3§ 或 §4§）内任何位置的换行符都会被忽略。惯用风格强烈倾向于后者。",
+      "placeholders": [
+        "<a href=\"https://docs.python.org/3.5/reference/lexical_analysis.html#implicit-line-joining\">",
+        "</a>",
+        "<code>()</code>",
+        "<code>[]</code>",
+        "<code>{}</code>"
+      ]
+    },
+    {
+      "source": "This rule works well for Python because it is a highly statement-oriented language. In particular, Python’s grammar ensures a statement never appears inside an expression. C does the same, but many other languages which have a “lambda” or function literal syntax do not.",
+      "translation": "此规则适用于 Python，因为它是高度面向语句的语言。特别是，Python 的文法可确保语句永远不会出现在表达式内部。 C 执行相同的操作，但许多其他具有“lambda”或函数字面量语法的语言则没有。",
+      "placeholders": []
+    },
+    {
+      "source": "An example in JavaScript:",
+      "translation": "JavaScript 中的示例：",
+      "placeholders": []
+    },
+    {
+      "source": "Here, the §0§ §1§expression§2§ contains a function literal which in turn contains the §3§statement§4§ §5§.",
+      "translation": "这里，§0§ §1§表达式§2§ 包含一个函数字面量，而字面量又包含 §3§语句§4§ §5§。",
+      "placeholders": [
+        "<code>console.log()</code>",
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>",
+        "<code>statement();</code>"
+      ]
+    },
+    {
+      "source": "Python would need a different set of rules for implicitly joining lines if you could get back §0§into§1§ a §2§statement§3§ where newlines should become meaningful while still nested inside brackets.",
+      "translation": "如果仍然嵌套在括号内时，就能§0§重新进入§1§换行符应当有意义的§2§语句§3§，那么 Python 就需要另一套隐式连接行的规则。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<span name=\"lambda\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "And now you know why Python’s §0§ allows only a single expression body.",
+      "translation": "现在你知道为什么 Python 的 §0§ 只允许单个表达式主体了。",
+      "placeholders": [
+        "<code>lambda</code>"
+      ]
+    },
+    {
+      "source": "JavaScript’s “§0§automatic semicolon insertion§1§” rule is the real odd one. Where other languages assume most newlines §2§are§3§ meaningful and only a few should be ignored in multi-line statements, JS assumes the opposite. It treats all of your newlines as meaningless whitespace §4§unless§5§ it encounters a parse error. If it does, it goes back and tries turning the previous newline into a semicolon to get something grammatically valid.",
+      "translation": "JavaScript 的“§0§自动分号插入§1§”规则才是真正的异类。其他语言假定大多数换行符§2§有§3§意义，只有多行语句中的少数换行符应当忽略；JS 的假定正好相反。它把所有换行符都视为没有意义的空白，§4§除非§5§遇到语法分析错误。发生错误时，它会回头尝试把前一个换行符变成分号，以得到语法合法的代码。",
+      "placeholders": [
+        "<a href=\"https://www.ecma-international.org/ecma-262/5.1/#sec-7.9\">",
+        "</a>",
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "This design note would turn into a design diatribe if I went into complete detail about how that even §0§works§1§, much less all the various ways that JavaScript’s “solution” is a bad idea. It’s a mess. JavaScript is the only language I know where many style guides demand explicit semicolons after every statement even though the language theoretically lets you elide them.",
+      "translation": "如果详细说明这套机制到底是如何§0§运作§1§的，这篇设计札记就会变成一篇批判文章，更不用说 JavaScript 的这个“解决方案”还有各种糟糕之处了。它实在是一团乱。在我所知的语言中，JavaScript 是唯一一种理论上允许省略分号，却有许多风格指南要求在每条语句后显式加分号的语言。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "If you’re designing a new language, you almost surely §0§should§1§ avoid an explicit statement terminator. Programmers are creatures of fashion like other humans, and semicolons are as passé as ALL CAPS KEYWORDS. Just make sure you pick a set of rules that make sense for your language’s particular grammar and idioms. And don’t do what JavaScript did.",
+      "translation": "如果正在设计一门新语言，你几乎肯定§0§应该§1§避免显式的语句结束符。程序员和其他人一样，会追随潮流；分号已经和全大写关键字一样过时了。只要确保选定的规则符合语言自身的文法和惯用写法就好。别重蹈 JavaScript 的覆辙。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§   Next Chapter: “Representing Code” → §1§ Handcrafted by Robert Nystrom — §2§© 2015 – 2021§3§",
+      "translation": "§0§   下一章： “表示代码” → §1§ 由 Robert Nystrom 精心编写 — §2§© 2015 – 2021§3§",
+      "placeholders": [
+        "<a href=\"representing-code.html\" class=\"next\">",
+        "</a>",
+        "<a href=\"https://github.com/munificent/craftinginterpreters/blob/master/LICENSE\" target=\"_blank\">",
+        "</a>"
+      ]
+    }
+  ],
+  "attributes": [
+    {
+      "tag": "img",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "A Tree-Walk Interpreter",
+      "translation": "树遍历解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "A Tree-Walk Interpreter",
+      "translation": "树遍历解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Representing Code",
+      "translation": "表示代码"
+    },
+    {
+      "tag": "img",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "A Tree-Walk Interpreter",
+      "translation": "树遍历解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Representing Code",
+      "translation": "表示代码"
+    },
+    {
+      "tag": "img",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "A Tree-Walk Interpreter",
+      "translation": "树遍历解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "A Tree-Walk Interpreter",
+      "translation": "树遍历解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Representing Code",
+      "translation": "表示代码"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "'var', 'language', '=', 'lox', ';'",
+      "translation": "'var', 'language', '=', 'lox', ';'"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "An alligator eating characters and, well, you don't want to know.",
+      "translation": "一条吞吃字符的鳄鱼。至于之后嘛，你不会想知道的。"
+    }
+  ],
+  "code_sha256": "56e7f8d439d0a9b41686727739d2cd4eaa50d68a8bacc3e454619866a38de89f"
+}

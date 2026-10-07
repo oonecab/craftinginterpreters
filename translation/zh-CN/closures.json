@@ -1,0 +1,3655 @@
+{
+  "version": 1,
+  "page": "closures.html",
+  "source_revision": "4a840f70f69c6ddd17cfef4f6964f8e1bcd8c3d4",
+  "units": [
+    {
+      "source": "Closures · Crafting Interpreters",
+      "translation": "闭包 · 手写解释器",
+      "placeholders": []
+    },
+    {
+      "source": "§0§Closures§1§§2§",
+      "translation": "§0§闭包§1§§2§",
+      "placeholders": [
+        "<a href=\"#top\">",
+        "<small>25</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Closure Objects§2§",
+      "translation": "§0§§1§闭包对象§2§",
+      "placeholders": [
+        "<a href=\"#closure-objects\">",
+        "<small>25.1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Upvalues§2§",
+      "translation": "§0§§1§上值§2§",
+      "placeholders": [
+        "<a href=\"#upvalues\">",
+        "<small>25.2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Upvalue Objects§2§",
+      "translation": "§0§§1§上值对象§2§",
+      "placeholders": [
+        "<a href=\"#upvalue-objects\">",
+        "<small>25.3</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Closed Upvalues§2§",
+      "translation": "§0§§1§已关闭的上值§2§",
+      "placeholders": [
+        "<a href=\"#closed-upvalues\">",
+        "<small>25.4</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§Challenges§1§",
+      "translation": "§0§练习§1§",
+      "placeholders": [
+        "<a href=\"#challenges\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§note§2§Closing Over the Loop Variable§3§",
+      "translation": "§0§§1§札记§2§闭包捕获循环变量§3§",
+      "placeholders": [
+        "<a href=\"#design-note\">",
+        "<small>",
+        "</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§← Previous§1§     §2§↑ Up§3§     §4§Next →§5§",
+      "translation": "§0§← 上一页§1§ §2§↑ 返回上级§3§ §4§下一页 →§5§",
+      "placeholders": [
+        "<a href=\"calls-and-functions.html\" title=\"Calls and Functions\" class=\"left\">",
+        "</a>",
+        "<a href=\"a-bytecode-virtual-machine.html\" title=\"A Bytecode Virtual Machine\">",
+        "</a>",
+        "<a href=\"garbage-collection.html\" title=\"Garbage Collection\" class=\"right\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§Closures§1§§2§",
+      "translation": "§0§闭包§1§§2§",
+      "placeholders": [
+        "<a href=\"#top\">",
+        "<small>25</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Closure Objects§2§",
+      "translation": "§0§§1§闭包对象§2§",
+      "placeholders": [
+        "<a href=\"#closure-objects\">",
+        "<small>25.1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Upvalues§2§",
+      "translation": "§0§§1§上值§2§",
+      "placeholders": [
+        "<a href=\"#upvalues\">",
+        "<small>25.2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Upvalue Objects§2§",
+      "translation": "§0§§1§上值对象§2§",
+      "placeholders": [
+        "<a href=\"#upvalue-objects\">",
+        "<small>25.3</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Closed Upvalues§2§",
+      "translation": "§0§§1§已关闭的上值§2§",
+      "placeholders": [
+        "<a href=\"#closed-upvalues\">",
+        "<small>25.4</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§Challenges§1§",
+      "translation": "§0§练习§1§",
+      "placeholders": [
+        "<a href=\"#challenges\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§note§2§Closing Over the Loop Variable§3§",
+      "translation": "§0§§1§札记§2§闭包捕获循环变量§3§",
+      "placeholders": [
+        "<a href=\"#design-note\">",
+        "<small>",
+        "</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§← Previous§1§     §2§↑ Up§3§     §4§Next →§5§",
+      "translation": "§0§← 上一页§1§ §2§↑ 返回上级§3§ §4§下一页 →§5§",
+      "placeholders": [
+        "<a href=\"calls-and-functions.html\" title=\"Calls and Functions\" class=\"left\">",
+        "</a>",
+        "<a href=\"a-bytecode-virtual-machine.html\" title=\"A Bytecode Virtual Machine\">",
+        "</a>",
+        "<a href=\"garbage-collection.html\" title=\"Garbage Collection\" class=\"right\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Closures",
+      "translation": "闭包",
+      "placeholders": []
+    },
+    {
+      "source": "As the man said, for every complex problem there’s a simple solution, and it’s wrong.",
+      "translation": "正如该男子所说，对于每个复杂的问题都有一个简单的解决方案，但这是错误的。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§Umberto Eco, §1§Foucault’s Pendulum§2§§3§",
+      "translation": "§0§翁贝托·艾柯，§1§傅科摆§2§§3§",
+      "placeholders": [
+        "<cite>",
+        "<em>",
+        "</em>",
+        "</cite>"
+      ]
+    },
+    {
+      "source": "Thanks to our diligent labor in §0§the last chapter§1§, we have a virtual machine with working functions. What it lacks is closures. Aside from global variables, which are their own breed of animal, a function has no way to reference a variable declared outside of its own body.",
+      "translation": "经过§0§上一章§1§的勤奋工作，我们已经有了一个支持函数的虚拟机。它还缺少闭包。全局变量自成一类，暂且不论；除此之外，函数无法引用在其函数体之外声明的变量。",
+      "placeholders": [
+        "<a href=\"calls-and-functions.html\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Run this example now and it prints “global”. It’s supposed to print “outer”. To fix this, we need to include the entire lexical scope of all surrounding functions when resolving a variable.",
+      "translation": "现在运行这个示例，会打印“global”，但它本应打印“outer”。为解决这个问题，解析变量时需要把所有外围函数的整个词法作用域都包含在内。",
+      "placeholders": []
+    },
+    {
+      "source": "This problem is harder in clox than it was in jlox because our bytecode VM stores locals on a stack. We used a stack because I claimed locals have stack semantics§0§—§1§variables are discarded in the reverse order that they are created. But with closures, that’s only §2§mostly§3§ true.",
+      "translation": "这个问题在 clox 中比在 jlox 中更难，因为我们的字节码 VM 将局部变量存储在栈上。我们使用了栈，因为我声称局部变量具有栈语义§0§——§1§变量按照与创建相反的顺序被丢弃。但对于闭包，这只是§2§大部分§3§正确。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The outer function §0§ declares a variable, §1§. It also creates an inner function, §2§ that captures that variable. Then §3§ returns a reference to that function. Since the closure §4§escapes§5§ while holding on to the local variable, §6§ must outlive the function call where it was created.",
+      "translation": "外部函数 §0§ 声明了一个变量 §1§。它还创建捕获该变量的内部函数、§2§。然后 §3§ 返回对该函数的引用。由于闭包在保留局部变量的同时§4§逃逸§5§，因此 §6§ 的寿命必须比创建它的函数调用的寿命长。",
+      "placeholders": [
+        "<code>makeClosure()</code>",
+        "<code>local</code>",
+        "<code>closure()</code>",
+        "<code>makeClosure()</code>",
+        "<span\nname=\"flying\">",
+        "</span>",
+        "<code>local</code>"
+      ]
+    },
+    {
+      "source": "Oh no, it’s escaping!",
+      "translation": "哦不，是逃跑了！",
+      "placeholders": []
+    },
+    {
+      "source": "We could solve this problem by dynamically allocating memory for all local variables. That’s what jlox does by putting everything in those Environment objects that float around in Java’s heap. But we don’t want to. Using a §0§stack§1§ is §2§really§3§ fast. Most local variables are §4§not§5§ captured by closures and do have stack semantics. It would suck to make all of those slower for the benefit of the rare local that is captured.",
+      "translation": "我们可以通过为所有局部变量动态分配内存来解决这个问题。这就是 jlox 所做的，将所有内容放入 Java 的堆中浮动的 Environment 对象中。但我们不想。使用§0§栈§1§§2§确实§3§很快。大多数局部变量 §4§不§5§被闭包捕获，但确实有栈语义。为了捕获稀有的局部变量的利益而让所有这些都变慢是很糟糕的。",
+      "placeholders": [
+        "<span\nname=\"stack\">",
+        "</span>",
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "There is a reason that C and Java use the stack for their local variables, after all.",
+      "translation": "毕竟，C 和 Java 使用栈作为其局部变量是有原因的。",
+      "placeholders": []
+    },
+    {
+      "source": "This means a more complex approach than we used in our Java interpreter. Because some locals have very different lifetimes, we will have two implementation strategies. For locals that aren’t used in closures, we’ll keep them just as they are on the stack. When a local is captured by a closure, we’ll adopt another solution that lifts them onto the heap where they can live as long as needed.",
+      "translation": "这意味着比我们在 Java 解释器中使用的方法更复杂。由于某些局部变量的生命周期差异很大，因此我们将有两种实施策略。对于闭包中未使用的局部变量，我们将按照栈上的情况保留它们。当局部变量被闭包捕获时，我们将采用另一种解决方案，将它们提升到堆上，在那里它们可以根据需要生存很长时间。",
+      "placeholders": []
+    },
+    {
+      "source": "Closures have been around since the early Lisp days when bytes of memory and CPU cycles were more precious than emeralds. Over the intervening decades, hackers devised all §0§manner§1§ of ways to compile closures to optimized runtime representations. Some are more efficient but require a more complex compilation process than we could easily retrofit into clox.",
+      "translation": "闭包从 Lisp 早期就已经存在，当时内存字节和 CPU 周期比翡翠更珍贵。在接下来的几十年里，黑客设计了各种§0§方式§1§方法将闭包编译为优化的运行时表示形式。有些效率更高，但需要更复杂的编译过程，我们可以轻松地改造为 clox。",
+      "placeholders": [
+        "<span name=\"lambda\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Search for “closure conversion” or “lambda lifting” to start exploring.",
+      "translation": "搜索“闭包 conversion”或“lambda lift”开始探索。",
+      "placeholders": []
+    },
+    {
+      "source": "The technique I explain here comes from the design of the Lua VM. It is fast, parsimonious with memory, and implemented with relatively little code. Even more impressive, it fits naturally into the single-pass compilers clox and Lua both use. It is somewhat intricate, though. It might take a while before all the pieces click together in your mind. We’ll build them one step at a time, and I’ll try to introduce the concepts in stages.",
+      "translation": "这里介绍的技术来自 Lua VM 的设计。它速度快、节省内存，而且实现代码相对少。更出色的是，它很自然地融入了 clox 和 Lua 都使用的单遍编译器。不过，它也有些复杂。你可能需要一段时间才能把各个部分联系起来。我们会逐步构建，我也会分阶段介绍这些概念。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§Closure Objects§2§",
+      "translation": "§0§§1§闭包对象§2§",
+      "placeholders": [
+        "<a href=\"#closure-objects\" id=\"closure-objects\">",
+        "<small>25&#8202;.&#8202;1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Our VM represents functions at runtime using ObjFunction. These objects are created by the front end during compilation. At runtime, all the VM does is load the function object from a constant table and bind it to a name. There is no operation to “create” a function at runtime. Much like string and number §0§literals§1§, they are constants instantiated purely at compile time.",
+      "translation": "我们的 VM 代表函数在运行时使用 ObjFunction。这些对象是前端在编译期间创建的。在运行时，VM 所做的只是从常量表加载函数对象并将其绑定到名称。在运行时没有“创建”函数的操作。与字符串和数字 §0§字面量§1§ 非常相似，它们是纯粹在编译时实例化的常量。",
+      "placeholders": [
+        "<span\nname=\"literal\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "In other words, a function declaration in Lox §0§is§1§ a kind of literal§2§—§3§a piece of syntax that defines a constant value of a built-in type.",
+      "translation": "换句话说，Lox 中的函数声明§0§是§1§一种字面量§2§——§3§语法的一部分，定义内置类型的常量值。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "That made sense because all of the data that composes a function is known at compile time: the chunk of bytecode compiled from the function’s body, and the constants used in the body. Once we introduce closures, though, that representation is no longer sufficient. Take a gander at:",
+      "translation": "这是有道理的，因为构成函数的所有数据在编译时都是已知的：从函数的主体编译的字节码的字节码块以及主体中使用的常量。然而，一旦我们引入闭包，这种表示就不再足够了。看一下：",
+      "placeholders": []
+    },
+    {
+      "source": "The §0§ function defines and returns a function. We call it twice and get two closures back. They are created by the same nested function declaration, §1§, but close over different values. When we call the two closures, each prints a different string. That implies we need some runtime representation for a closure that captures the local variables surrounding the function as they exist when the function declaration is §2§executed§3§, not just when it is compiled.",
+      "translation": "§0§ 函数定义并返回一个函数。调用它两次，就得到两个闭包。它们来自同一个嵌套函数声明 §1§，却捕获了不同的值。调用这两个闭包时，各自打印不同的字符串。这意味着闭包需要一种运行时表示，捕获函数周围的局部变量在函数声明被§2§执行§3§时的状态，而不只是编译时的状态。",
+      "placeholders": [
+        "<code>makeClosure()</code>",
+        "<code>closure</code>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "We’ll work our way up to capturing variables, but a good first step is defining that object representation. Our existing ObjFunction type represents the §0§“raw”§1§ compile-time state of a function declaration, since all closures created from a single declaration share the same code and constants. At runtime, when we execute a function declaration, we wrap the ObjFunction in a new ObjClosure structure. The latter has a reference to the underlying bare function along with runtime state for the variables the function closes over.",
+      "translation": "我们将努力捕获变量，但好的第一步是定义对象表示。我们现有的 ObjFunction 类型表示函数声明的 §0§“原始”§1§ 编译时状态，因为从单个声明创建的所有闭包共享相同的代码和常量。在运行时，当我们执行函数声明时，我们将 ObjFunction 包装在新的 ObjClosure 结构中。后者引用了底层裸函数以及函数捕获的变量的运行时状态。",
+      "placeholders": [
+        "<span\nname=\"raw\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "The Lua implementation refers to the raw function object containing the bytecode as a “prototype”, which is a great word to describe this, except that word also gets overloaded to refer to §0§prototypal inheritance§1§.",
+      "translation": "Lua 实现引用了包含字节码作为“原型”的原始函数对象，这是一个很好的词来描述这一点，除了这个词也被重载以引用§0§原型继承§1§。",
+      "placeholders": [
+        "<a href=\"https://en.wikipedia.org/wiki/Prototype-based_programming\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "We’ll wrap every function in an ObjClosure, even if the function doesn’t actually close over and capture any surrounding local variables. This is a little wasteful, but it simplifies the VM because we can always assume that the function we’re calling is an ObjClosure. That new struct starts out like this:",
+      "translation": "我们会将每个函数包裹在 ObjClosure 中，即使函数实际上并未捕获任何周围的局部变量。这有点浪费，但它简化了 VM，因为我们总是可以假设我们调用的函数是 ObjClosure。这个新结构是这样开始的：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§object.h§1§§2§ add after struct §3§ObjString§4§",
+      "translation": "§0§object.h§1§ §2§ 在结构体 §3§ObjString§4§ 之后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§object.h§1§, add after struct §2§ObjString§3§",
+      "translation": "§0§object.h§1§，添加在 struct §2§ObjString§3§ 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Right now, it simply points to an ObjFunction and adds the necessary object header stuff. Grinding through the usual ceremony for adding a new object type to clox, we declare a C function to create a new closure.",
+      "translation": "现在，它只是指向 ObjFunction 并添加必要的对象头内容。通过向 clox 添加新对象类型的常规过程，我们声明一个 C 函数来创建一个新的闭包。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§object.h§1§§2§ add after struct §3§ObjClosure§4§",
+      "translation": "§0§object.h§1§ §2§ 在结构体 §3§ObjClosure§4§ 之后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§object.h§1§, add after struct §2§ObjClosure§3§",
+      "translation": "§0§object.h§1§，添加在 struct §2§ObjClosure§3§ 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Then we implement it here:",
+      "translation": "然后我们在这里实现它：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§object.c§1§§2§ add after §3§allocateObject§4§()",
+      "translation": "§0§object.c§1§ §2§在§3§allocateObject§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§object.c§1§, add after §2§allocateObject§3§()",
+      "translation": "§0§object.c§1§，添加在 §2§allocateObject§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "It takes a pointer to the ObjFunction it wraps. It also initializes the type field to a new type.",
+      "translation": "它需要一个指针到它所包装的 ObjFunction。它还将类型字段初始化为新类型。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§object.h§1§§2§ in enum §3§ObjType§4§",
+      "translation": "§0§object.h§1§ §2§ 枚举 §3§ObjType§4§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§object.h§1§, in enum §2§ObjType§3§",
+      "translation": "§0§object.h§1§，枚举 §2§ObjType§3§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "And when we’re done with a closure, we release its memory.",
+      "translation": "当我们使用完闭包后，我们会释放它的内存。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§memory.c§1§§2§ in §3§freeObject§4§()",
+      "translation": "§0§memory.c§1§ §2§ 在 §3§freeObject§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§memory.c§1§, in §2§freeObject§3§()",
+      "translation": "§0§memory.c§1§，在 §2§freeObject§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "We free only the ObjClosure itself, not the ObjFunction. That’s because the closure doesn’t §0§own§1§ the function. There may be multiple closures that all reference the same function, and none of them claims any special privilege over it. We can’t free the ObjFunction until §2§all§3§ objects referencing it are gone§4§—§5§including even the surrounding function whose constant table contains it. Tracking that sounds tricky, and it is! That’s why we’ll write a garbage collector soon to manage it for us.",
+      "translation": "我们仅释放 ObjClosure 本身，而不释放 ObjFunction。这是因为闭包不§0§拥有§1§ 函数。可能有多个闭包都引用相同的函数，并且没有一个函数声称对其有任何特殊特权。我们无法释放 ObjFunction，直到§2§所有§3§引用它的对象都消失§4§——§5§甚至包括常量表包含它的周围的函数。跟踪听起来很棘手，但事实确实如此！这就是为什么我们很快就会写一个垃圾回收器来帮我们管理它。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "We also have the usual §0§macros§1§ for checking a value’s type.",
+      "translation": "我们还有常用的§0§宏§1§来检查值的类型。",
+      "placeholders": [
+        "<span name=\"macro\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Perhaps I should have defined a macro to make it easier to generate these macros. Maybe that would be a little too meta.",
+      "translation": "也许我应该定义一个宏，以便更容易生成这些宏。也许这有点太元了。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§object.h§1§",
+      "translation": "§0§object.h§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§object.h§1§",
+      "translation": "§0§object.h§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "And to cast a value:",
+      "translation": "并投射一个值：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§object.h§1§",
+      "translation": "§0§object.h§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§object.h§1§",
+      "translation": "§0§object.h§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Closures are first-class objects, so you can print them.",
+      "translation": "闭包是一等的对象，因此你可以打印它们。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§object.c§1§§2§ in §3§printObject§4§()",
+      "translation": "§0§object.c§1§ §2§ 在 §3§printObject§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§object.c§1§, in §2§printObject§3§()",
+      "translation": "§0§object.c§1§，在 §2§printObject§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "They display exactly as ObjFunction does. From the user’s perspective, the difference between ObjFunction and ObjClosure is purely a hidden implementation detail. With that out of the way, we have a working but empty representation for closures.",
+      "translation": "它们的显示与 ObjFunction 完全相同。从用户的角度来看，ObjFunction 和 ObjClosure 之间的区别纯粹是隐藏的实现细节。这样，我们就得到了闭包的有效但空的表示。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§Compiling to closure objects§2§",
+      "translation": "§0§§1§编译为闭包对象§2§",
+      "placeholders": [
+        "<a href=\"#compiling-to-closure-objects\" id=\"compiling-to-closure-objects\">",
+        "<small>25&#8202;.&#8202;1&#8202;.&#8202;1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "We have closure objects, but our VM never creates them. The next step is getting the compiler to emit instructions to tell the runtime when to create a new ObjClosure to wrap a given ObjFunction. This happens right at the end of a function declaration.",
+      "translation": "我们有闭包对象，但我们的 VM 从未创建它们。下一步是让编译器发出指令，告诉运行时何时创建新的 ObjClosure 来包装给定的 ObjFunction。这发生在函数声明的末尾。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ in §3§function§4§()§5§ replace 1 line",
+      "translation": "§0§compiler.c§1§§2§中的§3§function§4§()§5§替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, in §2§function§3§(), replace 1 line",
+      "translation": "§0§compiler.c§1§，在§2§function§3§()中，替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Before, the final bytecode for a function declaration was a single §0§ instruction to load the compiled function from the surrounding function’s constant table and push it onto the stack. Now we have a new instruction.",
+      "translation": "此前，函数声明最后的字节码是一条 §0§ 指令，从外层函数的常量表中加载编译好的函数并压入栈。现在，我们有了一条新指令。",
+      "placeholders": [
+        "<code>OP_CONSTANT</code>"
+      ]
+    },
+    {
+      "source": "§0§chunk.h§1§§2§ in enum §3§OpCode§4§",
+      "translation": "§0§chunk.h§1§ §2§ 枚举 §3§OpCode§4§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§chunk.h§1§, in enum §2§OpCode§3§",
+      "translation": "§0§chunk.h§1§，枚举 §2§OpCode§3§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Like §0§, it takes a single operand that represents a constant table index for the function. But when we get over to the runtime implementation, we do something more interesting.",
+      "translation": "与 §0§ 一样，它采用单个操作数来表示函数的常量表索引。但是当我们开始运行时实现时，我们做了一些更有趣的事情。",
+      "placeholders": [
+        "<code>OP_CONSTANT</code>"
+      ]
+    },
+    {
+      "source": "First, let’s be diligent VM hackers and slot in disassembler support for the instruction.",
+      "translation": "首先，让我们成为勤奋的 VM 黑客，并插入反汇编器对指令的支持。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§debug.c§1§§2§ in §3§disassembleInstruction§4§()",
+      "translation": "§0§debug.c§1§ §2§ 在 §3§disassembleInstruction§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§debug.c§1§, in §2§disassembleInstruction§3§()",
+      "translation": "§0§debug.c§1§，在 §2§disassembleInstruction§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "There’s more going on here than we usually have in the disassembler. By the end of the chapter, you’ll discover that §0§ is quite an unusual instruction. It’s straightforward right now§1§—§2§just a single byte operand§3§—§4§but we’ll be adding to it. This code here anticipates that future.",
+      "translation": "这里发生的事情比我们通常在反汇编器中发生的事情要多。到本章结束时，你会发现 §0§ 是一条非常不寻常的指令。现在很简单§1§——§2§只是一个字节操作数§3§——§4§但我们会添加它。这里的代码预见了这个未来。",
+      "placeholders": [
+        "<code>OP_CLOSURE</code>",
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "§0§§1§Interpreting function declarations§2§",
+      "translation": "§0§§1§解释执行函数声明§2§",
+      "placeholders": [
+        "<a href=\"#interpreting-function-declarations\" id=\"interpreting-function-declarations\">",
+        "<small>25&#8202;.&#8202;1&#8202;.&#8202;2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Most of the work we need to do is in the runtime. We have to handle the new instruction, naturally. But we also need to touch every piece of code in the VM that works with ObjFunction and change it to use ObjClosure instead§0§—§1§function calls, call frames, etc. We’ll start with the instruction, though.",
+      "translation": "我们需要做的大部分工作都在运行时。当然，我们必须处理新指令。但我们还需要接触 VM 中与 ObjFunction 配合使用的每一段代码，并将其更改为使用 ObjClosure 来代替§0§——§1§函数调用、调用帧等。不过，我们将从指令开始。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§§2§ in §3§run§4§()",
+      "translation": "§0§vm.c§1§ §2§ 在 §3§run§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§, in §2§run§3§()",
+      "translation": "§0§vm.c§1§，在 §2§run§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Like the §0§ instruction we used before, first we load the compiled function from the constant table. The difference now is that we wrap that function in a new ObjClosure and push the result onto the stack.",
+      "translation": "和我们之前使用的 §0§ 指令一样，首先我们从常量表中加载编译好的函数。现在的区别在于，我们将函数包装在一个新的 ObjClosure 中，并将结果推送到栈上。",
+      "placeholders": [
+        "<code>OP_CONSTANT</code>"
+      ]
+    },
+    {
+      "source": "Once you have a closure, you’ll eventually want to call it.",
+      "translation": "一旦你有了闭包，你最终会想要调用它。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§vm.c§1§§2§ in §3§callValue§4§()§5§ replace 2 lines",
+      "translation": "§0§vm.c§1§ §2§中的§3§callValue§4§()§5§替换 2 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§, in §2§callValue§3§(), replace 2 lines",
+      "translation": "§0§vm.c§1§，在§2§callValue§3§()中，替换 2 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "We remove the code for calling objects whose type is §0§. Since we wrap all functions in ObjClosures, the runtime will never try to invoke a bare ObjFunction anymore. Those objects live only in constant tables and get immediately §1§wrapped§2§ in closures before anything else sees them.",
+      "translation": "我们删除了调用类型为 §0§ 的对象的代码。由于我们将所有函数包装在 ObjClosures 中，因此运行时将永远不会再尝试调用裸 ObjFunction。这些对象仅存在于常量表中，并在其他任何东西看到它们之前立即§1§包装§2§在闭包中。",
+      "placeholders": [
+        "<code>OBJ_FUNCTION</code>",
+        "<span name=\"naked\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "We don’t want any naked functions wandering around the VM! What would the neighbors say?",
+      "translation": "我们不希望任何裸体的函数在 VM 周围徘徊！邻居们会怎么说？",
+      "placeholders": []
+    },
+    {
+      "source": "We replace the old code with very similar code for calling a closure instead. The only difference is the type of object we pass to §0§. The real changes are over in that function. First, we update its signature.",
+      "translation": "我们用非常相似的代码替换旧代码来调用闭包。唯一的区别是我们传递给 §0§ 的对象类型。真正的变化在函数中已经结束。首先，我们更新它的签名。",
+      "placeholders": [
+        "<code>call()</code>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§§2§ function §3§call§4§()§5§ replace 1 line",
+      "translation": "§0§vm.c§1§§2§ 函数 §3§call§4§()§5§ 替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§, function §2§call§3§(), replace 1 line",
+      "translation": "§0§vm.c§1§、函数 §2§call§3§()，替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Then, in the body, we need to fix everything that referenced the function to handle the fact that we’ve introduced a layer of indirection. We start with the arity checking:",
+      "translation": "然后，在主体中，我们需要修复引用函数的所有内容，以处理我们引入了间接层的事实。我们从元数检查开始：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§vm.c§1§§2§ in §3§call§4§()§5§ replace 3 lines",
+      "translation": "§0§vm.c§1§§2§中的§3§call§4§()§5§替换 3 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§, in §2§call§3§(), replace 3 lines",
+      "translation": "§0§vm.c§1§，在§2§call§3§()中，替换 3 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The only change is that we unwrap the closure to get to the underlying function. The next thing §0§ does is create a new CallFrame. We change that code to store the closure in the CallFrame and get the bytecode pointer from the closure’s function.",
+      "translation": "唯一的变化是我们解开闭包以获取底层的函数。 §0§ 要做的下一件事是创建一个新的 CallFrame。我们更改该代码以将闭包存储在 CallFrame 中，并从闭包的函数获取字节码指针。",
+      "placeholders": [
+        "<code>call()</code>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§§2§ in §3§call§4§()§5§ replace 2 lines",
+      "translation": "§0§vm.c§1§ §2§中的§3§call§4§()§5§替换 2 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§, in §2§call§3§(), replace 2 lines",
+      "translation": "§0§vm.c§1§，在§2§call§3§()中，替换 2 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "This necessitates changing the declaration of CallFrame too.",
+      "translation": "这也需要更改 CallFrame 的声明。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§vm.h§1§§2§ in struct §3§CallFrame§4§§5§ replace 1 line",
+      "translation": "§0§vm.h§1§§2§ 结构体 §3§CallFrame§4§§5§ 替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§vm.h§1§, in struct §2§CallFrame§3§, replace 1 line",
+      "translation": "§0§vm.h§1§，结构体§2§CallFrame§3§中，替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "That change triggers a few other cascading changes. Every place in the VM that accessed CallFrame’s function needs to use a closure instead. First, the macro for reading a constant from the current function’s constant table:",
+      "translation": "这一变化引发了其他一些级联变化。 VM 中每个访问 CallFrame 的函数的地方都需要使用闭包来代替。首先是从当前函数的常量表中读取常量的宏：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§vm.c§1§§2§ in §3§run§4§()§5§ replace 2 lines",
+      "translation": "§0§vm.c§1§ §2§中的§3§run§4§()§5§替换 2 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§, in §2§run§3§(), replace 2 lines",
+      "translation": "§0§vm.c§1§，在§2§run§3§()中，替换 2 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "When §0§ is enabled, it needs to get to the chunk from the closure.",
+      "translation": "当 §0§ 使能时，需要从闭包访问字节码块。",
+      "placeholders": [
+        "<code>DEBUG_TRACE_EXECUTION</code>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§§2§ in §3§run§4§()§5§ replace 2 lines",
+      "translation": "§0§vm.c§1§ §2§中的§3§run§4§()§5§替换 2 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§, in §2§run§3§(), replace 2 lines",
+      "translation": "§0§vm.c§1§，在§2§run§3§()中，替换 2 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Likewise when reporting a runtime error:",
+      "translation": "同样，报告运行时错误时：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§vm.c§1§§2§ in §3§runtimeError§4§()§5§ replace 1 line",
+      "translation": "§0§vm.c§1§§2§中的§3§runtimeError§4§()§5§替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§, in §2§runtimeError§3§(), replace 1 line",
+      "translation": "§0§vm.c§1§，在§2§runtimeError§3§()中，替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Almost there. The last piece is the blob of code that sets up the very first CallFrame to begin executing the top-level code for a Lox script.",
+      "translation": "快到了。最后一段是设置第一个 CallFrame 以开始执行 Lox 脚本的顶级代码的代码块。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§vm.c§1§§2§ in §3§interpret§4§()§5§ replace 1 line",
+      "translation": "§0§vm.c§1§§2§中的§3§interpret§4§()§5§替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§, in §2§interpret§3§(), replace 1 line",
+      "translation": "§0§vm.c§1§，在§2§interpret§3§()中，替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§The§1§ compiler still returns a raw ObjFunction when compiling a script. That’s fine, but it means we need to wrap it in an ObjClosure here, before the VM can execute it.",
+      "translation": "§0§编译器§1§编译脚本时，仍然返回原始的 ObjFunction。这没有问题，但意味着，在虚拟机执行它之前，我们需要在这里将其包装成 ObjClosure。",
+      "placeholders": [
+        "<span name=\"pop\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "The code looks a little silly because we still push the original ObjFunction onto the stack. Then we pop it after creating the closure, only to then push the closure. Why put the ObjFunction on there at all? As usual, when you see weird stack stuff going on, it’s to keep the §0§forthcoming garbage collector§1§ aware of some heap-allocated objects.",
+      "translation": "该代码看起来有点傻，因为我们仍然将原始的 ObjFunction 推送到栈上。然后我们在创建闭包后弹出它，然后才推送闭包。为什么要把 ObjFunction 放在那里？像往常一样，当你看到奇怪的栈东西发生时，这是为了让§0§即将到来的垃圾回收器§1§ 知道一些堆分配的对象。",
+      "placeholders": [
+        "<a href=\"garbage-collection.html\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "We are back to a working interpreter. The §0§user§1§ can’t tell any difference, but the compiler now generates code telling the VM to create a closure for each function declaration. Every time the VM executes a function declaration, it wraps the ObjFunction in a new ObjClosure. The rest of the VM now handles those ObjClosures floating around. That’s the boring stuff out of the way. Now we’re ready to make these closures actually §2§do§3§ something.",
+      "translation": "解释器又可以正常运行了。§0§用户§1§看不出任何区别，但编译器现在会生成代码，让虚拟机为每个函数声明创建闭包。每次执行函数声明时，虚拟机都会把 ObjFunction 包装在一个新的 ObjClosure 中；虚拟机的其余部分则处理这些 ObjClosure。枯燥的准备工作到此结束，现在可以让闭包真正§2§做§3§些事情了。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§§1§Upvalues§2§",
+      "translation": "§0§§1§上值§2§",
+      "placeholders": [
+        "<a href=\"#upvalues\" id=\"upvalues\">",
+        "<small>25&#8202;.&#8202;2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Our existing instructions for reading and writing local variables are limited to a single function’s stack window. Locals from a surrounding function are outside of the inner function’s window. We’re going to need some new instructions.",
+      "translation": "现有的局部变量读写指令只能访问单个函数的栈窗口。外层函数的局部变量位于内层函数的窗口之外，因此需要一些新指令。",
+      "placeholders": []
+    },
+    {
+      "source": "The easiest approach might be an instruction that takes a relative stack slot offset that can reach §0§before§1§ the current function’s window. That would work if closed-over variables were always on the stack. But as we saw earlier, these variables sometimes outlive the function where they are declared. That means they won’t always be on the stack.",
+      "translation": "最简单的做法，也许是用一条指令接收相对栈槽偏移量，让它能够访问当前函数窗口§0§之前§1§的位置。如果被闭包捕获的变量始终在栈上，这样就够了。但前面已经看到，这些变量有时会比声明它们的函数存活得更久。因此，它们并不总是在栈上。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The next easiest approach, then, would be to take any local variable that gets closed over and have it always live on the heap. When the local variable declaration in the surrounding function is executed, the VM would allocate memory for it dynamically. That way it could live as long as needed.",
+      "translation": "那么，下一个最简单的方法是采用任何被捕获的局部变量并让它始终存在于堆上。当执行周围函数中的局部变量声明时，VM 会为其动态分配内存。这样它就可以根据需要存活很长时间。",
+      "placeholders": []
+    },
+    {
+      "source": "This would be a fine approach if clox didn’t have a single-pass compiler. But that restriction we chose in our implementation makes things harder. Take a look at this example:",
+      "translation": "如果 clox 没有单遍编译器，这将是一个很好的方法。但我们在实施中选择的限制使事情变得更加困难。看一下这个例子：",
+      "placeholders": []
+    },
+    {
+      "source": "Here, the compiler compiles the declaration of §0§ at §1§ and emits code for the assignment at §2§. It does that before reaching the declaration of §3§ at §4§ and discovering that §5§ is in fact closed over. We don’t have an easy way to go back and fix that already-emitted code to treat §6§ specially. Instead, we want a solution that allows a closed-over variable to live on the stack exactly like a normal local variable §7§until the point that it is closed over§8§.",
+      "translation": "这里，编译器编译 §0§ 的声明，位置是 §1§，并为 §2§ 处的赋值生成代码。这些都发生在编译器读到 §3§ 的声明（位于 §4§）、发现 §5§ 实际上被闭包捕获之前。我们很难回头修改已经生成的代码，对 §6§ 做特殊处理。因此，希望有一种办法，让被闭包捕获的变量像普通局部变量一样留在栈上，§7§直到真正被捕获时§8§。",
+      "placeholders": [
+        "<code>x</code>",
+        "<code>(1)</code>",
+        "<code>(2)</code>",
+        "<code>inner()</code>",
+        "<code>(3)</code>",
+        "<code>x</code>",
+        "<code>x</code>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Fortunately, thanks to the Lua dev team, we have a solution. We use a level of indirection that they call an §0§upvalue§1§. An upvalue refers to a local variable in an enclosing function. Every closure maintains an array of upvalues, one for each surrounding local variable that the closure uses.",
+      "translation": "幸运的是，感谢 Lua 开发团队，我们有了一个解决方案。我们使用他们称之为 §0§上值§1§ 的间接级别。 上值是指外围函数中的局部变量。每个闭包都维护一个上值的数组，闭包使用的每个周围的局部变量都有一个。",
+      "placeholders": [
+        "<strong>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "The upvalue points back into the stack to where the variable it captured lives. When the closure needs to access a closed-over variable, it goes through the corresponding upvalue to reach it. When a function declaration is first executed and we create a closure for it, the VM creates the array of upvalues and wires them up to “capture” the surrounding local variables that the closure needs.",
+      "translation": "上值指向栈它捕获的变量所在的位置。当闭包需要访问被捕获的变量时，会通过相应的上值来访问。当第一次执行函数声明并为其创建闭包时，VM 创建上值的数组并将它们连接起来以“捕获”闭包所需的周围局部变量。",
+      "placeholders": []
+    },
+    {
+      "source": "For example, if we throw this program at clox,",
+      "translation": "例如，如果我们将此程序扔到 clox，",
+      "placeholders": []
+    },
+    {
+      "source": "the compiler and runtime will conspire together to build up a set of objects in memory like this:",
+      "translation": "编译器和运行时将共同在内存中构建一组对象，如下所示：",
+      "placeholders": []
+    },
+    {
+      "source": "That might look overwhelming, but fear not. We’ll work our way through it. The important part is that upvalues serve as the layer of indirection needed to continue to find a captured local variable even after it moves off the stack. But before we get to all that, let’s focus on compiling captured variables.",
+      "translation": "这可能看起来势不可挡，但不要害怕。我们会努力解决这个问题。重要的是，上值充当继续查找捕获的局部变量所需的间接层，即使在它移出栈后也是如此。但在我们进行所有这些之前，让我们重点编译被捕获的变量。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§Compiling upvalues§2§",
+      "translation": "§0§§1§编译上值§2§",
+      "placeholders": [
+        "<a href=\"#compiling-upvalues\" id=\"compiling-upvalues\">",
+        "<small>25&#8202;.&#8202;2&#8202;.&#8202;1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "As usual, we want to do as much work as possible during compilation to keep execution simple and fast. Since local variables are lexically scoped in Lox, we have enough knowledge at compile time to resolve which surrounding local variables a function accesses and where those locals are declared. That, in turn, means we know §0§how many§1§ upvalues a closure needs, §2§which§3§ variables they capture, and §4§which stack slots§5§ contain those variables in the declaring function’s stack window.",
+      "translation": "像往常一样，我们希望在编译期间做尽可能多的工作，以保持执行简单快速。由于局部变量的词法作用域位于 Lox 中，因此我们在编译时有足够的知识来解析函数访问哪些周围的局部变量以及声明这些局部变量的位置。反过来，这意味着我们知道闭包需要§0§多少§1§ 上值、它们捕获§2§哪些§3§变量，以及§4§哪些栈槽§5§在声明函数的栈窗口中包含这些变量。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Currently, when the compiler resolves an identifier, it walks the block scopes for the current function from innermost to outermost. If we don’t find the variable in that function, we assume the variable must be a global. We don’t consider the local scopes of enclosing functions§0§—§1§they get skipped right over. The first change, then, is inserting a resolution step for those outer local scopes.",
+      "translation": "目前，当编译器解析标识符时，它会从最内层到最外层遍历当前函数的块作用域。如果我们在函数中找不到该变量，我们假设该变量一定是全局。我们不考虑局部作用域或外围函数§0§——§1§它们会被直接跳过。那么，第一个更改是为那些外部局部作用域插入解析步骤。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ in §3§namedVariable§4§()",
+      "translation": "§0§compiler.c§1§ §2§ 在 §3§namedVariable§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, in §2§namedVariable§3§()",
+      "translation": "§0§compiler.c§1§，在 §2§namedVariable§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "This new §0§ function looks for a local variable declared in any of the surrounding functions. If it finds one, it returns an “upvalue index” for that variable. (We’ll get into what that means later.) Otherwise, it returns -1 to indicate the variable wasn’t found. If it was found, we use these two new instructions for reading or writing to the variable through its upvalue:",
+      "translation": "这个新的 §0§ 函数查找在任何周围的函数中声明的局部变量。如果找到，它将返回该变量的“上值索引”。 （稍后我们将了解这意味着什么。）否则，它返回 -1 表示未找到该变量。如果找到，我们使用这两条新指令通过上值读取或写入变量：",
+      "placeholders": [
+        "<code>resolveUpvalue()</code>"
+      ]
+    },
+    {
+      "source": "§0§chunk.h§1§§2§ in enum §3§OpCode§4§",
+      "translation": "§0§chunk.h§1§ §2§ 枚举 §3§OpCode§4§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§chunk.h§1§, in enum §2§OpCode§3§",
+      "translation": "§0§chunk.h§1§，枚举 §2§OpCode§3§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "We’re implementing this sort of top-down, so I’ll show you how these work at runtime soon. The part to focus on now is how the compiler actually resolves the identifier.",
+      "translation": "我们正在实施这种自上而下的方法，所以我很快就会向你展示这些方法在运行时的工作原理。现在要关注的部分是编译器实际上是如何解析标识符的。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ add after §3§resolveLocal§4§()",
+      "translation": "§0§compiler.c§1§ §2§在§3§resolveLocal§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, add after §2§resolveLocal§3§()",
+      "translation": "§0§compiler.c§1§，添加在 §2§resolveLocal§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "We call this after failing to resolve a local variable in the current function’s scope, so we know the variable isn’t in the current compiler. Recall that Compiler stores a pointer to the Compiler for the enclosing function, and these pointers form a linked chain that goes all the way to the root Compiler for the top-level code. Thus, if the enclosing Compiler is §0§, we know we’ve reached the outermost function without finding a local variable. The variable must be §1§global§2§, so we return -1.",
+      "translation": "只有在无法将变量解析为当前函数作用域内的局部变量之后，我们才会调用这个函数，因此可以确定，当前编译器中没有这个变量。回想一下，Compiler 保存了一个指向外围函数的 Compiler 的指针；这些指针连成一条链，一直延伸到负责顶层代码的根 Compiler。因此，如果外围 Compiler 为 §0§，就说明我们已经到达最外层函数，却仍未找到局部变量。这个变量一定是§1§全局§2§变量，因此返回 -1。",
+      "placeholders": [
+        "<code>NULL</code>",
+        "<span name=\"undefined\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "It might end up being an entirely undefined variable and not even global. But in Lox, we don’t detect that error until runtime, so from the compiler’s perspective, it’s “hopefully global”.",
+      "translation": "它可能最终成为一个完全未定义的变量，甚至不是全局。但在 Lox 中，我们直到运行时才检测到该错误，因此从编译器的角度来看，它是“希望是全局”。",
+      "placeholders": []
+    },
+    {
+      "source": "Otherwise, we try to resolve the identifier as a §0§local§1§ variable in the §2§enclosing§3§ compiler. In other words, we look for it right outside the current function. For example:",
+      "translation": "否则，我们尝试把标识符解析为一个§0§局部§1§变量，查找的位置是§2§外围§3§编译器。换句话说，就在当前函数的紧邻外层查找。例如：",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "When compiling the identifier expression at §0§, §1§ looks for a local variable §2§ declared in §3§. If found§4§—§5§like it is in this example§6§—§7§then we’ve successfully resolved the variable. We create an upvalue so that the inner function can access the variable through that. The upvalue is created here:",
+      "translation": "编译 §0§ 处的标识符表达式时，§1§ 会查找局部变量 §2§，看它是否在 §3§ 中声明。如果找到了§4§——§5§就像这个示例一样§6§——§7§变量便已成功解析。我们创建一个上值，让内部函数能够通过它访问变量。上值在这里创建：",
+      "placeholders": [
+        "<code>(1)</code>",
+        "<code>resolveUpvalue()</code>",
+        "<code>x</code>",
+        "<code>outer()</code>",
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ add after §3§resolveLocal§4§()",
+      "translation": "§0§compiler.c§1§ §2§在§3§resolveLocal§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, add after §2§resolveLocal§3§()",
+      "translation": "§0§compiler.c§1§，添加在 §2§resolveLocal§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The compiler keeps an array of upvalue structures to track the closed-over identifiers that it has resolved in the body of each function. Remember how the compiler’s Local array mirrors the stack slot indexes where locals live at runtime? This new upvalue array works the same way. The indexes in the compiler’s array match the indexes where upvalues will live in the ObjClosure at runtime.",
+      "translation": "编译器保留上值结构的数组来跟踪它在每个函数的主体中解析的被捕获的标识符。还记得编译器的 Local 数组如何镜像栈槽索引，其中局部变量位于运行时吗？这款新的上值数组的工作原理相同。 编译器的数组中的索引与上值将驻留在 ObjClosure 的运行时中的索引相匹配。",
+      "placeholders": []
+    },
+    {
+      "source": "This function adds a new upvalue to that array. It also keeps track of the number of upvalues the function uses. It stores that count directly in the ObjFunction itself because we’ll also §0§need§1§ that number for use at runtime.",
+      "translation": "此函数在数组的基础上添加了新的上值。它还跟踪函数使用的上值的数量。它直接将计数存储在 ObjFunction 本身中，因为我们还§0§需要§1§该数字以便在运行时使用。",
+      "placeholders": [
+        "<span name=\"bridge\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Like constants and function arity, the upvalue count is another one of those little pieces of data that form the bridge between the compiler and runtime.",
+      "translation": "与常量和函数元数一样，上值计数也是构成编译器和运行时之间桥梁的小数据之一。",
+      "placeholders": []
+    },
+    {
+      "source": "The §0§ field tracks the closed-over local variable’s slot index. That way the compiler knows §1§which§2§ variable in the enclosing function needs to be captured. We’ll circle back to what that §3§ field is for before too long. Finally, §4§ returns the index of the created upvalue in the function’s upvalue list. That index becomes the operand to the §5§ and §6§ instructions.",
+      "translation": "§0§ 字段记录被捕获的局部变量的槽位索引。这样，编译器就知道，外围函数中的§1§哪个§2§变量需要被捕获。稍后，我们就会讲到 §3§ 字段的用途。最后，§4§ 返回新建上值在函数的上值列表中的索引。这个索引将成为 §5§ 和 §6§ 指令的操作数。",
+      "placeholders": [
+        "<code>index</code>",
+        "<em>",
+        "</em>",
+        "<code>isLocal</code>",
+        "<code>addUpvalue()</code>",
+        "<code>OP_GET_UPVALUE</code>",
+        "<code>OP_SET_UPVALUE</code>"
+      ]
+    },
+    {
+      "source": "That’s the basic idea for resolving upvalues, but the function isn’t fully baked. A closure may reference the same variable in a surrounding function multiple times. In that case, we don’t want to waste time and memory creating a separate upvalue for each identifier expression. To fix that, before we add a new upvalue, we first check to see if the function already has an upvalue that closes over that variable.",
+      "translation": "这就是解析上值的基本思路，但函数还没有完善。闭包可能多次引用外层函数中的同一个变量，我们不想为每个标识符表达式分别创建上值，浪费时间和内存。因此，添加新上值之前，先检查函数是否已经有捕获该变量的上值。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ in §3§addUpvalue§4§()",
+      "translation": "§0§compiler.c§1§ §2§ 在 §3§addUpvalue§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, in §2§addUpvalue§3§()",
+      "translation": "§0§compiler.c§1§，在 §2§addUpvalue§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "If we find an upvalue in the array whose slot index matches the one we’re adding, we just return that §0§upvalue§1§ index and reuse it. Otherwise, we fall through and add the new upvalue.",
+      "translation": "如果数组中已有上值，其槽位索引与要添加的相同，就直接返回这个§0§上值§1§的索引并复用它；否则，继续向下执行，添加新的上值。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "These two functions access and modify a bunch of new state, so let’s define that. First, we add the upvalue count to ObjFunction.",
+      "translation": "这两个函数访问并修改一堆新状态，所以让我们定义一下。首先，我们将上值计数添加到 ObjFunction 中。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§object.h§1§§2§ in struct §3§ObjFunction§4§",
+      "translation": "§0§object.h§1§ §2§ 结构体 §3§ObjFunction§4§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§object.h§1§, in struct §2§ObjFunction§3§",
+      "translation": "§0§object.h§1§，结构体 §2§ObjFunction§3§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "We’re conscientious C programmers, so we zero-initialize that when an ObjFunction is first allocated.",
+      "translation": "我们是认真的 C 程序员，因此当第一次分配 ObjFunction 时，我们对其进行零初始化。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§object.c§1§§2§ in §3§newFunction§4§()",
+      "translation": "§0§object.c§1§ §2§ 在 §3§newFunction§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§object.c§1§, in §2§newFunction§3§()",
+      "translation": "§0§object.c§1§，在 §2§newFunction§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "In the compiler, we add a field for the upvalue array.",
+      "translation": "在编译器中，我们为上值数组添加字段。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ in struct §3§Compiler§4§",
+      "translation": "§0§compiler.c§1§ §2§ 结构体 §3§Compiler§4§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, in struct §2§Compiler§3§",
+      "translation": "§0§compiler.c§1§，结构体 §2§Compiler§3§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "For simplicity, I gave it a fixed size. The §0§ and §1§ instructions encode an upvalue index using a single byte operand, so there’s a restriction on how many upvalues a function can have§2§—§3§how many unique variables it can close over. Given that, we can afford a static array that large. We also need to make sure the compiler doesn’t overflow that limit.",
+      "translation": "为了简单，我把数组大小固定下来。§0§ 和 §1§ 指令用单字节操作数编码上值索引，因此函数能够拥有的上值个数§2§——§3§也就是能够捕获的不同变量个数——是有限的。既然如此，可以使用这么大的静态数组。此外，还要确保编译器不会超出这个限制。",
+      "placeholders": [
+        "<code>OP_GET_UPVALUE</code>",
+        "<code>OP_SET_UPVALUE</code>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ in §3§addUpvalue§4§()",
+      "translation": "§0§compiler.c§1§ §2§ 在 §3§addUpvalue§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, in §2§addUpvalue§3§()",
+      "translation": "§0§compiler.c§1§，在 §2§addUpvalue§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Finally, the Upvalue struct type itself.",
+      "translation": "最后，上值结构类型本身。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ add after struct §3§Local§4§",
+      "translation": "§0§compiler.c§1§ §2§ 在结构体 §3§Local§4§ 之后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, add after struct §2§Local§3§",
+      "translation": "§0§compiler.c§1§，添加在 struct §2§Local§3§ 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The §0§ field stores which local slot the upvalue is capturing. The §1§ field deserves its own section, which we’ll get to next.",
+      "translation": "§0§ 字段存储上值正在捕获哪个局部插槽。 §1§ 字段值得拥有自己的部分，我们将在接下来介绍。",
+      "placeholders": [
+        "<code>index</code>",
+        "<code>isLocal</code>"
+      ]
+    },
+    {
+      "source": "§0§§1§Flattening upvalues§2§",
+      "translation": "§0§§1§展平上值§2§",
+      "placeholders": [
+        "<a href=\"#flattening-upvalues\" id=\"flattening-upvalues\">",
+        "<small>25&#8202;.&#8202;2&#8202;.&#8202;2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "In the example I showed before, the closure is accessing a variable declared in the immediately enclosing function. Lox also supports accessing local variables declared in §0§any§1§ enclosing scope, as in:",
+      "translation": "之前的示例中，闭包访问的是直接外围函数中声明的变量。Lox 还支持访问§0§任意§1§外围作用域中声明的局部变量，例如：",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Here, we’re accessing §0§ in §1§. That variable is defined not in §2§, but all the way out in §3§. We need to handle cases like this too. You §4§might§5§ think that this isn’t much harder since the variable will simply be somewhere farther down on the stack. But consider this §6§devious§7§ example:",
+      "translation": "这里，我们访问 §0§，访问发生在 §1§ 中。该变量并非在 §2§ 中定义，而是在更外层的 §3§ 中定义。这种情况也必须处理。你§4§可能§5§认为，这并不难，因为变量不过是在栈上更深一些的位置。但看看这个§6§狡猾的§7§示例：",
+      "placeholders": [
+        "<code>x</code>",
+        "<code>inner()</code>",
+        "<code>middle()</code>",
+        "<code>outer()</code>",
+        "<em>",
+        "</em>",
+        "<span\nname=\"devious\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "If you work on programming languages long enough, you will develop a finely honed skill at creating bizarre programs like this that are technically valid but likely to trip up an implementation written by someone with a less perverse imagination than you.",
+      "translation": "如果你在编程语言上工作了足够长的时间，你将培养出一种精心磨练的技能，可以创建像这样的奇怪程序，这些程序在技术上是有效的，但很可能会导致由想象力比你不那么反常的人编写的实现失败。",
+      "placeholders": []
+    },
+    {
+      "source": "When you run this, it should print:",
+      "translation": "当你运行它时，它应该打印：",
+      "placeholders": []
+    },
+    {
+      "source": "I know, it’s convoluted. The important part is that §0§§1§—§2§where §3§ is declared§4§—§5§returns and pops all of its variables off the stack before the §6§declaration§7§ of §8§ executes. So, at the point in time that we create the closure for §9§, §10§ is already off the stack.",
+      "translation": "我知道，这有点绕。关键在于，§0§§1§——§2§也就是声明 §3§ 的地方§4§——§5§会先返回，将所有变量弹出栈，然后才执行§6§声明§7§，声明的对象是 §8§。因此，创建 §9§ 的闭包时，§10§ 已经离开栈了。",
+      "placeholders": [
+        "<code>outer()</code>",
+        "<span class=\"em\">",
+        "</span>",
+        "<code>x</code>",
+        "<span class=\"em\">",
+        "</span>",
+        "<em>",
+        "</em>",
+        "<code>inner()</code>",
+        "<code>inner()</code>",
+        "<code>x</code>"
+      ]
+    },
+    {
+      "source": "Here, I traced out the execution flow for you:",
+      "translation": "下面我给大家梳理一下执行流程：",
+      "placeholders": []
+    },
+    {
+      "source": "See how §0§ is popped ① before it is captured ② and then later accessed ③? We really have two problems:",
+      "translation": "看看 §0§ 是如何在捕获之前弹出①然后再访问③的？我们确实有两个问题：",
+      "placeholders": [
+        "<code>x</code>"
+      ]
+    },
+    {
+      "source": "We need to resolve local variables that are declared in surrounding functions beyond the immediately enclosing one.",
+      "translation": "我们需要解析在紧邻的函数周围声明的局部变量。",
+      "placeholders": []
+    },
+    {
+      "source": "We need to be able to capture variables that have already left the stack.",
+      "translation": "我们需要能够捕获已经离开栈的变量。",
+      "placeholders": []
+    },
+    {
+      "source": "Fortunately, we’re in the middle of adding upvalues to the VM, and upvalues are explicitly designed for tracking variables that have escaped the stack. So, in a clever bit of self-reference, we can use upvalues to allow upvalues to capture variables declared outside of the immediately surrounding function.",
+      "translation": "幸运的是，我们正在将上值添加到 VM 中，而上值是专门为跟踪逃逸栈的变量而设计的。因此，通过巧妙的自引用，我们可以使用上值来允许上值捕获在紧邻的函数外部声明的变量。",
+      "placeholders": []
+    },
+    {
+      "source": "The solution is to allow a closure to capture either a local variable or §0§an existing upvalue§1§ in the immediately enclosing function. If a deeply nested function references a local variable declared several hops away, we’ll thread it through all of the intermediate functions by having each function capture an upvalue for the next function to grab.",
+      "translation": "解决办法是允许闭包捕获直接外围函数中的局部变量，或者§0§已有的上值§1§。如果一个深层嵌套的函数引用了隔着好几层函数声明的局部变量，我们就让变量穿过中间的每一层函数：每个函数都捕获一个上值，供下一层函数继续捕获。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "In the above example, §0§ captures the local variable §1§ in the immediately enclosing function §2§ and stores it in its own upvalue. It does this even though §3§ itself doesn’t reference §4§. Then, when the declaration of §5§ executes, its closure grabs the §6§upvalue§7§ from the ObjClosure for §8§ that captured §9§. A function captures§10§—§11§either a local or upvalue§12§—§13§§14§only§15§ from the immediately surrounding function, which is guaranteed to still be around at the point that the inner function declaration executes.",
+      "translation": "在上面的示例中，§0§ 捕获局部变量 §1§，它位于直接外围函数 §2§ 中，并将其存入自己的上值。即使 §3§ 自身并不引用 §4§，也会这样做。之后，执行 §5§ 的声明时，它的闭包会取得一个§6§上值§7§，来自 §8§ 的 ObjClosure，这个上值捕获了 §9§。函数捕获的内容§10§——§11§无论是局部变量还是上值§12§——§13§都§14§只能§15§来自直接外围函数，因为可以保证，内部函数声明执行时，该外围函数仍然存在。",
+      "placeholders": [
+        "<code>middle()</code>",
+        "<code>x</code>",
+        "<code>outer()</code>",
+        "<code>middle()</code>",
+        "<code>x</code>",
+        "<code>inner()</code>",
+        "<em>",
+        "</em>",
+        "<code>middle()</code>",
+        "<code>x</code>",
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "In order to implement this, §0§ becomes recursive.",
+      "translation": "为了实现这一点，§0§ 变为递归的。",
+      "placeholders": [
+        "<code>resolveUpvalue()</code>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ in §3§resolveUpvalue§4§()",
+      "translation": "§0§compiler.c§1§ §2§ 在 §3§resolveUpvalue§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, in §2§resolveUpvalue§3§()",
+      "translation": "§0§compiler.c§1§，在 §2§resolveUpvalue§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "It’s only another three lines of code, but I found this function really challenging to get right the first time. This in spite of the fact that I wasn’t inventing anything new, just porting the concept over from Lua. Most recursive functions either do all their work before the recursive call (a §0§pre-order traversal§1§, or “on the way down”), or they do all the work after the recursive call (a §2§post-order traversal§3§, or “on the way back up”). This function does both. The recursive call is right in the middle.",
+      "translation": "虽然只是另外三行代码，但我发现这个函数第一次就很难做好。尽管我并没有发明任何新东西，只是从 Lua 移植这个概念。大多数递归的函数要么在递归的调用之前完成所有工作（§0§前序遍历§1§，或“在下降过程中”），要么在递归的调用之后完成所有工作（§2§后序遍历§3§，或“在返回过程中”）。 函数两者兼而有之。 递归的调用就在中间。",
+      "placeholders": [
+        "<strong>",
+        "</strong>",
+        "<strong>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "We’ll walk through it slowly. First, we look for a matching local variable in the enclosing function. If we find one, we capture that local and return. That’s the §0§base§1§ case.",
+      "translation": "我们将慢慢地浏览它。首先，我们在外围函数中寻找匹配的局部变量。如果找到，我们将捕获局部变量并返回。这就是§0§基本§1§情况。",
+      "placeholders": [
+        "<span name=\"base\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "The other base case, of course, is if there is no enclosing function. In that case, the variable can’t be resolved lexically and is treated as global.",
+      "translation": "当然，另一个基本情况是如果没有外围函数。在这种情况下，该变量无法从词法上解析，并被视为全局。",
+      "placeholders": []
+    },
+    {
+      "source": "Otherwise, we look for a local variable beyond the immediately enclosing function. We do that by recursively calling §0§ on the §1§enclosing§2§ compiler, not the current one. This series of §3§ calls works its way along the chain of nested compilers until it hits one of the base cases§4§—§5§either it finds an actual local variable to capture or it runs out of compilers.",
+      "translation": "否则，我们会在直接外围函数以外查找局部变量。为此，对 §0§ 进行递归调用，传入§1§外围§2§编译器，而不是当前编译器。这一系列 §3§ 调用沿着嵌套的编译器链前进，直到遇到一种基本情况§4§——§5§要么找到真正可捕获的局部变量，要么已经走完所有编译器。",
+      "placeholders": [
+        "<code>resolveUpvalue()</code>",
+        "<em>",
+        "</em>",
+        "<code>resolveUpvalue()</code>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "When a local variable is found, the most deeply §0§nested§1§ call to §2§ captures it and returns the upvalue index. That returns to the next call for the inner function declaration. That call captures the §3§upvalue§4§ from the surrounding function, and so on. As each nested call to §5§ returns, we drill back down into the innermost function declaration where the identifier we are resolving appears. At each step along the way, we add an upvalue to the intervening function and pass the resulting upvalue index down to the next call.",
+      "translation": "找到局部变量时，§0§嵌套§1§最深的 §2§ 调用会捕获它，并返回上值索引。随后回到针对内层函数声明的上一层调用，后者捕获外围函数的§3§上值§4§，依此类推。每次嵌套的 §5§ 调用返回，我们都会重新向内深入，回到正在解析的标识符所在的最内层函数声明。沿途每一步，都会给中间函数添加一个上值，并把得到的上值索引传给下一层调用。",
+      "placeholders": [
+        "<span name=\"outer\">",
+        "</span>",
+        "<code>resolveUpvalue()</code>",
+        "<em>",
+        "</em>",
+        "<code>resolveUpvalue()</code>"
+      ]
+    },
+    {
+      "source": "Each recursive call to §0§ walks §1§out§2§ one level of function nesting. So an inner §3§recursive call§4§ refers to an §5§outer§6§ nested declaration. The innermost recursive call to §7§ that finds the local variable will be for the §8§outermost§9§ function, just inside the enclosing function where that variable is actually declared.",
+      "translation": "每次递归调用 §0§ 都会沿函数嵌套§1§向外§2§走一层。因此，内层的§3§递归调用§4§对应的是§5§外层§6§的嵌套声明。找到局部变量的最内层 §7§ 递归调用，对应的将是§8§最外层§9§函数，它就在实际声明该变量的外围函数内部。",
+      "placeholders": [
+        "<code>resolveUpvalue()</code>",
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>",
+        "<code>resolveUpvalue()</code>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "It might help to walk through the original example when resolving §0§:",
+      "translation": "在解析 §0§ 时，浏览原始示例可能会有所帮助：",
+      "placeholders": [
+        "<code>x</code>"
+      ]
+    },
+    {
+      "source": "Note that the new call to §0§ passes §1§ for the §2§ parameter. Now you see that that flag controls whether the closure captures a local variable or an upvalue from the surrounding function.",
+      "translation": "请注意，对 §0§ 的新调用将 §1§ 传递给 §2§ 形参。现在你会看到该标志控制闭包是从周围的函数捕获局部变量还是上值。",
+      "placeholders": [
+        "<code>addUpvalue()</code>",
+        "<code>false</code>",
+        "<code>isLocal</code>"
+      ]
+    },
+    {
+      "source": "By the time the compiler reaches the end of a function declaration, every variable reference has been resolved as either a local, an upvalue, or a global. Each upvalue may in turn capture a local variable from the surrounding function, or an upvalue in the case of transitive closures. We finally have enough data to emit bytecode which creates a closure at runtime that captures all of the correct variables.",
+      "translation": "当编译器到达函数声明的末尾时，每个变量引用都已解析为局部变量、上值或全局。每个上值又可以从周围的函数捕获局部变量，或者在传递闭包的情况下捕获上值。我们终于有足够的数据来发出字节码，它在运行时创建一个闭包来捕获所有正确的变量。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ in §3§function§4§()",
+      "translation": "§0§compiler.c§1§ §2§ 在 §3§function§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, in §2§function§3§()",
+      "translation": "§0§compiler.c§1§，在 §2§function§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The §0§ instruction is unique in that it has a variably sized encoding. For each upvalue the closure captures, there are two single-byte operands. Each pair of operands specifies what that upvalue captures. If the first byte is one, it captures a local variable in the enclosing function. If zero, it captures one of the function’s upvalues. The next byte is the local slot or upvalue index to capture.",
+      "translation": "§0§ 指令的独特之处在于它具有可变大小的编码。对于闭包捕获的每个上值，有两个单字节操作数。每对操作数指定上值捕获的内容。如果第一个字节为 1，则捕获外围函数中的局部变量。如果为零，则捕获函数的上值之一。下一个字节是要捕获的局部插槽或上值索引。",
+      "placeholders": [
+        "<code>OP_CLOSURE</code>"
+      ]
+    },
+    {
+      "source": "This odd encoding means we need some bespoke support in the disassembly code for §0§.",
+      "translation": "这种奇怪的编码意味着我们需要在反汇编代码中为 §0§ 提供一些定制支持。",
+      "placeholders": [
+        "<code>OP_CLOSURE</code>"
+      ]
+    },
+    {
+      "source": "§0§debug.c§1§§2§ in §3§disassembleInstruction§4§()",
+      "translation": "§0§debug.c§1§ §2§ 在 §3§disassembleInstruction§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§debug.c§1§, in §2§disassembleInstruction§3§()",
+      "translation": "§0§debug.c§1§，在 §2§disassembleInstruction§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "For example, take this script:",
+      "translation": "例如，采用以下脚本：",
+      "placeholders": []
+    },
+    {
+      "source": "If we disassemble the instruction that creates the closure for §0§, it prints this:",
+      "translation": "如果我们使用反汇编指令为 §0§ 创建闭包，它会打印以下内容：",
+      "placeholders": [
+        "<code>inner()</code>"
+      ]
+    },
+    {
+      "source": "We have two other, simpler instructions to add disassembler support for.",
+      "translation": "我们还有另外两个更简单的指令来添加反汇编器支持。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§debug.c§1§§2§ in §3§disassembleInstruction§4§()",
+      "translation": "§0§debug.c§1§ §2§ 在 §3§disassembleInstruction§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§debug.c§1§, in §2§disassembleInstruction§3§()",
+      "translation": "§0§debug.c§1§，在 §2§disassembleInstruction§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "These both have a single-byte operand, so there’s nothing exciting going on. We do need to add an include so the debug module can get to §0§.",
+      "translation": "它们都有一个单字节操作数，所以没有什么令人兴奋的事情发生。我们确实需要添加一个包含，以便调试模块可以到达 §0§。",
+      "placeholders": [
+        "<code>AS_FUNCTION()</code>"
+      ]
+    },
+    {
+      "source": "§0§debug.c§1§",
+      "translation": "§0§debug.c§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§debug.c§1§",
+      "translation": "§0§debug.c§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "With that, our compiler is where we want it. For each function declaration, it outputs an §0§ instruction followed by a series of operand byte pairs for each upvalue it needs to capture at runtime. It’s time to hop over to that side of the VM and get things running.",
+      "translation": "这样，我们的编译器就是我们想要的了。对于每个函数声明，它输出一条 §0§ 指令，后跟一系列操作数字节对，用于它需要在运行时捕获的每个上值。是时候跳到 VM 的那一侧并开始运行了。",
+      "placeholders": [
+        "<code>OP_CLOSURE</code>"
+      ]
+    },
+    {
+      "source": "§0§§1§Upvalue Objects§2§",
+      "translation": "§0§§1§上值对象§2§",
+      "placeholders": [
+        "<a href=\"#upvalue-objects\" id=\"upvalue-objects\">",
+        "<small>25&#8202;.&#8202;3</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Each §0§ instruction is now followed by the series of bytes that specify the upvalues the ObjClosure should own. Before we process those operands, we need a runtime representation for upvalues.",
+      "translation": "现在，每个 §0§ 指令后面都跟着一系列字节，这些字节指定 ObjClosure 应拥有的上值。在处理这些操作数之前，我们需要上值的运行时表示。",
+      "placeholders": [
+        "<code>OP_CLOSURE</code>"
+      ]
+    },
+    {
+      "source": "§0§object.h§1§§2§ add after struct §3§ObjString§4§",
+      "translation": "§0§object.h§1§ §2§ 在结构体 §3§ObjString§4§ 之后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§object.h§1§, add after struct §2§ObjString§3§",
+      "translation": "§0§object.h§1§，添加在 struct §2§ObjString§3§ 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "We know upvalues must manage closed-over variables that no longer live on the stack, which implies some amount of dynamic allocation. The easiest way to do that in our VM is by building on the object system we already have. That way, when we implement a garbage collector in §0§the next chapter§1§, the GC can manage memory for upvalues too.",
+      "translation": "我们知道上值必须管理不再存在于栈上的被闭包捕获的变量，这意味着一定量的动态分配。在我们的 VM 中，最简单的方法是构建我们已有的对象系统。这样，当我们在§0§下一章§1§中实现垃圾回收器时，GC 也可以为上值管理内存。",
+      "placeholders": [
+        "<a href=\"garbage-collection.html\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Thus, our runtime upvalue structure is an ObjUpvalue with the typical Obj header field. Following that is a §0§ field that points to the closed-over variable. Note that this is a §1§pointer§2§ to a Value, not a Value itself. It’s a reference to a §3§variable§4§, not a §5§value§6§. This is important because it means that when we assign to the variable the upvalue captures, we’re assigning to the actual variable, not a copy. For example:",
+      "translation": "因此，我们的运行时上值结构是一个带有典型 Obj 头字段的 ObjUpvalue。接下来是指向被捕获的变量的 §0§ 字段。请注意，这是 Value 的 §1§指针§2§，而不是 Value 本身。它是对§3§变量§4§的引用，而不是§5§值§6§。这很重要，因为这意味着当我们赋值给上值捕获的变量时，我们赋值给实际变量，而不是副本。例如：",
+      "placeholders": [
+        "<code>location</code>",
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "This program should print “assigned” even though the closure assigns to §0§ and the surrounding function accesses it.",
+      "translation": "即使由闭包给 §0§ 赋值，而由外围函数访问它，这个程序也应该打印“assigned”。",
+      "placeholders": [
+        "<code>x</code>"
+      ]
+    },
+    {
+      "source": "Because upvalues are objects, we’ve got all the usual object machinery, starting with a constructor-like function:",
+      "translation": "因为上值是对象，所以我们拥有所有常见的对象机制，从类似构造函数的函数开始：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§object.h§1§§2§ add after §3§copyString§4§()",
+      "translation": "§0§object.h§1§ §2§在§3§copyString§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§object.h§1§, add after §2§copyString§3§()",
+      "translation": "§0§object.h§1§，添加在 §2§copyString§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "It takes the address of the slot where the closed-over variable lives. Here is the implementation:",
+      "translation": "它获取被捕获的变量所在槽的地址。这是实现：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§object.c§1§§2§ add after §3§copyString§4§()",
+      "translation": "§0§object.c§1§ §2§在§3§copyString§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§object.c§1§, add after §2§copyString§3§()",
+      "translation": "§0§object.c§1§，添加在 §2§copyString§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "We simply initialize the object and store the pointer. That requires a new object type.",
+      "translation": "我们只需初始化该对象并存储指针。这需要一个新的对象类型。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§object.h§1§§2§ in enum §3§ObjType§4§",
+      "translation": "§0§object.h§1§ §2§ 枚举 §3§ObjType§4§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§object.h§1§, in enum §2§ObjType§3§",
+      "translation": "§0§object.h§1§，枚举 §2§ObjType§3§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "And on the back side, a destructor-like function:",
+      "translation": "背面是一个类似析构函数的函数：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§memory.c§1§§2§ in §3§freeObject§4§()",
+      "translation": "§0§memory.c§1§ §2§ 在 §3§freeObject§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§memory.c§1§, in §2§freeObject§3§()",
+      "translation": "§0§memory.c§1§，在 §2§freeObject§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Multiple closures can close over the same variable, so ObjUpvalue does not own the variable it references. Thus, the only thing to free is the ObjUpvalue itself.",
+      "translation": "多个闭包可以捕获同一个变量，因此 ObjUpvalue 不拥有它引用的变量。因此，唯一需要释放的是 ObjUpvalue 本身。",
+      "placeholders": []
+    },
+    {
+      "source": "And, finally, to print:",
+      "translation": "最后，打印：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§object.c§1§§2§ in §3§printObject§4§()",
+      "translation": "§0§object.c§1§ §2§ 在 §3§printObject§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§object.c§1§, in §2§printObject§3§()",
+      "translation": "§0§object.c§1§，在 §2§printObject§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Printing isn’t useful to end users. Upvalues are objects only so that we can take advantage of the VM’s memory management. They aren’t first-class values that a Lox user can directly access in a program. So this code will never actually execute§0§ . . . §1§but it keeps the compiler from yelling at us about an unhandled switch case, so here we are.",
+      "translation": "打印上值对最终用户没有意义。把上值做成对象，只是为了利用 VM 的内存管理；它们不是 Lox 用户能够在程序中直接访问的一等值。因此，这段代码实际上永远不会执行§0§……§1§不过，它能避免编译器抱怨某个 switch 分支未处理，所以还是写上了。",
+      "placeholders": [
+        "<span class=\"ellipse\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "§0§§1§Upvalues in closures§2§",
+      "translation": "§0§§1§闭包中的上值§2§",
+      "placeholders": [
+        "<a href=\"#upvalues-in-closures\" id=\"upvalues-in-closures\">",
+        "<small>25&#8202;.&#8202;3&#8202;.&#8202;1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "When I first introduced upvalues, I said each closure has an array of them. We’ve finally worked our way back to implementing that.",
+      "translation": "当我第一次介绍上值时，我说过每个闭包都有一个数组。我们终于重新开始实施这一目标。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§object.h§1§§2§ in struct §3§ObjClosure§4§",
+      "translation": "§0§object.h§1§ §2§ 结构体 §3§ObjClosure§4§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§object.h§1§, in struct §2§ObjClosure§3§",
+      "translation": "§0§object.h§1§，结构体 §2§ObjClosure§3§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§Different§1§ closures may have different numbers of upvalues, so we need a dynamic array. The upvalues themselves are dynamically allocated too, so we end up with a double pointer§2§—§3§a pointer to a dynamically allocated array of pointers to upvalues. We also store the number of elements in the array.",
+      "translation": "§0§不同§1§ 闭包可能有不同数量的上值，所以我们需要一个动态数组。 上值本身也是动态分配的，因此我们最终得到了一个双指针§2§——§3§一个指针到一个动态分配的数组，指针到上值。我们还将元素数量存储在数组中。",
+      "placeholders": [
+        "<span name=\"count\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Storing the upvalue count in the closure is redundant because the ObjFunction that the ObjClosure references also keeps that count. As usual, this weird code is to appease the GC. The collector may need to know an ObjClosure’s upvalue array size after the closure’s corresponding ObjFunction has already been freed.",
+      "translation": "将上值计数存储在闭包中是多余的，因为 ObjClosure 引用的 ObjFunction 也保留该计数。和往常一样，这个奇怪的代码是为了安抚 GC。在闭包对应的 ObjFunction 已被释放后，回收器可能需要知道 ObjClosure 的上值数组的大小。",
+      "placeholders": []
+    },
+    {
+      "source": "When we create an ObjClosure, we allocate an upvalue array of the proper size, which we determined at compile time and stored in the ObjFunction.",
+      "translation": "当我们创建 ObjClosure 时，我们分配一个适当大小的上值数组，我们在编译时确定该大小并将其存储在 ObjFunction 中。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§object.c§1§§2§ in §3§newClosure§4§()",
+      "translation": "§0§object.c§1§ §2§ 在 §3§newClosure§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§object.c§1§, in §2§newClosure§3§()",
+      "translation": "§0§object.c§1§，在 §2§newClosure§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Before creating the closure object itself, we allocate the array of upvalues and initialize them all to §0§. This weird ceremony around memory is a careful dance to please the (forthcoming) garbage collection deities. It ensures the memory manager never sees uninitialized memory.",
+      "translation": "在创建闭包对象本身之前，我们分配上值的数组并将它们全部初始化为 §0§。这个围绕记忆的奇怪仪式是为了取悦（即将到来的）垃圾回收神灵而精心跳舞的。它确保内存管理器永远不会看到未初始化的内存。",
+      "placeholders": [
+        "<code>NULL</code>"
+      ]
+    },
+    {
+      "source": "Then we store the array in the new closure, as well as copy the count over from the ObjFunction.",
+      "translation": "然后我们将数组存储在新的闭包中，并从 ObjFunction 复制计数。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§object.c§1§§2§ in §3§newClosure§4§()",
+      "translation": "§0§object.c§1§ §2§ 在 §3§newClosure§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§object.c§1§, in §2§newClosure§3§()",
+      "translation": "§0§object.c§1§，在 §2§newClosure§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "When we free an ObjClosure, we also free the upvalue array.",
+      "translation": "当我们释放 ObjClosure 时，我们也释放了上值数组。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§memory.c§1§§2§ in §3§freeObject§4§()",
+      "translation": "§0§memory.c§1§ §2§ 在 §3§freeObject§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§memory.c§1§, in §2§freeObject§3§()",
+      "translation": "§0§memory.c§1§，在 §2§freeObject§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "ObjClosure does not own the ObjUpvalue objects themselves, but it does own §0§the array§1§ containing pointers to those upvalues.",
+      "translation": "ObjClosure 并不拥有 ObjUpvalue 对象本身，但它拥有存放这些上值指针的§0§数组§1§。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "We fill the upvalue array over in the interpreter when it creates a closure. This is where we walk through all of the operands after §0§ to see what kind of upvalue each slot captures.",
+      "translation": "当它创建闭包时，我们将上值数组填充到解释器中。这是我们遍历 §0§ 之后的所有操作数的地方，看看每个槽捕获什么样的上值。",
+      "placeholders": [
+        "<code>OP_CLOSURE</code>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§§2§ in §3§run§4§()",
+      "translation": "§0§vm.c§1§ §2§ 在 §3§run§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§, in §2§run§3§()",
+      "translation": "§0§vm.c§1§，在 §2§run§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "This code is the magic moment when a closure comes to life. We iterate over each upvalue the closure expects. For each one, we read a pair of operand bytes. If the upvalue closes over a local variable in the enclosing function, we let §0§ do the work.",
+      "translation": "这段代码是闭包诞生的神奇时刻。我们迭代闭包期望的每个上值。对于每个，我们读取一对操作数字节。如果上值捕获外围函数中的局部变量，我们让 §0§ 完成这项工作。",
+      "placeholders": [
+        "<code>captureUpvalue()</code>"
+      ]
+    },
+    {
+      "source": "Otherwise, we capture an upvalue from the surrounding function. An §0§ instruction is emitted at the end of a function declaration. At the moment that we are executing that declaration, the §1§current§2§ function is the surrounding one. That means the current function’s closure is stored in the CallFrame at the top of the callstack. So, to grab an upvalue from the enclosing function, we can read it right from the §3§ local variable, which caches a reference to that CallFrame.",
+      "translation": "否则，我们从周围的函数捕获上值。 §0§ 指令在函数声明的末尾发出。在我们执行该声明时，§1§当前§2§ 函数就是周围的声明。这意味着当前的函数的闭包存储在调用堆栈顶部的 CallFrame 中。因此，要从外围函数中获取上值，我们可以直接从 §3§ 局部变量中读取它，它缓存了对该 CallFrame 的引用。",
+      "placeholders": [
+        "<code>OP_CLOSURE</code>",
+        "<em>",
+        "</em>",
+        "<code>frame</code>"
+      ]
+    },
+    {
+      "source": "Closing over a local variable is more interesting. Most of the work happens in a separate function, but first we calculate the argument to pass to it. We need to grab a pointer to the captured local’s slot in the surrounding function’s stack window. That window begins at §0§, which points to slot zero. Adding §1§ offsets that to the local slot we want to capture. We pass that pointer here:",
+      "translation": "用闭包捕获局部变量更有意思。大部分工作在一个单独的函数中完成，但首先要计算传给它的实参。我们需要取得一个指针，指向外围函数栈窗口中被捕获局部变量所在的栈槽。这个窗口始于 §0§，它指向第零个栈槽。加上 §1§，就会偏移到我们要捕获的局部变量栈槽。我们在这里传入这个指针：",
+      "placeholders": [
+        "<code>frame-&gt;slots</code>",
+        "<code>index</code>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§§2§ add after §3§callValue§4§()",
+      "translation": "§0§vm.c§1§ §2§在§3§callValue§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§, add after §2§callValue§3§()",
+      "translation": "§0§vm.c§1§，添加在 §2§callValue§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "This seems a little silly. All it does is create a new ObjUpvalue that captures the given stack slot and returns it. Did we need a separate function for this? Well, no, not §0§yet§1§. But you know we are going to end up sticking more code in here.",
+      "translation": "这看起来有点傻。它所做的只是创建一个新的 ObjUpvalue 来捕获给定的栈槽并返回它。为此，我们需要单独的函数吗？嗯，不，§0§还没有§1§。但你知道我们最终会在这里粘贴更多代码。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "First, let’s wrap up what we’re working on. Back in the interpreter code for handling §0§, we eventually finish iterating through the upvalue array and initialize each one. When that completes, we have a new closure with an array full of upvalues pointing to variables.",
+      "translation": "首先，让我们总结一下我们正在做的事情。回到用于处理 §0§ 的解释器代码，我们最终完成对上值数组的迭代并初始化每一个。完成后，我们就有了一个新的闭包，其中数组充满了指向变量的上值。",
+      "placeholders": [
+        "<code>OP_CLOSURE</code>"
+      ]
+    },
+    {
+      "source": "With that in hand, we can implement the instructions that work with those upvalues.",
+      "translation": "有了这些，我们就可以实现与上值一起使用的指令。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§vm.c§1§§2§ in §3§run§4§()",
+      "translation": "§0§vm.c§1§ §2§ 在 §3§run§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§, in §2§run§3§()",
+      "translation": "§0§vm.c§1§，在 §2§run§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The operand is the index into the current function’s upvalue array. So we simply look up the corresponding upvalue and dereference its location pointer to read the value in that slot. Setting a variable is similar.",
+      "translation": "操作数是当前函数的上值数组的索引。因此，我们只需查找相应的上值并解引用其位置指针即可读取该插槽中的值。设置变量类似。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§vm.c§1§§2§ in §3§run§4§()",
+      "translation": "§0§vm.c§1§ §2§ 在 §3§run§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§, in §2§run§3§()",
+      "translation": "§0§vm.c§1§，在 §2§run§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "We §0§take§1§ the value on top of the stack and store it into the slot pointed to by the chosen upvalue. Just as with the instructions for local variables, it’s important that these instructions are fast. User programs are constantly reading and writing variables, so if that’s slow, everything is slow. And, as usual, the way we make them fast is by keeping them simple. These two new instructions are pretty good: no control flow, no complex arithmetic, just a couple of pointer indirections and a §2§.",
+      "translation": "我们§0§获取§1§ 栈顶部的值并将其存储到所选上值指向的槽中。正如局部变量的指令一样，这些指令的速度非常重要。用户程序不断地读取和写入变量，因此如果速度很慢，那么一切都会很慢。而且，像往常一样，我们让它们变得快速的方法是保持简单。这两条新指令非常好：没有控制流，没有复杂的算术，只有几个指针间接寻址和一个 §2§。",
+      "placeholders": [
+        "<span name=\"assign\">",
+        "</span>",
+        "<code>push()</code>"
+      ]
+    },
+    {
+      "source": "The set instruction doesn’t §0§pop§1§ the value from the stack because, remember, assignment is an expression in Lox. So the result of the assignment§2§—§3§the assigned value§4§—§5§needs to remain on the stack for the surrounding expression.",
+      "translation": "设值指令不会从栈中§0§弹出§1§这个值，因为别忘了，赋值在 Lox 中是表达式。因此，赋值的结果§2§——§3§被赋的值§4§——§5§需要保留在栈上，供外围表达式使用。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "This is a milestone. As long as all of the variables remain on the stack, we have working closures. Try this:",
+      "translation": "这是一个里程碑。只要所有变量都保留在栈上，我们就可以使用闭包。试试这个：",
+      "placeholders": []
+    },
+    {
+      "source": "Run this, and it correctly prints “outside”.",
+      "translation": "运行它，它会正确打印“outside”。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§Closed Upvalues§2§",
+      "translation": "§0§§1§已关闭的上值§2§",
+      "placeholders": [
+        "<a href=\"#closed-upvalues\" id=\"closed-upvalues\">",
+        "<small>25&#8202;.&#8202;4</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Of course, a key feature of closures is that they hold on to the variable as long as needed, even after the function that declares the variable has returned. Here’s another example that §0§should§1§ work:",
+      "translation": "当然，闭包的一个关键特性是，即使在声明变量的函数返回之后，它们也会根据需要保留变量。这是另一个§0§应该§1§有效的例子：",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "But if you run it right now§0§ . . . §1§who knows what it does? At runtime, it will end up reading from a stack slot that no longer contains the closed-over variable. Like I’ve mentioned a few times, the crux of the issue is that variables in closures don’t have stack semantics. That means we’ve got to hoist them off the stack when the function where they were declared returns. This final section of the chapter does that.",
+      "translation": "但如果现在运行它§0§……§1§谁知道会发生什么？运行时，它最终会读取一个已不再包含所捕获变量的栈槽。正如之前多次提到的，关键在于闭包中的变量不遵循栈语义。因此，声明这些变量的函数返回时，我们必须把它们从栈中提升出去。本章最后一节就来完成这件事。",
+      "placeholders": [
+        "<span class=\"ellipse\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "§0§§1§Values and variables§2§",
+      "translation": "§0§§1§值与变量§2§",
+      "placeholders": [
+        "<a href=\"#values-and-variables\" id=\"values-and-variables\">",
+        "<small>25&#8202;.&#8202;4&#8202;.&#8202;1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Before we get to writing code, I want to dig into an important semantic point. Does a closure close over a §0§value§1§ or a §2§variable?§3§ This isn’t purely an §4§academic§5§ question. I’m not just splitting hairs. Consider:",
+      "translation": "开始编写代码之前，我想深入讨论一个重要的语义问题：闭包捕获的是§0§值§1§，还是§2§变量§3§？这不只是个§4§学术§5§问题，我也不是在吹毛求疵。考虑：",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>",
+        "<span\nname=\"academic\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "If Lox didn’t allow assignment, it §0§would§1§ be an academic question.",
+      "translation": "如果 Lox 不允许赋值，那么这§0§将§1§是一个学术问题。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The outer §0§ function creates two closures and stores them in §1§global§2§ variables so that they outlive the execution of §3§ itself. Both of those closures capture the same variable. The first closure assigns a new value to it and the second closure reads the variable.",
+      "translation": "外围的 §0§ 函数创建两个闭包，将它们保存在§1§全局§2§变量中，使它们在 §3§ 执行结束后仍然存在。这两个闭包捕获同一个变量：第一个闭包为它赋入新值，第二个闭包读取它。",
+      "placeholders": [
+        "<code>main()</code>",
+        "<span\nname=\"global\">",
+        "</span>",
+        "<code>main()</code>"
+      ]
+    },
+    {
+      "source": "The fact that I’m using a couple of global variables isn’t significant. I needed some way to return two values from a function, and without any kind of collection type in Lox, my options were limited.",
+      "translation": "我使用几个全局变量的事实并不重要。我需要某种方法从函数返回两个值，并且 Lox 中没有任何类型的集合类型，我的选择是有限的。",
+      "placeholders": []
+    },
+    {
+      "source": "What does the call to §0§ print? If closures capture §1§values§2§ then each closure gets its own copy of §3§ with the value that §4§ had at the point in time that the closure’s function declaration executed. The call to §5§ will modify §6§’s copy of §7§, but §8§’s copy will be unaffected. Thus, the call to §9§ will print “initial”.",
+      "translation": "调用 §0§ 会打印什么？如果闭包捕获的是§1§值§2§，那么每个闭包都会得到一份自己的 §3§ 副本，其值是该闭包的函数声明执行时 §4§ 的值。调用 §5§ 会修改 §6§ 所持有的 §7§ 副本，而 §8§ 的副本不受影响。因此，调用 §9§ 会打印“initial”。",
+      "placeholders": [
+        "<code>globalGet()</code>",
+        "<em>",
+        "</em>",
+        "<code>a</code>",
+        "<code>a</code>",
+        "<code>globalSet()</code>",
+        "<code>set()</code>",
+        "<code>a</code>",
+        "<code>get()</code>",
+        "<code>globalGet()</code>"
+      ]
+    },
+    {
+      "source": "If closures close over variables, then §0§ and §1§ will both capture§2§—§3§reference§4§—§5§the §6§same mutable variable§7§. When §8§ changes §9§, it changes the same §10§ that §11§ reads from. There is only one §12§. That, in turn, implies the call to §13§ will print “updated”.",
+      "translation": "如果闭包捕获的是变量，那么 §0§ 和 §1§ 都会捕获§2§——§3§引用§4§——§5§§6§同一个可变变量§7§。当 §8§ 修改 §9§ 时，修改的就是同一个 §10§，而 §11§ 也从那里读取。只有一个 §12§。因此，调用 §13§ 将打印“updated”。",
+      "placeholders": [
+        "<code>get()</code>",
+        "<code>set()</code>",
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>",
+        "<em>",
+        "</em>",
+        "<code>set()</code>",
+        "<code>a</code>",
+        "<code>a</code>",
+        "<code>get()</code>",
+        "<code>a</code>",
+        "<code>globalGet()</code>"
+      ]
+    },
+    {
+      "source": "Which is it? The answer for Lox and most other languages I know with closures is the latter. Closures capture variables. You can think of them as capturing §0§the place the value lives§1§. This is important to keep in mind as we deal with closed-over variables that are no longer on the stack. When a variable moves to the heap, we need to ensure that all closures capturing that variable retain a reference to its §2§one§3§ new location. That way, when the variable is mutated, all closures see the change.",
+      "translation": "究竟是哪一种？在 Lox 和我所知道的大多数支持闭包的语言中，答案都是后一种：闭包捕获变量。可以把它理解为捕获§0§值所在的位置§1§。处理已经离开栈的被捕获变量时，必须牢记这一点。变量移到堆上之后，所有捕获它的闭包都必须继续引用那个§2§唯一§3§的新位置。这样，修改变量时，所有闭包都能看到变化。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§§1§Closing upvalues§2§",
+      "translation": "§0§§1§关闭上值§2§",
+      "placeholders": [
+        "<a href=\"#closing-upvalues\" id=\"closing-upvalues\">",
+        "<small>25&#8202;.&#8202;4&#8202;.&#8202;2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "We know that local variables always start out on the stack. This is faster, and lets our single-pass compiler emit code before it discovers the variable has been captured. We also know that closed-over variables need to move to the heap if the closure outlives the function where the captured variable is declared.",
+      "translation": "我们知道局部变量总是从栈开始。这更快，并且让我们的单遍编译器在发现变量已被捕获之前发出代码。我们还知道，如果闭包的寿命比声明捕获变量的函数的寿命长，则被闭包捕获的变量需要移动到堆。",
+      "placeholders": []
+    },
+    {
+      "source": "Following Lua, we’ll use §0§open upvalue§1§ to refer to an upvalue that points to a local variable still on the stack. When a variable moves to the heap, we are §2§closing§3§ the upvalue and the result is, naturally, a §4§closed upvalue§5§. The two questions we need to answer are:",
+      "translation": "在 Lua 之后，我们将使用 §0§open 上值§1§ 来引用指向仍在栈上的局部变量的上值。当变量移动到堆时，我们§2§关闭§3§ 上值，结果自然是§4§关闭的上值§5§。我们需要回答的两个问题是：",
+      "placeholders": [
+        "<strong>",
+        "</strong>",
+        "<em>",
+        "</em>",
+        "<strong>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "Where on the heap does the closed-over variable go?",
+      "translation": "被捕获的变量在堆上的哪里？",
+      "placeholders": []
+    },
+    {
+      "source": "When do we close the upvalue?",
+      "translation": "我们什么时候关闭上值？",
+      "placeholders": []
+    },
+    {
+      "source": "The answer to the first question is easy. We already have a convenient object on the heap that represents a reference to a variable§0§—§1§ObjUpvalue itself. The closed-over variable will move into a new field right inside the ObjUpvalue struct. That way we don’t need to do any additional heap allocation to close an upvalue.",
+      "translation": "第一个问题的答案很简单。我们在堆上已经有了一个方便的对象，它表示对变量 §0§——§1§ObjUpvalue 本身的引用。被捕获的变量将移入 ObjUpvalue 结构内部的新字段中。这样我们就不需要进行任何额外的堆分配来关闭上值。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "The second question is straightforward too. As long as the variable is on the stack, there may be code that refers to it there, and that code must work correctly. So the logical time to hoist the variable to the heap is as late as possible. If we move the local variable right when it goes out of scope, we are certain that no code after that point will try to access it from the stack. §0§After§1§ the variable is out of scope, the compiler will have reported an error if any code tried to use it.",
+      "translation": "第二个问题也很直接：变量还在栈上时，可能仍有代码通过栈引用它，这些代码必须正确工作。因此，应尽可能晚地把变量提升到堆上。在局部变量刚刚离开作用域时移动它，就能确定之后的代码不会再尝试通过栈访问它；如果在变量离开作用域§0§之后§1§仍有代码使用它，编译器就会报告错误。",
+      "placeholders": [
+        "<span name=\"after\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "By “after” here, I mean in the lexical or textual sense§0§—§1§code past the §2§ for the block containing the declaration of the closed-over variable.",
+      "translation": "这里的“之后”，我的意思是在词法或文本意义上§0§——§1§包含被捕获的变量声明的块的 §2§ 之后的代码。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<code>}</code>"
+      ]
+    },
+    {
+      "source": "The compiler already emits an §0§ instruction when a local variable goes out of scope. If a variable is captured by a closure, we will instead emit a different instruction to hoist that variable out of the stack and into its corresponding upvalue. To do that, the compiler needs to know which §1§locals§2§ are closed over.",
+      "translation": "当局部变量离开作用域时，编译器已经会生成一条 §0§ 指令。如果变量被闭包捕获，我们就改为生成另一条指令，将变量从栈中移到相应的上值中。为此，编译器需要知道哪些§1§局部变量§2§被捕获了。",
+      "placeholders": [
+        "<code>OP_POP</code>",
+        "<span\nname=\"param\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "The compiler doesn’t pop parameters and locals declared immediately inside the body of a function. We’ll handle those too, in the runtime.",
+      "translation": "对于形参和直接在函数体内声明的局部变量，编译器不会生成弹出它们的操作。这些也会在运行时处理。",
+      "placeholders": []
+    },
+    {
+      "source": "The compiler already maintains an array of Upvalue structs for each local variable in the function to track exactly that state. That array is good for answering “Which variables does this closure use?” But it’s poorly suited for answering, “Does §0§any§1§ function capture this local variable?” In particular, once the Compiler for some closure has finished, the Compiler for the enclosing function whose variable has been captured no longer has access to any of the upvalue state.",
+      "translation": "编译器已经维护了一个 Upvalue 结构体数组，用来跟踪函数中每个局部变量的这种状态。这个数组适合回答“这个闭包使用了哪些变量？”，却不适合回答“是否有§0§任何§1§函数捕获了这个局部变量？”。尤其是，某个闭包的 Compiler 完成工作后，变量被捕获的那个外围函数的 Compiler，就再也无法访问该闭包的上值状态了。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "In other words, the compiler maintains pointers from upvalues to the locals they capture, but not in the other direction. So we first need to add some extra tracking inside the existing Local struct so that we can tell if a given local is captured by a closure.",
+      "translation": "换句话说，编译器维持从上值到它们捕获的局部变量的指针，但反之则不然。因此，我们首先需要在现有的 Local 结构中添加一些额外的跟踪，以便我们可以判断给定的局部是否被闭包捕获。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ in struct §3§Local§4§",
+      "translation": "§0§compiler.c§1§ §2§ 结构体 §3§Local§4§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, in struct §2§Local§3§",
+      "translation": "§0§compiler.c§1§，结构体 §2§Local§3§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "This field is §0§ if the local is captured by any later nested function declaration. Initially, all locals are not captured.",
+      "translation": "如果局部变量被任何后续嵌套的函数声明捕获，则此字段为 §0§。最初，所有局部变量均未捕获。",
+      "placeholders": [
+        "<code>true</code>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ in §3§addLocal§4§()",
+      "translation": "§0§compiler.c§1§ §2§ 在 §3§addLocal§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, in §2§addLocal§3§()",
+      "translation": "§0§compiler.c§1§，在 §2§addLocal§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§Likewise§1§, the special “slot zero local” that the compiler implicitly declares is not captured.",
+      "translation": "§0§同样§1§，编译器隐式声明的特殊“插槽零局部”也不会被捕获。",
+      "placeholders": [
+        "<span name=\"zero\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Later in the book, it §0§will§1§ become possible for a user to capture this variable. Just building some anticipation here.",
+      "translation": "在本书的后面，用户§0§将§1§有可能捕获此变量。只是在这里建立一些期待。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ in §3§initCompiler§4§()",
+      "translation": "§0§compiler.c§1§ §2§ 在 §3§initCompiler§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, in §2§initCompiler§3§()",
+      "translation": "§0§compiler.c§1§，在 §2§initCompiler§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "When resolving an identifier, if we end up creating an upvalue for a local variable, we mark it as captured.",
+      "translation": "解析标识符时，如果我们最终为局部变量创建上值，我们会将其标记为已捕获。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ in §3§resolveUpvalue§4§()",
+      "translation": "§0§compiler.c§1§ §2§ 在 §3§resolveUpvalue§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, in §2§resolveUpvalue§3§()",
+      "translation": "§0§compiler.c§1§，在 §2§resolveUpvalue§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Now, at the end of a block scope when the compiler emits code to free the stack slots for the locals, we can tell which ones need to get hoisted onto the heap. We’ll use a new instruction for that.",
+      "translation": "现在，在块作用域的末尾，当编译器发出代码以释放局部变量的栈槽时，我们可以知道哪些插槽需要提升到堆上。我们将为此使用一条新指令。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ in §3§endScope§4§()§5§ replace 1 line",
+      "translation": "§0§compiler.c§1§§2§中的§3§endScope§4§()§5§替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, in §2§endScope§3§(), replace 1 line",
+      "translation": "§0§compiler.c§1§，在§2§endScope§3§()中，替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The instruction requires no operand. We know that the variable will always be right on top of the stack at the point that this instruction executes. We declare the instruction.",
+      "translation": "这条指令不需要操作数。执行指令时，变量一定就在栈顶。我们来声明这条指令。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§chunk.h§1§§2§ in enum §3§OpCode§4§",
+      "translation": "§0§chunk.h§1§ §2§ 枚举 §3§OpCode§4§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§chunk.h§1§, in enum §2§OpCode§3§",
+      "translation": "§0§chunk.h§1§，枚举 §2§OpCode§3§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "And add trivial disassembler support for it:",
+      "translation": "并为其添加简单的反汇编器支持：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§debug.c§1§§2§ in §3§disassembleInstruction§4§()",
+      "translation": "§0§debug.c§1§ §2§ 在 §3§disassembleInstruction§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§debug.c§1§, in §2§disassembleInstruction§3§()",
+      "translation": "§0§debug.c§1§，在 §2§disassembleInstruction§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Excellent. Now the generated bytecode tells the runtime exactly when each captured local variable must move to the heap. Better, it does so only for the locals that §0§are§1§ used by a closure and need this special treatment. This aligns with our general performance goal that we want users to pay only for functionality that they use. Variables that aren’t used by closures live and die entirely on the stack just as they did before.",
+      "translation": "太棒了。现在，生成的字节码准确地告诉运行时每个捕获的局部变量何时必须移动到堆。更好的§0§是§1§，它仅对闭包使用的局部变量执行此操作，并且需要这种特殊处理。这符合我们的总体性能目标，即我们希望用户仅为他们使用的功能付费。 闭包未使用的变量完全在栈上生存和消亡，就像以前一样。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§§1§Tracking open upvalues§2§",
+      "translation": "§0§§1§跟踪开放的上值§2§",
+      "placeholders": [
+        "<a href=\"#tracking-open-upvalues\" id=\"tracking-open-upvalues\">",
+        "<small>25&#8202;.&#8202;4&#8202;.&#8202;3</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Let’s move over to the runtime side. Before we can interpret §0§ instructions, we have an issue to resolve. Earlier, when I talked about whether closures capture variables or values, I said it was important that if multiple closures access the same variable that they end up with a reference to the exact same storage location in memory. That way if one closure writes to the variable, the other closure sees the change.",
+      "translation": "让我们转到运行时一侧。在我们解释 §0§ 指令之前，我们有一个问题需要解决。早些时候，当我谈到闭包是否捕获变量或值时，我说过重要的是，如果多个闭包访问同一个变量，它们最终会引用内存中完全相同的存储位置。这样，如果一个闭包写入变量，另一个闭包就会看到更改。",
+      "placeholders": [
+        "<code>OP_CLOSE_UPVALUE</code>"
+      ]
+    },
+    {
+      "source": "Right now, if two closures capture the same §0§local§1§ variable, the VM creates a separate Upvalue for each one. The necessary sharing is missing. When we move the variable off the stack, if we move it into only one of the upvalues, the other upvalue will have an orphaned value.",
+      "translation": "目前，如果两个闭包捕获同一个§0§局部§1§变量，VM 会为每个闭包分别创建一个 Upvalue，缺少必要的共享机制。把变量移出栈时，如果只移入其中一个上值，另一个上值就会保留一个失去依托的值。",
+      "placeholders": [
+        "<span name=\"indirect\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "The VM §0§does§1§ share upvalues if one closure captures an §2§upvalue§3§ from a surrounding function. The nested case works correctly. But if two §4§sibling§5§ closures capture the same local variable, they each create a separate ObjUpvalue.",
+      "translation": "如果一个闭包捕获外围函数的上值，VM §0§确实§1§会共享这个§2§上值§3§，因此嵌套情况能够正确工作。但如果两个§4§同级§5§闭包捕获同一个局部变量，它们就会各自创建一个独立的 ObjUpvalue。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "To fix that, whenever the VM needs an upvalue that captures a particular local variable slot, we will first search for an existing upvalue pointing to that slot. If found, we reuse that. The challenge is that all of the previously created upvalues are squirreled away inside the upvalue arrays of the various closures. Those closures could be anywhere in the VM’s memory.",
+      "translation": "为了解决这个问题，每当 VM 需要一个上值来捕获特定的局部变量槽时，我们将首先搜索指向该槽的现有上值。如果找到，我们将重复使用它。挑战在于，之前创建的所有上值都存储在各个闭包的上值数组内。这些闭包可以位于 VM 内存中的任何位置。",
+      "placeholders": []
+    },
+    {
+      "source": "The first step is to give the VM its own list of all open upvalues that point to variables still on the stack. Searching a list each time the VM needs an upvalue sounds like it might be slow, but in practice, it’s not bad. The number of variables on the stack that actually get closed over tends to be small. And function declarations that §0§create§1§ closures are rarely on performance critical execution paths in the user’s program.",
+      "translation": "第一步是为 VM 提供自己的所有打开的上值列表，这些列表指向仍在栈上的变量。每次 VM 需要上值时都搜索一个列表，听起来可能很慢，但实际上，这还不错。 栈上实际捕获的变量数量往往很少。 §0§创建§1§ 闭包的函数声明很少出现在用户程序中的性能关键执行路径上。",
+      "placeholders": [
+        "<span name=\"create\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Closures are frequently §0§invoked§1§ inside hot loops. Think about the closures passed to typical higher-order functions on collections like §2§§3§§4§ and §5§§6§§7§. That should be fast. But the function declaration that §8§creates§9§ the closure happens only once and is usually outside of the loop.",
+      "translation": "闭包在热循环内经常被§0§调用§1§。想想在 §2§§3§§4§ 和 §5§§6§§7§ 等集合上传递给典型高阶函数的闭包。那应该很快。但是§8§创建§9§ 闭包的函数声明仅发生一次，并且通常位于循环之外。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<a href=\"https://en.wikipedia.org/wiki/Map_(higher-order_function)\">",
+        "<code>map()</code>",
+        "</a>",
+        "<a href=\"https://en.wikipedia.org/wiki/Filter_(higher-order_function)\">",
+        "<code>filter()</code>",
+        "</a>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Even better, we can order the list of open upvalues by the stack slot index they point to. The common case is that a slot has §0§not§1§ already been captured§2§—§3§sharing variables between closures is uncommon§4§—§5§and closures tend to capture locals near the top of the stack. If we store the open upvalue array in stack slot order, as soon as we step past the slot where the local we’re capturing lives, we know it won’t be found. When that local is near the top of the stack, we can exit the loop pretty early.",
+      "translation": "更好的是，我们可以通过它们指向的栈槽索引来对打开的上值列表进行排序。常见情况是槽§0§尚未§1§已被捕获§2§——§3§在闭包之间共享变量的情况并不常见§4§——§5§并且闭包倾向于捕获靠近栈顶部的局部变量。如果我们按照栈槽位顺序存储打开的上值数组，一旦我们越过正在捕获生命的局部变量的槽位，我们就知道它不会被发现。当局部变量接近栈的顶部时，我们可以很早就退出循环。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Maintaining a sorted list requires inserting elements in the middle efficiently. That suggests using a linked list instead of a dynamic array. Since we defined the ObjUpvalue struct ourselves, the easiest implementation is an intrusive list that puts the next pointer right inside the ObjUpvalue struct itself.",
+      "translation": "维护排序列表需要有效地在中间插入元素。这建议使用链表而不是动态数组。由于我们自己定义了 ObjUpvalue 结构，最简单的实现是一个侵入式列表，将下一个指针放在 ObjUpvalue 结构本身内部。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§object.h§1§§2§ in struct §3§ObjUpvalue§4§",
+      "translation": "§0§object.h§1§ §2§ 结构体 §3§ObjUpvalue§4§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§object.h§1§, in struct §2§ObjUpvalue§3§",
+      "translation": "§0§object.h§1§，结构体 §2§ObjUpvalue§3§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "When we allocate an upvalue, it is not attached to any list yet so the link is §0§.",
+      "translation": "当我们分配上值时，它还没有附加到任何列表，因此链接是 §0§。",
+      "placeholders": [
+        "<code>NULL</code>"
+      ]
+    },
+    {
+      "source": "§0§object.c§1§§2§ in §3§newUpvalue§4§()",
+      "translation": "§0§object.c§1§ §2§ 在 §3§newUpvalue§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§object.c§1§, in §2§newUpvalue§3§()",
+      "translation": "§0§object.c§1§，在 §2§newUpvalue§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The VM owns the list, so the head pointer goes right inside the main VM struct.",
+      "translation": "VM 拥有该列表，因此头指针位于主 VM 结构内部。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§vm.h§1§§2§ in struct §3§VM§4§",
+      "translation": "§0§vm.h§1§ §2§ 结构体 §3§VM§4§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§vm.h§1§, in struct §2§VM§3§",
+      "translation": "§0§vm.h§1§，结构体 §2§VM§3§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The list starts out empty.",
+      "translation": "该列表一开始是空的。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§vm.c§1§§2§ in §3§resetStack§4§()",
+      "translation": "§0§vm.c§1§ §2§ 在 §3§resetStack§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§, in §2§resetStack§3§()",
+      "translation": "§0§vm.c§1§，在 §2§resetStack§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Starting with the first upvalue pointed to by the VM, each open upvalue points to the next open upvalue that references a local variable farther down the stack. This script, for example,",
+      "translation": "从 VM 指向的第一个上值开始，每个打开的上值都指向下一个打开的上值，该上值引用栈下方的局部变量。例如这个脚本，",
+      "placeholders": []
+    },
+    {
+      "source": "should produce a series of linked upvalues like so:",
+      "translation": "应该产生一系列链接的上值，如下所示：",
+      "placeholders": []
+    },
+    {
+      "source": "Whenever we close over a local variable, before creating a new upvalue, we look for an existing one in the list.",
+      "translation": "每当我们捕获局部变量时，在创建新的上值之前，我们都会在列表中查找现有的上值。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§vm.c§1§§2§ in §3§captureUpvalue§4§()",
+      "translation": "§0§vm.c§1§ §2§ 在 §3§captureUpvalue§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§, in §2§captureUpvalue§3§()",
+      "translation": "§0§vm.c§1§，在 §2§captureUpvalue§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "We start at the §0§head§1§ of the list, which is the upvalue closest to the top of the stack. We walk through the list, using a little pointer comparison to iterate past every upvalue pointing to slots above the one we’re looking for. While we do that, we keep track of the preceding upvalue on the list. We’ll need to update that node’s §2§ pointer if we end up inserting a node after it.",
+      "translation": "我们从列表的§0§head§1§开始，即最接近栈顶部的上值。我们遍历列表，使用一点指针比较来迭代每个上值指向我们正在寻找的插槽上方的插槽。当我们这样做时，我们会跟踪列表中前面的上值。如果我们最终在该节点后面插入一个节点，我们需要更新该节点的 §2§ 指针。",
+      "placeholders": [
+        "<span name=\"head\">",
+        "</span>",
+        "<code>next</code>"
+      ]
+    },
+    {
+      "source": "It’s a singly linked list. It’s not like we have any other choice than to start at the head and go forward from there.",
+      "translation": "这是一条单向链表。我们别无选择，只能从链表头开始，依次向后遍历。",
+      "placeholders": []
+    },
+    {
+      "source": "There are three reasons we can exit the loop:",
+      "translation": "我们可以退出循环的原因有以下三个：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§The local slot we stopped at §1§is§2§ the slot we’re looking for.§3§ We found an existing upvalue capturing the variable, so we reuse that upvalue.",
+      "translation": "§0§我们停在的局部槽§1§是§2§我们正在寻找的槽。§3§我们发现现有的上值捕获该变量，因此我们重用该上值。",
+      "placeholders": [
+        "<strong>",
+        "<em>",
+        "</em>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "§0§We ran out of upvalues to search.§1§ When §2§ is §3§, it means every open upvalue in the list points to locals above the slot we’re looking for, or (more likely) the upvalue list is empty. Either way, we didn’t find an upvalue for our slot.",
+      "translation": "§0§我们已经用完了上值来搜索。§1§当 §2§ 为 §3§ 时，这意味着列表中每个打开的上值都指向我们要查找的插槽上方的局部变量，或者（更有可能）上值列表为空。不管怎样，我们没有找到适合我们插槽的上值。",
+      "placeholders": [
+        "<strong>",
+        "</strong>",
+        "<code>upvalue</code>",
+        "<code>NULL</code>"
+      ]
+    },
+    {
+      "source": "§0§We found an upvalue whose local slot is §1§below§2§ the one we’re looking for.§3§ Since the list is sorted, that means we’ve gone past the slot we are closing over, and thus there must not be an existing upvalue for it.",
+      "translation": "§0§我们找到了一个上值，它的局部槽位§1§低于§2§正在查找的槽位。§3§由于链表已经排序，这说明我们已经越过了要捕获的槽位，因此一定不存在与它对应的已有上值。",
+      "placeholders": [
+        "<strong>",
+        "<em>",
+        "</em>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "In the first case, we’re done and we’ve returned. Otherwise, we create a new upvalue for our local slot and insert it into the list at the right location.",
+      "translation": "在第一种情况下，我们已经完成并返回了。否则，我们为局部插槽创建一个新的上值并将其插入到列表中的正确位置。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§vm.c§1§§2§ in §3§captureUpvalue§4§()",
+      "translation": "§0§vm.c§1§ §2§ 在 §3§captureUpvalue§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§, in §2§captureUpvalue§3§()",
+      "translation": "§0§vm.c§1§，在 §2§captureUpvalue§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The current incarnation of this function already creates the upvalue, so we only need to add code to insert the upvalue into the list. We exited the list traversal by either going past the end of the list, or by stopping on the first upvalue whose stack slot is below the one we’re looking for. In either case, that means we need to insert the new upvalue §0§before§1§ the object pointed at by §2§ (which may be §3§ if we hit the end of the list).",
+      "translation": "这个函数目前已经会创建上值，因此只需添加将上值插入列表的代码。退出列表遍历时，要么已经越过列表末尾，要么停在第一个栈槽低于所找栈槽的上值上。无论哪种情况，都需要将新上值插入到某个对象§0§之前§1§，该对象由 §2§ 指向（如果到了列表末尾，这个指针可能是 §3§）。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<code>upvalue</code>",
+        "<code>NULL</code>"
+      ]
+    },
+    {
+      "source": "As you may have learned in Data Structures 101, to insert a node into a linked list, you set the §0§ pointer of the previous node to point to your new one. We have been conveniently keeping track of that preceding node as we walked the list. We also need to handle the §1§special§2§ case where we are inserting a new upvalue at the head of the list, in which case the “next” pointer is the VM’s head pointer.",
+      "translation": "正如你可能在数据结构 101 中了解到的，要将节点插入到链表中，你可以将前一个节点的 §0§ 指针设置为指向新节点。当我们遍历列表时，我们已经方便地跟踪了前面的节点。我们还需要处理§1§特殊§2§情况，即我们在列表的头部插入一个新的上值，在这种情况下，“下一个”指针是 VM 的头部指针。",
+      "placeholders": [
+        "<code>next</code>",
+        "<span name=\"double\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "There is a shorter implementation that handles updating either the head pointer or the previous upvalue’s §0§ pointer uniformly by using a pointer to a pointer, but that kind of code confuses almost everyone who hasn’t reached some Zen master level of pointer expertise. I went with the basic §1§ statement approach.",
+      "translation": "有一个较短的实现，可以通过使用指针到指针来统一更新头部指针或之前的上值的 §0§ 指针，但这种代码几乎让所有尚未达到禅宗大师水平的人感到困惑。 指针专业知识。我采用了基本的 §1§ 语句方法。",
+      "placeholders": [
+        "<code>next</code>",
+        "<code>if</code>"
+      ]
+    },
+    {
+      "source": "With this updated function, the VM now ensures that there is only ever a single ObjUpvalue for any given local slot. If two closures capture the same variable, they will get the same upvalue. We’re ready to move those upvalues off the stack now.",
+      "translation": "通过更新的函数，VM 现在可确保任何给定的局部插槽都只有一个 ObjUpvalue。如果两个闭包捕获相同的变量，它们将得到相同的上值。我们现在已准备好将这些上值从栈上移走。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§Closing upvalues at runtime§2§",
+      "translation": "§0§§1§在运行时关闭上值§2§",
+      "placeholders": [
+        "<a href=\"#closing-upvalues-at-runtime\" id=\"closing-upvalues-at-runtime\">",
+        "<small>25&#8202;.&#8202;4&#8202;.&#8202;4</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "The compiler helpfully emits an §0§ instruction to tell the VM exactly when a local variable should be hoisted onto the heap. Executing that instruction is the interpreter’s responsibility.",
+      "translation": "编译器有助于发出 §0§ 指令，以准确告知 VM 何时应将局部变量提升到堆上。执行该指令是解释器的责任。",
+      "placeholders": [
+        "<code>OP_CLOSE_UPVALUE</code>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§§2§ in §3§run§4§()",
+      "translation": "§0§vm.c§1§ §2§ 在 §3§run§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§, in §2§run§3§()",
+      "translation": "§0§vm.c§1§，在 §2§run§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "When we reach the instruction, the variable we are hoisting is right on top of the stack. We call a helper function, passing the address of that stack slot. That function is responsible for closing the upvalue and moving the local from the stack to the heap. After that, the VM is free to discard the stack slot, which it does by calling §0§.",
+      "translation": "当我们到达该指令时，我们要提升的变量就位于栈的顶部。我们调用辅助函数，传递该栈槽的地址。 函数负责关闭上值并将局部变量从栈移动到堆。之后，VM 可以自由地丢弃栈槽，这是通过调用 §0§ 来完成的。",
+      "placeholders": [
+        "<code>pop()</code>"
+      ]
+    },
+    {
+      "source": "The fun stuff happens here:",
+      "translation": "有趣的事情发生在这里：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§vm.c§1§§2§ add after §3§captureUpvalue§4§()",
+      "translation": "§0§vm.c§1§ §2§在§3§captureUpvalue§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§, add after §2§captureUpvalue§3§()",
+      "translation": "§0§vm.c§1§，添加在 §2§captureUpvalue§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "This function takes a pointer to a stack slot. It closes every open upvalue it can find that points to that slot or any slot above it on the stack. Right now, we pass a pointer only to the top slot on the stack, so the “or above it” part doesn’t come into play, but it will soon.",
+      "translation": "该函数将指针连接到栈槽。它会关闭它能找到的每个打开的上值，这些上值指向该插槽或栈上其上方的任何插槽。现在，我们仅将指针传递到栈的顶部插槽，因此“或其上方”部分不会发挥作用，但很快就会发挥作用。",
+      "placeholders": []
+    },
+    {
+      "source": "To do this, we walk the VM’s list of open upvalues, again from top to bottom. If an upvalue’s location points into the range of slots we’re closing, we close the upvalue. Otherwise, once we reach an upvalue outside of the range, we know the rest will be too, so we stop iterating.",
+      "translation": "为此，我们再次从上到下遍历 VM 的打开上值列表。如果上值的位置指向我们要关闭的槽位范围，我们就会关闭上值。否则，一旦我们到达范围之外的上值，我们知道其余的也会超出范围，因此我们停止迭代。",
+      "placeholders": []
+    },
+    {
+      "source": "The way an upvalue gets closed is pretty §0§cool§1§. First, we copy the variable’s value into the §2§ field in the ObjUpvalue. That’s where closed-over variables live on the heap. The §3§ and §4§ instructions need to look for the variable there after it’s been moved. We could add some conditional logic in the interpreter code for those instructions to check some flag for whether the upvalue is open or closed.",
+      "translation": "上值的关闭方式非常§0§酷§1§。首先，我们将变量的值复制到 ObjUpvalue 中的 §2§ 字段中。这就是被闭包捕获的变量在堆上的位置。 §3§ 和 §4§ 指令需要在变量移动后在其中查找变量。我们可以在这些指令的解释器代码中添加一些条件逻辑，以检查一些标志来确定上值是打开还是关闭。",
+      "placeholders": [
+        "<span name=\"cool\">",
+        "</span>",
+        "<code>closed</code>",
+        "<code>OP_GET_UPVALUE</code>",
+        "<code>OP_SET_UPVALUE</code>"
+      ]
+    },
+    {
+      "source": "But there is already a level of indirection in play§0§—§1§those instructions dereference the §2§ pointer to get to the variable’s value. When the variable moves from the stack to the §3§ field, we simply update that §4§ to the address of the ObjUpvalue’s §5§own§6§ §7§ field.",
+      "translation": "但已经存在一定程度的间接性§0§——§1§这些指令解引用 §2§ 指针来获取变量的值。当变量从栈移动到 §3§ 字段时，我们只需将 §4§ 更新为 ObjUpvalue §5§自己的§6§ §7§ 字段的地址。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<code>location</code>",
+        "<code>closed</code>",
+        "<code>location</code>",
+        "<em>",
+        "</em>",
+        "<code>closed</code>"
+      ]
+    },
+    {
+      "source": "I’m not praising myself here. This is all the Lua dev team’s innovation.",
+      "translation": "我在这里并不是在赞扬自己。这就是 Lua 开发团队的全部创新。",
+      "placeholders": []
+    },
+    {
+      "source": "We don’t need to change how §0§ and §1§ are interpreted at all. That keeps them simple, which in turn keeps them fast. We do need to add the new field to ObjUpvalue, though.",
+      "translation": "我们根本不需要改变 §0§ 和 §1§ 的解释方式。这使它们保持简单，从而使它们保持快速。不过，我们确实需要将新的字段添加到 ObjUpvalue 中。",
+      "placeholders": [
+        "<code>OP_GET_UPVALUE</code>",
+        "<code>OP_SET_UPVALUE</code>"
+      ]
+    },
+    {
+      "source": "§0§object.h§1§§2§ in struct §3§ObjUpvalue§4§",
+      "translation": "§0§object.h§1§ §2§ 结构体 §3§ObjUpvalue§4§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§object.h§1§, in struct §2§ObjUpvalue§3§",
+      "translation": "§0§object.h§1§，结构体 §2§ObjUpvalue§3§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "And we should zero it out when we create an ObjUpvalue so there’s no uninitialized memory floating around.",
+      "translation": "当我们创建 ObjUpvalue 时，我们应该将其清零，这样就不会有未初始化的内存浮动。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§object.c§1§§2§ in §3§newUpvalue§4§()",
+      "translation": "§0§object.c§1§ §2§ 在 §3§newUpvalue§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§object.c§1§, in §2§newUpvalue§3§()",
+      "translation": "§0§object.c§1§，在 §2§newUpvalue§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Whenever the compiler reaches the end of a block, it discards all local variables in that block and emits an §0§ for each local variable that was closed over. The compiler §1§does§2§ §3§not§4§ emit any instructions at the end of the outermost block scope that defines a function body. That scope contains the function’s parameters and any locals declared immediately inside the function. Those need to get closed too.",
+      "translation": "每当编译器到达块的末尾，就会丢弃该块的所有局部变量，并为每个被闭包捕获的局部变量生成一条 §0§。但编译器§1§确实§2§§3§不会§4§在定义函数体的最外层块作用域末尾生成任何指令。这个作用域包含函数形参，以及在函数内部直接声明的局部变量。它们也需要关闭。",
+      "placeholders": [
+        "<code>OP_CLOSE_UPVALUE</code>",
+        "<span name=\"close\">",
+        "</span>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "There’s nothing §0§preventing§1§ us from closing the outermost function scope in the compiler and emitting §2§ and §3§ instructions. Doing so is just unnecessary because the runtime discards all of the stack slots used by the function implicitly when it pops the call frame.",
+      "translation": "并没有什么§0§阻止§1§我们在编译器中结束函数最外层的作用域，并生成 §2§ 和 §3§ 指令。只是没有必要这样做，因为运行时弹出调用帧时，会隐式丢弃该函数使用的所有栈槽。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<code>OP_POP</code>",
+        "<code>OP_CLOSE_UPVALUE</code>"
+      ]
+    },
+    {
+      "source": "This is the reason §0§ accepts a pointer to a stack slot. When a function returns, we call that same helper and pass in the first stack slot owned by the function.",
+      "translation": "这就是 §0§ 接受指针到栈槽的原因。当函数返回时，我们调用相同的帮助程序并传入函数拥有的第一个栈槽。",
+      "placeholders": [
+        "<code>closeUpvalues()</code>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§§2§ in §3§run§4§()",
+      "translation": "§0§vm.c§1§ §2§ 在 §3§run§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§, in §2§run§3§()",
+      "translation": "§0§vm.c§1§，在 §2§run§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "By passing the first slot in the function’s stack window, we close every remaining open upvalue owned by the returning function. And with that, we now have a fully functioning closure implementation. Closed-over variables live as long as they are needed by the functions that capture them.",
+      "translation": "通过传递函数的栈窗口中的第一个槽，我们关闭返回的函数拥有的所有剩余的打开的上值。至此，我们现在有了一个功能齐全的闭包实现。只要捕获它们的函数需要它们，被闭包捕获的变量就存在。",
+      "placeholders": []
+    },
+    {
+      "source": "This was a lot of work! In jlox, closures fell out naturally from our environment representation. In clox, we had to add a lot of code§0§—§1§new bytecode instructions, more data structures in the compiler, and new runtime objects. The VM very much treats variables in closures as different from other variables.",
+      "translation": "这是很多工作！在 jlox 中，闭包自然地从我们的环境表示中消失。在 clox 中，我们必须添加大量代码§0§——§1§新的字节码指令、编译器中的更多数据结构以及新的运行时对象。 VM 将闭包中的变量视为与其他变量不同。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "There is a rationale for that. In terms of implementation complexity, jlox gave us closures “for free”. But in terms of §0§performance§1§, jlox’s closures are anything but. By allocating §2§all§3§ environments on the heap, jlox pays a significant performance price for §4§all§5§ local variables, even the majority which are never captured by closures.",
+      "translation": "这样安排是有原因的。就实现复杂度而言，jlox 让我们“免费”得到了闭包；但就§0§性能§1§而言，代价一点也不小。jlox 把§2§所有§3§环境都分配在堆上，因此§4§所有§5§局部变量都要付出显著的性能代价，包括大多数从未被闭包捕获的变量。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "With clox, we have a more complex system, but that allows us to tailor the implementation to fit the two use patterns we observe for local variables. For most variables which do have stack semantics, we allocate them entirely on the stack which is simple and fast. Then, for the few local variables where that doesn’t work, we have a second slower path we can opt in to as needed.",
+      "translation": "对于 clox，我们有一个更复杂的系统，但这使我们能够定制实现以适应我们观察到的局部变量的两种使用模式。对于大多数确实有栈语义的变量，我们完全将它们分配在栈上，这样既简单又快速。然后，对于少数局部变量不起作用的情况，我们可以根据需要选择第二条较慢的路径。",
+      "placeholders": []
+    },
+    {
+      "source": "Fortunately, users don’t perceive the complexity. From their perspective, local variables in Lox are simple and uniform. The §0§language itself§1§ is as simple as jlox’s implementation. But under the hood, clox is watching what the user does and optimizing for their specific uses. As your language implementations grow in sophistication, you’ll find yourself doing this more. A large fraction of “optimization” is about adding special case code that detects certain uses and provides a custom-built, faster path for code that fits that pattern.",
+      "translation": "幸运的是，用户感受不到这种复杂性。在用户看来，Lox 中的局部变量简单而且一致。§0§语言本身§1§与 jlox 的实现一样简单。但在底层，clox 会观察用户的操作，并针对具体的使用方式进行优化。随着你的语言实现越来越成熟，你会发现自己会更多地这样做。“优化”中的很大一部分，就是增加针对特定情况的代码：识别某些使用方式，并为符合这种模式的代码提供专门构建的更快执行路径。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "We have lexical scoping fully working in clox now, which is a major milestone. And, now that we have functions and variables with complex lifetimes, we also have a §0§lot§1§ of objects floating around in clox’s heap, with a web of pointers stringing them together. The §2§next step§3§ is figuring out how to manage that memory so that we can free some of those objects when they’re no longer needed.",
+      "translation": "我们现在有词法作用域在 clox 上全面工作，这是一个重要的里程碑。而且，现在我们有了函数和具有复杂生命周期的变量，我们还有§0§很多§1§对象漂浮在 clox 的堆中，并通过指针的网络将它们串在一起。 §2§下一步§3§是弄清楚如何管理该内存，以便我们可以在不再需要其中一些对象时释放它们。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<a href=\"garbage-collection.html\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§Challenges§1§",
+      "translation": "§0§练习§1§",
+      "placeholders": [
+        "<a href=\"#challenges\" id=\"challenges\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Wrapping every ObjFunction in an ObjClosure introduces a level of indirection that has a performance cost. That cost isn’t necessary for functions that do not close over any variables, but it does let the runtime treat all calls uniformly.",
+      "translation": "将每个 ObjFunction 包装在 ObjClosure 中会引入一定程度的间接性，从而带来性能成本。对于不捕获任何变量的函数来说，该成本不是必需的，但它确实让运行时统一处理所有调用。",
+      "placeholders": []
+    },
+    {
+      "source": "Change clox to only wrap functions in ObjClosures that need upvalues. How does the code complexity and performance compare to always wrapping functions? Take care to benchmark programs that do and do not use closures. How should you weight the importance of each benchmark? If one gets slower and one faster, how do you decide what trade-off to make to choose an implementation strategy?",
+      "translation": "将 clox 更改为仅将函数包装在需要上值的 ObjClosures 中。与始终包装函数相比，代码复杂性和性能如何？请注意对使用和不使用闭包的程序进行基准测试。你应该如何权衡每个基准的重要性？如果一个变慢，一个变快，你如何决定在选择实施策略时进行何种权衡？",
+      "placeholders": []
+    },
+    {
+      "source": "Read the design note below. I’ll wait. Now, how do you think Lox §0§should§1§ behave? Change the implementation to create a new variable for each loop iteration.",
+      "translation": "阅读下面的设计说明。我会等待。现在，你认为 Lox §0§应该§1§如何表现？更改实现以便为每次循环迭代创建一个新变量。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "A §0§famous koan§1§ teaches us that “objects are a poor man’s closure” (and vice versa). Our VM doesn’t support objects yet, but now that we have closures we can approximate them. Using closures, write a Lox program that models two-dimensional vector “objects”. It should:",
+      "translation": "一个§0§著名的公案§1§告诉我们：“对象是穷人的闭包”（反过来也一样）。VM 尚未支持对象，但既然已经有了闭包，就可以近似实现对象。用闭包编写一个模拟二维向量“对象”的 Lox 程序，它应当：",
+      "placeholders": [
+        "<a href=\"http://wiki.c2.com/?ClosuresAndObjectsAreEquivalent\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Define a “constructor” function to create a new vector with the given §0§x§1§ and §2§y§3§ coordinates.",
+      "translation": "定义“构造函数”函数以使用给定的 §0§x§1§ 和 §2§y§3§ 坐标创建新向量。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Provide “methods” to access the §0§x§1§ and §2§y§3§ coordinates of values returned from that constructor.",
+      "translation": "提供“方法”以访问从构造函数返回的值的 §0§x§1§ 和 §2§y§3§ 坐标。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Define an addition “method” that adds two vectors and produces a third.",
+      "translation": "定义一个加法“方法”，将两个向量相加并产生第三个向量。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§Design Note: Closing Over the Loop Variable§1§",
+      "translation": "§0§设计札记：闭包捕获循环变量§1§",
+      "placeholders": [
+        "<a href=\"#design-note\" id=\"design-note\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Closures capture variables. When two closures capture the same variable, they share a reference to the same underlying storage location. This fact is visible when new values are assigned to the variable. Obviously, if two closures capture §0§different§1§ variables, there is no sharing.",
+      "translation": "闭包捕获的是变量。两个闭包捕获同一个变量时，共享对同一底层存储位置的引用。给变量赋入新值时，就能观察到这一点。显然，如果两个闭包捕获§0§不同的§1§变量，就不会共享。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "This prints “one” then “two”. In this example, it’s pretty clear that the two §0§ variables are different. But it’s not always so obvious. Consider:",
+      "translation": "这里先打印“one”，再打印“two”。在这个示例中，两个 §0§ 变量显然不同，但并非总是这么明显。考虑：",
+      "placeholders": [
+        "<code>a</code>"
+      ]
+    },
+    {
+      "source": "The code is convoluted because Lox has no collection types. The important part is that the §0§ function does two iterations of a §1§ loop. Each time through the loop, it creates a closure that captures the loop variable. It stores the first closure in §2§ and the second in §3§.",
+      "translation": "该代码很复杂，因为 Lox 没有集合类型。重要的部分是 §0§ 函数执行 §1§ 循环的两次迭代。每次循环时，它都会创建一个捕获循环变量的闭包。它将第一个闭包存储在 §2§ 中，第二个存储在 §3§ 中。",
+      "placeholders": [
+        "<code>main()</code>",
+        "<code>for</code>",
+        "<code>globalOne</code>",
+        "<code>globalTwo</code>"
+      ]
+    },
+    {
+      "source": "There are definitely two different closures. Do they close over two different variables? Is there only one §0§ for the entire duration of the loop, or does each iteration get its own distinct §1§ variable?",
+      "translation": "这里肯定有两个不同的闭包。它们捕获的是两个不同的变量吗？整个循环期间只有一个 §0§，还是每次迭代都有各自独立的 §1§ 变量？",
+      "placeholders": [
+        "<code>a</code>",
+        "<code>a</code>"
+      ]
+    },
+    {
+      "source": "The script here is strange and contrived, but this does show up in real code in languages that aren’t as minimal as clox. Here’s a JavaScript example:",
+      "translation": "这里的脚本很奇怪而且做作，但这确实出现在不像 clox 这样最小的语言的真实代码中。这是 JavaScript 示例：",
+      "placeholders": []
+    },
+    {
+      "source": "Does this print “1” then “2”, or does it print §0§“3”§1§ twice? You may be surprised to hear that it prints “3” twice. In this JavaScript program, there is only a single §2§ variable whose lifetime includes all iterations of the loop, including the final exit.",
+      "translation": "这是打印“1”然后“2”，还是打印§0§“3”§1§两次？你可能会惊讶地发现它打印了两次“3”。在此 JavaScript 程序中，只有一个 §2§ 变量，其生命周期包括循环的所有迭代，包括最终退出。",
+      "placeholders": [
+        "<span name=\"three\">",
+        "</span>",
+        "<code>i</code>"
+      ]
+    },
+    {
+      "source": "You’re wondering how §0§three§1§ enters the picture? After the second iteration, §2§ is executed, which increments §3§ to three. That’s what causes §4§ to evaluate to false and end the loop. If §5§ never reached three, the loop would run forever.",
+      "translation": "你在想，§0§三§1§是怎么出现的吗？第二次迭代后，执行 §2§，将 §3§ 递增到三。这使 §4§ 求值为 false，结束循环。如果 §5§ 始终没到三，循环就会永远运行。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<code>i++</code>",
+        "<code>i</code>",
+        "<code>i &lt;= 2</code>",
+        "<code>i</code>"
+      ]
+    },
+    {
+      "source": "If you’re familiar with JavaScript, you probably know that variables declared using §0§ are implicitly §1§hoisted§2§ to the surrounding function or top-level scope. It’s as if you really wrote this:",
+      "translation": "如果你熟悉 JavaScript，你可能知道使用 §0§ 声明的变量会隐式§1§提升§2§到周围的函数或顶级作用域。就好像你真的写了这样：",
+      "placeholders": [
+        "<code>var</code>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "At that point, it’s clearer that there is only a single §0§. Now consider if you change the program to use the newer §1§ keyword:",
+      "translation": "此时，很明显只有一个 §0§。现在考虑是否更改程序以使用较新的 §1§ 关键字：",
+      "placeholders": [
+        "<code>i</code>",
+        "<code>let</code>"
+      ]
+    },
+    {
+      "source": "Does this new program behave the same? Nope. In this case, it prints “1” then “2”. Each closure gets its own §0§. That’s sort of strange when you think about it. The increment clause is §1§. That looks very much like it is assigning to and mutating an existing variable, not creating a new one.",
+      "translation": "这个新程序的行为是否相同？没有。在本例中，它先打印“1”，然后打印“2”。每个闭包都有自己的 §0§。仔细想想，这有点奇怪。增量子句是 §1§。这看起来很像它正在分配和改变现有变量，而不是创建新变量。",
+      "placeholders": [
+        "<code>i</code>",
+        "<code>i++</code>"
+      ]
+    },
+    {
+      "source": "Let’s try some other languages. Here’s Python:",
+      "translation": "让我们尝试一些其他语言。这是 Python：",
+      "placeholders": []
+    },
+    {
+      "source": "Python doesn’t really have block scope. Variables are implicitly declared and are automatically scoped to the surrounding function. Kind of like hoisting in JS, now that I think about it. So both closures capture the same variable. Unlike C, though, we don’t exit the loop by incrementing §0§ §1§past§2§ the last value, so this prints “2” twice.",
+      "translation": "Python 实际上没有块作用域。变量隐式声明，作用域自动限定为外层函数。仔细想想，这有点像 JS 中的变量提升。因此，两个闭包捕获的是同一个变量。不过，与 C 不同，Python 不会通过让 §0§ 递增到§1§超过§2§最后一个值来退出循环，因此这里打印两次“2”。",
+      "placeholders": [
+        "<code>i</code>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "What about Ruby? Ruby has two typical ways to iterate numerically. Here’s the classic imperative style:",
+      "translation": "Ruby 呢？ Ruby 有两种典型的数值迭代方式。这是经典的命令式风格：",
+      "placeholders": []
+    },
+    {
+      "source": "This, like Python, prints “2” twice. But the more idiomatic Ruby style is using a higher-order §0§ method on range objects:",
+      "translation": "这与 Python 一样，打印“2”两次。但更惯用的 Ruby 风格是在范围对象上使用高阶 §0§ 方法：",
+      "placeholders": [
+        "<code>each()</code>"
+      ]
+    },
+    {
+      "source": "If you’re not familiar with Ruby, the §0§ part is basically a closure that gets created and passed to the §1§ method. The §2§ is the parameter signature for the closure. The §3§ method invokes that closure twice, passing in 1 for §4§ the first time and 2 the second time.",
+      "translation": "如果你不熟悉 Ruby，§0§ 基本上就是创建一个闭包，并把它传给 §1§ 方法。§2§ 是闭包的形参签名。§3§ 方法调用这个闭包两次，第一次给 §4§ 传入 1，第二次传入 2。",
+      "placeholders": [
+        "<code>do |i| ... end</code>",
+        "<code>each()</code>",
+        "<code>|i|</code>",
+        "<code>each()</code>",
+        "<code>i</code>"
+      ]
+    },
+    {
+      "source": "In this case, the “loop variable” is really a function parameter. And, since each iteration of the loop is a separate invocation of the function, those are definitely separate variables for each call. So this prints “1” then “2”.",
+      "translation": "在这种情况下，“循环变量”实际上是函数形参。而且，由于循环的每次迭代都是函数的单独调用，因此这些绝对是每次调用的单独变量。所以这会打印“1”然后“2”。",
+      "placeholders": []
+    },
+    {
+      "source": "If a language has a higher-level iterator-based looping structure like §0§ in C#, Java’s “enhanced for”, §1§ in JavaScript, §2§ in Dart, etc., then I think it’s natural to the reader to have each iteration create a new variable. The code §3§looks§4§ like a new variable because the loop header looks like a variable declaration. And there’s no increment expression that looks like it’s mutating that variable to advance to the next step.",
+      "translation": "如果一种语言具有更高级别的基于迭代器的循环结构，例如 C# 中的 §0§、Java 的“enhanced for”、JavaScript 中的 §1§、Dart 中的 §2§ 等，那么我认为很自然读者让每次迭代创建一个新变量。代码§3§看起来§4§像一个新变量，因为循环头看起来像一个变量声明。并且没有增量表达式看起来像是在改变该变量以前进到下一步。",
+      "placeholders": [
+        "<code>foreach</code>",
+        "<code>for-of</code>",
+        "<code>for-in</code>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "If you dig around StackOverflow and other places, you find evidence that this is what users expect, because they are very surprised when they §0§don’t§1§ get it. In particular, C# originally did §2§not§3§ create a new loop variable for each iteration of a §4§ loop. This was such a frequent source of user confusion that they took the very rare step of shipping a breaking change to the language. In C# 5, each iteration creates a fresh variable.",
+      "translation": "在 StackOverflow 等地方找一找，你就会发现这确实符合用户的预期，因为当他们§0§得不到这种行为§1§时，会非常惊讶。尤其是，C# 最初§2§并没有§3§为 §4§ 循环的每次迭代创建新的循环变量。这经常让用户困惑，以至于语言设计者罕见地发布了一个破坏兼容性的语言改动。在 C# 5 中，每次迭代都会创建一个全新的变量。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>",
+        "<code>foreach</code>"
+      ]
+    },
+    {
+      "source": "Old C-style §0§ loops are harder. The increment clause really does look like mutation. That implies there is a single variable that’s getting updated each step. But it’s almost never §1§useful§2§ for each iteration to share a loop variable. The only time you can even detect this is when closures capture it. And it’s rarely helpful to have a closure that references a variable whose value is whatever value caused you to exit the loop.",
+      "translation": "旧式 C 风格的 §0§ 循环更难处理。增量子句确实像是在修改变量，这意味着每一步更新的都是同一个变量。但让每次迭代共用一个循环变量，几乎从来都不§1§有用§2§。只有闭包捕获这个变量时，才可能观察到这种区别；而让闭包引用一个值等于循环退出时的值的变量，通常没有多大帮助。",
+      "placeholders": [
+        "<code>for</code>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The pragmatically useful answer is probably to do what JavaScript does with §0§ in §1§ loops. Make it look like mutation but actually create a new variable each time, because that’s what users want. It is kind of weird when you think about it, though.",
+      "translation": "实际有用的答案，也许是效仿 JavaScript 对 §0§ 的处理方式：在 §1§ 循环中，让它看起来像在修改变量，实际上每次都创建一个新变量，因为这正是用户想要的。不过，仔细想想，这确实有点奇怪。",
+      "placeholders": [
+        "<code>let</code>",
+        "<code>for</code>"
+      ]
+    },
+    {
+      "source": "§0§   Next Chapter: “Garbage Collection” → §1§ Handcrafted by Robert Nystrom — §2§© 2015 – 2021§3§",
+      "translation": "§0§   下一章： “垃圾回收” → §1§ 由 Robert Nystrom 精心编写 — §2§© 2015 – 2021§3§",
+      "placeholders": [
+        "<a href=\"garbage-collection.html\" class=\"next\">",
+        "</a>",
+        "<a href=\"https://github.com/munificent/craftinginterpreters/blob/master/LICENSE\" target=\"_blank\">",
+        "</a>"
+      ]
+    }
+  ],
+  "attributes": [
+    {
+      "tag": "img",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Calls and Functions",
+      "translation": "调用与函数"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "A Bytecode Virtual Machine",
+      "translation": "字节码虚拟机"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Garbage Collection",
+      "translation": "垃圾回收"
+    },
+    {
+      "tag": "img",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Calls and Functions",
+      "translation": "调用与函数"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Garbage Collection",
+      "translation": "垃圾回收"
+    },
+    {
+      "tag": "img",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Calls and Functions",
+      "translation": "调用与函数"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "A Bytecode Virtual Machine",
+      "translation": "字节码虚拟机"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Garbage Collection",
+      "translation": "垃圾回收"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "A local variable flying away from the stack.",
+      "translation": "一个飞离栈的局部变量。"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "An ObjClosure with a reference to an ObjFunction.",
+      "translation": "一个引用 ObjFunction 的 ObjClosure。"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "The object graph of the stack, ObjClosure, ObjFunction, and upvalue array.",
+      "translation": "栈、ObjClosure、ObjFunction 和上值数组的对象图。"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "Tracing through the previous example program.",
+      "translation": "跟踪前面示例程序的执行。"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "An upvalue in inner() points to an upvalue in middle(), which points to a local variable in outer().",
+      "translation": "inner() 中的上值指向 middle() 中的上值，后者指向 outer() 中的局部变量。"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "Tracing through a recursive call to resolveUpvalue().",
+      "translation": "跟踪 resolveUpvalue() 的一次递归调用。"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "Three upvalues in a linked list.",
+      "translation": "链表中的三个上值。"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "Moving a value from the stack to the upvalue's 'closed' field and then pointing the 'value' field to it.",
+      "translation": "将值从栈移到上值的“closed”字段，再让“value”字段指向它。"
+    }
+  ],
+  "code_sha256": "2fb42e32271f00a79f5d566c6d1062c5a2c1a7ad1566572767f7493d9d4ea748"
+}

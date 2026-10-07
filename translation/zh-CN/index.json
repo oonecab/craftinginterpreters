@@ -1,0 +1,437 @@
+{
+  "version": 1,
+  "page": "index.html",
+  "source_revision": "4a840f70f69c6ddd17cfef4f6964f8e1bcd8c3d4",
+  "units": [
+    {
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器",
+      "placeholders": []
+    },
+    {
+      "source": "Ever wanted to make your own programming language or wondered how they are designed and built?",
+      "translation": "你是否想过创造自己的编程语言，或者好奇编程语言是如何设计和实现的？",
+      "placeholders": []
+    },
+    {
+      "source": "If so, this book is for you.",
+      "translation": "如果是这样，这本书就适合你。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§Crafting Interpreters§1§ contains everything you need to implement a full-featured, efficient scripting language. You’ll learn both high-level concepts around parsing and semantics and gritty details like bytecode representation and garbage collection. Your brain will light up with new ideas, and your hands will get dirty and calloused. It’s a blast.",
+      "translation": "§0§《手写解释器》§1§包含了实现一门功能完整、运行高效的脚本语言所需的一切。你既会学习语法分析和语义等高层概念，也会深入字节码表示、垃圾回收等底层细节。新的想法会点亮你的头脑，亲手实践也会让你付出汗水、磨出老茧。这会是一段充满乐趣的经历。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Starting from §0§, you build a language that features rich syntax, dynamic typing, garbage collection, lexical scope, first-class functions, closures, classes, and inheritance. All packed into a few thousand lines of clean, fast code that you thoroughly understand because you write each one yourself.",
+      "translation": "从 §0§ 开始，你将构建一门语言，支持丰富的语法、动态类型、垃圾回收、词法作用域、一等函数、闭包、类和继承。所有功能都包含在几千行清晰、高效的代码中。因为每一行都是你自己写的，所以你会彻底理解它们。",
+      "placeholders": [
+        "<code>main()</code>"
+      ]
+    },
+    {
+      "source": "The book is available in four delectable formats:",
+      "translation": "本书提供四种让人喜爱的形式：",
+      "placeholders": []
+    },
+    {
+      "source": "Print",
+      "translation": "纸质版",
+      "placeholders": []
+    },
+    {
+      "source": "640 pages of beautiful typography and high resolution hand-drawn     illustrations. Each page lovingly typeset by the author. The premiere reading     experience.",
+      "translation": "640 页精美的排版和高分辨率手绘插图。每一页都由作者精心排版。首屈一指的阅读体验。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§Amazon§1§.com§2§§3§",
+      "translation": "§0§亚马逊§1§.com§2§§3§",
+      "placeholders": [
+        "<a class=\"action\" href=\"https://www.amazon.com/dp/0990582930\" target=\"_blank\">",
+        "<small>",
+        "</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§§2§",
+      "translation": "§0§§1§§2§",
+      "placeholders": [
+        "<a class=\"action\" href=\"https://www.amazon.ca/dp/0990582930\" target=\"_blank\">",
+        "<small>.ca</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§.uk§2§§3§",
+      "translation": "§0§§1§.uk§2§§3§",
+      "placeholders": [
+        "<a class=\"action\" href=\"https://www.amazon.co.uk/dp/0990582930\" target=\"_blank\">",
+        "<small>",
+        "</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§.au§2§§3§",
+      "translation": "§0§§1§.au§2§§3§",
+      "placeholders": [
+        "<a class=\"action\" href=\"https://www.amazon.com.au/dp/0990582930\" target=\"_blank\">",
+        "<small>",
+        "</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§§2§",
+      "translation": "§0§§1§§2§",
+      "placeholders": [
+        "<a class=\"action\" href=\"https://www.amazon.de/dp/0990582930\" target=\"_blank\">",
+        "<small>.de</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§.fr§2§§3§",
+      "translation": "§0§§1§.fr§2§§3§",
+      "placeholders": [
+        "<a class=\"action\" href=\"https://www.amazon.fr/dp/0990582930\" target=\"_blank\">",
+        "<small>",
+        "</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§.es§2§§3§",
+      "translation": "§0§§1§.es§2§§3§",
+      "placeholders": [
+        "<a class=\"action\" href=\"https://www.amazon.es/dp/0990582930\" target=\"_blank\">",
+        "<small>",
+        "</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§.it§2§§3§",
+      "translation": "§0§§1§.it§2§§3§",
+      "placeholders": [
+        "<a class=\"action\" href=\"https://www.amazon.it/dp/0990582930\" target=\"_blank\">",
+        "<small>",
+        "</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§.jp§2§§3§",
+      "translation": "§0§§1§.jp§2§§3§",
+      "placeholders": [
+        "<a class=\"action\" href=\"https://www.amazon.co.jp/dp/0990582930\" target=\"_blank\">",
+        "<small>",
+        "</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§Barnes and Noble§1§",
+      "translation": "§0§巴诺书店§1§",
+      "placeholders": [
+        "<a class=\"action\" href=\"https://www.barnesandnoble.com/w/crafting-interpreters-robert-nystrom/1139915245?ean=9780990582939\" target=\"_blank\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§Book Depository§1§",
+      "translation": "§0§Book Depository§1§",
+      "placeholders": [
+        "<a class=\"action\" href=\"https://www.bookdepository.com/Crafting-Interpreters-Robert-Nystrom/9780990582939\" target=\"_blank\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§Download Sample §1§PDF§2§§3§",
+      "translation": "§0§下载试读§1§PDF§2§§3§",
+      "placeholders": [
+        "<a class=\"action\" href=\"/sample.pdf\" target=\"_blank\">",
+        "<small>",
+        "</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "eBook",
+      "translation": "电子书",
+      "placeholders": []
+    },
+    {
+      "source": "Carefully tuned CSS fits itself to your ebook reader and screen size.     Full-color syntax highlighting and live hyperlinks. Like Alan Kay's Dynabook     but real.",
+      "translation": "精心调整的 CSS 能适应电子书阅读器和屏幕大小。全彩语法高亮，以及可以直接访问的超链接。就像 Alan Kay 的 Dynabook，只是这一次真的存在。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§Kindle §1§§2§Amazon§3§.com§4§§5§",
+      "translation": "§0§Kindle §1§§2§亚马逊§3§.com§4§§5§",
+      "placeholders": [
+        "<a class=\"action\" href=\"https://www.amazon.com/dp/B09BCCVLCL\" target=\"_blank\">",
+        "<small class=\"hide-small\">",
+        "<span class=\"hide-medium\">",
+        "</span>",
+        "</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§.uk§2§§3§",
+      "translation": "§0§§1§.uk§2§§3§",
+      "placeholders": [
+        "<a class=\"action\" href=\"https://www.amazon.co.uk/dp/B09BCCVLCL\" target=\"_blank\">",
+        "<small>",
+        "</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§§2§",
+      "translation": "§0§§1§§2§",
+      "placeholders": [
+        "<a class=\"action\" href=\"https://www.amazon.ca/dp/B09BCCVLCL\" target=\"_blank\">",
+        "<small>.ca</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§.au§2§§3§",
+      "translation": "§0§§1§.au§2§§3§",
+      "placeholders": [
+        "<a class=\"action\" href=\"https://www.amazon.com.au/dp/B09BCCVLCL\" target=\"_blank\">",
+        "<small>",
+        "</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§§2§",
+      "translation": "§0§§1§§2§",
+      "placeholders": [
+        "<a class=\"action\" href=\"https://www.amazon.de/dp/B09BCCVLCL\" target=\"_blank\">",
+        "<small>.de</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§.in§2§§3§",
+      "translation": "§0§§1§.in§2§§3§",
+      "placeholders": [
+        "<a class=\"action\" href=\"https://www.amazon.in/dp/B09BCCVLCL\" target=\"_blank\">",
+        "<small>",
+        "</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§.fr§2§§3§",
+      "translation": "§0§§1§.fr§2§§3§",
+      "placeholders": [
+        "<a class=\"action\" href=\"https://www.amazon.fr/dp/B09BCCVLCL\" target=\"_blank\">",
+        "<small>",
+        "</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§.es§2§§3§",
+      "translation": "§0§§1§.es§2§§3§",
+      "placeholders": [
+        "<a class=\"action\" href=\"https://www.amazon.es/dp/B09BCCVLCL\" target=\"_blank\">",
+        "<small>",
+        "</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§.it§2§§3§",
+      "translation": "§0§§1§.it§2§§3§",
+      "placeholders": [
+        "<a class=\"action\" href=\"https://www.amazon.it/dp/B09BCCVLCL\" target=\"_blank\">",
+        "<small>",
+        "</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§.jp§2§§3§",
+      "translation": "§0§§1§.jp§2§§3§",
+      "placeholders": [
+        "<a class=\"action\" href=\"https://www.amazon.co.jp/dp/B09BCCVLCL\" target=\"_blank\">",
+        "<small>",
+        "</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§.br§2§§3§",
+      "translation": "§0§§1§.br§2§§3§",
+      "placeholders": [
+        "<a class=\"action\" href=\"https://www.amazon.com.br/dp/B09BCCVLCL\" target=\"_blank\">",
+        "<small>",
+        "</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§§2§",
+      "translation": "§0§§1§§2§",
+      "placeholders": [
+        "<a class=\"action\" href=\"https://www.amazon.com.mx/dp/B09BCCVLCL\" target=\"_blank\">",
+        "<small>.mx</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§Apple Books§1§",
+      "translation": "§0§苹果图书§1§",
+      "placeholders": [
+        "<a class=\"action\" href=\"https://books.apple.com/us/book/crafting-interpreters/id1578795812\" target=\"_blank\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§Play Books §1§Google§2§§3§",
+      "translation": "§0§Play 图书 §1§Google§2§§3§",
+      "placeholders": [
+        "<a class=\"action\" href=\"https://play.google.com/store/books/details?id=q0c6EAAAQBAJ\" target=\"_blank\">",
+        "<small class=\"hide-small\">",
+        "</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§Nook §1§B&N§2§§3§",
+      "translation": "§0§Nook §1§B&N§2§§3§",
+      "placeholders": [
+        "<a class=\"action\" href=\"https://www.barnesandnoble.com/w/crafting-interpreters-robert-nystrom/1139915245?ean=2940164977092\" target=\"_blank\">",
+        "<small class=\"hide-small\">",
+        "</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§EPUB §1§Smashwords§2§§3§",
+      "translation": "§0§EPUB §1§Smashwords§2§§3§",
+      "placeholders": [
+        "<a class=\"action\" href=\"https://www.smashwords.com/books/view/1096463\" target=\"_blank\">",
+        "<small class=\"hide-small\">",
+        "</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "PDF",
+      "translation": "PDF",
+      "placeholders": []
+    },
+    {
+      "source": "Perfectly mirrors the hand-crafted typesetting and sharp illustrations of     the print book, but much easier to carry around.",
+      "translation": "忠实呈现纸质书精心设计的排版和清晰的插图，却更便于随身携带。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§Buy from Payhip§1§     §2§Download Free Sample§3§",
+      "translation": "§0§从 Payhip 购买§1§ §2§下载免费试读§3§",
+      "placeholders": [
+        "<a class=\"action\" href=\"https://payhip.com/b/F0zkr\" target=\"_blank\">",
+        "</a>",
+        "<a class=\"action\" href=\"/sample.pdf\" target=\"_blank\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Web",
+      "translation": "网页版",
+      "placeholders": []
+    },
+    {
+      "source": "Meticulous responsive design looks great from your desktop down to your     phone. Every chapter, aside, and illustration is there. Read the whole book     for free. Really.",
+      "translation": "精心设计的响应式布局，在桌面电脑和手机上都能良好呈现。每一章、每一则旁注、每一幅插图都在这里。可以免费阅读整本书，真的。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§Read Now§1§",
+      "translation": "§0§立即阅读§1§",
+      "placeholders": [
+        "<a class=\"action\" href=\"contents.html\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "About Robert Nystrom",
+      "translation": "关于 Robert Nystrom",
+      "placeholders": []
+    },
+    {
+      "source": "I got bitten by the language bug years ago while on paternity leave between midnight feedings. I cobbled together a §0§number§1§ §2§of§3§ §4§hobby§5§ §6§languages§7§ before worming my way into an honest-to-God, full-time programming language job. Today, I work at Google on the §8§Dart language§9§.",
+      "translation": "几年前，我休陪产假时，在半夜喂奶的间隙迷上了编程语言。我先后拼凑出§0§几§1§§2§门§3§§4§业余§5§§6§语言§7§，后来终于挤进这个领域，获得了一份真正的全职编程语言工作。如今，我在 Google 从事 §8§Dart 语言§9§的工作。",
+      "placeholders": [
+        "<a href=\"http://wren.io/\"\ntarget=\"_blank\">",
+        "</a>",
+        "<a href=\"http://magpie-lang.org/\"\ntarget=\"_blank\">",
+        "</a>",
+        "<a href=\"http://finch.stuffwithstuff.com/\"\ntarget=\"_blank\">",
+        "</a>",
+        "<a href=\"https://github.com/munificent/vigil\"\ntarget=\"_blank\">",
+        "</a>",
+        "<a\nhref=\"http://dart.dev/\" target=\"_blank\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Before I fell in love with languages, I developed games at Electronic Arts for eight years. I wrote the best-selling book §0§§1§Game Programming Patterns§2§§3§ based on what I learned there. You can read that book for free too.",
+      "translation": "在我爱上语言之前，我在艺电开发了八年的游戏。我根据在那里学到的知识写了一本畅销书§0§§1§游戏编程模式§2§§3§。你也可以免费阅读那本书。",
+      "placeholders": [
+        "<em>",
+        "<a\nhref=\"http://gameprogrammingpatterns.com/\" target=\"_blank\">",
+        "</a>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "If you want more, you can find me on Twitter (§0§§1§§2§), email me at §3§ at this site's domain (though I am slow to respond), read §4§my blog§5§, or join my low frequency mailing list:",
+      "translation": "想了解更多，可以在 Twitter（§0§§1§§2§）上找到我，或向 §3§ 加本站域名所组成的地址发邮件（不过我回复较慢），阅读§4§我的博客§5§，也可以加入我发送频率较低的邮件列表：",
+      "placeholders": [
+        "<a\nhref=\"https://twitter.com/intent/user?screen_name=munificentbob\"\ntarget=\"_blank\">",
+        "<code>@munificentbob</code>",
+        "</a>",
+        "<code>bob</code>",
+        "<a\nhref=\"http://journal.stuffwithstuff.com/\" target=\"_blank\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Handcrafted by Robert Nystrom — §0§© 2015 – 2021§1§",
+      "translation": "由 Robert Nystrom 精心编写 — §0§© 2015 – 2021§1§",
+      "placeholders": [
+        "<a href=\"https://github.com/munificent/craftinginterpreters/blob/master/LICENSE\" target=\"_blank\">",
+        "</a>"
+      ]
+    }
+  ],
+  "attributes": [
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "Crafting Interpreters by Robert Nystrom",
+      "translation": "Robert Nystrom 著《手写解释器》"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "Crafting Interpreters by Robert Nystrom",
+      "translation": "Robert Nystrom 著《手写解释器》"
+    }
+  ],
+  "code_sha256": "9483a69e9839071763597158f758737b357bf5382c9b5c5455f086f9b759739c"
+}

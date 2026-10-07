@@ -1,0 +1,1701 @@
+{
+  "version": 1,
+  "page": "classes-and-instances.html",
+  "source_revision": "4a840f70f69c6ddd17cfef4f6964f8e1bcd8c3d4",
+  "units": [
+    {
+      "source": "Classes and Instances · Crafting Interpreters",
+      "translation": "类与实例 · 手写解释器",
+      "placeholders": []
+    },
+    {
+      "source": "§0§Classes and Instances§1§§2§",
+      "translation": "§0§类与实例§1§§2§",
+      "placeholders": [
+        "<a href=\"#top\">",
+        "<small>27</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Class Objects§2§",
+      "translation": "§0§§1§类对象§2§",
+      "placeholders": [
+        "<a href=\"#class-objects\">",
+        "<small>27.1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Class Declarations§2§",
+      "translation": "§0§§1§类声明§2§",
+      "placeholders": [
+        "<a href=\"#class-declarations\">",
+        "<small>27.2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Instances of Classes§2§",
+      "translation": "§0§§1§类的实例§2§",
+      "placeholders": [
+        "<a href=\"#instances-of-classes\">",
+        "<small>27.3</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Get and Set Expressions§2§",
+      "translation": "§0§§1§取值与设值表达式§2§",
+      "placeholders": [
+        "<a href=\"#get-and-set-expressions\">",
+        "<small>27.4</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§Challenges§1§",
+      "translation": "§0§练习§1§",
+      "placeholders": [
+        "<a href=\"#challenges\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§← Previous§1§     §2§↑ Up§3§     §4§Next →§5§",
+      "translation": "§0§← 上一页§1§ §2§↑ 返回上级§3§ §4§下一页 →§5§",
+      "placeholders": [
+        "<a href=\"garbage-collection.html\" title=\"Garbage Collection\" class=\"left\">",
+        "</a>",
+        "<a href=\"a-bytecode-virtual-machine.html\" title=\"A Bytecode Virtual Machine\">",
+        "</a>",
+        "<a href=\"methods-and-initializers.html\" title=\"Methods and Initializers\" class=\"right\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§Classes and Instances§1§§2§",
+      "translation": "§0§类与实例§1§§2§",
+      "placeholders": [
+        "<a href=\"#top\">",
+        "<small>27</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Class Objects§2§",
+      "translation": "§0§§1§类对象§2§",
+      "placeholders": [
+        "<a href=\"#class-objects\">",
+        "<small>27.1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Class Declarations§2§",
+      "translation": "§0§§1§类声明§2§",
+      "placeholders": [
+        "<a href=\"#class-declarations\">",
+        "<small>27.2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Instances of Classes§2§",
+      "translation": "§0§§1§类的实例§2§",
+      "placeholders": [
+        "<a href=\"#instances-of-classes\">",
+        "<small>27.3</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Get and Set Expressions§2§",
+      "translation": "§0§§1§取值与设值表达式§2§",
+      "placeholders": [
+        "<a href=\"#get-and-set-expressions\">",
+        "<small>27.4</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§Challenges§1§",
+      "translation": "§0§练习§1§",
+      "placeholders": [
+        "<a href=\"#challenges\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§← Previous§1§     §2§↑ Up§3§     §4§Next →§5§",
+      "translation": "§0§← 上一页§1§ §2§↑ 返回上级§3§ §4§下一页 →§5§",
+      "placeholders": [
+        "<a href=\"garbage-collection.html\" title=\"Garbage Collection\" class=\"left\">",
+        "</a>",
+        "<a href=\"a-bytecode-virtual-machine.html\" title=\"A Bytecode Virtual Machine\">",
+        "</a>",
+        "<a href=\"methods-and-initializers.html\" title=\"Methods and Initializers\" class=\"right\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Classes and Instances",
+      "translation": "类与实例",
+      "placeholders": []
+    },
+    {
+      "source": "Caring too much for objects can destroy you. Only§0§—§1§if you care for a thing enough, it takes on a life of its own, doesn’t it? And isn’t the whole point of things§2§—§3§beautiful things§4§—§5§that they connect you to some larger beauty?",
+      "translation": "过度关心物体会毁掉你。只是§0§——§1§如果你足够关心一样东西，它就会有自己的生命，不是吗？事物§2§——§3§美丽的事物§4§——§5§的全部意义不就是它们将你与更大的美丽联系起来吗？",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "§0§Donna Tartt, §1§The Goldfinch§2§§3§",
+      "translation": "§0§唐娜·塔特，§1§金翅雀§2§§3§",
+      "placeholders": [
+        "<cite>",
+        "<em>",
+        "</em>",
+        "</cite>"
+      ]
+    },
+    {
+      "source": "The last area left to implement in clox is object-oriented programming. §0§OOP§1§ is a bundle of intertwined features: classes, instances, fields, methods, initializers, and inheritance. Using relatively high-level Java, we packed all that into two chapters. Now that we’re coding in C, which feels like building a model of the Eiffel tower out of toothpicks, we’ll devote three chapters to covering the same territory. This makes for a leisurely stroll through the implementation. After strenuous chapters like §2§closures§3§ and the §4§garbage collector§5§, you have earned a rest. In fact, the book should be easy from here on out.",
+      "translation": "clox 中最后一块尚未实现的功能是面向对象编程。§0§OOP§1§ 是一组彼此交织的特性：类、实例、字段、方法、初始化器和继承。使用层次相对较高的 Java 时，我们把它们全都放在两章中实现。现在用 C 编程，感觉就像用牙签搭建埃菲尔铁塔的模型，因此我们将用三章来覆盖同样的内容。这样，就能从容地完成实现。经历了§2§闭包§3§和§4§垃圾回收器§5§等费力的章节之后，你值得休息一下了。事实上，从这里开始，本书的内容应该都比较轻松。",
+      "placeholders": [
+        "<span\nname=\"oop\">",
+        "</span>",
+        "<a href=\"closures.html\">",
+        "</a>",
+        "<a href=\"garbage-collection.html\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "People who have strong opinions about object-oriented programming§0§—§1§read “everyone”§2§—§3§tend to assume OOP means some very specific list of language features, but really there’s a whole space to explore, and each language has its own ingredients and recipes.",
+      "translation": "对面向对象编程有强烈看法的人§0§——§1§读到“每个人”§2§——§3§倾向于认为 OOP 意味着一些非常具体的语言功能列表，但实际上有一个完整的空间可供探索，每种语言都有自己的成分和配方。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Self has objects but no classes. CLOS has methods but doesn’t attach them to specific classes. C++ initially had no runtime polymorphism§0§—§1§no virtual methods. Python has multiple inheritance, but Java does not. Ruby attaches methods to classes, but you can also define methods on a single object.",
+      "translation": "Self 有对象但没有类。 CLOS 有方法但没有将它们附加到特定的类。 C++ 最初没有运行时多态§0§——§1§没有虚拟方法。 Python 有多重继承，但 Java 没有。 Ruby 将方法附加到类，但你也可以在单个对象上定义方法。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "In this chapter, we cover the first three features: classes, instances, and fields. This is the stateful side of object orientation. Then in the next two chapters, we will hang behavior and code reuse off of those objects.",
+      "translation": "本章介绍前三项功能：类、实例和字段。这是面向对象中涉及状态的一面。接下来的两章，会给这些对象加入行为和代码复用能力。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§Class Objects§2§",
+      "translation": "§0§§1§类对象§2§",
+      "placeholders": [
+        "<a href=\"#class-objects\" id=\"class-objects\">",
+        "<small>27&#8202;.&#8202;1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "In a class-based object-oriented language, everything begins with classes. They define what sorts of objects exist in the program and are the factories used to produce new instances. Going bottom-up, we’ll start with their runtime representation and then hook that into the language.",
+      "translation": "在基于类的面向对象语言中，一切都从类开始。它们定义程序中存在哪些类型的对象，并且是用于生成新实例的工厂。自下而上，我们将从运行时表示开始，然后将其挂接到语言中。",
+      "placeholders": []
+    },
+    {
+      "source": "By this point, we’re well-acquainted with the process of adding a new object type to the VM. We start with a struct.",
+      "translation": "至此，我们已经熟悉了向 VM 添加新对象类型的过程。我们从一个结构开始。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§object.h§1§§2§ add after struct §3§ObjClosure§4§",
+      "translation": "§0§object.h§1§ §2§ 在结构体 §3§ObjClosure§4§ 之后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§object.h§1§, add after struct §2§ObjClosure§3§",
+      "translation": "§0§object.h§1§，添加在 struct §2§ObjClosure§3§ 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "After the Obj header, we store the class’s name. This isn’t strictly needed for the user’s program, but it lets us show the name at runtime for things like stack traces.",
+      "translation": "在 Obj 标头之后，我们存储类的名称。这对于用户的程序来说并不是严格需要的，但它允许我们在运行时显示栈跟踪之类的名称。",
+      "placeholders": []
+    },
+    {
+      "source": "The new type needs a corresponding case in the ObjType enum.",
+      "translation": "新类型需要在 ObjType 枚举中对应的情况。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§object.h§1§§2§ in enum §3§ObjType§4§",
+      "translation": "§0§object.h§1§ §2§ 枚举 §3§ObjType§4§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§object.h§1§, in enum §2§ObjType§3§",
+      "translation": "§0§object.h§1§，枚举 §2§ObjType§3§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "And that type gets a corresponding pair of macros. First, for testing an object’s type:",
+      "translation": "该类型获得一对相应的宏。首先，为了测试对象的类型：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§object.h§1§",
+      "translation": "§0§object.h§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§object.h§1§",
+      "translation": "§0§object.h§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "And then for casting a Value to an ObjClass pointer:",
+      "translation": "然后将 Value 转换为 ObjClass 指针：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§object.h§1§",
+      "translation": "§0§object.h§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§object.h§1§",
+      "translation": "§0§object.h§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The VM creates new class objects using this function:",
+      "translation": "VM 使用此函数创建新的类对象：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§object.h§1§§2§ add after struct §3§ObjClass§4§",
+      "translation": "§0§object.h§1§ §2§ 在结构体 §3§ObjClass§4§ 之后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§object.h§1§, add after struct §2§ObjClass§3§",
+      "translation": "§0§object.h§1§，添加在 struct §2§ObjClass§3§ 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The implementation lives over here:",
+      "translation": "实现在这里：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§object.c§1§§2§ add after §3§allocateObject§4§()",
+      "translation": "§0§object.c§1§ §2§在§3§allocateObject§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§object.c§1§, add after §2§allocateObject§3§()",
+      "translation": "§0§object.c§1§，添加在 §2§allocateObject§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Pretty much all boilerplate. It takes in the class’s name as a string and stores it. Every time the user declares a new class, the VM will create a new one of these ObjClass structs to represent it.",
+      "translation": "几乎都是样板。它将类的名称作为字符串接收并存储。每次用户声明一个新类时，VM 都会创建一个新的 ObjClass 结构来表示它。",
+      "placeholders": []
+    },
+    {
+      "source": "I named the variable “klass” not just to give the VM a zany preschool “Kidz Korner” feel. It makes it easier to get clox compiling as C++ where “class” is a reserved word.",
+      "translation": "我将变量命名为“klass”，不仅仅是为了给 VM 一种滑稽的学前班“Kidz Korner”感觉。它可以更容易地将 clox 编译为 C++，其中“class”是保留字。",
+      "placeholders": []
+    },
+    {
+      "source": "When the VM no longer needs a class, it frees it like so:",
+      "translation": "当 VM 不再需要类时，它会像这样释放它：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§memory.c§1§§2§ in §3§freeObject§4§()",
+      "translation": "§0§memory.c§1§ §2§ 在 §3§freeObject§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§memory.c§1§, in §2§freeObject§3§()",
+      "translation": "§0§memory.c§1§，在 §2§freeObject§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The braces here are pointless now, but will be useful in the next chapter when we add some more code to the switch case.",
+      "translation": "这里的大括号现在毫无意义，但在下一章中当我们向 switch case 添加更多代码时将很有用。",
+      "placeholders": []
+    },
+    {
+      "source": "We have a memory manager now, so we also need to support tracing through class objects.",
+      "translation": "我们现在有了内存管理器，因此我们还需要支持通过类对象进行跟踪。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§memory.c§1§§2§ in §3§blackenObject§4§()",
+      "translation": "§0§memory.c§1§ §2§ 在 §3§blackenObject§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§memory.c§1§, in §2§blackenObject§3§()",
+      "translation": "§0§memory.c§1§，在 §2§blackenObject§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "When the GC reaches a class object, it marks the class’s name to keep that string alive too.",
+      "translation": "当 GC 到达类对象时，它会标记类的名称以保持该字符串处于活动状态。",
+      "placeholders": []
+    },
+    {
+      "source": "The last operation the VM can perform on a class is printing it.",
+      "translation": "VM 可以对类执行的最后一个操作是打印它。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§object.c§1§§2§ in §3§printObject§4§()",
+      "translation": "§0§object.c§1§ §2§ 在 §3§printObject§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§object.c§1§, in §2§printObject§3§()",
+      "translation": "§0§object.c§1§，在 §2§printObject§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "A class simply says its own name.",
+      "translation": "一个类只是说出它自己的名字。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§Class Declarations§2§",
+      "translation": "§0§§1§类声明§2§",
+      "placeholders": [
+        "<a href=\"#class-declarations\" id=\"class-declarations\">",
+        "<small>27&#8202;.&#8202;2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Runtime representation in hand, we are ready to add support for classes to the language. Next, we move into the parser.",
+      "translation": "运行时表示形式已在手，我们已准备好向该语言添加对类的支持。接下来，我们进入语法分析器。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ in §3§declaration§4§()§5§ replace 1 line",
+      "translation": "§0§compiler.c§1§§2§中的§3§declaration§4§()§5§替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, in §2§declaration§3§(), replace 1 line",
+      "translation": "§0§compiler.c§1§，在§2§declaration§3§()中，替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Class declarations are statements, and the parser recognizes one by the leading §0§ keyword. The rest of the compilation happens over here:",
+      "translation": "类声明为语句，语法分析器通过前导 §0§ 关键字来识别类声明。其余的编译发生在这里：",
+      "placeholders": [
+        "<code>class</code>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ add after §3§function§4§()",
+      "translation": "§0§compiler.c§1§ §2§在§3§function§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, add after §2§function§3§()",
+      "translation": "§0§compiler.c§1§，添加在 §2§function§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Immediately after the §0§ keyword is the class’s name. We take that identifier and add it to the surrounding function’s constant table as a string. As you just saw, printing a class shows its name, so the compiler needs to stuff the name string somewhere that the runtime can find. The constant table is the way to do that.",
+      "translation": "紧接着 §0§ 关键字是类的名称。我们将标识符并将其作为字符串添加到周围的函数的常量表中。正如你刚才所看到的，打印类会显示其名称，因此编译器需要将名称字符串填充到运行时可以找到的位置。常量表就是做到这一点的方法。",
+      "placeholders": [
+        "<code>class</code>"
+      ]
+    },
+    {
+      "source": "The class’s §0§name§1§ is also used to bind the class object to a variable of the same name. So we declare a variable with that identifier right after consuming its token.",
+      "translation": "类的 §0§name§1§ 还用于将类对象绑定到同名的变量。因此，我们在使用词法单元后立即声明一个带有标识符的变量。",
+      "placeholders": [
+        "<span name=\"variable\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "We could have made class declarations be §0§expressions§1§ instead of statements§2§—§3§they are essentially a literal that produces a value after all. Then users would have to explicitly bind the class to a variable themselves like:",
+      "translation": "我们可以将类声明设为§0§表达式§1§，而不是语句§2§——§3§它们本质上是一个产生值的字面量。然后用户必须自己显式地将类绑定到变量，例如：",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Sort of like lambda functions but for classes. But since we generally want classes to be named anyway, it makes sense to treat them as declarations.",
+      "translation": "有点像 lambda 函数但用于类。但由于我们通常希望类被命名，因此将它们视为声明是有意义的。",
+      "placeholders": []
+    },
+    {
+      "source": "Next, we emit a new instruction to actually create the class object at runtime. That instruction takes the constant table index of the class’s name as an operand.",
+      "translation": "接下来，我们发出一条新指令来实际创建运行时处的类对象。该指令将类名称的常量表索引作为操作数。",
+      "placeholders": []
+    },
+    {
+      "source": "After that, but before compiling the body of the class, we define the variable for the class’s name. §0§Declaring§1§ the variable adds it to the scope, but recall from §2§a previous chapter§3§ that we can’t §4§use§5§ the variable until it’s §6§defined§7§. For classes, we define the variable before the body. That way, users can refer to the containing class inside the bodies of its own methods. That’s useful for things like factory methods that produce new instances of the class.",
+      "translation": "之后，在编译类的主体之前，我们定义类名称的变量。 §0§声明§1§变量会将其添加到作用域，但回想§2§前一章§3§，我们不能§4§使用§5§变量，直到它§6§定义§7§。对于类，我们在主体之前定义变量。这样，用户就可以在自己的方法主体中引用包含类。这对于生产同类新实例的工厂方法等非常有用。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<a href=\"local-variables.html#another-scope-edge-case\">",
+        "</a>",
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Finally, we compile the body. We don’t have methods yet, so right now it’s simply an empty pair of braces. Lox doesn’t require fields to be declared in the class, so we’re done with the body§0§—§1§and the parser§2§—§3§for now.",
+      "translation": "最后，我们编译主体。我们还没有方法，所以现在它只是一对空的大括号。 Lox 不需要在类中声明字段，因此我们现在已经完成了主体§0§——§1§和语法分析器§2§——§3§。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "The compiler is emitting a new instruction, so let’s define that.",
+      "translation": "编译器正在发出一条新指令，所以让我们定义它。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§chunk.h§1§§2§ in enum §3§OpCode§4§",
+      "translation": "§0§chunk.h§1§ §2§ 枚举 §3§OpCode§4§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§chunk.h§1§, in enum §2§OpCode§3§",
+      "translation": "§0§chunk.h§1§，枚举 §2§OpCode§3§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "And add it to the disassembler:",
+      "translation": "并将其添加到反汇编器：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§debug.c§1§§2§ in §3§disassembleInstruction§4§()",
+      "translation": "§0§debug.c§1§ §2§ 在 §3§disassembleInstruction§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§debug.c§1§, in §2§disassembleInstruction§3§()",
+      "translation": "§0§debug.c§1§，在 §2§disassembleInstruction§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "For such a large-seeming feature, the interpreter support is minimal.",
+      "translation": "对于如此大的功能，解释器的支持是最小的。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§vm.c§1§§2§ in §3§run§4§()",
+      "translation": "§0§vm.c§1§ §2§ 在 §3§run§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§, in §2§run§3§()",
+      "translation": "§0§vm.c§1§，在 §2§run§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "We load the string for the class’s name from the constant table and pass that to §0§. That creates a new class object with the given name. We push that onto the stack and we’re good. If the class is bound to a global variable, then the compiler’s call to §1§ will emit code to store that object from the stack into the global variable table. Otherwise, it’s right where it needs to be on the stack for a new §2§local§3§ variable.",
+      "translation": "我们从常量表中加载类名称的字符串并将其传递给 §0§。这将创建一个具有给定名称的新类对象。我们将其推送到栈上，一切顺利。如果该类绑定到全局变量，则编译器对 §1§ 的调用将发出代码以将该对象从栈存储到全局变量表中。否则，它就位于栈上新的 §2§局部§3§ 变量所需的位置。",
+      "placeholders": [
+        "<code>newClass()</code>",
+        "<code>defineVariable()</code>",
+        "<span name=\"local\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "“Local” classes§0§—§1§classes declared inside the body of a function or block, are an unusual concept. Many languages don’t allow them at all. But since Lox is a dynamically typed scripting language, it treats the top level of a program and the bodies of functions and blocks uniformly. Classes are just another kind of declaration, and since you can declare variables and functions inside blocks, you can declare classes in there too.",
+      "translation": "“Local”类§0§——§1§在函数或块的主体内声明的类是一个不寻常的概念。许多语言根本不允许它们。但由于 Lox 是动态类型的脚本语言，因此它统一对待程序的顶层和函数的主体和块。类只是另一种声明，由于你可以在块内声明变量和函数，因此你也可以在其中声明类。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "There you have it, our VM supports classes now. You can run this:",
+      "translation": "好了，我们的 VM 现在支持类了。你可以运行这个：",
+      "placeholders": []
+    },
+    {
+      "source": "Unfortunately, printing is about §0§all§1§ you can do with classes, so next is making them more useful.",
+      "translation": "不幸的是，打印是关于 §0§ 你可以对类执行的所有 §1§ 操作，因此下一步是让它们更有用。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§§1§Instances of Classes§2§",
+      "translation": "§0§§1§类的实例§2§",
+      "placeholders": [
+        "<a href=\"#instances-of-classes\" id=\"instances-of-classes\">",
+        "<small>27&#8202;.&#8202;3</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Classes serve two main purposes in a language:",
+      "translation": "语言中的类有两个主要目的：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§They are how you create new instances.§1§ Sometimes this involves a §2§ keyword, other times it’s a method call on the class object, but you usually mention the class by name §3§somehow§4§ to get a new instance.",
+      "translation": "§0§它们是你创建新的实例的方式。§1§有时这涉及 §2§ 关键字，其他时候则是对类对象的方法调用，但你通常§3§不知何故§4§通过名称提及该类以获得新的实例。",
+      "placeholders": [
+        "<strong>",
+        "</strong>",
+        "<code>new</code>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§They contain methods.§1§ These define how all instances of the class behave.",
+      "translation": "§0§它们包含方法。§1§它们定义了该类的所有实例的行为方式。",
+      "placeholders": [
+        "<strong>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "We won’t get to methods until the next chapter, so for now we will only worry about the first part. Before classes can create instances, we need a representation for them.",
+      "translation": "下一章才会讲到方法，所以目前只关注第一部分。类要能创建实例，我们得先为实例设计一种表示方式。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§object.h§1§§2§ add after struct §3§ObjClass§4§",
+      "translation": "§0§object.h§1§ §2§ 在结构体 §3§ObjClass§4§ 之后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§object.h§1§, add after struct §2§ObjClass§3§",
+      "translation": "§0§object.h§1§，添加在 struct §2§ObjClass§3§ 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Instances know their class§0§—§1§each instance has a pointer to the class that it is an instance of.  We won’t use this much in this chapter, but it will become critical when we add methods.",
+      "translation": "实例知道自己属于哪个类§0§——§1§每个实例都有一个指向所属类的指针。本章暂时用得不多，但添加方法时，它会变得至关重要。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "More important to this chapter is how instances store their state. Lox lets users freely add fields to an instance at runtime. This means we need a storage mechanism that can grow. We could use a dynamic array, but we also want to look up fields by name as quickly as possible. There’s a data structure that’s just perfect for quickly accessing a set of values by name and§0§—§1§even more conveniently§2§—§3§we’ve already implemented it. Each instance stores its fields using a hash table.",
+      "translation": "本章更重要的是实例如何存储其状态。 Lox 允许用户自由地将字段添加到位于运行时的实例。这意味着我们需要一个可以增长的存储机制。我们可以使用动态数组，但我们也希望尽快通过名称查找字段。有一个数据结构非常适合通过名称快速访问一组值，并且§0§——§1§甚至更方便§2§——§3§我们已经实现了它。每个实例使用哈希表存储其字段。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Being able to freely add fields to an object at runtime is a big practical difference between most dynamic and static languages. Statically typed languages usually require fields to be explicitly declared. This way, the compiler knows exactly what fields each instance has. It can use that to determine the precise amount of memory needed for each instance and the offsets in that memory where each field can be found.",
+      "translation": "能够自由地将字段添加到运行时的对象是大多数动态语言和静态语言之间的一个很大的实际差异。 静态类型的语言通常需要显式声明字段。这样，编译器就可以准确地知道每个实例有什么字段。它可以使用它来确定每个实例所需的精确内存量以及可以找到每个字段的内存中的偏移量。",
+      "placeholders": []
+    },
+    {
+      "source": "In Lox and other dynamic languages, accessing a field is usually a hash table lookup. Constant time, but still pretty heavyweight. In a language like C++, accessing a field is as fast as offsetting a pointer by an integer constant.",
+      "translation": "在 Lox 和其他动态语言中，访问字段通常是哈希表查找。 常数时间，但仍然相当重量级。在像 C++ 这样的语言中，访问字段与用整数常量偏移指针一样快。",
+      "placeholders": []
+    },
+    {
+      "source": "We only need to add an include, and we’ve got it.",
+      "translation": "我们只需要添加一个包含，就可以了。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§object.h§1§",
+      "translation": "§0§object.h§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§object.h§1§",
+      "translation": "§0§object.h§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "This new struct gets a new object type.",
+      "translation": "这个新结构体获得一个新的对象类型。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§object.h§1§§2§ in enum §3§ObjType§4§",
+      "translation": "§0§object.h§1§ §2§ 枚举 §3§ObjType§4§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§object.h§1§, in enum §2§ObjType§3§",
+      "translation": "§0§object.h§1§，枚举 §2§ObjType§3§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "I want to slow down a bit here because the Lox §0§language’s§1§ notion of “type” and the VM §2§implementation’s§3§ notion of “type” brush against each other in ways that can be confusing. Inside the C code that makes clox, there are a number of different types of Obj§4§—§5§ObjString, ObjClosure, etc. Each has its own internal representation and semantics.",
+      "translation": "我想在这里放慢一点，因为 Lox §0§ 语言的 §1§ “类型”概念和 VM §2§ 实现的 §3§ “类型”概念以可能令人困惑的方式相互冲突。在生成 clox 的 C 代码内部，有许多不同类型的 Obj §4§——§5§ ObjString、ObjClosure 等。每种都有自己的内部表示和语义。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "In the Lox §0§language§1§, users can define their own classes§2§—§3§say Cake and Pie§4§—§5§and then create instances of those classes. From the user’s perspective, an instance of Cake is a different type of object than an instance of Pie. But, from the VM’s perspective, every class the user defines is simply another value of type ObjClass. Likewise, each instance in the user’s program, no matter what class it is an instance of, is an ObjInstance. That one VM object type covers instances of all classes. The two worlds map to each other something like this:",
+      "translation": "在 Lox §0§语言§1§中，用户可以定义自己的类§2§——§3§比如 Cake 和 Pie§4§——§5§再创建这些类的实例。从用户的角度看，Cake 实例与 Pie 实例是不同类型的对象。但从虚拟机的角度看，用户定义的每个类都只是另一个 ObjClass 类型的值。同样，用户程序中的每个实例，无论属于哪个类，都是 ObjInstance。这一个虚拟机对象类型涵盖了所有类的实例。两个世界的映射大致如下：",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Got it? OK, back to the implementation. We also get our usual macros.",
+      "translation": "明白了吗？ OK，回到执行。我们还得到了常用的宏。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§object.h§1§",
+      "translation": "§0§object.h§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§object.h§1§",
+      "translation": "§0§object.h§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "And:",
+      "translation": "并且：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§object.h§1§",
+      "translation": "§0§object.h§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§object.h§1§",
+      "translation": "§0§object.h§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Since fields are added after the instance is created, the “constructor” function only needs to know the class.",
+      "translation": "由于字段是在创建实例之后添加的，因此“构造函数”函数只需要知道该类即可。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§object.h§1§§2§ add after §3§newFunction§4§()",
+      "translation": "§0§object.h§1§ §2§在§3§newFunction§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§object.h§1§, add after §2§newFunction§3§()",
+      "translation": "§0§object.h§1§，添加在 §2§newFunction§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "We implement that function here:",
+      "translation": "我们在这里实现函数：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§object.c§1§§2§ add after §3§newFunction§4§()",
+      "translation": "§0§object.c§1§ §2§在§3§newFunction§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§object.c§1§, add after §2§newFunction§3§()",
+      "translation": "§0§object.c§1§，添加在 §2§newFunction§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "We store a reference to the instance’s class. Then we initialize the field table to an empty hash table. A new baby object is born!",
+      "translation": "我们存储对实例类的引用。然后我们将字段表初始化为空的哈希表。一个新的宝贝物体诞生了！",
+      "placeholders": []
+    },
+    {
+      "source": "At the sadder end of the instance’s lifespan, it gets freed.",
+      "translation": "在实例生命周期最悲惨的时刻，它被释放了。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§memory.c§1§§2§ in §3§freeObject§4§()",
+      "translation": "§0§memory.c§1§ §2§ 在 §3§freeObject§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§memory.c§1§, in §2§freeObject§3§()",
+      "translation": "§0§memory.c§1§，在 §2§freeObject§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The instance owns its field table so when freeing the instance, we also free the table. We don’t explicitly free the entries §0§in§1§ the table, because there may be other references to those objects. The garbage collector will take care of those for us. Here we free only the entry array of the table itself.",
+      "translation": "实例拥有其字段表，因此§0§在§1§释放实例时，我们也释放该表。我们不会显式释放表中的条目，因为可能还有其他对这些对象的引用。 垃圾回收器将为我们处理这些问题。这里我们只释放表本身的条目数组。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Speaking of the garbage collector, it needs support for tracing through instances.",
+      "translation": "说到垃圾回收器，它需要支持通过实例进行追踪。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§memory.c§1§§2§ in §3§blackenObject§4§()",
+      "translation": "§0§memory.c§1§ §2§ 在 §3§blackenObject§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§memory.c§1§, in §2§blackenObject§3§()",
+      "translation": "§0§memory.c§1§，在 §2§blackenObject§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "If the instance is alive, we need to keep its class around. Also, we need to keep every object referenced by the instance’s fields. Most live objects that are not roots are reachable because some instance refers to the object in a field. Fortunately, we already have a nice §0§ function to make tracing them easy.",
+      "translation": "如果实例存活，就必须保留它的类，也要保留实例各字段引用的对象。多数并非根的存活对象之所以可达，是因为某个实例的字段引用了它。幸运的是，已有的 §0§ 函数让追踪这些对象变得很容易。",
+      "placeholders": [
+        "<code>markTable()</code>"
+      ]
+    },
+    {
+      "source": "Less critical but still important is printing.",
+      "translation": "另一个没那么关键、但仍然重要的功能是打印。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§object.c§1§§2§ in §3§printObject§4§()",
+      "translation": "§0§object.c§1§ §2§ 在 §3§printObject§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§object.c§1§, in §2§printObject§3§()",
+      "translation": "§0§object.c§1§，在 §2§printObject§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§An§1§ instance prints its name followed by “instance”. (The “instance” part is mainly so that classes and instances don’t print the same.)",
+      "translation": "§0§一个§1§实例会打印其名称，再接上“instance”。（“instance”这一部分主要是为了让类和实例打印的内容不同。）",
+      "placeholders": [
+        "<span name=\"print\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Most object-oriented languages let a class define some sort of §0§ method that lets the class specify how its instances are converted to a string and printed. If Lox was less of a toy language, I would want to support that too.",
+      "translation": "大多数面向对象语言让类定义某种 §0§ 方法，让类指定如何将其实例转换为字符串并打印。如果 Lox 不是一种玩具语言，我也想支持它。",
+      "placeholders": [
+        "<code>toString()</code>"
+      ]
+    },
+    {
+      "source": "The real fun happens over in the interpreter. Lox has no special §0§ keyword. The way to create an instance of a class is to invoke the class itself as if it were a function. The runtime already supports function calls, and it checks the type of object being called to make sure the user doesn’t try to invoke a number or other invalid type.",
+      "translation": "真正的乐趣发生在解释器中。 Lox 没有特殊的 §0§ 关键字。创建类的实例的方法是调用类本身，就好像它是函数一样。 运行时已经支持函数调用，它会检查正在调用的对象的类型，以确保用户不会尝试调用数字或其他无效类型。",
+      "placeholders": [
+        "<code>new</code>"
+      ]
+    },
+    {
+      "source": "We extend that runtime checking with a new case.",
+      "translation": "我们用一个新案例扩展了运行时检查。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§vm.c§1§§2§ in §3§callValue§4§()",
+      "translation": "§0§vm.c§1§ §2§ 在 §3§callValue§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§, in §2§callValue§3§()",
+      "translation": "§0§vm.c§1§，在 §2§callValue§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "If the value being called§0§—§1§the object that results when evaluating the expression to the left of the opening parenthesis§2§—§3§is a class, then we treat it as a constructor call. We §4§create§5§ a new instance of the called class and store the result on the stack.",
+      "translation": "如果调用的值 §0§——§1§ 是在求值左括号 §2§——§3§ 左侧的表达式时生成的对象，是一个类，那么我们将其视为构造函数调用。我们为 §4§ 创建 §5§ 一个被调用类的新实例并将结果存储在栈上。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>",
+        "<span name=\"args\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "We ignore any arguments passed to the call for now. We’ll revisit this code in the §0§next chapter§1§ when we add support for initializers.",
+      "translation": "我们暂时忽略传递给调用的任何实参。当我们添加对初始化器的支持时，我们将在§0§下一章§1§中重新访问此代码。",
+      "placeholders": [
+        "<a href=\"methods-and-initializers.html\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "We’re one step farther. Now we can define classes and create instances of them.",
+      "translation": "我们又前进了一步。现在我们可以定义类并创建它们的实例。",
+      "placeholders": []
+    },
+    {
+      "source": "Note the parentheses after §0§ on the second line now. This prints “Brioche instance”.",
+      "translation": "注意，第二行的 §0§ 后面现在有了括号。这会打印“Brioche instance”。",
+      "placeholders": [
+        "<code>Brioche</code>"
+      ]
+    },
+    {
+      "source": "§0§§1§Get and Set Expressions§2§",
+      "translation": "§0§§1§取值与设值表达式§2§",
+      "placeholders": [
+        "<a href=\"#get-and-set-expressions\" id=\"get-and-set-expressions\">",
+        "<small>27&#8202;.&#8202;4</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Our object representation for instances can already store state, so all that remains is exposing that functionality to the user. Fields are accessed and modified using get and set expressions. Not one to break with tradition, Lox uses the classic “dot” syntax:",
+      "translation": "实例的对象表示已经可以存储状态，剩下的就是把这个功能开放给用户。字段通过取值和设值表达式访问与修改。Lox 沿袭传统，采用经典的“点”语法：",
+      "placeholders": []
+    },
+    {
+      "source": "The period§0§—§1§full stop for my English friends§2§—§3§works §4§sort§5§ of like an infix operator. There is an expression to the left that is evaluated first and produces an instance. After that is the §6§ followed by a field name. Since there is a preceding operand, we hook this into the parse table as an infix expression.",
+      "translation": "句号§0§——§1§我的英国朋友的句号§2§——§3§的作用§4§有点§5§类似于中缀运算符。左侧有一个表达式，它首先被求值并生成实例。之后是 §6§，后跟字段名称。由于前面有操作数，我们将其作为中缀表达式挂接到解析表中。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>",
+        "<span\nname=\"sort\">",
+        "</span>",
+        "<code>.</code>"
+      ]
+    },
+    {
+      "source": "I say “sort of” because the right-hand side after the §0§ is not an expression, but a single identifier whose semantics are handled by the get or set expression itself. It’s really closer to a postfix expression.",
+      "translation": "我说“有点像”，是因为 §0§ 后面的右侧不是表达式，而是单个标识符，它的语义由取值或设值表达式本身处理。其实，这更接近后缀表达式。",
+      "placeholders": [
+        "<code>.</code>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ replace 1 line",
+      "translation": "§0§compiler.c§1§§2§ 替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, replace 1 line",
+      "translation": "§0§compiler.c§1§，替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "As in other languages, the §0§ operator binds tightly, with precedence as high as the parentheses in a function call. After the parser consumes the dot token, it dispatches to a new parse function.",
+      "translation": "与其他语言一样，§0§ 运算符紧密结合，优先级与函数调用中的括号一样高。 语法分析器消耗点词法单元后，它会分派到新的语法分析函数。",
+      "placeholders": [
+        "<code>.</code>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ add after §3§call§4§()",
+      "translation": "§0§compiler.c§1§ §2§在§3§call§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, add after §2§call§3§()",
+      "translation": "§0§compiler.c§1§，添加在 §2§call§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The parser expects to find a §0§property§1§ name immediately after the dot. We load that token’s lexeme into the constant table as a string so that the name is available at runtime.",
+      "translation": "语法分析器期望在点之后立即找到 §0§属性§1§ 名称。我们将词法单元的词素作为字符串加载到常量表中，以便该名称在运行时可用。",
+      "placeholders": [
+        "<span name=\"prop\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "The compiler uses “property” instead of “field” here because, remember, Lox also lets you use dot syntax to access a method without calling it. “Property” is the general term we use to refer to any named entity you can access on an instance. Fields are the subset of properties that are backed by the instance’s state.",
+      "translation": "编译器在这里使用“属性”而不是“字段”，因为请记住，Lox 还允许你使用点语法来访问方法而无需调用它。 “属性”是我们用来指代你可以在实例上访问的任何命名实体的通用术语。 字段是属性的子集，由实例的状态支持。",
+      "placeholders": []
+    },
+    {
+      "source": "We have two new expression forms§0§—§1§getters and setters§2§—§3§that this one function handles. If we see an equals sign after the field name, it must be a set expression that is assigning to a field. But we don’t §4§always§5§ allow an equals sign after the field to be compiled. Consider:",
+      "translation": "这个函数处理两种新的表达式形式§0§——§1§取值器和设值器§2§——§3§。如果字段名后出现等号，就一定是给字段赋值的设值表达式。但我们并§4§不总是§5§允许编译字段后面的等号。考虑：",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "This is syntactically invalid according to Lox’s grammar, which means our Lox implementation is obligated to detect and report the error. If §0§ silently parsed the §1§ part, we would incorrectly interpret the code as if the user had written:",
+      "translation": "根据 Lox 的文法，这在文法上是无效的，这意味着我们的 Lox 实现有义务检测并报告错误。如果 §0§ 默默地解析 §1§ 部分，我们会错误地解释代码，就好像用户编写了：",
+      "placeholders": [
+        "<code>dot()</code>",
+        "<code>= 3</code>"
+      ]
+    },
+    {
+      "source": "The problem is that the §0§ side of a set expression has much lower precedence than the §1§ part. The parser may call §2§ in a context that is too high precedence to permit a setter to appear. To avoid incorrectly allowing that, we parse and compile the equals part only when §3§ is true. If an equals token appears when §4§ is false, §5§ leaves it alone and returns. In that case, the compiler will eventually unwind up to §6§, which stops at the unexpected §7§ still sitting as the next token and reports an error.",
+      "translation": "问题在于，集合表达式的 §0§ 一侧的优先级比 §1§ 部分低得多。 语法分析器可能会在优先级太高而不允许出现设值器的上下文中调用 §2§。为了避免错误地允许这一点，我们仅在 §3§ 为 true 时解析和编译 equals 部分。如果当 §4§ 为 false 时出现等于词法单元，则 §5§ 不理会它并返回。在这种情况下，编译器最终将展开到 §6§，它在意外的 §7§ 处停止，仍然作为下一个词法单元并报告错误。",
+      "placeholders": [
+        "<code>=</code>",
+        "<code>.</code>",
+        "<code>dot()</code>",
+        "<code>canAssign</code>",
+        "<code>canAssign</code>",
+        "<code>dot()</code>",
+        "<code>parsePrecedence()</code>",
+        "<code>=</code>"
+      ]
+    },
+    {
+      "source": "If we find an §0§ in a context where it §1§is§2§ allowed, then we compile the expression that follows. After that, we emit a new §3§§4§§5§ instruction. That takes a single operand for the index of the property name in the constant table. If we didn’t compile a set expression, we assume it’s a getter and emit an §6§ instruction, which also takes an operand for the property name.",
+      "translation": "如果遇到 §0§，而当前上下文§1§允许§2§赋值，就编译随后出现的表达式。之后生成一条新的 §3§§4§§5§ 指令。它接收一个操作数，表示属性名在常量表中的索引。如果没有编译赋值表达式，就把它当作取值表达式，生成一条 §6§ 指令，同样用一个操作数指定属性名。",
+      "placeholders": [
+        "<code>=</code>",
+        "<em>",
+        "</em>",
+        "<span\nname=\"set\">",
+        "<code>OP_SET_PROPERTY</code>",
+        "</span>",
+        "<code>OP_GET_PROPERTY</code>"
+      ]
+    },
+    {
+      "source": "You can’t §0§set§1§ a non-field property, so I suppose that instruction could have been §2§, but I thought it looked nicer to be consistent with the get instruction.",
+      "translation": "你不能§0§设置§1§非字段属性，所以我想该指令可能是 §2§，但我认为与 get 指令保持一致看起来更好。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<code>OP_SET_FIELD</code>"
+      ]
+    },
+    {
+      "source": "Now is a good time to define these two new instructions.",
+      "translation": "现在是定义这两个新指令的好时机。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§chunk.h§1§§2§ in enum §3§OpCode§4§",
+      "translation": "§0§chunk.h§1§ §2§ 枚举 §3§OpCode§4§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§chunk.h§1§, in enum §2§OpCode§3§",
+      "translation": "§0§chunk.h§1§，枚举 §2§OpCode§3§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "And add support for disassembling them:",
+      "translation": "并添加对反汇编的支持：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§debug.c§1§§2§ in §3§disassembleInstruction§4§()",
+      "translation": "§0§debug.c§1§ §2§ 在 §3§disassembleInstruction§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§debug.c§1§, in §2§disassembleInstruction§3§()",
+      "translation": "§0§debug.c§1§，在 §2§disassembleInstruction§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§§1§Interpreting getter and setter expressions§2§",
+      "translation": "§0§§1§解释执行取值器与设值器表达式§2§",
+      "placeholders": [
+        "<a href=\"#interpreting-getter-and-setter-expressions\" id=\"interpreting-getter-and-setter-expressions\">",
+        "<small>27&#8202;.&#8202;4&#8202;.&#8202;1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Sliding over to the runtime, we’ll start with get expressions since those are a little simpler.",
+      "translation": "滑到运行时，我们将从获取表达式开始，因为这些更简单一些。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§vm.c§1§§2§ in §3§run§4§()",
+      "translation": "§0§vm.c§1§ §2§ 在 §3§run§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§, in §2§run§3§()",
+      "translation": "§0§vm.c§1§，在 §2§run§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "When the interpreter reaches this instruction, the expression to the left of the dot has already been executed and the resulting instance is on top of the stack. We read the field name from the constant pool and look it up in the instance’s field table. If the hash table contains an entry with that name, we pop the instance and push the entry’s value as the result.",
+      "translation": "当解释器到达该指令时，点左边的表达式已经被执行，并且结果实例位于栈的顶部。我们从常量池中读取字段名称，并在实例的字段表中查找它。如果哈希表包含具有该名称的条目，我们会弹出实例并将该条目的值作为结果推送。",
+      "placeholders": []
+    },
+    {
+      "source": "Of course, the field might not exist. In Lox, we’ve defined that to be a runtime error. So we add a check for that and abort if it happens.",
+      "translation": "当然，字段可能不存在。在 Lox 中，我们将其定义为运行时错误。因此我们添加了一个检查，如果发生则中止。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§vm.c§1§§2§ in §3§run§4§()",
+      "translation": "§0§vm.c§1§ §2§ 在 §3§run§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§, in §2§run§3§()",
+      "translation": "§0§vm.c§1§，在 §2§run§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§There§1§ is another failure mode to handle which you’ve probably noticed. The above code assumes the expression to the left of the dot did evaluate to an ObjInstance. But there’s nothing preventing a user from writing this:",
+      "translation": "§0§还有§1§还有另一种故障模式需要处理，你可能已经注意到了。上面的代码假设点左侧的表达式的计算结果为 ObjInstance。但没有什么可以阻止用户这样写：",
+      "placeholders": [
+        "<span name=\"field\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "The user’s program is wrong, but the VM still has to handle it with some grace. Right now, it will misinterpret the bits of the ObjString as an ObjInstance and, I don’t know, catch on fire or something definitely not graceful.",
+      "translation": "用户的程序是错误的，但 VM 仍然需要优雅地处理它。现在，它会将 ObjString 的位误解为 ObjInstance，并且我不知道会着火还是绝对不优雅的东西。",
+      "placeholders": []
+    },
+    {
+      "source": "In Lox, only instances are allowed to have fields. You can’t stuff a field onto a string or number. So we need to check that the value is an instance before accessing any fields on it.",
+      "translation": "Lox 中，仅允许实例有字段。你不能将字段填充到字符串或数字上。因此，在访问其上的任何字段之前，我们需要检查该值是否为实例。",
+      "placeholders": []
+    },
+    {
+      "source": "Lox §0§could§1§ support adding fields to values of other types. It’s our language and we can do what we want. But it’s likely a bad idea. It significantly complicates the implementation in ways that hurt performance§2§—§3§for example, string interning gets a lot harder.",
+      "translation": "Lox §0§可以§1§支持向其他类型的值添加字段。这是我们的语言，我们想怎么设计都可以。不过，这大概不是个好主意。它会大幅增加实现的复杂性，并损害性能§2§——§3§比如，字符串驻留就会困难得多。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Also, it raises gnarly semantic questions around the equality and identity of values. If I attach a field to the number §0§, does the result of §1§ have that field as well? If so, how does the implementation track that? If not, are those two resulting “threes” still considered equal?",
+      "translation": "此外，这还会带来值的相等性与同一性方面的棘手语义问题。如果给数字 §0§ 添加字段，§1§ 的结果是否也有那个字段？如果有，语言实现该怎样跟踪它？如果没有，这两个结果“三”还算相等吗？",
+      "placeholders": [
+        "<code>3</code>",
+        "<code>1 + 2</code>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§§2§ in §3§run§4§()",
+      "translation": "§0§vm.c§1§ §2§ 在 §3§run§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§, in §2§run§3§()",
+      "translation": "§0§vm.c§1§，在 §2§run§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "If the value on the stack isn’t an instance, we report a runtime error and safely exit.",
+      "translation": "如果栈上的值不是实例，我们会报告运行时错误并安全退出。",
+      "placeholders": []
+    },
+    {
+      "source": "Of course, get expressions are not very useful when no instances have any fields. For that we need setters.",
+      "translation": "当然，当没有实例也没有任何字段时，获取表达式并不是很有用。为此，我们需要设值器。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§vm.c§1§§2§ in §3§run§4§()",
+      "translation": "§0§vm.c§1§ §2§ 在 §3§run§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§, in §2§run§3§()",
+      "translation": "§0§vm.c§1§，在 §2§run§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "This is a little more complex than §0§. When this executes, the top of the stack has the instance whose field is being set and above that, the value to be stored. Like before, we read the instruction’s operand and find the field name string. Using that, we store the value on top of the stack into the instance’s field table.",
+      "translation": "这比 §0§ 稍微复杂一些。当执行时，栈的顶部有实例，其字段正在被设置，并且在其之上是要存储的值。和之前一样，我们读取指令的操作数并找到字段名称字符串。使用它，我们将栈之上的值存储到实例的字段表中。",
+      "placeholders": [
+        "<code>OP_GET_PROPERTY</code>"
+      ]
+    },
+    {
+      "source": "After that is a little §0§stack§1§ juggling. We pop the stored value off, then pop the instance, and finally push the value back on. In other words, we remove the §2§second§3§ element from the stack while leaving the top alone. A setter is itself an expression whose result is the assigned value, so we need to leave that value on the stack. Here’s what I mean:",
+      "translation": "接着要稍微调整一下§0§栈§1§：先弹出要存储的值，再弹出实例，最后把值压回栈。换句话说，移除栈顶下面的§2§第二个§3§元素，保留栈顶元素。设值器本身也是表达式，其结果就是赋入的值，因此必须把该值留在栈上。具体如下：",
+      "placeholders": [
+        "<span name=\"stack\">",
+        "</span>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The stack operations go like this:",
+      "translation": "栈操作如下：",
+      "placeholders": []
+    },
+    {
+      "source": "Unlike when reading a field, we don’t need to worry about the hash table not containing the field. A setter implicitly creates the field if needed. We do need to handle the user incorrectly trying to store a field on a value that isn’t an instance.",
+      "translation": "与读取字段不同，我们不需要担心哈希表不包含字段。如果需要，设值器会隐式创建字段。我们确实需要处理用户错误地尝试将字段存储在不是实例的值上。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§vm.c§1§§2§ in §3§run§4§()",
+      "translation": "§0§vm.c§1§ §2§ 在 §3§run§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§, in §2§run§3§()",
+      "translation": "§0§vm.c§1§，在 §2§run§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Exactly like with get expressions, we check the value’s type and report a runtime error if it’s invalid. And, with that, the stateful side of Lox’s support for object-oriented programming is in place. Give it a try:",
+      "translation": "与取值表达式完全相同，我们检查值的类型，如果无效则报告运行时错误。这样，Lox 对面向对象编程的有状态支持就到位了。尝试一下：",
+      "placeholders": []
+    },
+    {
+      "source": "This doesn’t really feel very §0§object§1§-oriented. It’s more like a strange, dynamically typed variant of C where objects are loose struct-like bags of data. Sort of a dynamic procedural language. But this is a big step in expressiveness. Our Lox implementation now lets users freely aggregate data into bigger units. In the next chapter, we will breathe life into those inert blobs.",
+      "translation": "这并不真的感觉非常面向 §0§ 对象 §1§。它更像是 C 的一个奇怪的动态类型的变体，其中对象是松散的类似结构的数据包。有点像动态过程语言。但这是表达能力的一大进步。我们的 Lox 实施现在允许用户自由地将数据聚合到更大的单元中。在下一章中，我们将为这些惰性的斑点注入生命。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§Challenges§1§",
+      "translation": "§0§练习§1§",
+      "placeholders": [
+        "<a href=\"#challenges\" id=\"challenges\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Trying to access a non-existent field on an object immediately aborts the entire VM. The user has no way to recover from this runtime error, nor is there any way to see if a field exists §0§before§1§ trying to access it. It’s up to the user to ensure on their own that only valid fields are read.",
+      "translation": "尝试访问对象上不存在的字段会立即中止整个 VM。用户无法从此运行时错误中恢复，也无法在尝试访问字段 §0§之前§1§查看它是否存在。用户需要自行确保只读取有效的字段。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "How do other dynamically typed languages handle missing fields? What do you think Lox should do? Implement your solution.",
+      "translation": "其他动态类型的语言如何处理缺失的字段？你认为 Lox 应该做什么？实施你的解决方案。",
+      "placeholders": []
+    },
+    {
+      "source": "Fields are accessed at runtime by their §0§string§1§ name. But that name must always appear directly in the source code as an §2§identifier token§3§. A user program cannot imperatively build a string value and then use that as the name of a field. Do you think they should be able to? Devise a language feature that enables that and implement it.",
+      "translation": "字段通过其§0§字符串§1§名称在运行时进行访问。但该名称必须始终以 §2§标识符词法单元§3§ 的形式直接出现在源代码中。用户程序无法强制构建字符串值，然后将其用作字段的名称。你认为他们应该能够吗？设计一种语言功能来实现这一点并实现它。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Conversely, Lox offers no way to §0§remove§1§ a field from an instance. You can set a field’s value to §2§, but the entry in the hash table is still there. How do other languages handle this? Choose and implement a strategy for Lox.",
+      "translation": "相反，Lox 无法从实例中§0§删除§1§ 字段。你可以将字段的值设置为 §2§，但哈希表中的条目仍然存在。其他语言如何处理这个问题？选择并实施 Lox 的策略。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<code>nil</code>"
+      ]
+    },
+    {
+      "source": "Because fields are accessed by name at runtime, working with instance state is slow. It’s technically a constant-time operation§0§—§1§thanks, hash tables§2§—§3§but the constant factors are relatively large. This is a major component of why dynamic languages are slower than statically typed ones.",
+      "translation": "由于字段是通过运行时上的名称访问的，因此使用实例状态的速度很慢。从技术上讲，这是一个恒定时间操作§0§——§1§谢谢，哈希表§2§——§3§但常数因子相对较大。这是动态语言比静态类型的慢的主要原因。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "How do sophisticated implementations of dynamically typed languages cope with and optimize this?",
+      "translation": "动态类型的语言的复杂实现如何应对和优化这个问题？",
+      "placeholders": []
+    },
+    {
+      "source": "§0§   Next Chapter: “Methods and Initializers” → §1§ Handcrafted by Robert Nystrom — §2§© 2015 – 2021§3§",
+      "translation": "§0§   下一章： “方法与初始化器” → §1§ 由 Robert Nystrom 精心编写 — §2§© 2015 – 2021§3§",
+      "placeholders": [
+        "<a href=\"methods-and-initializers.html\" class=\"next\">",
+        "</a>",
+        "<a href=\"https://github.com/munificent/craftinginterpreters/blob/master/LICENSE\" target=\"_blank\">",
+        "</a>"
+      ]
+    }
+  ],
+  "attributes": [
+    {
+      "tag": "img",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Garbage Collection",
+      "translation": "垃圾回收"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "A Bytecode Virtual Machine",
+      "translation": "字节码虚拟机"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Methods and Initializers",
+      "translation": "方法与初始化器"
+    },
+    {
+      "tag": "img",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Garbage Collection",
+      "translation": "垃圾回收"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Methods and Initializers",
+      "translation": "方法与初始化器"
+    },
+    {
+      "tag": "img",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Garbage Collection",
+      "translation": "垃圾回收"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "A Bytecode Virtual Machine",
+      "translation": "字节码虚拟机"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Methods and Initializers",
+      "translation": "方法与初始化器"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "'Klass' in a zany kidz font.",
+      "translation": "用古怪的儿童字体写出的“Klass”。"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "A set of class declarations and instances, and the runtime representations each maps to.",
+      "translation": "一组类声明和实例，以及它们各自对应的运行时表示。"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "Popping two values and then pushing the first value back on the stack.",
+      "translation": "弹出两个值，再将第一个值压回栈。"
+    }
+  ],
+  "code_sha256": "ee5fc5876935e127dbb3499366f914c7b1e32bc8f9902b87b6b2297f4f4deaa3"
+}

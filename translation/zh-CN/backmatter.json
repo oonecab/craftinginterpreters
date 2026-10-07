@@ -1,0 +1,197 @@
+{
+  "version": 1,
+  "page": "backmatter.html",
+  "source_revision": "4a840f70f69c6ddd17cfef4f6964f8e1bcd8c3d4",
+  "units": [
+    {
+      "source": "Backmatter · Crafting Interpreters",
+      "translation": "书末资料 · 手写解释器",
+      "placeholders": []
+    },
+    {
+      "source": "§0§Backmatter",
+      "translation": "§0§书末资料",
+      "placeholders": [
+        "<small></small>"
+      ]
+    },
+    {
+      "source": "§0§§1§Appendix I§2§",
+      "translation": "§0§§1§附录 I§2§",
+      "placeholders": [
+        "<a href=\"appendix-i.html\">",
+        "<small>A1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Appendix II§2§",
+      "translation": "§0§§1§附录 II§2§",
+      "placeholders": [
+        "<a href=\"appendix-ii.html\">",
+        "<small>A2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§← Previous§1§     §2§↑ Up§3§     §4§Next →§5§",
+      "translation": "§0§← 上一页§1§ §2§↑ 目录§3§ §4§下一页 →§5§",
+      "placeholders": [
+        "<a href=\"optimization.html\" title=\"Optimization\" class=\"left\">",
+        "</a>",
+        "<a href=\"contents.html\" title=\"Table of Contents\">",
+        "</a>",
+        "<a href=\"appendix-i.html\" title=\"Appendix I\" class=\"right\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§Backmatter",
+      "translation": "§0§书末资料",
+      "placeholders": [
+        "<small></small>"
+      ]
+    },
+    {
+      "source": "§0§§1§Appendix I§2§",
+      "translation": "§0§§1§附录 I§2§",
+      "placeholders": [
+        "<a href=\"appendix-i.html\">",
+        "<small>A1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Appendix II§2§",
+      "translation": "§0§§1§附录 II§2§",
+      "placeholders": [
+        "<a href=\"appendix-ii.html\">",
+        "<small>A2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§← Previous§1§     §2§↑ Up§3§     §4§Next →§5§",
+      "translation": "§0§← 上一页§1§ §2§↑ 目录§3§ §4§下一页 →§5§",
+      "placeholders": [
+        "<a href=\"optimization.html\" title=\"Optimization\" class=\"left\">",
+        "</a>",
+        "<a href=\"contents.html\" title=\"Table of Contents\">",
+        "</a>",
+        "<a href=\"appendix-i.html\" title=\"Appendix I\" class=\"right\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Backmatter",
+      "translation": "书末资料",
+      "placeholders": []
+    },
+    {
+      "source": "You’ve reached the end of the book! There are two pieces of supplementary material you may find helpful:",
+      "translation": "你已读完本书！你可能会发现两种有用的补充材料：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§Appendix I§2§§3§ contains a complete grammar for Lox, all in one place.",
+      "translation": "§0§§1§附录 I§2§§3§ 包含 Lox 的完整文法，全部位于一个位置。",
+      "placeholders": [
+        "<strong>",
+        "<a href=\"appendix-i.html\">",
+        "</a>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "§0§§1§Appendix II§2§§3§ shows the Java classes produced by §4§the AST generator§5§ we use for jlox.",
+      "translation": "§0§§1§附录 II§2§§3§ 显示了由我们用于 jlox 的§4§AST 生成器§5§生成的 Java 类。",
+      "placeholders": [
+        "<strong>",
+        "<a href=\"appendix-ii.html\">",
+        "</a>",
+        "</strong>",
+        "<a href=\"representing-code.html#metaprogramming-the-trees\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§   Next Chapter: “Appendix I” → §1§ Handcrafted by Robert Nystrom — §2§© 2015 – 2021§3§",
+      "translation": "§0§   下一章： “附录 I” → §1§ 由 Robert Nystrom 精心编写 — §2§© 2015 – 2021§3§",
+      "placeholders": [
+        "<a href=\"appendix-i.html\" class=\"next\">",
+        "</a>",
+        "<a href=\"https://github.com/munificent/craftinginterpreters/blob/master/LICENSE\" target=\"_blank\">",
+        "</a>"
+      ]
+    }
+  ],
+  "attributes": [
+    {
+      "tag": "img",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Optimization",
+      "translation": "优化"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Table of Contents",
+      "translation": "目录"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Appendix I",
+      "translation": "附录 I"
+    },
+    {
+      "tag": "img",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Optimization",
+      "translation": "优化"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Appendix I",
+      "translation": "附录 I"
+    },
+    {
+      "tag": "img",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Optimization",
+      "translation": "优化"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Table of Contents",
+      "translation": "目录"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Appendix I",
+      "translation": "附录 I"
+    }
+  ],
+  "code_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+}

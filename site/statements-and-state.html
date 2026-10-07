@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-CN">
 <head>
 <meta http-equiv="Content-type" content="text/html;charset=UTF-8" />
-<title>Statements and State &middot; Crafting Interpreters</title>
+<title>语句与状态 · 手写解释器</title>
 
 <!-- Tell mobile browsers we're optimized for them and they don't need to crop
      the viewport. -->
@@ -27,63 +27,62 @@
   ga('send', 'pageview');
 </script>
 
+<link rel="stylesheet" href="language.css" />
+<script src="language-data/statements-and-state.js" defer></script>
+<script src="language.js" defer></script>
 </head>
 <body id="top">
 
 <!-- <div class="scrim"></div> -->
 <nav class="wide">
-  <a href="/"><img src="image/logotype.png" title="Crafting Interpreters"></a>
+  <a href="/"><img src="image/logotype.png" title="手写解释器"></a>
   <div class="contents">
-<h3><a href="#top">Statements and State<small>8</small></a></h3>
+<h3><a href="#top">语句与状态<small>8</small></a></h3>
 
 <ul>
-    <li><a href="#statements"><small>8.1</small> Statements</a></li>
-    <li><a href="#global-variables"><small>8.2</small> Global Variables</a></li>
-    <li><a href="#environments"><small>8.3</small> Environments</a></li>
-    <li><a href="#assignment"><small>8.4</small> Assignment</a></li>
-    <li><a href="#scope"><small>8.5</small> Scope</a></li>
+    <li><a href="#statements"><small>8.1</small>语句</a></li>
+    <li><a href="#global-variables"><small>8.2</small>全局变量</a></li>
+    <li><a href="#environments"><small>8.3</small>环境</a></li>
+    <li><a href="#assignment"><small>8.4</small>赋值</a></li>
+    <li><a href="#scope"><small>8.5</small>作用域</a></li>
     <li class="divider"></li>
-    <li class="end-part"><a href="#challenges">Challenges</a></li>
-    <li class="end-part"><a href="#design-note"><small>note</small>Implicit Variable Declaration</a></li>
+    <li class="end-part"><a href="#challenges">练习</a></li>
+    <li class="end-part"><a href="#design-note"><small>札记</small>隐式变量声明</a></li>
 </ul>
 
 
 <div class="prev-next">
-    <a href="evaluating-expressions.html" title="Evaluating Expressions" class="left">&larr;&nbsp;Previous</a>
-    <a href="a-tree-walk-interpreter.html" title="A Tree-Walk Interpreter">&uarr;&nbsp;Up</a>
-    <a href="control-flow.html" title="Control Flow" class="right">Next&nbsp;&rarr;</a>
+    <a href="evaluating-expressions.html" title="表达式求值" class="left">← 上一页</a> <a href="a-tree-walk-interpreter.html" title="树遍历解释器">↑ 返回上级</a> <a href="control-flow.html" title="控制流" class="right">下一页 →</a>
 </div>  </div>
 </nav>
 
 <nav class="narrow">
-<a href="/"><img src="image/logotype.png" title="Crafting Interpreters"></a>
-<a href="evaluating-expressions.html" title="Evaluating Expressions" class="prev">←</a>
-<a href="control-flow.html" title="Control Flow" class="next">→</a>
+<a href="/"><img src="image/logotype.png" title="手写解释器"></a>
+<a href="evaluating-expressions.html" title="表达式求值" class="prev">←</a>
+<a href="control-flow.html" title="控制流" class="next">→</a>
 </nav>
 
 <div class="page">
 <div class="nav-wrapper">
 <nav class="floating">
-  <a href="/"><img src="image/logotype.png" title="Crafting Interpreters"></a>
+  <a href="/"><img src="image/logotype.png" title="手写解释器"></a>
   <div class="expandable">
-<h3><a href="#top">Statements and State<small>8</small></a></h3>
+<h3><a href="#top">语句与状态<small>8</small></a></h3>
 
 <ul>
-    <li><a href="#statements"><small>8.1</small> Statements</a></li>
-    <li><a href="#global-variables"><small>8.2</small> Global Variables</a></li>
-    <li><a href="#environments"><small>8.3</small> Environments</a></li>
-    <li><a href="#assignment"><small>8.4</small> Assignment</a></li>
-    <li><a href="#scope"><small>8.5</small> Scope</a></li>
+    <li><a href="#statements"><small>8.1</small>语句</a></li>
+    <li><a href="#global-variables"><small>8.2</small>全局变量</a></li>
+    <li><a href="#environments"><small>8.3</small>环境</a></li>
+    <li><a href="#assignment"><small>8.4</small>赋值</a></li>
+    <li><a href="#scope"><small>8.5</small>作用域</a></li>
     <li class="divider"></li>
-    <li class="end-part"><a href="#challenges">Challenges</a></li>
-    <li class="end-part"><a href="#design-note"><small>note</small>Implicit Variable Declaration</a></li>
+    <li class="end-part"><a href="#challenges">练习</a></li>
+    <li class="end-part"><a href="#design-note"><small>札记</small>隐式变量声明</a></li>
 </ul>
 
 
 <div class="prev-next">
-    <a href="evaluating-expressions.html" title="Evaluating Expressions" class="left">&larr;&nbsp;Previous</a>
-    <a href="a-tree-walk-interpreter.html" title="A Tree-Walk Interpreter">&uarr;&nbsp;Up</a>
-    <a href="control-flow.html" title="Control Flow" class="right">Next&nbsp;&rarr;</a>
+    <a href="evaluating-expressions.html" title="表达式求值" class="left">← 上一页</a> <a href="a-tree-walk-interpreter.html" title="树遍历解释器">↑ 返回上级</a> <a href="control-flow.html" title="控制流" class="right">下一页 →</a>
 </div>  </div>
   <a id="expand-nav">≡</a>
 </nav>
@@ -92,75 +91,34 @@
 <article class="chapter">
 
   <div class="number">8</div>
-  <h1>Statements and State</h1>
+  <h1>语句与状态</h1>
 
 <blockquote>
-<p>All my life, my heart has yearned for a thing I cannot name.
-<cite>Andr&eacute; Breton, <em>Mad Love</em></cite></p>
+<p>我的一生，我的心都在向往一种我无法命名的东西。 <cite>安德烈·布雷顿，<em>疯狂的爱</em></cite></p>
 </blockquote>
-<p>The interpreter we have so far feels less like programming a real language and
-more like punching buttons on a calculator. &ldquo;Programming&rdquo; to me means building
-up a system out of smaller pieces. We can&rsquo;t do that yet because we have no way
-to bind a name to some data or function. We can&rsquo;t compose software without a way
-to refer to the pieces.</p>
-<p>To support bindings, our interpreter needs internal state. When you define a
-variable at the beginning of the program and use it at the end, the interpreter
-has to hold on to the value of that variable in the meantime. So in this
-chapter, we will give our interpreter a brain that can not just process, but
-<em>remember</em>.</p><img src="image/statements-and-state/brain.png" alt="A brain, presumably remembering stuff." />
-<p>State and <span name="expr">statements</span> go hand in hand. Since statements,
-by definition, don&rsquo;t evaluate to a value, they need to do something else to be
-useful. That something is called a <strong>side effect</strong>. It could mean producing
-user-visible output or modifying some state in the interpreter that can be
-detected later. The latter makes them a great fit for defining variables or
-other named entities.</p>
+<p>目前的解释器用起来不像在用真正的语言编程，更像在按计算器上的按钮。对我来说，“编程”意味着用小部件搭建一个系统。我们还做不到，因为还没有办法把名称绑定到数据或函数。无法引用各个部件，就无法组合软件。</p>
+<p>为了支持绑定，解释器需要内部状态。如果在程序开头定义变量、在末尾使用它，解释器就必须在此期间一直保存变量的值。因此，这一章要给解释器一个不只会处理信息、还能够<em>记忆</em>的大脑。</p><img src="image/statements-and-state/brain.png" alt="一个大脑，大概正在记东西。" />
+<p>状态和<span name="expr">语句</span>齐头并进。由于根据定义，语句不会求值某个值，因此它们需要做其他事情才能有用。这种东西被称为<strong>副作用</strong>。这可能意味着生成用户可见的输出或修改解释器中的某些状态（稍后可以检测到）。后者使它们非常适合定义变量或其他命名实体。</p>
 <aside name="expr">
-<p>You could make a language that treats variable declarations as expressions that
-both create a binding and produce a value. The only language I know that does
-that is Tcl. Scheme seems like a contender, but note that after a <code>let</code>
-expression is evaluated, the variable it bound is forgotten. The <code>define</code> syntax
-is not an expression.</p>
+<p>你可以创建一种将变量声明视为表达式的语言，该语言既创建绑定又生成值。我所知道的唯一能做到这一点的语言是 Tcl。 Scheme 似乎是一个竞争者，但请注意，在求值 <code>let</code> 表达式后，它绑定的变量会被忘记。 <code>define</code> 语法不是表达式。</p>
 </aside>
-<p>In this chapter, we&rsquo;ll do all of that. We&rsquo;ll define statements that produce
-output (<code>print</code>) and create state (<code>var</code>). We&rsquo;ll add expressions to access and
-assign to variables. Finally, we&rsquo;ll add blocks and local scope. That&rsquo;s a lot to
-stuff into one chapter, but we&rsquo;ll chew through it all one bite at a time.</p>
-<h2><a href="#statements" id="statements"><small>8&#8202;.&#8202;1</small>Statements</a></h2>
-<p>We start by extending Lox&rsquo;s grammar with statements. They aren&rsquo;t very different
-from expressions. We start with the two simplest kinds:</p>
+<p>本章要完成所有这些工作：定义产生输出（<code>print</code>）和创建状态（<code>var</code>）的语句，添加访问变量和给变量赋值的表达式，最后加入代码块和局部作用域。一章的内容不少，但我们会逐步处理。</p>
+<h2><a href="#statements" id="statements"><small>8&#8202;.&#8202;1</small>语句</a></h2>
+<p>我们首先用语句扩展 Lox 的文法。它们与表达式没有太大区别。我们从两种最简单的开始：</p>
 <ol>
 <li>
-<p>An <strong>expression statement</strong> lets you place an expression where a statement
-is expected. They exist to evaluate expressions that have side effects. You
-may not notice them, but you use them all the time in <span
-name="expr-stmt">C</span>, Java, and other languages. Any time you see a
-function or method call followed by a <code>;</code>, you&rsquo;re looking at an expression
-statement.</p>
+<p><strong>表达式语句</strong> 允许你将表达式放置在预期放置语句的位置。它们的存在是为了求值具有副作用的表达式。你可能没有注意到它们，但你在 <span
+name="expr-stmt">C</span>、Java 和其他语言中一直使用它们。每当你看到函数或方法调用后跟 <code>;</code> 时，你看到的是表达式语句。</p>
 <aside name="expr-stmt">
-<p>Pascal is an outlier. It distinguishes between <em>procedures</em> and <em>functions</em>.
-Functions return values, but procedures cannot. There is a statement form
-for calling a procedure, but functions can only be called where an
-expression is expected. There are no expression statements in Pascal.</p>
+<p>帕斯卡是一个异常值。它区分<em>过程</em>和<em>函数</em>。 函数返回值，但过程不能。有一个语句形式用于调用过程，但函数只能在需要表达式的地方调用。 Pascal 中没有表达式语句。</p>
 </aside></li>
 <li>
-<p>A <strong><code>print</code> statement</strong> evaluates an expression and displays the result to
-the user. I admit it&rsquo;s weird to bake printing right into the language
-instead of making it a library function. Doing so is a concession to the
-fact that we&rsquo;re building this interpreter one chapter at a time and want to
-be able to play with it before it&rsquo;s all done. To make print a library
-function, we&rsquo;d have to wait until we had all of the machinery for defining
-and calling functions <span name="print">before</span> we could witness any
-side effects.</p>
+<p><strong><code>print</code> 语句</strong>会求值一个表达式，并把结果显示给用户。我承认，把打印直接做进语言而不是做成库函数，有些奇怪。这是因为我们逐章构建解释器，希望在全部完成前就能拿它试着玩。如果把 print 做成库函数，就必须等到定义和调用函数的全部机制实现<span name="print">之后</span>，才能看到任何副作用。</p>
 <aside name="print">
-<p>I will note with only a modicum of defensiveness that BASIC and Python
-have dedicated <code>print</code> statements and they are real languages. Granted,
-Python did remove their <code>print</code> statement in 3.0<span class="ellipse">&thinsp;.&thinsp;.&thinsp;.&nbsp;</span></p>
+<p>我得稍微为自己辩护一下：BASIC 和 Python 都有专门的 <code>print</code> 语句，而且它们都是真正的语言。当然，Python 确实移除了 <code>print</code> 语句，是在 3.0 版本中<span class="ellipse">……</span></p>
 </aside></li>
 </ol>
-<p>New syntax means new grammar rules. In this chapter, we finally gain the ability
-to parse an entire Lox script. Since Lox is an imperative, dynamically typed
-language, the &ldquo;top level&rdquo; of a script is simply a list of statements. The new
-rules are:</p>
+<p>新的语法意味着新的文法规则。在本章中，我们终于获得了解析整个 Lox 脚本的能力。由于 Lox 是命令式动态类型的语言，因此脚本的“顶层”只是语句的列表。新规则是：</p>
 <div class="codehilite"><pre><span class="i">program</span>        → <span class="i">statement</span>* <span class="t">EOF</span> ;
 
 <span class="i">statement</span>      → <span class="i">exprStmt</span>
@@ -169,35 +127,18 @@ rules are:</p>
 <span class="i">exprStmt</span>       → <span class="i">expression</span> <span class="s">&quot;;&quot;</span> ;
 <span class="i">printStmt</span>      → <span class="s">&quot;print&quot;</span> <span class="i">expression</span> <span class="s">&quot;;&quot;</span> ;
 </pre></div>
-<p>The first rule is now <code>program</code>, which is the starting point for the grammar and
-represents a complete Lox script or REPL entry. A program is a list of
-statements followed by the special &ldquo;end of file&rdquo; token. The mandatory end token
-ensures the parser consumes the entire input and doesn&rsquo;t silently ignore
-erroneous unconsumed tokens at the end of a script.</p>
-<p>Right now, <code>statement</code> only has two cases for the two kinds of statements we&rsquo;ve
-described. We&rsquo;ll fill in more later in this chapter and in the following ones.
-The next step is turning this grammar into something we can store in memory<span class="em">&mdash;</span>syntax trees.</p>
-<h3><a href="#statement-syntax-trees" id="statement-syntax-trees"><small>8&#8202;.&#8202;1&#8202;.&#8202;1</small>Statement syntax trees</a></h3>
-<p>There is no place in the grammar where both an expression and a statement are
-allowed. The operands of, say, <code>+</code> are always expressions, never statements. The
-body of a <code>while</code> loop is always a statement.</p>
-<p>Since the two syntaxes are disjoint, we don&rsquo;t need a single base class that they
-all inherit from. Splitting expressions and statements into separate class
-hierarchies enables the Java compiler to help us find dumb mistakes like passing
-a statement to a Java method that expects an expression.</p>
-<p>That means a new base class for statements. As our elders did before us, we will
-use the cryptic name &ldquo;Stmt&rdquo;. With great <span name="foresight">foresight</span>,
-I have designed our little AST metaprogramming script in anticipation of this.
-That&rsquo;s why we passed in &ldquo;Expr&rdquo; as a parameter to <code>defineAst()</code>. Now we add
-another call to define Stmt and its <span name="stmt-ast">subclasses</span>.</p>
+<p>第一条规则现在是 <code>program</code>，它是文法的起点，代表完整的 Lox 脚本或 REPL 条目。程序是语句的列表，后跟特殊的“文件结尾”词法单元。强制结束词法单元确保语法分析器消耗整个输入，并且不会默默地忽略脚本末尾错误的未消耗的词法单元。</p>
+<p>目前，对于我们所描述的两种语句，<code>statement</code> 只有两种情况。我们将在本章后面和后面的章节中补充更多内容。下一步是将这个文法转换为我们可以存储在内存中的东西<span class="em">——</span>语法树。</p>
+<h3><a href="#statement-syntax-trees" id="statement-syntax-trees"><small>8&#8202;.&#8202;1&#8202;.&#8202;1</small>语句的语法树</a></h3>
+<p>文法中没有任何地方允许同时存在表达式和语句。例如，<code>+</code> 的操作数始终是表达式，而不是语句。 <code>while</code> 循环的主体始终是语句。</p>
+<p>由于这两种语法是不相交的，因此我们不需要它们都继承自一个基类。将表达式和语句拆分为单独的类层次结构使 Java 编译器能够帮助我们发现愚蠢的错误，例如将语句传递给 Java 方法表达式。</p>
+<p>这意味着要为语句创建一个新的基类。沿袭前人的做法，我们会采用“Stmt”这个晦涩的名字。我<span name="foresight">颇有远见</span>，在设计这个小型 AST 元编程脚本时就预料到了这一点，所以才把“Expr”作为参数传给 <code>defineAst()</code>。现在，我们再添加一次调用，定义 Stmt 及其<span name="stmt-ast">子类</span>。</p>
 <aside name="foresight">
-<p>Not really foresight: I wrote all the code for the book before I sliced it into
-chapters.</p>
+<p>这并不是真正的远见：我在将本书分成章节之前编写了所有代码。</p>
 </aside>
 <div class="codehilite"><pre class="insert-before">      &quot;Unary    : Token operator, Expr right&quot;
     ));
-</pre><div class="source-file"><em>tool/GenerateAst.java</em><br>
-in <em>main</em>()</div>
+</pre><div class="source-file"><em>tool/GenerateAst.java</em> <br> 在 <em>main</em> ()</div>
 <pre class="insert">
 
     <span class="i">defineAst</span>(<span class="i">outputDir</span>, <span class="s">&quot;Stmt&quot;</span>, <span class="t">Arrays</span>.<span class="i">asList</span>(
@@ -206,21 +147,15 @@ in <em>main</em>()</div>
     ));
 </pre><pre class="insert-after">  }
 </pre></div>
-<div class="source-file-narrow"><em>tool/GenerateAst.java</em>, in <em>main</em>()</div>
+<div class="source-file-narrow"><em>tool/GenerateAst.java</em>，在 <em>main</em> ()</div>
 
 <aside name="stmt-ast">
-<p>The generated code for the new nodes is in <a href="appendix-ii.html">Appendix II</a>: <a href="appendix-ii.html#expression-statement">Expression statement</a>, <a href="appendix-ii.html#print-statement">Print statement</a>.</p>
+<p>新节点生成的代码位于 <a href="appendix-ii.html">附录 II</a> 中：<a href="appendix-ii.html#expression-statement">表达式语句</a>、<a href="appendix-ii.html#print-statement">Print 语句</a>。</p>
 </aside>
-<p>Run the AST generator script and behold the resulting &ldquo;Stmt.java&rdquo; file with the
-syntax tree classes we need for expression and <code>print</code> statements. Don&rsquo;t forget
-to add the file to your IDE project or makefile or whatever.</p>
-<h3><a href="#parsing-statements" id="parsing-statements"><small>8&#8202;.&#8202;1&#8202;.&#8202;2</small>Parsing statements</a></h3>
-<p>The parser&rsquo;s <code>parse()</code> method that parses and returns a single expression was a
-temporary hack to get the last chapter up and running. Now that our grammar has
-the correct starting rule, <code>program</code>, we can turn <code>parse()</code> into the real deal.</p>
-<div class="codehilite"><div class="source-file"><em>lox/Parser.java</em><br>
-method <em>parse</em>()<br>
-replace 7 lines</div>
+<p>运行 AST 生成器脚本，并查看生成的“Stmt.java”文件，其中包含表达式和 <code>print</code> 语句所需的语法树类。不要忘记将该文件添加到你的 IDE 项目或 makefile 或其他文件中。</p>
+<h3><a href="#parsing-statements" id="parsing-statements"><small>8&#8202;.&#8202;1&#8202;.&#8202;2</small>解析语句</a></h3>
+<p>语法分析器的 <code>parse()</code> 方法只分析并返回一个表达式，这是为了让上一章先运行起来而采用的临时权宜之计。现在文法已经有了正确的起始规则 <code>program</code>，可以把 <code>parse()</code> 改造成正式的版本了。</p>
+<div class="codehilite"><div class="source-file"><em>lox/Parser.java</em><br> 方法 <em>parse</em>()<br> 替换 7 行</div>
 <pre>  <span class="t">List</span>&lt;<span class="t">Stmt</span>&gt; <span class="i">parse</span>() {
     <span class="t">List</span>&lt;<span class="t">Stmt</span>&gt; <span class="i">statements</span> = <span class="k">new</span> <span class="t">ArrayList</span>&lt;&gt;();
     <span class="k">while</span> (!<span class="i">isAtEnd</span>()) {
@@ -230,17 +165,12 @@ replace 7 lines</div>
     <span class="k">return</span> <span class="i">statements</span>;<span name="parse-error-handling"> </span>
   }
 </pre></div>
-<div class="source-file-narrow"><em>lox/Parser.java</em>, method <em>parse</em>(), replace 7 lines</div>
+<div class="source-file-narrow"><em>lox/Parser.java</em>、方法 <em>parse</em>()，替换 7 行</div>
 
 <aside name="parse-error-handling">
-<p>What about the code we had in here for catching <code>ParseError</code> exceptions? We&rsquo;ll
-put better parse error handling in place soon when we add support for additional
-statement types.</p>
+<p>我们这里用于捕获 <code>ParseError</code> 异常的代码怎么样？当我们添加对其他语句类型的支持时，我们很快就会实施更好的解析错误处理。</p>
 </aside>
-<p>This parses a series of statements, as many as it can find until it hits the end
-of the input. This is a pretty direct translation of the <code>program</code> rule into
-recursive descent style. We must also chant a minor prayer to the Java verbosity
-gods since we are using ArrayList now.</p>
+<p>这将解析一系列语句，尽可能多地找到它，直到到达输入末尾。这是 <code>program</code> 规则到递归下降风格的非常直接的翻译。由于我们现在使用的是 ArrayList，所以我们还必须向 Java 冗长之神念诵小祷文。</p>
 <div class="codehilite"><pre class="insert-before">package com.craftinginterpreters.lox;
 
 </pre><div class="source-file"><em>lox/Parser.java</em></div>
@@ -249,97 +179,69 @@ gods since we are using ArrayList now.</p>
 </pre></div>
 <div class="source-file-narrow"><em>lox/Parser.java</em></div>
 
-<p>A program is a list of statements, and we parse one of those statements using
-this method:</p>
-<div class="codehilite"><div class="source-file"><em>lox/Parser.java</em><br>
-add after <em>expression</em>()</div>
+<p>程序是语句的列表，我们使用这个方法解析其中一个语句：</p>
+<div class="codehilite"><div class="source-file"><em>lox/Parser.java</em> <br>在<em>expression</em> ()后添加</div>
 <pre>  <span class="k">private</span> <span class="t">Stmt</span> <span class="i">statement</span>() {
     <span class="k">if</span> (<span class="i">match</span>(<span class="i">PRINT</span>)) <span class="k">return</span> <span class="i">printStatement</span>();
 
     <span class="k">return</span> <span class="i">expressionStatement</span>();
   }
 </pre></div>
-<div class="source-file-narrow"><em>lox/Parser.java</em>, add after <em>expression</em>()</div>
+<div class="source-file-narrow"><em>lox/Parser.java</em>，添加在 <em>expression</em> () 之后</div>
 
-<p>A little bare bones, but we&rsquo;ll fill it in with more statement types later. We
-determine which specific statement rule is matched by looking at the current
-token. A <code>print</code> token means it&rsquo;s obviously a <code>print</code> statement.</p>
-<p>If the next token doesn&rsquo;t look like any known kind of statement, we assume it
-must be an expression statement. That&rsquo;s the typical final fallthrough case when
-parsing a statement, since it&rsquo;s hard to proactively recognize an expression from
-its first token.</p>
-<p>Each statement kind gets its own method. First <code>print</code>:</p>
-<div class="codehilite"><div class="source-file"><em>lox/Parser.java</em><br>
-add after <em>statement</em>()</div>
+<p>有点简单，但稍后我们将用更多语句类型来填充它。我们通过查看当前的词法单元来确定匹配哪个特定的语句规则。 <code>print</code> 词法单元意味着它显然是 <code>print</code> 语句。</p>
+<p>如果下一个词法单元不像任何已知类型的语句，我们就假定它是表达式语句。这是语句分析中常见的最后兜底分支，因为仅凭第一个词法单元，很难直接识别一个表达式。</p>
+<p>每个语句类型都有自己的方法。首先 <code>print</code>：</p>
+<div class="codehilite"><div class="source-file"><em>lox/Parser.java</em> <br>在<em>statement</em> ()后添加</div>
 <pre>  <span class="k">private</span> <span class="t">Stmt</span> <span class="i">printStatement</span>() {
     <span class="t">Expr</span> <span class="i">value</span> = <span class="i">expression</span>();
     <span class="i">consume</span>(<span class="i">SEMICOLON</span>, <span class="s">&quot;Expect &#39;;&#39; after value.&quot;</span>);
     <span class="k">return</span> <span class="k">new</span> <span class="t">Stmt</span>.<span class="t">Print</span>(<span class="i">value</span>);
   }
 </pre></div>
-<div class="source-file-narrow"><em>lox/Parser.java</em>, add after <em>statement</em>()</div>
+<div class="source-file-narrow"><em>lox/Parser.java</em>，添加在 <em>statement</em> () 之后</div>
 
-<p>Since we already matched and consumed the <code>print</code> token itself, we don&rsquo;t need to
-do that here. We parse the subsequent expression, consume the terminating
-semicolon, and emit the syntax tree.</p>
-<p>If we didn&rsquo;t match a <code>print</code> statement, we must have one of these:</p>
-<div class="codehilite"><div class="source-file"><em>lox/Parser.java</em><br>
-add after <em>printStatement</em>()</div>
+<p>由于我们已经匹配并消耗了 <code>print</code> 词法单元本身，因此我们不需要在这里这样做。我们解析后续的表达式，消耗终止分号，并发出语法树。</p>
+<p>如果我们没有匹配 <code>print</code> 语句，我们必须有以下之一：</p>
+<div class="codehilite"><div class="source-file"><em>lox/Parser.java</em> <br>在<em>printStatement</em> ()后添加</div>
 <pre>  <span class="k">private</span> <span class="t">Stmt</span> <span class="i">expressionStatement</span>() {
     <span class="t">Expr</span> <span class="i">expr</span> = <span class="i">expression</span>();
     <span class="i">consume</span>(<span class="i">SEMICOLON</span>, <span class="s">&quot;Expect &#39;;&#39; after expression.&quot;</span>);
     <span class="k">return</span> <span class="k">new</span> <span class="t">Stmt</span>.<span class="t">Expression</span>(<span class="i">expr</span>);
   }
 </pre></div>
-<div class="source-file-narrow"><em>lox/Parser.java</em>, add after <em>printStatement</em>()</div>
+<div class="source-file-narrow"><em>lox/Parser.java</em>，添加在 <em>printStatement</em> () 之后</div>
 
-<p>Similar to the previous method, we parse an expression followed by a semicolon.
-We wrap that Expr in a Stmt of the right type and return it.</p>
-<h3><a href="#executing-statements" id="executing-statements"><small>8&#8202;.&#8202;1&#8202;.&#8202;3</small>Executing statements</a></h3>
-<p>We&rsquo;re running through the previous couple of chapters in microcosm, working our
-way through the front end. Our parser can now produce statement syntax trees, so
-the next and final step is to interpret them. As in expressions, we use the
-Visitor pattern, but we have a new visitor interface, Stmt.Visitor, to
-implement since statements have their own base class.</p>
-<p>We add that to the list of interfaces Interpreter implements.</p>
-<div class="codehilite"><div class="source-file"><em>lox/Interpreter.java</em><br>
-replace 1 line</div>
+<p>与之前的方法类似，我们解析一个表达式后跟一个分号。我们将 Expr 包装在正确类型的 Stmt 中并将其返回。</p>
+<h3><a href="#executing-statements" id="executing-statements"><small>8&#8202;.&#8202;1&#8202;.&#8202;3</small>执行语句</a></h3>
+<p>我们正在微观世界中浏览前几章，并逐步完成前端。我们的语法分析器现在可以生成语句语法树，因此下一步也是最后一步是解释它们。与表达式一样，我们使用访问者模式，但我们有一个新的访问者接口 Stmt.Visitor 来实现，因为语句有自己的基类。</p>
+<p>我们将其添加到 Interpreter 实现的接口列表中。</p>
+<div class="codehilite"><div class="source-file"><em>lox/Interpreter.java</em><br> 替换 1 行</div>
 <pre class="insert"><span class="k">class</span> <span class="t">Interpreter</span> <span class="k">implements</span> <span class="t">Expr</span>.<span class="t">Visitor</span>&lt;<span class="t">Object</span>&gt;,
                              <span class="t">Stmt</span>.<span class="t">Visitor</span>&lt;<span class="t">Void</span>&gt; {
 </pre><pre class="insert-after">  void interpret(Expr expression) {<span name="void"> </span>
 </pre></div>
-<div class="source-file-narrow"><em>lox/Interpreter.java</em>, replace 1 line</div>
+<div class="source-file-narrow"><em>lox/Interpreter.java</em>，替换 1 行</div>
 
 <aside name="void">
-<p>Java doesn&rsquo;t let you use lowercase &ldquo;void&rdquo; as a generic type argument for obscure
-reasons having to do with type erasure and the stack. Instead, there is a
-separate &ldquo;Void&rdquo; type specifically for this use. Sort of a &ldquo;boxed void&rdquo;, like
-&ldquo;Integer&rdquo; is for &ldquo;int&rdquo;.</p>
+<p>Java 不允许你使用小写“void”作为泛型类型实参，原因与类型擦除和栈有关。相反，有一个单独的“Void”类型专门用于此用途。有点像“boxed void”，就像“Integer”代表“int”。</p>
 </aside>
-<p>Unlike expressions, statements produce no values, so the return type of the
-visit methods is Void, not Object. We have two statement types, and we need a
-visit method for each. The easiest is expression statements.</p>
-<div class="codehilite"><div class="source-file"><em>lox/Interpreter.java</em><br>
-add after <em>evaluate</em>()</div>
+<p>与表达式不同，语句不产生任何值，因此访问方法的返回类型是 Void，而不是 Object。我们有两个语句类型，并且每个类型都需要访问方法。最简单的是表达式语句。</p>
+<div class="codehilite"><div class="source-file"><em>lox/Interpreter.java</em> <br>在<em>evaluate</em> ()后添加</div>
 <pre>  <span class="a">@Override</span>
   <span class="k">public</span> <span class="t">Void</span> <span class="i">visitExpressionStmt</span>(<span class="t">Stmt</span>.<span class="t">Expression</span> <span class="i">stmt</span>) {
     <span class="i">evaluate</span>(<span class="i">stmt</span>.<span class="i">expression</span>);
     <span class="k">return</span> <span class="k">null</span>;
   }
 </pre></div>
-<div class="source-file-narrow"><em>lox/Interpreter.java</em>, add after <em>evaluate</em>()</div>
+<div class="source-file-narrow"><em>lox/Interpreter.java</em>，添加在 <em>evaluate</em> () 之后</div>
 
-<p>We evaluate the inner expression using our existing <code>evaluate()</code> method and
-<span name="discard">discard</span> the value. Then we return <code>null</code>. Java
-requires that to satisfy the special capitalized Void return type. Weird, but
-what can you do?</p>
+<p>我们使用现有的 <code>evaluate()</code> 方法求值内部表达式并<span name="discard">丢弃</span>该值。然后我们返回 <code>null</code>。 Java 要求满足特殊大写的 Void 返回类型。很奇怪，但是你能做什么呢？</p>
 <aside name="discard">
-<p>Appropriately enough, we discard the value returned by <code>evaluate()</code> by placing
-that call inside a <em>Java</em> expression statement.</p>
+<p>恰好，我们会丢弃 <code>evaluate()</code> 返回的值，因为这次调用被放进了一条 <em>Java</em> 表达式语句中。</p>
 </aside>
-<p>The <code>print</code> statement&rsquo;s visit method isn&rsquo;t much different.</p>
-<div class="codehilite"><div class="source-file"><em>lox/Interpreter.java</em><br>
-add after <em>visitExpressionStmt</em>()</div>
+<p><code>print</code> 语句的访问方法没有太大不同。</p>
+<div class="codehilite"><div class="source-file"><em>lox/Interpreter.java</em> <br>在<em>visitExpressionStmt</em> ()后添加</div>
 <pre>  <span class="a">@Override</span>
   <span class="k">public</span> <span class="t">Void</span> <span class="i">visitPrintStmt</span>(<span class="t">Stmt</span>.<span class="t">Print</span> <span class="i">stmt</span>) {
     <span class="t">Object</span> <span class="i">value</span> = <span class="i">evaluate</span>(<span class="i">stmt</span>.<span class="i">expression</span>);
@@ -347,17 +249,11 @@ add after <em>visitExpressionStmt</em>()</div>
     <span class="k">return</span> <span class="k">null</span>;
   }
 </pre></div>
-<div class="source-file-narrow"><em>lox/Interpreter.java</em>, add after <em>visitExpressionStmt</em>()</div>
+<div class="source-file-narrow"><em>lox/Interpreter.java</em>，添加在 <em>visitExpressionStmt</em> () 之后</div>
 
-<p>Before discarding the expression&rsquo;s value, we convert it to a string using the
-<code>stringify()</code> method we introduced in the last chapter and then dump it to
-stdout.</p>
-<p>Our interpreter is able to visit statements now, but we have some work to do to
-feed them to it. First, modify the old <code>interpret()</code> method in the Interpreter
-class to accept a list of statements<span class="em">&mdash;</span>in other words, a program.</p>
-<div class="codehilite"><div class="source-file"><em>lox/Interpreter.java</em><br>
-method <em>interpret</em>()<br>
-replace 8 lines</div>
+<p>在丢弃表达式的值之前，我们使用上一章中介绍的 <code>stringify()</code> 方法将其转换为字符串，然后将其转储到 stdout。</p>
+<p>解释器现在能访问语句了，但要把语句交给它，还需要做一些工作。首先，修改 Interpreter 类原有的 <code>interpret()</code> 方法，让它接受语句列表<span class="em">——</span>换句话说，就是一个程序。</p>
+<div class="codehilite"><div class="source-file"><em>lox/Interpreter.java</em><br> 方法 <em>interpret</em>()<br> 替换 8 行</div>
 <pre>  <span class="t">void</span> <span class="i">interpret</span>(<span class="t">List</span>&lt;<span class="t">Stmt</span>&gt; <span class="i">statements</span>) {
     <span class="k">try</span> {
       <span class="k">for</span> (<span class="t">Stmt</span> <span class="i">statement</span> : <span class="i">statements</span>) {
@@ -368,20 +264,17 @@ replace 8 lines</div>
     }
   }
 </pre></div>
-<div class="source-file-narrow"><em>lox/Interpreter.java</em>, method <em>interpret</em>(), replace 8 lines</div>
+<div class="source-file-narrow"><em>lox/Interpreter.java</em>、方法 <em>interpret</em>()，替换 8 行</div>
 
-<p>This replaces the old code which took a single expression. The new code relies
-on this tiny helper method:</p>
-<div class="codehilite"><div class="source-file"><em>lox/Interpreter.java</em><br>
-add after <em>evaluate</em>()</div>
+<p>这取代了使用单个表达式的旧代码。新代码依赖于这个小辅助方法：</p>
+<div class="codehilite"><div class="source-file"><em>lox/Interpreter.java</em> <br>在<em>evaluate</em> ()后添加</div>
 <pre>  <span class="k">private</span> <span class="t">void</span> <span class="i">execute</span>(<span class="t">Stmt</span> <span class="i">stmt</span>) {
     <span class="i">stmt</span>.<span class="i">accept</span>(<span class="k">this</span>);
   }
 </pre></div>
-<div class="source-file-narrow"><em>lox/Interpreter.java</em>, add after <em>evaluate</em>()</div>
+<div class="source-file-narrow"><em>lox/Interpreter.java</em>，添加在 <em>evaluate</em> () 之后</div>
 
-<p>That&rsquo;s the statement analogue to the <code>evaluate()</code> method we have for
-expressions. Since we&rsquo;re working with lists now, we need to let Java know.</p>
+<p>这是语句与 <code>evaluate()</code> 方法的类似物，我们的表达式是这样的。由于我们现在正在使用列表，因此我们需要让 Java 知道。</p>
 <div class="codehilite"><pre class="insert-before">package com.craftinginterpreters.lox;
 </pre><div class="source-file"><em>lox/Interpreter.java</em></div>
 <pre class="insert">
@@ -393,104 +286,65 @@ class Interpreter implements Expr.Visitor&lt;Object&gt;,
 </pre></div>
 <div class="source-file-narrow"><em>lox/Interpreter.java</em></div>
 
-<p>The main Lox class is still trying to parse a single expression and pass it to
-the interpreter. We fix the parsing line like so:</p>
+<p>主 Lox 类仍在尝试解析单个表达式并将其传递给解释器。我们像这样修复语法分析行：</p>
 <div class="codehilite"><pre class="insert-before">    Parser parser = new Parser(tokens);
-</pre><div class="source-file"><em>lox/Lox.java</em><br>
-in <em>run</em>()<br>
-replace 1 line</div>
+</pre><div class="source-file"><em>lox/Lox.java</em><br>中的<em>run</em>()<br>替换 1 行</div>
 <pre class="insert">    <span class="t">List</span>&lt;<span class="t">Stmt</span>&gt; <span class="i">statements</span> = <span class="i">parser</span>.<span class="i">parse</span>();
 </pre><pre class="insert-after">
 
     // Stop if there was a syntax error.
 </pre></div>
-<div class="source-file-narrow"><em>lox/Lox.java</em>, in <em>run</em>(), replace 1 line</div>
+<div class="source-file-narrow"><em>lox/Lox.java</em>，在<em>run</em>()中，替换 1 行</div>
 
-<p>And then replace the call to the interpreter with this:</p>
+<p>然后将对解释器的调用替换为：</p>
 <div class="codehilite"><pre class="insert-before">    if (hadError) return;
 
-</pre><div class="source-file"><em>lox/Lox.java</em><br>
-in <em>run</em>()<br>
-replace 1 line</div>
+</pre><div class="source-file"><em>lox/Lox.java</em><br>中的<em>run</em>()<br>替换 1 行</div>
 <pre class="insert">    <span class="i">interpreter</span>.<span class="i">interpret</span>(<span class="i">statements</span>);
 </pre><pre class="insert-after">  }
 </pre></div>
-<div class="source-file-narrow"><em>lox/Lox.java</em>, in <em>run</em>(), replace 1 line</div>
+<div class="source-file-narrow"><em>lox/Lox.java</em>，在<em>run</em>()中，替换 1 行</div>
 
-<p>Basically just plumbing the new syntax through. OK, fire up the interpreter and
-give it a try. At this point, it&rsquo;s worth sketching out a little Lox program in a
-text file to run as a script. Something like:</p>
+<p>基本上只是通过管道连接新的语法。 OK，启动解释器并尝试一下。此时，值得在文本文件中绘制一个小 Lox 程序以作为脚本运行。像这样的东西：</p>
 <div class="codehilite"><pre><span class="k">print</span> <span class="s">&quot;one&quot;</span>;
 <span class="k">print</span> <span class="k">true</span>;
 <span class="k">print</span> <span class="n">2</span> + <span class="n">1</span>;
 </pre></div>
-<p>It almost looks like a real program! Note that the REPL, too, now requires you
-to enter a full statement instead of a simple expression. Don&rsquo;t forget your
-semicolons.</p>
-<h2><a href="#global-variables" id="global-variables"><small>8&#8202;.&#8202;2</small>Global Variables</a></h2>
-<p>Now that we have statements, we can start working on state. Before we get into
-all of the complexity of lexical scoping, we&rsquo;ll start off with the easiest kind
-of variables<span class="em">&mdash;</span><span name="globals">globals</span>. We need two new constructs.</p>
+<p>它几乎看起来像一个真正的程序！请注意，REPL 现在也要求你输入完整的语句，而不是简单的表达式。不要忘记你的分号。</p>
+<h2><a href="#global-variables" id="global-variables"><small>8&#8202;.&#8202;2</small>全局变量</a></h2>
+<p>既然已经有了语句，我们就可以开始处理状态。在深入词法作用域的各种复杂细节之前，先从最简单的变量开始<span class="em">——</span><span name="globals">全局变量</span>。我们需要两种新的结构。</p>
 <ol>
 <li>
-<p>A <strong>variable declaration</strong> statement brings a new variable into the world.</p>
+<p><strong>变量声明</strong> 语句为世界带来了一个新变量。</p>
 <div class="codehilite"><pre><span class="k">var</span> <span class="i">beverage</span> = <span class="s">&quot;espresso&quot;</span>;
 </pre></div>
-<p>This creates a new binding that associates a name (here &ldquo;beverage&rdquo;) with a
-value (here, the string <code>"espresso"</code>).</p>
+<p>这会创建一个新的绑定，将名称（这里是“beverage”）与值（这里是字符串 <code>"espresso"</code>）关联起来。</p>
 </li>
 <li>
-<p>Once that&rsquo;s done, a <strong>variable expression</strong> accesses that binding. When the
-identifier &ldquo;beverage&rdquo; is used as an expression, it looks up the value bound
-to that name and returns it.</p>
+<p>建立绑定之后，就可以通过<strong>变量表达式</strong>访问它。当标识符“beverage”用作表达式时，就会查找并返回绑定到该名称的值。</p>
 <div class="codehilite"><pre><span class="k">print</span> <span class="i">beverage</span>; <span class="c">// &quot;espresso&quot;.</span>
 </pre></div>
 </li>
 </ol>
-<p>Later, we&rsquo;ll add assignment and block scope, but that&rsquo;s enough to get moving.</p>
+<p>稍后会加入赋值和块作用域，但现在这些已经足够继续往下做。</p>
 <aside name="globals">
-<p>Global state gets a bad rap. Sure, lots of global state<span class="em">&mdash;</span>especially <em>mutable</em>
-state<span class="em">&mdash;</span>makes it hard to maintain large programs. It&rsquo;s good software
-engineering to minimize how much you use.</p>
-<p>But when you&rsquo;re slapping together a simple programming language or, heck, even
-learning your first language, the flat simplicity of global variables helps. My
-first language was BASIC and, though I outgrew it eventually, it was nice that I
-didn&rsquo;t have to wrap my head around scoping rules before I could make a computer
-do fun stuff.</p>
+<p>全局状态名声不佳。当然，大量的全局状态<span class="em">——</span>尤其是<em>可变</em>状态<span class="em">——</span>使得维护大型程序变得困难。最大限度地减少你的使用量是很好的软件工程。</p>
+<p>但是，当你组合一种简单的编程语言，或者甚至学习你的第一语言时，全局变量的简单性会有所帮助。我的第一门语言是 BASIC，虽然我最终不再使用它，但很高兴在我可以让计算机做有趣的事情之前我不必费尽心思去思考范围规则。</p>
 </aside>
-<h3><a href="#variable-syntax" id="variable-syntax"><small>8&#8202;.&#8202;2&#8202;.&#8202;1</small>Variable syntax</a></h3>
-<p>As before, we&rsquo;ll work through the implementation from front to back, starting
-with the syntax. Variable declarations are statements, but they are different
-from other statements, and we&rsquo;re going to split the statement grammar in two to
-handle them. That&rsquo;s because the grammar restricts where some kinds of statements
-are allowed.</p>
-<p>The clauses in control flow statements<span class="em">&mdash;</span>think the then and else branches of
-an <code>if</code> statement or the body of a <code>while</code><span class="em">&mdash;</span>are each a single statement. But
-that statement is not allowed to be one that declares a name. This is OK:</p>
+<h3><a href="#variable-syntax" id="variable-syntax"><small>8&#8202;.&#8202;2&#8202;.&#8202;1</small>变量语法</a></h3>
+<p>和之前一样，我们从语法开始，按从前到后的顺序实现。变量声明是语句，但与其他语句不同。为此，我们会把语句文法分成两层，因为文法限制了某些语句可以出现的位置。</p>
+<p>控制流语句的子句<span class="em">——</span>比如 <code>if</code> 语句的 then 和 else 分支，或 <code>while</code> 的循环体<span class="em">——</span>各自都是一条语句。但这条语句不能声明名称。这样写可以：</p>
 <div class="codehilite"><pre><span class="k">if</span> (<span class="i">monday</span>) <span class="k">print</span> <span class="s">&quot;Ugh, already?&quot;</span>;
 </pre></div>
-<p>But this is not:</p>
+<p>但这不是：</p>
 <div class="codehilite"><pre><span class="k">if</span> (<span class="i">monday</span>) <span class="k">var</span> <span class="i">beverage</span> = <span class="s">&quot;espresso&quot;</span>;
 </pre></div>
-<p>We <em>could</em> allow the latter, but it&rsquo;s confusing. What is the scope of that
-<code>beverage</code> variable? Does it persist after the <code>if</code> statement? If so, what is
-its value on days other than Monday? Does the variable exist at all on those
-days?</p>
-<p>Code like this is weird, so C, Java, and friends all disallow it. It&rsquo;s as if
-there are two levels of <span name="brace">&ldquo;precedence&rdquo;</span> for statements.
-Some places where a statement is allowed<span class="em">&mdash;</span>like inside a block or at the top
-level<span class="em">&mdash;</span>allow any kind of statement, including declarations. Others allow only
-the &ldquo;higher&rdquo; precedence statements that don&rsquo;t declare names.</p>
+<p>我们<em>可以</em>允许后一种写法，但这样会产生疑惑。变量 <code>beverage</code> 的作用域是什么？<code>if</code> 语句执行完后，它还存在吗？如果存在，在周一以外的日子里，它的值是什么？那些日子里，这个变量到底是否存在？</p>
+<p>这样的代码很奇怪，因此 C、Java 等语言都禁止这么写。这就好像语句有两个层次的<span name="brace">“优先级”</span>。有些允许出现语句的位置<span class="em">——</span>比如块内部或顶层<span class="em">——</span>可以放置任何语句，包括声明。其他位置则只允许不声明名称的、“优先级”更高的语句。</p>
 <aside name="brace">
-<p>In this analogy, block statements work sort of like parentheses do for
-expressions. A block is itself in the &ldquo;higher&rdquo; precedence level and can be used
-anywhere, like in the clauses of an <code>if</code> statement. But the statements it
-<em>contains</em> can be lower precedence. You&rsquo;re allowed to declare variables and
-other names inside the block. The curlies let you escape back into the full
-statement grammar from a place where only some statements are allowed.</p>
+<p>在这个类比中，块语句的作用有点像表达式中的括号。块本身属于“更高”优先级，可以用在任何位置，比如 <code>if</code> 语句的子句中；但它<em>包含</em>的语句可以具有较低的优先级。你可以在块内声明变量和其他名称。花括号让你能够从只允许部分语句的位置，回到允许完整语句文法的地方。</p>
 </aside>
-<p>To accommodate the distinction, we add another rule for kinds of statements that
-declare names.</p>
+<p>为了适应这种区别，我们为声明名称的语句类型添加了另一条规则。</p>
 <div class="codehilite"><pre><span class="i">program</span>        → <span class="i">declaration</span>* <span class="t">EOF</span> ;
 
 <span class="i">declaration</span>    → <span class="i">varDecl</span>
@@ -499,82 +353,60 @@ declare names.</p>
 <span class="i">statement</span>      → <span class="i">exprStmt</span>
                | <span class="i">printStmt</span> ;
 </pre></div>
-<p>Declaration statements go under the new <code>declaration</code> rule. Right now, it&rsquo;s only
-variables, but later it will include functions and classes. Any place where a
-declaration is allowed also allows non-declaring statements, so the
-<code>declaration</code> rule falls through to <code>statement</code>. Obviously, you can declare
-stuff at the top level of a script, so <code>program</code> routes to the new rule.</p>
-<p>The rule for declaring a variable looks like:</p>
+<p>声明语句遵循新的 <code>declaration</code> 规则。现在，它只是变量，但稍后它将包括函数和类。任何允许声明的地方也允许不声明语句，因此 <code>declaration</code> 规则落入 <code>statement</code> 规则。显然，你可以在脚本的顶层声明内容，因此 <code>program</code> 路由到新规则。</p>
+<p>声明变量的规则如下：</p>
 <div class="codehilite"><pre><span class="i">varDecl</span>        → <span class="s">&quot;var&quot;</span> <span class="t">IDENTIFIER</span> ( <span class="s">&quot;=&quot;</span> <span class="i">expression</span> )? <span class="s">&quot;;&quot;</span> ;
 </pre></div>
-<p>Like most statements, it starts with a leading keyword. In this case, <code>var</code>.
-Then an identifier token for the name of the variable being declared, followed
-by an optional initializer expression. Finally, we put a bow on it with the
-semicolon.</p>
-<p>To access a variable, we define a new kind of primary expression.</p>
+<p>和大多数语句一样，它以一个关键字开头，这里是 <code>var</code>。接着是表示所声明变量名称的标识符词法单元，然后是可选的初始化表达式，最后用分号收尾。</p>
+<p>为了访问变量，我们定义了一种新的主变量表达式。</p>
 <div class="codehilite"><pre><span class="i">primary</span>        → <span class="s">&quot;true&quot;</span> | <span class="s">&quot;false&quot;</span> | <span class="s">&quot;nil&quot;</span>
                | <span class="t">NUMBER</span> | <span class="t">STRING</span>
                | <span class="s">&quot;(&quot;</span> <span class="i">expression</span> <span class="s">&quot;)&quot;</span>
                | <span class="t">IDENTIFIER</span> ;
 </pre></div>
-<p>That <code>IDENTIFIER</code> clause matches a single identifier token, which is understood
-to be the name of the variable being accessed.</p>
-<p>These new grammar rules get their corresponding syntax trees. Over in the AST
-generator, we add a <span name="var-stmt-ast">new statement</span> node for a
-variable declaration.</p>
+<p>该 <code>IDENTIFIER</code> 子句与单个标识符词法单元匹配，该子句被理解为正在访问的变量的名称。</p>
+<p>这些新的文法规则获得其相应的语法树。在 AST 生成器中，我们添加一个用于变量声明的<span name="var-stmt-ast">新语句</span> 节点。</p>
 <div class="codehilite"><pre class="insert-before">      &quot;Expression : Expr expression&quot;,
 </pre><pre class="insert-before">      <span class="s">&quot;Print      : Expr expression&quot;</span><span class="insert-comma">,</span>
-</pre><div class="source-file"><em>tool/GenerateAst.java</em><br>
-in <em>main</em>()<br>
-add <em>&ldquo;,&rdquo;</em> to previous line</div>
+</pre><div class="source-file"><em>tool/GenerateAst.java</em><br> 在 <em>main</em>()<br> 添加 <em>“,”</em> 到上一行</div>
 <pre class="insert">      <span class="s">&quot;Var        : Token name, Expr initializer&quot;</span>
 </pre><pre class="insert-after">    ));
 </pre></div>
-<div class="source-file-narrow"><em>tool/GenerateAst.java</em>, in <em>main</em>(), add <em>&ldquo;,&rdquo;</em> to previous line</div>
+<div class="source-file-narrow"><em>tool/GenerateAst.java</em>，在<em>main</em>()中，将<em>“,”</em>添加到上一行</div>
 
 <aside name="var-stmt-ast">
-<p>The generated code for the new node is in <a href="appendix-ii.html#variable-statement">Appendix II</a>.</p>
+<p>新节点生成的代码位于<a href="appendix-ii.html#variable-statement">附录 II</a>中。</p>
 </aside>
-<p>It stores the name token so we know what it&rsquo;s declaring, along with the
-initializer expression. (If there isn&rsquo;t an initializer, that field is <code>null</code>.)</p>
-<p>Then we add an expression node for accessing a variable.</p>
+<p>它存储名称词法单元，因此我们知道它声明的内容以及初始化器表达式。 （如果没有初始化器，则字段为 <code>null</code>。）</p>
+<p>然后我们添加一个表达式节点来访问变量。</p>
 <div class="codehilite"><pre class="insert-before">      &quot;Literal  : Object value&quot;,
 </pre><pre class="insert-before">      <span class="s">&quot;Unary    : Token operator, Expr right&quot;</span><span class="insert-comma">,</span>
-</pre><div class="source-file"><em>tool/GenerateAst.java</em><br>
-in <em>main</em>()<br>
-add <em>&ldquo;,&rdquo;</em> to previous line</div>
+</pre><div class="source-file"><em>tool/GenerateAst.java</em><br> 在 <em>main</em>()<br> 添加 <em>“,”</em> 到上一行</div>
 <pre class="insert">      <span class="s">&quot;Variable : Token name&quot;</span>
 </pre><pre class="insert-after">    ));
 </pre></div>
-<div class="source-file-narrow"><em>tool/GenerateAst.java</em>, in <em>main</em>(), add <em>&ldquo;,&rdquo;</em> to previous line</div>
+<div class="source-file-narrow"><em>tool/GenerateAst.java</em>，在<em>main</em>()中，将<em>“,”</em>添加到上一行</div>
 
-<p><span name="var-expr-ast">It&rsquo;s</span> simply a wrapper around the token for the
-variable name. That&rsquo;s it. As always, don&rsquo;t forget to run the AST generator
-script so that you get updated &ldquo;Expr.java&rdquo; and &ldquo;Stmt.java&rdquo; files.</p>
+<p><span name="var-expr-ast">它</span>只是变量名称词法单元的包装。就是这样。一如既往，不要忘记运行 AST 生成器脚本，以便获得更新的“Expr.java”和“Stmt.java”文件。</p>
 <aside name="var-expr-ast">
-<p>The generated code for the new node is in <a href="appendix-ii.html#variable-expression">Appendix II</a>.</p>
+<p>新节点生成的代码位于<a href="appendix-ii.html#variable-expression">附录 II</a>中。</p>
 </aside>
-<h3><a href="#parsing-variables" id="parsing-variables"><small>8&#8202;.&#8202;2&#8202;.&#8202;2</small>Parsing variables</a></h3>
-<p>Before we parse variable statements, we need to shift around some code to make
-room for the new <code>declaration</code> rule in the grammar. The top level of a program
-is now a list of declarations, so the entrypoint method to the parser changes.</p>
+<h3><a href="#parsing-variables" id="parsing-variables"><small>8&#8202;.&#8202;2&#8202;.&#8202;2</small>解析变量</a></h3>
+<p>在解析变量语句之前，我们需要移动一些代码，为文法中的新 <code>declaration</code> 规则腾出空间。程序的顶层现在是声明列表，因此入口点方法到语法分析器会发生变化。</p>
 <div class="codehilite"><pre class="insert-before">  List&lt;Stmt&gt; parse() {
     List&lt;Stmt&gt; statements = new ArrayList&lt;&gt;();
     while (!isAtEnd()) {
-</pre><div class="source-file"><em>lox/Parser.java</em><br>
-in <em>parse</em>()<br>
-replace 1 line</div>
+</pre><div class="source-file"><em>lox/Parser.java</em><br>中的<em>parse</em>()<br>替换 1 行</div>
 <pre class="insert">      <span class="i">statements</span>.<span class="i">add</span>(<span class="i">declaration</span>());
 </pre><pre class="insert-after">    }
 
     return statements;<span name="parse-error-handling"> </span>
   }
 </pre></div>
-<div class="source-file-narrow"><em>lox/Parser.java</em>, in <em>parse</em>(), replace 1 line</div>
+<div class="source-file-narrow"><em>lox/Parser.java</em>，在<em>parse</em>()中，替换 1 行</div>
 
-<p>That calls this new method:</p>
-<div class="codehilite"><div class="source-file"><em>lox/Parser.java</em><br>
-add after <em>expression</em>()</div>
+<p>它会调用这个新方法：</p>
+<div class="codehilite"><div class="source-file"><em>lox/Parser.java</em> <br>在<em>expression</em> ()后添加</div>
 <pre>  <span class="k">private</span> <span class="t">Stmt</span> <span class="i">declaration</span>() {
     <span class="k">try</span> {
       <span class="k">if</span> (<span class="i">match</span>(<span class="i">VAR</span>)) <span class="k">return</span> <span class="i">varDeclaration</span>();
@@ -586,28 +418,14 @@ add after <em>expression</em>()</div>
     }
   }
 </pre></div>
-<div class="source-file-narrow"><em>lox/Parser.java</em>, add after <em>expression</em>()</div>
+<div class="source-file-narrow"><em>lox/Parser.java</em>，添加在 <em>expression</em> () 之后</div>
 
-<p>Hey, do you remember way back in that <a href="parsing-expressions.html">earlier chapter</a> when we put the
-infrastructure in place to do error recovery? We are finally ready to hook that
-up.</p>
-<p>This <code>declaration()</code> method is the method we call repeatedly when parsing a
-series of statements in a block or a script, so it&rsquo;s the right place to
-synchronize when the parser goes into panic mode. The whole body of this method
-is wrapped in a try block to catch the exception thrown when the parser begins
-error recovery. This gets it back to trying to parse the beginning of the next
-statement or declaration.</p>
-<p>The real parsing happens inside the try block. First, it looks to see if we&rsquo;re
-at a variable declaration by looking for the leading <code>var</code> keyword. If not, it
-falls through to the existing <code>statement()</code> method that parses <code>print</code> and
-expression statements.</p>
-<p>Remember how <code>statement()</code> tries to parse an expression statement if no other
-statement matches? And <code>expression()</code> reports a syntax error if it can&rsquo;t parse
-an expression at the current token? That chain of calls ensures we report an
-error if a valid declaration or statement isn&rsquo;t parsed.</p>
-<p>When the parser matches a <code>var</code> token, it branches to:</p>
-<div class="codehilite"><div class="source-file"><em>lox/Parser.java</em><br>
-add after <em>printStatement</em>()</div>
+<p>嘿，你还记得<a href="parsing-expressions.html">前面的章节</a>中我们放置基础架构来进行错误恢复吗？我们终于准备好把它连接起来了。</p>
+<p>这个 <code>declaration()</code> 方法就是我们在块或脚本中语法分析一系列语句时重复调用的方法，所以当语法分析器进入恐慌模式时，它是同步的正确位置。 方法的整个主体被包装在一个 try 块中，以捕获语法分析器开始错误恢复时抛出的异常。这又回到尝试解析下一个语句或声明的开头。</p>
+<p>真正的语法分析发生在 try 块内。首先，它通过查找前导 <code>var</code> 关键字来查看我们是否处于变量声明处。如果不是，则解析到现有的 <code>statement()</code> 方法来解析 <code>print</code> 和表达式语句。</p>
+<p>还记得如果没有其他语句匹配的话，<code>statement()</code> 是如何尝试解析表达式语句的吗？如果 <code>expression()</code> 无法在当前词法单元解析表达式，则报告语法错误？如果未解析有效声明或语句，该调用链可确保我们报告错误。</p>
+<p>当语法分析器与 <code>var</code> 词法单元匹配时，它会分支到：</p>
+<div class="codehilite"><div class="source-file"><em>lox/Parser.java</em> <br>在<em>printStatement</em> ()后添加</div>
 <pre>  <span class="k">private</span> <span class="t">Stmt</span> <span class="i">varDeclaration</span>() {
     <span class="t">Token</span> <span class="i">name</span> = <span class="i">consume</span>(<span class="i">IDENTIFIER</span>, <span class="s">&quot;Expect variable name.&quot;</span>);
 
@@ -620,21 +438,14 @@ add after <em>printStatement</em>()</div>
     <span class="k">return</span> <span class="k">new</span> <span class="t">Stmt</span>.<span class="t">Var</span>(<span class="i">name</span>, <span class="i">initializer</span>);
   }
 </pre></div>
-<div class="source-file-narrow"><em>lox/Parser.java</em>, add after <em>printStatement</em>()</div>
+<div class="source-file-narrow"><em>lox/Parser.java</em>，添加在 <em>printStatement</em> () 之后</div>
 
-<p>As always, the recursive descent code follows the grammar rule. The parser has
-already matched the <code>var</code> token, so next it requires and consumes an identifier
-token for the variable name.</p>
-<p>Then, if it sees an <code>=</code> token, it knows there is an initializer expression and
-parses it. Otherwise, it leaves the initializer <code>null</code>. Finally, it consumes the
-required semicolon at the end of the statement. All this gets wrapped in a
-Stmt.Var syntax tree node and we&rsquo;re groovy.</p>
-<p>Parsing a variable expression is even easier. In <code>primary()</code>, we look for an
-identifier token.</p>
+<p>与往常一样，递归下降代码遵循文法规则。 语法分析器已经与 <code>var</code> 词法单元匹配，因此接下来它需要并使用标识符词法单元作为变量名称。</p>
+<p>然后，如果它看到 <code>=</code> 词法单元，它就知道有初始化器表达式并解析它。否则，它会留下初始化器 <code>null</code>。最后，它消耗了语句末尾所需的分号。所有这些都包含在 Stmt.Var 语法树节点中，我们很高兴。</p>
+<p>语法分析变量表达式就更容易了。在 <code>primary()</code> 中，我们查找标识符词法单元。</p>
 <div class="codehilite"><pre class="insert-before">      return new Expr.Literal(previous().literal);
     }
-</pre><div class="source-file"><em>lox/Parser.java</em><br>
-in <em>primary</em>()</div>
+</pre><div class="source-file"><em>lox/Parser.java</em> <br> 在 <em>primary</em> ()</div>
 <pre class="insert">
 
     <span class="k">if</span> (<span class="i">match</span>(<span class="i">IDENTIFIER</span>)) {
@@ -644,33 +455,20 @@ in <em>primary</em>()</div>
 
     if (match(LEFT_PAREN)) {
 </pre></div>
-<div class="source-file-narrow"><em>lox/Parser.java</em>, in <em>primary</em>()</div>
+<div class="source-file-narrow"><em>lox/Parser.java</em>，在 <em>primary</em> ()</div>
 
-<p>That gives us a working front end for declaring and using variables. All that&rsquo;s
-left is to feed it into the interpreter. Before we get to that, we need to talk
-about where variables live in memory.</p>
-<h2><a href="#environments" id="environments"><small>8&#8202;.&#8202;3</small>Environments</a></h2>
-<p>The bindings that associate variables to values need to be stored somewhere.
-Ever since the Lisp folks invented parentheses, this data structure has been
-called an <span name="env"><strong>environment</strong></span>.</p><img src="image/statements-and-state/environment.png" alt="An environment containing two bindings." />
+<p>这为我们提供了一个声明和使用变量的工作前端。剩下的就是将其输入解释器中。在此之前，我们需要讨论变量在内存中的位置。</p>
+<h2><a href="#environments" id="environments"><small>8&#8202;.&#8202;3</small>环境</a></h2>
+<p>将变量与值关联起来的绑定需要存储在某处。自从 Lisp 人发明了括号以来，这个数据结构就被称为 <span name="env"><strong>环境</strong></span>。</p><img src="image/statements-and-state/environment.png" alt="包含两个绑定的环境。" />
 <aside name="env">
-<p>I like to imagine the environment literally, as a sylvan wonderland where
-variables and values frolic.</p>
+<p>我喜欢将环境想象成一个变量和值嬉戏的森林仙境。</p>
 </aside>
-<p>You can think of it like a <span name="map">map</span> where the keys are
-variable names and the values are the variable&rsquo;s, uh, values. In fact, that&rsquo;s
-how we&rsquo;ll implement it in Java. We could stuff that map and the code to manage
-it right into Interpreter, but since it forms a nicely delineated concept, we&rsquo;ll
-pull it out into its own class.</p>
-<p>Start a new file and add:</p>
+<p>你可以将其视为一个 <span name="map">map</span>，其中键是变量名称，值是变量的值。事实上，这就是我们在 Java 中实现它的方式。我们可以将该映射和管理它的代码直接填充到 Interpreter 中，但由于它形成了一个很好描述的概念，我们将把它拉到自己的类中。</p>
+<p>开始一个新文件并添加：</p>
 <aside name="map">
-<p>Java calls them <strong>maps</strong> or <strong>hashmaps</strong>. Other languages call them <strong>hash
-tables</strong>, <strong>dictionaries</strong> (Python and C#), <strong>hashes</strong> (Ruby and Perl),
-<strong>tables</strong> (Lua), or <strong>associative arrays</strong> (PHP). Way back when, they were
-known as <strong>scatter tables</strong>.</p>
+<p>Java 称它们为<strong>映射</strong>或<strong>哈希映射</strong>。其他语言称其为<strong>哈希表</strong>、<strong>字典</strong>（Python 和 C#）、<strong>哈希</strong>（Ruby 和 Perl）、<strong>表</strong>（Lua）或<strong>关联数组</strong>（PHP）。很早以前，它们被称为<strong>散列表</strong>。</p>
 </aside>
-<div class="codehilite"><div class="source-file"><em>lox/Environment.java</em><br>
-create new file</div>
+<div class="codehilite"><div class="source-file"><em>lox/Environment.java</em> <br>创建新文件</div>
 <pre><span class="k">package</span> <span class="i">com.craftinginterpreters.lox</span>;
 
 <span class="k">import</span> <span class="i">java.util.HashMap</span>;
@@ -680,55 +478,33 @@ create new file</div>
   <span class="k">private</span> <span class="k">final</span> <span class="t">Map</span>&lt;<span class="t">String</span>, <span class="t">Object</span>&gt; <span class="i">values</span> = <span class="k">new</span> <span class="t">HashMap</span>&lt;&gt;();
 }
 </pre></div>
-<div class="source-file-narrow"><em>lox/Environment.java</em>, create new file</div>
+<div class="source-file-narrow"><em>lox/Environment.java</em>，创建新文件</div>
 
-<p>There&rsquo;s a Java Map in there to store the bindings. It uses bare strings for the
-keys, not tokens. A token represents a unit of code at a specific place in the
-source text, but when it comes to looking up variables, all identifier tokens
-with the same name should refer to the same variable (ignoring scope for now).
-Using the raw string ensures all of those tokens refer to the same map key.</p>
-<p>There are two operations we need to support. First, a variable definition binds
-a new name to a value.</p>
-<div class="codehilite"><div class="source-file"><em>lox/Environment.java</em><br>
-in class <em>Environment</em></div>
+<p>里面有一个 Java Map 来存储绑定。它使用裸字符串作为键，而不是词法单元。 词法单元表示源文本中特定位置的代码单元，但在查找变量时，所有同名的标识符词法单元应该引用相同的变量（暂时忽略作用域）。使用原始字符串可确保所有这些词法单元引用相同的映射键。</p>
+<p>我们需要支持两种操作。首先，变量定义将新名称绑定到值。</p>
+<div class="codehilite"><div class="source-file"><em>lox/Environment.java</em><br> 类 <em>Environment</em></div>
 <pre>  <span class="t">void</span> <span class="i">define</span>(<span class="t">String</span> <span class="i">name</span>, <span class="t">Object</span> <span class="i">value</span>) {
     <span class="i">values</span>.<span class="i">put</span>(<span class="i">name</span>, <span class="i">value</span>);
   }
 </pre></div>
-<div class="source-file-narrow"><em>lox/Environment.java</em>, in class <em>Environment</em></div>
+<div class="source-file-narrow"><em>lox/Environment.java</em>，<em>Environment</em> 类</div>
 
-<p>Not exactly brain surgery, but we have made one interesting semantic choice.
-When we add the key to the map, we don&rsquo;t check to see if it&rsquo;s already present.
-That means that this program works:</p>
+<p>这并不是什么高深的工作，但我们在语义上做出了一个有趣的选择：将键加入映射时，不检查它是否已经存在。这意味着下面的程序可以运行：</p>
 <div class="codehilite"><pre><span class="k">var</span> <span class="i">a</span> = <span class="s">&quot;before&quot;</span>;
 <span class="k">print</span> <span class="i">a</span>; <span class="c">// &quot;before&quot;.</span>
 <span class="k">var</span> <span class="i">a</span> = <span class="s">&quot;after&quot;</span>;
 <span class="k">print</span> <span class="i">a</span>; <span class="c">// &quot;after&quot;.</span>
 </pre></div>
-<p>A variable statement doesn&rsquo;t just define a <em>new</em> variable, it can also be used
-to <em>re</em>define an existing variable. We could <span name="scheme">choose</span>
-to make this an error instead. The user may not intend to redefine an existing
-variable. (If they did mean to, they probably would have used assignment, not
-<code>var</code>.) Making redefinition an error would help them find that bug.</p>
-<p>However, doing so interacts poorly with the REPL. In the middle of a REPL
-session, it&rsquo;s nice to not have to mentally track which variables you&rsquo;ve already
-defined. We could allow redefinition in the REPL but not in scripts, but then
-users would have to learn two sets of rules, and code copied and pasted from one
-form to the other might not work.</p>
+<p>变量语句不仅可以定义<em>新</em>变量，它还可以<em>重新</em>定义现有变量。我们可以<span name="scheme">选择</span>将其设置为错误。用户可能不打算重新定义现有变量。 （如果他们确实有意这样做，他们可能会使用赋值，而不是 <code>var</code>。）将重新定义设置为错误将有助于他们找到该错误。</p>
+<p>然而，这样做与 REPL 的交互效果很差。在 REPL 会话的中间，不必在心里跟踪你已经定义了哪些变量，这很好。我们可以允许在 REPL 中重新定义，但不允许在脚本中重新定义，但是这样用户就必须学习两组规则，并且从一种表单复制并粘贴到另一种表单的代码可能不起作用。</p>
 <aside name="scheme">
-<p>My rule about variables and scoping is, &ldquo;When in doubt, do what Scheme does&rdquo;.
-The Scheme folks have probably spent more time thinking about variable scope
-than we ever will<span class="em">&mdash;</span>one of the main goals of Scheme was to introduce lexical
-scoping to the world<span class="em">&mdash;</span>so it&rsquo;s hard to go wrong if you follow in their
-footsteps.</p>
-<p>Scheme allows redefining variables at the top level.</p>
+<p>我关于变量和范围的规则是，“当有疑问时，按照 Scheme 的方法去做”。 Scheme 人员可能比我们花更多的时间思考变量作用域<span class="em">——</span>Scheme 的主要目标之一就是向世界引入词法作用域<span class="em">——</span>所以如果你追随他们的脚步，就很难出错。</p>
+<p>Scheme 允许在顶层重新定义变量。</p>
 </aside>
-<p>So, to keep the two modes consistent, we&rsquo;ll allow it<span class="em">&mdash;</span>at least for global
-variables. Once a variable exists, we need a way to look it up.</p>
+<p>因此，为了保持两种模式一致，我们将允许<span class="em">——</span>至少对于全局变量。一旦变量存在，我们就需要一种方法来查找它。</p>
 <div class="codehilite"><pre class="insert-before">class Environment {
   private final Map&lt;String, Object&gt; values = new HashMap&lt;&gt;();
-</pre><div class="source-file"><em>lox/Environment.java</em><br>
-in class <em>Environment</em></div>
+</pre><div class="source-file"><em>lox/Environment.java</em><br> 类 <em>Environment</em></div>
 <pre class="insert">
 
   <span class="t">Object</span> <span class="i">get</span>(<span class="t">Token</span> <span class="i">name</span>) {
@@ -742,34 +518,23 @@ in class <em>Environment</em></div>
 
 </pre><pre class="insert-after">  void define(String name, Object value) {
 </pre></div>
-<div class="source-file-narrow"><em>lox/Environment.java</em>, in class <em>Environment</em></div>
+<div class="source-file-narrow"><em>lox/Environment.java</em>，<em>Environment</em> 类</div>
 
-<p>This is a little more semantically interesting. If the variable is found, it
-simply returns the value bound to it. But what if it&rsquo;s not? Again, we have a
-choice:</p>
+<p>这在语义上更有趣一些。如果找到该变量，它只是返回绑定到它的值。但如果不是呢？我们再次面临一个选择：</p>
 <ul>
 <li>
-<p>Make it a syntax error.</p>
+<p>将其设为语法错误。</p>
 </li>
 <li>
-<p>Make it a runtime error.</p>
+<p>将其设为运行时错误。</p>
 </li>
 <li>
-<p>Allow it and return some default value like <code>nil</code>.</p>
+<p>允许它并返回一些默认值，例如 <code>nil</code>。</p>
 </li>
 </ul>
-<p>Lox is pretty lax, but the last option is a little <em>too</em> permissive to me.
-Making it a syntax error<span class="em">&mdash;</span>a compile-time error<span class="em">&mdash;</span>seems like a smart choice.
-Using an undefined variable is a bug, and the sooner you detect the mistake, the
-better.</p>
-<p>The problem is that <em>using</em> a variable isn&rsquo;t the same as <em>referring</em> to it. You
-can refer to a variable in a chunk of code without immediately evaluating it if
-that chunk of code is wrapped inside a function. If we make it a static error to
-<em>mention</em> a variable before it&rsquo;s been declared, it becomes much harder to define
-recursive functions.</p>
-<p>We could accommodate single recursion<span class="em">&mdash;</span>a function that calls itself<span class="em">&mdash;</span>by
-declaring the function&rsquo;s own name before we examine its body. But that doesn&rsquo;t
-help with mutually recursive procedures that call each other. Consider:</p>
+<p>Lox 相当宽松，但最后一个选项对我来说有点<em>太</em>宽松了。将其设为语法错误<span class="em">——</span>编译时错误<span class="em">——</span>似乎是一个明智的选择。使用未定义的变量是一个错误，越早发现错误越好。</p>
+<p>问题是<em>使用</em>变量与<em>引用</em>变量不同。如果代码块包装在函数中，则可以引用代码块中的变量，而无需立即对其求值。如果我们在声明变量之前将<em>提及</em>变量设置为静态错误，那么定义递归的函数就会变得更加困难。</p>
+<p>我们可以通过在检查函数主体之前声明函数自己的名称来容纳单个递归<span class="em">——</span>一个调用自身的函数<span class="em">——</span>。但这对于相互调用的递归的过程没有帮助。考虑：</p>
 <p><span name="contrived"></span></p>
 <div class="codehilite"><pre><span class="k">fun</span> <span class="i">isOdd</span>(<span class="i">n</span>) {
   <span class="k">if</span> (<span class="i">n</span> == <span class="n">0</span>) <span class="k">return</span> <span class="k">false</span>;
@@ -782,55 +547,32 @@ help with mutually recursive procedures that call each other. Consider:</p>
 }
 </pre></div>
 <aside name="contrived">
-<p>Granted, this is probably not the most efficient way to tell if a number is even
-or odd (not to mention the bad things that happen if you pass a non-integer or
-negative number to them). Bear with me.</p>
+<p>诚然，这可能不是判断数字是偶数还是奇数的最有效方法（更不用说如果将非整数或负数传递给它们会发生什么坏事）。耐心听我说。</p>
 </aside>
-<p>The <code>isEven()</code> function isn&rsquo;t defined by the <span name="declare">time</span> we
-are looking at the body of <code>isOdd()</code> where it&rsquo;s called. If we swap the order of
-the two functions, then <code>isOdd()</code> isn&rsquo;t defined when we&rsquo;re looking at
-<code>isEven()</code>&rsquo;s body.</p>
+<p><code>isEven()</code> 函数尚未定义，正是在这个<span name="declare">时候</span>，我们查看 <code>isOdd()</code> 的函数体，而调用就在那里。如果交换两个函数的顺序，那么 <code>isOdd()</code> 又会尚未定义，而此时我们查看的是 <code>isEven()</code> 的函数体。</p>
 <aside name="declare">
-<p>Some statically typed languages like Java and C# solve this by specifying that
-the top level of a program isn&rsquo;t a sequence of imperative statements. Instead, a
-program is a set of declarations which all come into being simultaneously. The
-implementation declares <em>all</em> of the names before looking at the bodies of <em>any</em>
-of the functions.</p>
-<p>Older languages like C and Pascal don&rsquo;t work like this. Instead, they force you
-to add explicit <em>forward declarations</em> to declare a name before it&rsquo;s fully
-defined. That was a concession to the limited computing power at the time. They
-wanted to be able to compile a source file in one single pass through the text,
-so those compilers couldn&rsquo;t gather up all of the declarations first before
-processing function bodies.</p>
+<p>一些静态类型的语言（例如 Java 和 C#）通过指定程序的顶层不是命令式语句序列来解决此问题。相反，程序是一组同时生成的声明。该实现在查看函数的<em>任何</em> 主体之前声明<em>所有</em> 名称。</p>
+<p>像 C 和 Pascal 这样的旧语言不能这样工作。相反，它们强制你添加显式<em>前向声明</em>来在名称完全定义之前对其进行声明。这是对当时有限的计算能力的让步。他们希望能够一次性编译文本中的源文件，因此那些编译器在处理函数主体之前无法首先收集所有声明。</p>
 </aside>
-<p>Since making it a <em>static</em> error makes recursive declarations too difficult,
-we&rsquo;ll defer the error to runtime. It&rsquo;s OK to refer to a variable before it&rsquo;s
-defined as long as you don&rsquo;t <em>evaluate</em> the reference. That lets the program
-for even and odd numbers work, but you&rsquo;d get a runtime error in:</p>
+<p>由于将其设为<em>静态</em>错误会使递归的声明变得过于困难，因此我们将错误推迟到运行时。只要你不<em>求值</em>引用，在定义变量之前引用变量就是 OK。这使得偶数和奇数的程序都可以工作，但是你会在以下位置得到运行时错误：</p>
 <div class="codehilite"><pre><span class="k">print</span> <span class="i">a</span>;
 <span class="k">var</span> <span class="i">a</span> = <span class="s">&quot;too late!&quot;</span>;
 </pre></div>
-<p>As with type errors in the expression evaluation code, we report a runtime error
-by throwing an exception. The exception contains the variable&rsquo;s token so we can
-tell the user where in their code they messed up.</p>
-<h3><a href="#interpreting-global-variables" id="interpreting-global-variables"><small>8&#8202;.&#8202;3&#8202;.&#8202;1</small>Interpreting global variables</a></h3>
-<p>The Interpreter class gets an instance of the new Environment class.</p>
+<p>与表达式求值代码中的类型错误一样，我们通过抛出异常来报告运行时错误。异常包含变量的词法单元，因此我们可以告诉用户他们在代码中的哪个地方搞砸了。</p>
+<h3><a href="#interpreting-global-variables" id="interpreting-global-variables"><small>8&#8202;.&#8202;3&#8202;.&#8202;1</small>解释执行全局变量</a></h3>
+<p>Interpreter 类获得新 Environment 类的实例。</p>
 <div class="codehilite"><pre class="insert-before">class Interpreter implements Expr.Visitor&lt;Object&gt;,
                              Stmt.Visitor&lt;Void&gt; {
-</pre><div class="source-file"><em>lox/Interpreter.java</em><br>
-in class <em>Interpreter</em></div>
+</pre><div class="source-file"><em>lox/Interpreter.java</em><br> 类 <em>Interpreter</em></div>
 <pre class="insert">  <span class="k">private</span> <span class="t">Environment</span> <span class="i">environment</span> = <span class="k">new</span> <span class="t">Environment</span>();
 
 </pre><pre class="insert-after">  void interpret(List&lt;Stmt&gt; statements) {
 </pre></div>
-<div class="source-file-narrow"><em>lox/Interpreter.java</em>, in class <em>Interpreter</em></div>
+<div class="source-file-narrow"><em>lox/Interpreter.java</em>，<em>Interpreter</em> 类</div>
 
-<p>We store it as a field directly in Interpreter so that the variables stay in
-memory as long as the interpreter is still running.</p>
-<p>We have two new syntax trees, so that&rsquo;s two new visit methods. The first is for
-declaration statements.</p>
-<div class="codehilite"><div class="source-file"><em>lox/Interpreter.java</em><br>
-add after <em>visitPrintStmt</em>()</div>
+<p>我们将其作为字段直接存储在 Interpreter 中，以便只要解释器仍在运行，变量就保留在内存中。</p>
+<p>我们有两个新的语法树，因此这是两个新的访问方法。第一个用于声明语句。</p>
+<div class="codehilite"><div class="source-file"><em>lox/Interpreter.java</em> <br>在<em>visitPrintStmt</em> ()后添加</div>
 <pre>  <span class="a">@Override</span>
   <span class="k">public</span> <span class="t">Void</span> <span class="i">visitVarStmt</span>(<span class="t">Stmt</span>.<span class="t">Var</span> <span class="i">stmt</span>) {
     <span class="t">Object</span> <span class="i">value</span> = <span class="k">null</span>;
@@ -842,143 +584,85 @@ add after <em>visitPrintStmt</em>()</div>
     <span class="k">return</span> <span class="k">null</span>;
   }
 </pre></div>
-<div class="source-file-narrow"><em>lox/Interpreter.java</em>, add after <em>visitPrintStmt</em>()</div>
+<div class="source-file-narrow"><em>lox/Interpreter.java</em>，添加在 <em>visitPrintStmt</em> () 之后</div>
 
-<p>If the variable has an initializer, we evaluate it. If not, we have another
-choice to make. We could have made this a syntax error in the parser by
-<em>requiring</em> an initializer. Most languages don&rsquo;t, though, so it feels a little
-harsh to do so in Lox.</p>
-<p>We could make it a runtime error. We&rsquo;d let you define an uninitialized variable,
-but if you accessed it before assigning to it, a runtime error would occur. It&rsquo;s
-not a bad idea, but most dynamically typed languages don&rsquo;t do that. Instead,
-we&rsquo;ll keep it simple and say that Lox sets a variable to <code>nil</code> if it isn&rsquo;t
-explicitly initialized.</p>
+<p>如果变量具有初始化器，我们将对其进行求值。如果没有，我们还有另一个选择。我们可以通过<em>需要</em> 初始化器将其设为语法分析器中的语法错误。但大多数语言都没有，所以在 Lox 中这样做感觉有点苛刻。</p>
+<p>我们可以将其设为运行时错误。我们会让你定义一个未初始化的变量，但如果你在分配之前访问它，则会出现运行时错误。这不是一个坏主意，但大多数动态类型的语言都不会这样做。相反，我们将保持简单，如果未显式初始化，Lox 将变量设置为 <code>nil</code>。</p>
 <div class="codehilite"><pre><span class="k">var</span> <span class="i">a</span>;
 <span class="k">print</span> <span class="i">a</span>; <span class="c">// &quot;nil&quot;.</span>
 </pre></div>
-<p>Thus, if there isn&rsquo;t an initializer, we set the value to <code>null</code>, which is the
-Java representation of Lox&rsquo;s <code>nil</code> value. Then we tell the environment to bind
-the variable to that value.</p>
-<p>Next, we evaluate a variable expression.</p>
-<div class="codehilite"><div class="source-file"><em>lox/Interpreter.java</em><br>
-add after <em>visitUnaryExpr</em>()</div>
+<p>因此，如果没有初始化器，我们将该值设置为 <code>null</code>，它是 Lox 的 <code>nil</code> 值的 Java 表示。然后我们告诉环境将变量绑定到该值。</p>
+<p>接下来，我们求值变量表达式。</p>
+<div class="codehilite"><div class="source-file"><em>lox/Interpreter.java</em> <br>在<em>visitUnaryExpr</em> ()后添加</div>
 <pre>  <span class="a">@Override</span>
   <span class="k">public</span> <span class="t">Object</span> <span class="i">visitVariableExpr</span>(<span class="t">Expr</span>.<span class="t">Variable</span> <span class="i">expr</span>) {
     <span class="k">return</span> <span class="i">environment</span>.<span class="i">get</span>(<span class="i">expr</span>.<span class="i">name</span>);
   }
 </pre></div>
-<div class="source-file-narrow"><em>lox/Interpreter.java</em>, add after <em>visitUnaryExpr</em>()</div>
+<div class="source-file-narrow"><em>lox/Interpreter.java</em>，添加在 <em>visitUnaryExpr</em> () 之后</div>
 
-<p>This simply forwards to the environment which does the heavy lifting to make
-sure the variable is defined. With that, we&rsquo;ve got rudimentary variables
-working. Try this out:</p>
+<p>这只是转发到环境，它负责完成繁重的工作以确保定义变量。这样，我们就得到了基本的变量。试试这个：</p>
 <div class="codehilite"><pre><span class="k">var</span> <span class="i">a</span> = <span class="n">1</span>;
 <span class="k">var</span> <span class="i">b</span> = <span class="n">2</span>;
 <span class="k">print</span> <span class="i">a</span> + <span class="i">b</span>;
 </pre></div>
-<p>We can&rsquo;t reuse <em>code</em> yet, but we can start to build up programs that reuse
-<em>data</em>.</p>
-<h2><a href="#assignment" id="assignment"><small>8&#8202;.&#8202;4</small>Assignment</a></h2>
-<p>It&rsquo;s possible to create a language that has variables but does not let you
-reassign<span class="em">&mdash;</span>or <strong>mutate</strong><span class="em">&mdash;</span>them. Haskell is one example. SML supports only
-mutable references and arrays<span class="em">&mdash;</span>variables cannot be reassigned. Rust steers you
-away from mutation by requiring a <code>mut</code> modifier to enable assignment.</p>
-<p>Mutating a variable is a side effect and, as the name suggests, some language
-folks think side effects are <span name="pure">dirty</span> or inelegant. Code
-should be pure math that produces values<span class="em">&mdash;</span>crystalline, unchanging ones<span class="em">&mdash;</span>like
-an act of divine creation. Not some grubby automaton that beats blobs of data
-into shape, one imperative grunt at a time.</p>
+<p>我们还不能复用<em>代码</em>，但已经可以开始编写复用<em>数据</em>的程序。</p>
+<h2><a href="#assignment" id="assignment"><small>8&#8202;.&#8202;4</small>赋值</a></h2>
+<p>可以创建一种具有变量的语言，但不允许你重新赋值<span class="em">——</span>或<strong>变异</strong><span class="em">——</span>它们。哈斯克尔就是一个例子。 SML 仅支持可变引用，并且数组<span class="em">——</span>变量无法重新赋值。 Rust 通过需要 <code>mut</code> 修饰符来启用赋值来引导你远离突变。</p>
+<p>改变变量是一种副作用，顾名思义，一些语言专家认为副作用是<span name="pure">肮脏</span>或不雅的。代码应该是纯粹的数学，可以产生值<span class="em">——</span>结晶、不变的值<span class="em">——</span>就像神圣的创造行为一样。不是某种肮脏的自动机，将大量数据敲打成形，一次发出一个命令式的咕噜声。</p>
 <aside name="pure">
-<p>I find it delightful that the same group of people who pride themselves on
-dispassionate logic are also the ones who can&rsquo;t resist emotionally loaded terms
-for their work: &ldquo;pure&rdquo;, &ldquo;side effect&rdquo;, &ldquo;lazy&rdquo;, &ldquo;persistent&rdquo;, &ldquo;first-class&rdquo;,
-&ldquo;higher-order&rdquo;.</p>
+<p>我感到高兴的是，同样一群以冷静的逻辑为荣的人，也无法抗拒对他们的工作充满情感的术语：“纯粹”、“副作用”、“懒惰”、“持久”、“一等”、“更高阶”。</p>
 </aside>
-<p>Lox is not so austere. Lox is an imperative language, and mutation comes with
-the territory. Adding support for assignment doesn&rsquo;t require much work. Global
-variables already support redefinition, so most of the machinery is there now.
-Mainly, we&rsquo;re missing an explicit assignment notation.</p>
-<h3><a href="#assignment-syntax" id="assignment-syntax"><small>8&#8202;.&#8202;4&#8202;.&#8202;1</small>Assignment syntax</a></h3>
-<p>That little <code>=</code> syntax is more complex than it might seem. Like most C-derived
-languages, assignment is an <span name="assign">expression</span> and not a
-statement. As in C, it is the lowest precedence expression form. That means the
-rule slots between <code>expression</code> and <code>equality</code> (the next lowest precedence
-expression).</p>
+<p>Lox 没那么严峻。 Lox 是一种命令式语言，变异是随地域而来的。添加对赋值的支持不需要太多工作。 全局变量已经支持重新定义，所以现在大部分机器都已经有了。主要是，我们缺少一个显式的赋值符号。</p>
+<h3><a href="#assignment-syntax" id="assignment-syntax"><small>8&#8202;.&#8202;4&#8202;.&#8202;1</small>赋值语法</a></h3>
+<p>这个小 <code>=</code> 语法比看起来更复杂。与大多数 C 派生语言一样，赋值是 <span name="assign">表达式</span> 而不是语句。如 C，它是最低的优先级表达式形式。这意味着 <code>expression</code> 和 <code>equality</code> 之间的规则槽（下一个最低的优先级表达式）。</p>
 <aside name="assign">
-<p>In some other languages, like Pascal, Python, and Go, assignment is a statement.</p>
+<p>在其他一些语言中，例如 Pascal、Python 和 Go，赋值是语句。</p>
 </aside>
 <div class="codehilite"><pre><span class="i">expression</span>     → <span class="i">assignment</span> ;
 <span class="i">assignment</span>     → <span class="t">IDENTIFIER</span> <span class="s">&quot;=&quot;</span> <span class="i">assignment</span>
                | <span class="i">equality</span> ;
 </pre></div>
-<p>This says an <code>assignment</code> is either an identifier followed by an <code>=</code> and an
-expression for the value, or an <code>equality</code> (and thus any other) expression.
-Later, <code>assignment</code> will get more complex when we add property setters on
-objects, like:</p>
+<p>这表示 <code>assignment</code> 要么是标识符，后跟 <code>=</code> 和表达式的值，要么是 <code>equality</code>（以及任何其他）表达式。稍后，当我们在对象上添加属性设值器时，<code>assignment</code> 会变得更加复杂，例如：</p>
 <div class="codehilite"><pre><span class="i">instance</span>.<span class="i">field</span> = <span class="s">&quot;value&quot;</span>;
 </pre></div>
-<p>The easy part is adding the <span name="assign-ast">new syntax tree node</span>.</p>
+<p>简单的部分是添加<span name="assign-ast">新的语法树节点</span>。</p>
 <div class="codehilite"><pre class="insert-before">    defineAst(outputDir, &quot;Expr&quot;, Arrays.asList(
-</pre><div class="source-file"><em>tool/GenerateAst.java</em><br>
-in <em>main</em>()</div>
+</pre><div class="source-file"><em>tool/GenerateAst.java</em> <br> 在 <em>main</em> ()</div>
 <pre class="insert">      <span class="s">&quot;Assign   : Token name, Expr value&quot;</span>,
 </pre><pre class="insert-after">      &quot;Binary   : Expr left, Token operator, Expr right&quot;,
 </pre></div>
-<div class="source-file-narrow"><em>tool/GenerateAst.java</em>, in <em>main</em>()</div>
+<div class="source-file-narrow"><em>tool/GenerateAst.java</em>，在 <em>main</em> ()</div>
 
 <aside name="assign-ast">
-<p>The generated code for the new node is in <a href="appendix-ii.html#assign-expression">Appendix II</a>.</p>
+<p>新节点生成的代码位于<a href="appendix-ii.html#assign-expression">附录 II</a>中。</p>
 </aside>
-<p>It has a token for the variable being assigned to, and an expression for the new
-value. After you run the AstGenerator to get the new Expr.Assign class, swap out
-the body of the parser&rsquo;s existing <code>expression()</code> method to match the updated
-rule.</p>
+<p>它包含一个表示被赋值变量的词法单元，以及一个表示新值的表达式。运行 AstGenerator 生成新的 Expr.Assign 类后，替换语法分析器现有的 <code>expression()</code> 方法体，使其符合更新后的规则。</p>
 <div class="codehilite"><pre class="insert-before">  private Expr expression() {
-</pre><div class="source-file"><em>lox/Parser.java</em><br>
-in <em>expression</em>()<br>
-replace 1 line</div>
+</pre><div class="source-file"><em>lox/Parser.java</em><br>中的<em>expression</em>()<br>替换 1 行</div>
 <pre class="insert">    <span class="k">return</span> <span class="i">assignment</span>();
 </pre><pre class="insert-after">  }
 </pre></div>
-<div class="source-file-narrow"><em>lox/Parser.java</em>, in <em>expression</em>(), replace 1 line</div>
+<div class="source-file-narrow"><em>lox/Parser.java</em>，在<em>expression</em>()中，替换 1 行</div>
 
-<p>Here is where it gets tricky. A single token lookahead recursive descent parser
-can&rsquo;t see far enough to tell that it&rsquo;s parsing an assignment until <em>after</em> it
-has gone through the left-hand side and stumbled onto the <code>=</code>. You might wonder
-why it even needs to. After all, we don&rsquo;t know we&rsquo;re parsing a <code>+</code> expression
-until after we&rsquo;ve finished parsing the left operand.</p>
-<p>The difference is that the left-hand side of an assignment isn&rsquo;t an expression
-that evaluates to a value. It&rsquo;s a sort of pseudo-expression that evaluates to a
-&ldquo;thing&rdquo; you can assign to. Consider:</p>
+<p>这就是事情变得棘手的地方。单个词法单元前瞻递归下降语法分析器无法看得足够远，无法判断它是语法分析的赋值，直到<em>之后</em>它穿过左侧并偶然发现了 <code>=</code>。你可能想知道为什么它甚至需要这样做。毕竟，直到完成语法分析左边的操作数后，我们才知道我们是语法分析和 <code>+</code> 表达式。</p>
+<p>不同之处在于，赋值的左侧不是计算结果的表达式。它是一种伪表达式，求值为你可以赋值给的“事物”。考虑：</p>
 <div class="codehilite"><pre><span class="k">var</span> <span class="i">a</span> = <span class="s">&quot;before&quot;</span>;
 <span class="i">a</span> = <span class="s">&quot;value&quot;</span>;
 </pre></div>
-<p>On the second line, we don&rsquo;t <em>evaluate</em> <code>a</code> (which would return the string
-&ldquo;before&rdquo;). We figure out what variable <code>a</code> refers to so we know where to store
-the right-hand side expression&rsquo;s value. The <a href="https://en.wikipedia.org/wiki/Value_(computer_science)#lrvalue">classic terms</a> for these
-two <span name="l-value">constructs</span> are <strong>l-value</strong> and <strong>r-value</strong>. All
-of the expressions that we&rsquo;ve seen so far that produce values are r-values. An
-l-value &ldquo;evaluates&rdquo; to a storage location that you can assign into.</p>
+<p>在第二行，我们不会<em>求值</em> <code>a</code>（那会返回字符串“before”）。我们会确定 <code>a</code> 引用哪个变量，从而知道该把右侧表达式的值存在哪里。这两者有<a href="https://en.wikipedia.org/wiki/Value_(computer_science)#lrvalue">传统名称</a>：两种<span name="l-value">结构</span>分别叫作<strong>左值</strong>和<strong>右值</strong>。到目前为止，我们见过的所有产生值的表达式都是右值。左值“求值”所得的是一个可以向其赋值的存储位置。</p>
 <aside name="l-value">
-<p>In fact, the names come from assignment expressions: <em>l</em>-values appear on the
-<em>left</em> side of the <code>=</code> in an assignment, and <em>r</em>-values on the <em>right</em>.</p>
+<p>其实，这些名称来自赋值表达式：<em>l</em>-value 出现在<em>左</em>侧，即赋值中 <code>=</code> 的左侧；<em>r</em>-value 则在<em>右</em>侧。</p>
 </aside>
-<p>We want the syntax tree to reflect that an l-value isn&rsquo;t evaluated like a normal
-expression. That&rsquo;s why the Expr.Assign node has a <em>Token</em> for the left-hand
-side, not an Expr. The problem is that the parser doesn&rsquo;t know it&rsquo;s parsing an
-l-value until it hits the <code>=</code>. In a complex l-value, that may occur <span
-name="many">many</span> tokens later.</p>
+<p>我们希望语法树反映出左值的计算方式与普通表达式不同。这就是为什么 Expr.Assign 节点的左侧有一个 <em>Token</em>，而不是 Expr。问题是语法分析器不知道它是语法分析左值，直到它到达 <code>=</code>。在复杂的左值中，稍后可能会发生<span
+name="many">很多</span> 词法单元。</p>
 <div class="codehilite"><pre><span class="i">makeList</span>().<span class="i">head</span>.<span class="i">next</span> = <span class="i">node</span>;
 </pre></div>
 <aside name="many">
-<p>Since the receiver of a field assignment can be any expression, and expressions
-can be as long as you want to make them, it may take an <em>unbounded</em> number of
-tokens of lookahead to find the <code>=</code>.</p>
+<p>字段赋值的接收者可以是任意表达式，而表达式可以任意长，因此可能需要向前看<em>任意多个</em>词法单元，才能找到 <code>=</code>。</p>
 </aside>
-<p>We have only a single token of lookahead, so what do we do? We use a little
-trick, and it looks like this:</p>
-<div class="codehilite"><div class="source-file"><em>lox/Parser.java</em><br>
-add after <em>expressionStatement</em>()</div>
+<p>我们只有一个词法单元的前瞻，那么我们该怎么办？我们使用一个小技巧，看起来像这样：</p>
+<div class="codehilite"><div class="source-file"><em>lox/Parser.java</em> <br>在<em>expressionStatement</em> ()后添加</div>
 <pre>  <span class="k">private</span> <span class="t">Expr</span> <span class="i">assignment</span>() {
     <span class="t">Expr</span> <span class="i">expr</span> = <span class="i">equality</span>();
 
@@ -997,63 +681,37 @@ add after <em>expressionStatement</em>()</div>
     <span class="k">return</span> <span class="i">expr</span>;
   }
 </pre></div>
-<div class="source-file-narrow"><em>lox/Parser.java</em>, add after <em>expressionStatement</em>()</div>
+<div class="source-file-narrow"><em>lox/Parser.java</em>，添加在 <em>expressionStatement</em> () 之后</div>
 
-<p>Most of the code for parsing an assignment expression looks similar to that of
-the other binary operators like <code>+</code>. We parse the left-hand side, which can be
-any expression of higher precedence. If we find an <code>=</code>, we parse the right-hand
-side and then wrap it all up in an assignment expression tree node.</p>
+<p>语法分析赋值表达式的大部分代码看起来与其他二元运算符（如 <code>+</code>）的代码类似。我们解析左侧，它可以是更高优先级中的任何表达式。如果我们找到 <code>=</code>，我们会解析右侧，然后将其全部包装在赋值表达式树节点中。</p>
 <aside name="no-throw">
-<p>We <em>report</em> an error if the left-hand side isn&rsquo;t a valid assignment target, but
-we don&rsquo;t <em>throw</em> it because the parser isn&rsquo;t in a confused state where we need
-to go into panic mode and synchronize.</p>
+<p>如果左侧不是有效的赋值目标，我们会<em>报告</em>错误，但我们不会<em>抛出</em>它，因为语法分析器并未处于需要进入恐慌模式并同步的混乱状态。</p>
 </aside>
-<p>One slight difference from binary operators is that we don&rsquo;t loop to build up a
-sequence of the same operator. Since assignment is right-associative, we instead
-recursively call <code>assignment()</code> to parse the right-hand side.</p>
-<p>The trick is that right before we create the assignment expression node, we look
-at the left-hand side expression and figure out what kind of assignment target
-it is. We convert the r-value expression node into an l-value representation.</p>
-<p>This conversion works because it turns out that every valid assignment target
-happens to also be <span name="converse">valid syntax</span> as a normal
-expression. Consider a complex field assignment like:</p>
+<p>与二元运算符的一个细微差别是，我们不会循环构建相同运算符的序列。由于赋值为右结合的，我们改为递归调用 <code>assignment()</code> 来解析右侧。</p>
+<p>诀窍在于，在创建赋值表达式节点之前，我们查看左侧表达式并找出它是什么类型的赋值目标。我们将右值表达式节点转换为左值表示。</p>
+<p>这种转换之所以有效，是因为事实证明，每个有效的赋值目标碰巧也是<span name="converse">有效的语法</span> 作为普通的表达式。考虑一个复杂的字段赋值，例如：</p>
 <aside name="converse">
-<p>You can still use this trick even if there are assignment targets that are not
-valid expressions. Define a <strong>cover grammar</strong>, a looser grammar that accepts
-all of the valid expression <em>and</em> assignment target syntaxes. When you hit
-an <code>=</code>, report an error if the left-hand side isn&rsquo;t within the valid assignment
-target grammar. Conversely, if you <em>don&rsquo;t</em> hit an <code>=</code>, report an error if the
-left-hand side isn&rsquo;t a valid <em>expression</em>.</p>
+<p>即使存在无效的表达式赋值目标，你仍然可以使用此技巧。定义一个<strong>覆盖文法</strong>，一个更宽松的文法，它接受所有有效的表达式<em>和</em>赋值目标文法。当你命中 <code>=</code> 时，如果左侧不在有效赋值目标文法内，则会报告错误。相反，如果你<em>没有</em>命中 <code>=</code>，并且左侧不是有效的<em>表达式</em>，则报告错误。</p>
 </aside>
 <div class="codehilite"><pre><span class="i">newPoint</span>(<span class="i">x</span> + <span class="n">2</span>, <span class="n">0</span>).<span class="i">y</span> = <span class="n">3</span>;
 </pre></div>
-<p>The left-hand side of that assignment could also work as a valid expression.</p>
+<p>该赋值的左侧也可以用作有效的表达式。</p>
 <div class="codehilite"><pre><span class="i">newPoint</span>(<span class="i">x</span> + <span class="n">2</span>, <span class="n">0</span>).<span class="i">y</span>;
 </pre></div>
-<p>The first example sets the field, the second gets it.</p>
-<p>This means we can parse the left-hand side <em>as if it were</em> an expression and
-then after the fact produce a syntax tree that turns it into an assignment
-target. If the left-hand side expression isn&rsquo;t a <span name="paren">valid</span>
-assignment target, we fail with a syntax error. That ensures we report an error
-on code like this:</p>
+<p>第一个示例设置字段，第二个示例获取它。</p>
+<p>这意味着我们可以将左侧<em>视为</em> 表达式进行解析，然后生成一个语法树，将其转换为赋值目标。如果左侧表达式不是<span name="paren">有效</span>赋值目标，我们会失败并返回语法错误。这确保我们报告这样的代码错误：</p>
 <div class="codehilite"><pre><span class="i">a</span> + <span class="i">b</span> = <span class="i">c</span>;
 </pre></div>
 <aside name="paren">
-<p>Way back in the parsing chapter, I said we represent parenthesized expressions
-in the syntax tree because we&rsquo;ll need them later. This is why. We need to be
-able to distinguish these cases:</p>
+<p>早在语法分析章节中，我就说过我们在语法树中表示带括号的表达式，因为我们稍后会需要它们。这就是原因。我们需要能够区分这些情况：</p>
 <div class="codehilite"><pre><span class="i">a</span> = <span class="n">3</span>;   <span class="c">// OK.</span>
 (<span class="i">a</span>) = <span class="n">3</span>; <span class="c">// Error.</span>
 </pre></div>
 </aside>
-<p>Right now, the only valid target is a simple variable expression, but we&rsquo;ll add
-fields later. The end result of this trick is an assignment expression tree node
-that knows what it is assigning to and has an expression subtree for the value
-being assigned. All with only a single token of lookahead and no backtracking.</p>
-<h3><a href="#assignment-semantics" id="assignment-semantics"><small>8&#8202;.&#8202;4&#8202;.&#8202;2</small>Assignment semantics</a></h3>
-<p>We have a new syntax tree node, so our interpreter gets a new visit method.</p>
-<div class="codehilite"><div class="source-file"><em>lox/Interpreter.java</em><br>
-add after <em>visitVarStmt</em>()</div>
+<p>目前，唯一有效的目标是简单的变量表达式，稍后还会加入字段。这个技巧最终得到一个赋值表达式树节点：它既知道赋值的目标，又包含一个用于计算待赋之值的表达式子树。整个过程只需向前看一个词法单元，而且无须回溯。</p>
+<h3><a href="#assignment-semantics" id="assignment-semantics"><small>8&#8202;.&#8202;4&#8202;.&#8202;2</small>赋值语义</a></h3>
+<p>我们有了一个新的语法树节点，因此我们的解释器得到了新的访问方法。</p>
+<div class="codehilite"><div class="source-file"><em>lox/Interpreter.java</em> <br>在<em>visitVarStmt</em> ()后添加</div>
 <pre>  <span class="a">@Override</span>
   <span class="k">public</span> <span class="t">Object</span> <span class="i">visitAssignExpr</span>(<span class="t">Expr</span>.<span class="t">Assign</span> <span class="i">expr</span>) {
     <span class="t">Object</span> <span class="i">value</span> = <span class="i">evaluate</span>(<span class="i">expr</span>.<span class="i">value</span>);
@@ -1061,13 +719,10 @@ add after <em>visitVarStmt</em>()</div>
     <span class="k">return</span> <span class="i">value</span>;
   }
 </pre></div>
-<div class="source-file-narrow"><em>lox/Interpreter.java</em>, add after <em>visitVarStmt</em>()</div>
+<div class="source-file-narrow"><em>lox/Interpreter.java</em>，添加在 <em>visitVarStmt</em> () 之后</div>
 
-<p>For obvious reasons, it&rsquo;s similar to variable declaration. It evaluates the
-right-hand side to get the value, then stores it in the named variable. Instead
-of using <code>define()</code> on Environment, it calls this new method:</p>
-<div class="codehilite"><div class="source-file"><em>lox/Environment.java</em><br>
-add after <em>get</em>()</div>
+<p>出于显而易见的原因，它类似于变量声明。它求值右侧以获取值，然后将其存储在命名变量中。它没有在 Environment 上使用 <code>define()</code>，而是调用这个新的方法：</p>
+<div class="codehilite"><div class="source-file"><em>lox/Environment.java</em> <br>在<em>get</em> ()后添加</div>
 <pre>  <span class="t">void</span> <span class="i">assign</span>(<span class="t">Token</span> <span class="i">name</span>, <span class="t">Object</span> <span class="i">value</span>) {
     <span class="k">if</span> (<span class="i">values</span>.<span class="i">containsKey</span>(<span class="i">name</span>.<span class="i">lexeme</span>)) {
       <span class="i">values</span>.<span class="i">put</span>(<span class="i">name</span>.<span class="i">lexeme</span>, <span class="i">value</span>);
@@ -1078,55 +733,29 @@ add after <em>get</em>()</div>
         <span class="s">&quot;Undefined variable &#39;&quot;</span> + <span class="i">name</span>.<span class="i">lexeme</span> + <span class="s">&quot;&#39;.&quot;</span>);
   }
 </pre></div>
-<div class="source-file-narrow"><em>lox/Environment.java</em>, add after <em>get</em>()</div>
+<div class="source-file-narrow"><em>lox/Environment.java</em>，添加在 <em>get</em> () 之后</div>
 
-<p>The key difference between assignment and definition is that assignment is not
-<span name="new">allowed</span> to create a <em>new</em> variable. In terms of our
-implementation, that means it&rsquo;s a runtime error if the key doesn&rsquo;t already exist
-in the environment&rsquo;s variable map.</p>
+<p>赋值与定义的关键区别在于，赋值不<span name="new">允许</span>创建<em>新</em>变量。在我们的实现中，这意味着：如果环境的变量映射中还不存在这个键，就会产生运行时错误。</p>
 <aside name="new">
-<p>Unlike Python and Ruby, Lox doesn&rsquo;t do <a href="#design-note">implicit variable declaration</a>.</p>
+<p>与 Python 和 Ruby 不同，Lox 不进行<a href="#design-note">隐式变量声明</a>。</p>
 </aside>
-<p>The last thing the <code>visit()</code> method does is return the assigned value. That&rsquo;s
-because assignment is an expression that can be nested inside other expressions,
-like so:</p>
+<p><code>visit()</code> 方法所做的最后一件事是返回赋值的值。这是因为赋值是一个表达式，它可以嵌套在其他表达式中，如下所示：</p>
 <div class="codehilite"><pre><span class="k">var</span> <span class="i">a</span> = <span class="n">1</span>;
 <span class="k">print</span> <span class="i">a</span> = <span class="n">2</span>; <span class="c">// &quot;2&quot;.</span>
 </pre></div>
-<p>Our interpreter can now create, read, and modify variables. It&rsquo;s about as
-sophisticated as early <span name="basic">BASICs</span>. Global variables are
-simple, but writing a large program when any two chunks of code can accidentally
-step on each other&rsquo;s state is no fun. We want <em>local</em> variables, which means
-it&rsquo;s time for <em>scope</em>.</p>
+<p>我们的解释器现在可以创建、读取和修改变量。它与早期的 <span name="basic">BASICs</span> 一样复杂。 全局变量很简单，但是当任何两个块代码可能意外地踩到彼此的状态时，编写大型程序就没有乐趣了。我们需要 <em>局部</em> 变量，这意味着现在是 <em>作用域</em> 了。</p>
 <aside name="basic">
-<p>Maybe a little better than that. Unlike some old BASICs, Lox can handle variable
-names longer than two characters.</p>
+<p>也许比那好一点。与一些旧的 BASICs 不同，Lox 可以处理长度超过两个字符的变量名称。</p>
 </aside>
-<h2><a href="#scope" id="scope"><small>8&#8202;.&#8202;5</small>Scope</a></h2>
-<p>A <strong>scope</strong> defines a region where a name maps to a certain entity. Multiple
-scopes enable the same name to refer to different things in different contexts.
-In my house, &ldquo;Bob&rdquo; usually refers to me. But maybe in your town you know a
-different Bob. Same name, but different dudes based on where you say it.</p>
-<p><span name="lexical"><strong>Lexical scope</strong></span> (or the less commonly heard
-<strong>static scope</strong>) is a specific style of scoping where the text of the program
-itself shows where a scope begins and ends. In Lox, as in most modern languages,
-variables are lexically scoped. When you see an expression that uses some
-variable, you can figure out which variable declaration it refers to just by
-statically reading the code.</p>
+<h2><a href="#scope" id="scope"><small>8&#8202;.&#8202;5</small>作用域</a></h2>
+<p><strong>作用域</strong> 定义名称映射到特定实体的区域。多个作用域使相同的名称可以在不同的上下文中指代不同的事物。在我家，“鲍勃”通常指的是我。但也许在你所在的城镇，你认识一个不同的鲍勃。相同的名字，但根据你所说的地方不同的人。</p>
+<p><span name="lexical"><strong>词法作用域</strong></span>（或者不太常见的<strong>static 作用域</strong>）是一种特定的范围界定样式，其中程序本身的文本显示作用域的开始和结束位置。在 Lox 中，与大多数现代语言一样，变量具有词法作用域。当你看到表达式使用某个变量时，你只需通过静态读取代码就可以弄清楚它引用的是哪个变量声明。</p>
 <aside name="lexical">
-<p>&ldquo;Lexical&rdquo; comes from the Greek &ldquo;lexikos&rdquo; which means &ldquo;related to words&rdquo;. When we
-use it in programming languages, it usually means a thing you can figure out
-from source code itself without having to execute anything.</p>
-<p>Lexical scope came onto the scene with ALGOL. Earlier languages were often
-dynamically scoped. Computer scientists back then believed dynamic scope was
-faster to execute. Today, thanks to early Scheme hackers, we know that isn&rsquo;t
-true. If anything, it&rsquo;s the opposite.</p>
-<p>Dynamic scope for variables lives on in some corners. Emacs Lisp defaults to
-dynamic scope for variables. The <a href="http://clojuredocs.org/clojure.core/binding"><code>binding</code></a> macro in Clojure provides
-it. The widely disliked <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/with"><code>with</code> statement</a> in JavaScript turns properties
-on an object into dynamically scoped variables.</p>
+<p>“Lexical”源自希腊语“lexikos”，意思是“与单词相关”。当我们在编程语言中使用它时，它通常意味着你可以从源代码本身中弄清楚而无需执行任何操作。</p>
+<p>词法作用域随 ALGOL 登场。早期语言往往采用动态作用域。当时的计算机科学家认为，动态作用域执行得更快。今天，多亏了早期的 Scheme 开发者，我们知道事实并非如此。真要比较的话，恰恰相反。</p>
+<p>变量的动态作用域存在于某些角落。 Emacs Lisp 默认变量为动态作用域。 Clojure 中的 <a href="http://clojuredocs.org/clojure.core/binding"><code>binding</code></a> 宏提供了它。 JavaScript 中广泛不受欢迎的 <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/with"><code>with</code> 语句</a> 将对象上的属性转换为动态作用域变量。</p>
 </aside>
-<p>For example:</p>
+<p>例如：</p>
 <div class="codehilite"><pre>{
   <span class="k">var</span> <span class="i">a</span> = <span class="s">&quot;first&quot;</span>;
   <span class="k">print</span> <span class="i">a</span>; <span class="c">// &quot;first&quot;.</span>
@@ -1137,13 +766,8 @@ on an object into dynamically scoped variables.</p>
   <span class="k">print</span> <span class="i">a</span>; <span class="c">// &quot;second&quot;.</span>
 }
 </pre></div>
-<p>Here, we have two blocks with a variable <code>a</code> declared in each of them. You and
-I can tell just from looking at the code that the use of <code>a</code> in the first
-<code>print</code> statement refers to the first <code>a</code>, and the second one refers to the
-second.</p><img src="image/statements-and-state/blocks.png" alt="An environment for each 'a'." />
-<p>This is in contrast to <strong>dynamic scope</strong> where you don&rsquo;t know what a name refers
-to until you execute the code. Lox doesn&rsquo;t have dynamically scoped <em>variables</em>,
-but methods and fields on objects are dynamically scoped.</p>
+<p>这里有两个块，每个块都声明了一个变量 <code>a</code>。只看代码，你我就能判断，第一次使用的 <code>a</code>（位于第一个 <code>print</code> 语句中）引用第一个 <code>a</code>，第二次则引用第二个。</p><img src="image/statements-and-state/blocks.png" alt="每个“a”都有一个环境。" />
+<p>这与<strong>动态作用域</strong>不同。在动态作用域中，只有执行代码时，才知道名称引用什么。Lox 没有动态作用域的<em>变量</em>，但对象的方法和字段采用动态作用域。</p>
 <div class="codehilite"><pre><span class="k">class</span> <span class="t">Saxophone</span> {
   <span class="i">play</span>() {
     <span class="k">print</span> <span class="s">&quot;Careless Whisper&quot;</span>;
@@ -1160,37 +784,25 @@ but methods and fields on objects are dynamically scoped.</p>
   <span class="i">thing</span>.<span class="i">play</span>();
 }
 </pre></div>
-<p>When <code>playIt()</code> calls <code>thing.play()</code>, we don&rsquo;t know if we&rsquo;re about to hear
-&ldquo;Careless Whisper&rdquo; or &ldquo;Fore!&rdquo; It depends on whether you pass a Saxophone or a
-GolfClub to the function, and we don&rsquo;t know that until runtime.</p>
-<p>Scope and environments are close cousins. The former is the theoretical concept,
-and the latter is the machinery that implements it. As our interpreter works its
-way through code, syntax tree nodes that affect scope will change the
-environment. In a C-ish syntax like Lox&rsquo;s, scope is controlled by curly-braced
-blocks. (That&rsquo;s why we call it <strong>block scope</strong>.)</p>
+<p>当 <code>playIt()</code> 调用 <code>thing.play()</code> 时，我们不知道会听到“Careless Whisper”还是“Fore!”。这取决于传给函数的是 Saxophone 还是 GolfClub，而运行时之前我们并不知道。</p>
+<p>作用域和环境是近亲。前者是理论概念，后者是实现它的机制。当我们的解释器通过代码工作时，影响作用域的语法树节点将更改环境。在像 Lox 这样的 C 风格的语法中，作用域由大括号块控制。 （这就是为什么我们称之为<strong>区块作用域</strong>。）</p>
 <div class="codehilite"><pre>{
   <span class="k">var</span> <span class="i">a</span> = <span class="s">&quot;in block&quot;</span>;
 }
 <span class="k">print</span> <span class="i">a</span>; <span class="c">// Error! No more &quot;a&quot;.</span>
 </pre></div>
-<p>The beginning of a block introduces a new local scope, and that scope ends when
-execution passes the closing <code>}</code>. Any variables declared inside the block
-disappear.</p>
-<h3><a href="#nesting-and-shadowing" id="nesting-and-shadowing"><small>8&#8202;.&#8202;5&#8202;.&#8202;1</small>Nesting and shadowing</a></h3>
-<p>A first cut at implementing block scope might work like this:</p>
+<p>块的开头引入了新的局部作用域，并且当执行通过结束 <code>}</code> 时，作用域结束。块内声明的任何变量都会消失。</p>
+<h3><a href="#nesting-and-shadowing" id="nesting-and-shadowing"><small>8&#8202;.&#8202;5&#8202;.&#8202;1</small>嵌套与遮蔽</a></h3>
+<p>实现块作用域的第一次切割可能会像这样工作：</p>
 <ol>
 <li>
-<p>As we visit each statement inside the block, keep track of any variables
-declared.</p>
+<p>当我们访问块内的每个语句时，请跟踪声明的任何变量。</p>
 </li>
 <li>
-<p>After the last statement is executed, tell the environment to delete all of
-those variables.</p>
+<p>最后一个语句执行后，告诉环境删除所有这些变量。</p>
 </li>
 </ol>
-<p>That would work for the previous example. But remember, one motivation for
-local scope is encapsulation<span class="em">&mdash;</span>a block of code in one corner of the program
-shouldn&rsquo;t interfere with some other block. Check this out:</p>
+<p>这适用于前面的示例。但请记住，局部作用域的一个动机是封装<span class="em">——</span>程序某个角落的代码块不应干扰其他块。看看这个：</p>
 <div class="codehilite"><pre><span class="c">// How loud?</span>
 <span class="k">var</span> <span class="i">volume</span> = <span class="n">11</span>;
 
@@ -1203,59 +815,32 @@ shouldn&rsquo;t interfere with some other block. Check this out:</p>
   <span class="k">print</span> <span class="i">volume</span>;
 }
 </pre></div>
-<p>Look at the block where we calculate the volume of the cuboid using a local
-declaration of <code>volume</code>. After the block exits, the interpreter will delete the
-<em>global</em> <code>volume</code> variable. That ain&rsquo;t right. When we exit the block, we should
-remove any variables declared inside the block, but if there is a variable with
-the same name declared outside of the block, <em>that&rsquo;s a different variable</em>. It
-shouldn&rsquo;t get touched.</p>
-<p>When a local variable has the same name as a variable in an enclosing scope, it
-<strong>shadows</strong> the outer one. Code inside the block can&rsquo;t see it any more<span class="em">&mdash;</span>it is
-hidden in the &ldquo;shadow&rdquo; cast by the inner one<span class="em">&mdash;</span>but it&rsquo;s still there.</p>
-<p>When we enter a new block scope, we need to preserve variables defined in outer
-scopes so they are still around when we exit the inner block. We do that by
-defining a fresh environment for each block containing only the variables
-defined in that scope. When we exit the block, we discard its environment and
-restore the previous one.</p>
-<p>We also need to handle enclosing variables that are <em>not</em> shadowed.</p>
+<p>看一下我们使用 <code>volume</code> 声明的局部计算长方体体积的块。块退出后，解释器将删除 <em>全局</em> <code>volume</code> 变量。这是不对的。当我们退出块时，我们应该删除块内声明的所有变量，但如果在块外声明有一个同名的变量，<em>那就是一个不同的变量</em>。它不应该被触及。</p>
+<p>当局部变量与外围作用域中的变量同名时，它会<strong>隐藏</strong>外部变量。块内的代码再也看不到它<span class="em">——</span>它隐藏在内部块投射的“遮蔽”中<span class="em">——</span>但它仍然存在。</p>
+<p>当我们进入新块作用域时，我们需要保留外部作用域中定义的变量，以便当我们退出内部块时它们仍然存在。我们通过为每个仅包含作用域中定义的变量的块定义一个新的环境来实现这一点。当我们退出该块时，我们丢弃它的环境并恢复前一个。</p>
+<p>我们还需要处理外围作用域中<em>未</em>被遮蔽的变量。</p>
 <div class="codehilite"><pre><span class="k">var</span> <span class="i">global</span> = <span class="s">&quot;outside&quot;</span>;
 {
   <span class="k">var</span> <span class="i">local</span> = <span class="s">&quot;inside&quot;</span>;
   <span class="k">print</span> <span class="i">global</span> + <span class="i">local</span>;
 }
 </pre></div>
-<p>Here, <code>global</code> lives in the outer global environment and <code>local</code> is defined
-inside the block&rsquo;s environment. In that <code>print</code> statement, both of those
-variables are in scope. In order to find them, the interpreter must search not
-only the current innermost environment, but also any enclosing ones.</p>
-<p>We implement this by <span name="cactus">chaining</span> the environments
-together. Each environment has a reference to the environment of the immediately
-enclosing scope. When we look up a variable, we walk that chain from innermost
-out until we find the variable. Starting at the inner scope is how we make local
-variables shadow outer ones.</p><img src="image/statements-and-state/chaining.png" alt="Environments for each scope, linked together." />
+<p>这里，<code>global</code> 位于外层的全局环境中，<code>local</code> 则在块的环境中定义。在 <code>print</code> 语句处，这两个变量都在作用域内。为了找到它们，解释器既要搜索当前最内层的环境，也要搜索所有外围环境。</p>
+<p>我们通过把环境<span name="cactus">串联</span>起来实现这一点。每个环境都引用其直接外层作用域的环境。查找变量时，我们沿着这条链从最内层向外查找，直到找到变量。从内层作用域开始查找，就能让局部变量遮蔽外层变量。</p><img src="image/statements-and-state/chaining.png" alt="各个作用域的环境，相互连接。" />
 <aside name="cactus">
-<p>While the interpreter is running, the environments form a linear list of
-objects, but consider the full set of environments created during the entire
-execution. An outer scope may have multiple blocks nested within it, and each
-will point to the outer one, giving a tree-like structure, though only one path
-through the tree exists at a time.</p>
-<p>The boring name for this is a <a href="https://en.wikipedia.org/wiki/Parent_pointer_tree"><strong>parent-pointer tree</strong></a>, but I
-much prefer the evocative <strong>cactus stack</strong>.</p><img class="above" src="image/statements-and-state/cactus.png" alt="Each branch points to its parent. The root is global scope." />
+<p>当解释器运行时，环境形成对象的线性列表，但请考虑在整个执行期间创建的完整环境集。外部作用域可能有多个嵌套在其中的块，并且每个块都将指向外部块，从而提供一种树状结构，尽管一次只有一条穿过树的路径存在。</p>
+<p>这个无聊的名字是<a href="https://en.wikipedia.org/wiki/Parent_pointer_tree"><strong>parent-指针树</strong></a>，但我更喜欢令人回味的<strong>仙人掌栈</strong>。</p><img class="above" src="image/statements-and-state/cactus.png" alt="每个分支都指向父分支。根是全局作用域。" />
 </aside>
-<p>Before we add block syntax to the grammar, we&rsquo;ll beef up our Environment class
-with support for this nesting. First, we give each environment a reference to
-its enclosing one.</p>
+<p>在将块语法添加到文法之前，我们将通过对此嵌套的支持来增强 Environment 类。首先，我们为每个环境提供对其外围引用的引用。</p>
 <div class="codehilite"><pre class="insert-before">class Environment {
-</pre><div class="source-file"><em>lox/Environment.java</em><br>
-in class <em>Environment</em></div>
+</pre><div class="source-file"><em>lox/Environment.java</em><br> 类 <em>Environment</em></div>
 <pre class="insert">  <span class="k">final</span> <span class="t">Environment</span> <span class="i">enclosing</span>;
 </pre><pre class="insert-after">  private final Map&lt;String, Object&gt; values = new HashMap&lt;&gt;();
 </pre></div>
-<div class="source-file-narrow"><em>lox/Environment.java</em>, in class <em>Environment</em></div>
+<div class="source-file-narrow"><em>lox/Environment.java</em>，<em>Environment</em> 类</div>
 
-<p>This field needs to be initialized, so we add a couple of constructors.</p>
-<div class="codehilite"><div class="source-file"><em>lox/Environment.java</em><br>
-in class <em>Environment</em></div>
+<p>这个字段需要初始化，所以我们添加了几个构造函数。</p>
+<div class="codehilite"><div class="source-file"><em>lox/Environment.java</em><br> 类 <em>Environment</em></div>
 <pre>  <span class="t">Environment</span>() {
     <span class="i">enclosing</span> = <span class="k">null</span>;
   }
@@ -1264,19 +849,13 @@ in class <em>Environment</em></div>
     <span class="k">this</span>.<span class="i">enclosing</span> = <span class="i">enclosing</span>;
   }
 </pre></div>
-<div class="source-file-narrow"><em>lox/Environment.java</em>, in class <em>Environment</em></div>
+<div class="source-file-narrow"><em>lox/Environment.java</em>，<em>Environment</em> 类</div>
 
-<p>The no-argument constructor is for the global scope&rsquo;s environment, which ends
-the chain. The other constructor creates a new local scope nested inside the
-given outer one.</p>
-<p>We don&rsquo;t have to touch the <code>define()</code> method<span class="em">&mdash;</span>a new variable is always
-declared in the current innermost scope. But variable lookup and assignment work
-with existing variables and they need to walk the chain to find them. First,
-lookup:</p>
+<p>无实参构造函数用于全局作用域的环境，它是这条链的终点。另一个构造函数会创建一个新的局部作用域，嵌套在给定的外层作用域内。</p>
+<p>我们不必触及 <code>define()</code> 方法<span class="em">——</span>新变量总是在当前最里面的作用域中声明。但是变量查找和赋值适用于现有变量，并且需要遍历链来查找它们。首先，查找：</p>
 <div class="codehilite"><pre class="insert-before">      return values.get(name.lexeme);
     }
-</pre><div class="source-file"><em>lox/Environment.java</em><br>
-in <em>get</em>()</div>
+</pre><div class="source-file"><em>lox/Environment.java</em> <br> 在 <em>get</em> ()</div>
 <pre class="insert">
 
     <span class="k">if</span> (<span class="i">enclosing</span> != <span class="k">null</span>) <span class="k">return</span> <span class="i">enclosing</span>.<span class="i">get</span>(<span class="i">name</span>);
@@ -1285,24 +864,18 @@ in <em>get</em>()</div>
     throw new RuntimeError(name,
         &quot;Undefined variable '&quot; + name.lexeme + &quot;'.&quot;);
 </pre></div>
-<div class="source-file-narrow"><em>lox/Environment.java</em>, in <em>get</em>()</div>
+<div class="source-file-narrow"><em>lox/Environment.java</em>，在 <em>get</em> ()</div>
 
-<p>If the variable isn&rsquo;t found in this environment, we simply try the enclosing
-one. That in turn does the same thing <span name="recurse">recursively</span>,
-so this will ultimately walk the entire chain. If we reach an environment with
-no enclosing one and still don&rsquo;t find the variable, then we give up and report
-an error as before.</p>
-<p>Assignment works the same way.</p>
+<p>如果在当前环境中找不到变量，就尝试在外围环境中查找。外围环境又会<span name="recurse">递归地</span>做同样的事情，因此最终会遍历整条环境链。如果已经到达没有外围环境的环境，却仍未找到变量，就放弃查找，并像之前一样报告错误。</p>
+<p>赋值的工作方式相同。</p>
 <aside name="recurse">
-<p>It&rsquo;s likely faster to iteratively walk the chain, but I think the recursive
-solution is prettier. We&rsquo;ll do something <em>much</em> faster in clox.</p>
+<p>用迭代方式沿着链查找可能更快，但我觉得递归的写法更漂亮。在 clox 中，我们会采用<em>快得多</em>的做法。</p>
 </aside>
 <div class="codehilite"><pre class="insert-before">      values.put(name.lexeme, value);
       return;
     }
 
-</pre><div class="source-file"><em>lox/Environment.java</em><br>
-in <em>assign</em>()</div>
+</pre><div class="source-file"><em>lox/Environment.java</em> <br> 在 <em>assign</em> ()</div>
 <pre class="insert">    <span class="k">if</span> (<span class="i">enclosing</span> != <span class="k">null</span>) {
       <span class="i">enclosing</span>.<span class="i">assign</span>(<span class="i">name</span>, <span class="i">value</span>);
       <span class="k">return</span>;
@@ -1310,53 +883,43 @@ in <em>assign</em>()</div>
 
 </pre><pre class="insert-after">    throw new RuntimeError(name,
 </pre></div>
-<div class="source-file-narrow"><em>lox/Environment.java</em>, in <em>assign</em>()</div>
+<div class="source-file-narrow"><em>lox/Environment.java</em>，在 <em>assign</em> ()</div>
 
-<p>Again, if the variable isn&rsquo;t in this environment, it checks the outer one,
-recursively.</p>
-<h3><a href="#block-syntax-and-semantics" id="block-syntax-and-semantics"><small>8&#8202;.&#8202;5&#8202;.&#8202;2</small>Block syntax and semantics</a></h3>
-<p>Now that Environments nest, we&rsquo;re ready to add blocks to the language. Behold
-the grammar:</p>
+<p>同样，如果变量不在这个环境中，它会递归地检查外部变量。</p>
+<h3><a href="#block-syntax-and-semantics" id="block-syntax-and-semantics"><small>8&#8202;.&#8202;5&#8202;.&#8202;2</small>块的语法与语义</a></h3>
+<p>现在环境嵌套完毕，我们准备向该语言添加块。看文法：</p>
 <div class="codehilite"><pre><span class="i">statement</span>      → <span class="i">exprStmt</span>
                | <span class="i">printStmt</span>
                | <span class="i">block</span> ;
 
 <span class="i">block</span>          → <span class="s">&quot;{&quot;</span> <span class="i">declaration</span>* <span class="s">&quot;}&quot;</span> ;
 </pre></div>
-<p>A block is a (possibly empty) series of statements or declarations surrounded by
-curly braces. A block is itself a statement and can appear anywhere a statement
-is allowed. The <span name="block-ast">syntax tree</span> node looks like this:</p>
+<p>块是一系列（可能是空的）语句或用大括号括起来的声明。块本身就是语句，并且可以出现在允许语句的任何地方。 <span name="block-ast">语法树</span> 节点如下所示：</p>
 <div class="codehilite"><pre class="insert-before">    defineAst(outputDir, &quot;Stmt&quot;, Arrays.asList(
-</pre><div class="source-file"><em>tool/GenerateAst.java</em><br>
-in <em>main</em>()</div>
+</pre><div class="source-file"><em>tool/GenerateAst.java</em> <br> 在 <em>main</em> ()</div>
 <pre class="insert">      <span class="s">&quot;Block      : List&lt;Stmt&gt; statements&quot;</span>,
 </pre><pre class="insert-after">      &quot;Expression : Expr expression&quot;,
 </pre></div>
-<div class="source-file-narrow"><em>tool/GenerateAst.java</em>, in <em>main</em>()</div>
+<div class="source-file-narrow"><em>tool/GenerateAst.java</em>，在 <em>main</em> ()</div>
 
 <aside name="block-ast">
-<p>The generated code for the new node is in <a href="appendix-ii.html#block-statement">Appendix II</a>.</p>
+<p>新节点生成的代码位于<a href="appendix-ii.html#block-statement">附录 II</a>中。</p>
 </aside>
-<p><span name="generate">It</span> contains the list of statements that are inside
-the block. Parsing is straightforward. Like other statements, we detect the
-beginning of a block by its leading token<span class="em">&mdash;</span>in this case the <code>{</code>. In the
-<code>statement()</code> method, we add:</p>
+<p><span name="generate">它</span>包含块内的语句列表。语法分析很直接。与其他语句一样，我们通过起始词法单元检测块的开始<span class="em">——</span>这里就是 <code>{</code>。在 <code>statement()</code> 方法中，加入：</p>
 <aside name="generate">
-<p>As always, don&rsquo;t forget to run &ldquo;GenerateAst.java&rdquo;.</p>
+<p>一如既往，不要忘记运行“GenerateAst.java”。</p>
 </aside>
 <div class="codehilite"><pre class="insert-before">    if (match(PRINT)) return printStatement();
-</pre><div class="source-file"><em>lox/Parser.java</em><br>
-in <em>statement</em>()</div>
+</pre><div class="source-file"><em>lox/Parser.java</em> <br> 在 <em>statement</em> ()</div>
 <pre class="insert">    <span class="k">if</span> (<span class="i">match</span>(<span class="i">LEFT_BRACE</span>)) <span class="k">return</span> <span class="k">new</span> <span class="t">Stmt</span>.<span class="t">Block</span>(<span class="i">block</span>());
 </pre><pre class="insert-after">
 
     return expressionStatement();
 </pre></div>
-<div class="source-file-narrow"><em>lox/Parser.java</em>, in <em>statement</em>()</div>
+<div class="source-file-narrow"><em>lox/Parser.java</em>，在 <em>statement</em> ()</div>
 
-<p>All the real work happens here:</p>
-<div class="codehilite"><div class="source-file"><em>lox/Parser.java</em><br>
-add after <em>expressionStatement</em>()</div>
+<p>所有真正的工作都发生在这里：</p>
+<div class="codehilite"><div class="source-file"><em>lox/Parser.java</em> <br>在<em>expressionStatement</em> ()后添加</div>
 <pre>  <span class="k">private</span> <span class="t">List</span>&lt;<span class="t">Stmt</span>&gt; <span class="i">block</span>() {
     <span class="t">List</span>&lt;<span class="t">Stmt</span>&gt; <span class="i">statements</span> = <span class="k">new</span> <span class="t">ArrayList</span>&lt;&gt;();
 
@@ -1368,34 +931,24 @@ add after <em>expressionStatement</em>()</div>
     <span class="k">return</span> <span class="i">statements</span>;
   }
 </pre></div>
-<div class="source-file-narrow"><em>lox/Parser.java</em>, add after <em>expressionStatement</em>()</div>
+<div class="source-file-narrow"><em>lox/Parser.java</em>，添加在 <em>expressionStatement</em> () 之后</div>
 
-<p>We <span name="list">create</span> an empty list and then parse statements and
-add them to the list until we reach the end of the block, marked by the closing
-<code>}</code>. Note that the loop also has an explicit check for <code>isAtEnd()</code>. We have to
-be careful to avoid infinite loops, even when parsing invalid code. If the user
-forgets a closing <code>}</code>, the parser needs to not get stuck.</p>
+<p>我们<span name="list">创建</span>一个空列表，然后解析语句并将它们添加到列表中，直到到达块的末尾，以结束 <code>}</code> 为标记。请注意，该循环还对 <code>isAtEnd()</code> 进行显式检查。我们必须小心避免无限循环，即使语法分析无效代码也是如此。如果用户忘记关闭 <code>}</code>，则语法分析器需要不被卡住。</p>
 <aside name="list">
-<p>Having <code>block()</code> return the raw list of statements and leaving it to
-<code>statement()</code> to wrap the list in a Stmt.Block looks a little odd. I did it that
-way because we&rsquo;ll reuse <code>block()</code> later for parsing function bodies and we don&rsquo;t
-want that body wrapped in a Stmt.Block.</p>
+<p>让 <code>block()</code> 返回语句的原始列表并将其留给 <code>statement()</code> 将列表包装在 Stmt.Block 中看起来有点奇怪。我这样做是因为我们稍后将重用 <code>block()</code> 作为语法分析函数主体，并且我们不希望该主体包装在 Stmt.Block 中。</p>
 </aside>
-<p>That&rsquo;s it for syntax. For semantics, we add another visit method to Interpreter.</p>
-<div class="codehilite"><div class="source-file"><em>lox/Interpreter.java</em><br>
-add after <em>execute</em>()</div>
+<p>语法就是这样。对于语义，我们向 Interpreter 添加另一个访问方法。</p>
+<div class="codehilite"><div class="source-file"><em>lox/Interpreter.java</em> <br>在<em>execute</em> ()后添加</div>
 <pre>  <span class="a">@Override</span>
   <span class="k">public</span> <span class="t">Void</span> <span class="i">visitBlockStmt</span>(<span class="t">Stmt</span>.<span class="t">Block</span> <span class="i">stmt</span>) {
     <span class="i">executeBlock</span>(<span class="i">stmt</span>.<span class="i">statements</span>, <span class="k">new</span> <span class="t">Environment</span>(<span class="i">environment</span>));
     <span class="k">return</span> <span class="k">null</span>;
   }
 </pre></div>
-<div class="source-file-narrow"><em>lox/Interpreter.java</em>, add after <em>execute</em>()</div>
+<div class="source-file-narrow"><em>lox/Interpreter.java</em>，添加在 <em>execute</em> () 之后</div>
 
-<p>To execute a block, we create a new environment for the block&rsquo;s scope and pass
-it off to this other method:</p>
-<div class="codehilite"><div class="source-file"><em>lox/Interpreter.java</em><br>
-add after <em>execute</em>()</div>
+<p>为了执行一个块，我们为该块的作用域创建一个新的环境并将其传递给另一个方法：</p>
+<div class="codehilite"><div class="source-file"><em>lox/Interpreter.java</em> <br>在<em>execute</em> ()后添加</div>
 <pre>  <span class="t">void</span> <span class="i">executeBlock</span>(<span class="t">List</span>&lt;<span class="t">Stmt</span>&gt; <span class="i">statements</span>,
                     <span class="t">Environment</span> <span class="i">environment</span>) {
     <span class="t">Environment</span> <span class="i">previous</span> = <span class="k">this</span>.<span class="i">environment</span>;
@@ -1410,31 +963,16 @@ add after <em>execute</em>()</div>
     }
   }
 </pre></div>
-<div class="source-file-narrow"><em>lox/Interpreter.java</em>, add after <em>execute</em>()</div>
+<div class="source-file-narrow"><em>lox/Interpreter.java</em>，添加在 <em>execute</em> () 之后</div>
 
-<p>This new method executes a list of statements in the context of a given <span
-name="param">environment</span>. Up until now, the <code>environment</code> field in
-Interpreter always pointed to the same environment<span class="em">&mdash;</span>the global one. Now, that
-field represents the <em>current</em> environment. That&rsquo;s the environment that
-corresponds to the innermost scope containing the code to be executed.</p>
-<p>To execute code within a given scope, this method updates the interpreter&rsquo;s
-<code>environment</code> field, visits all of the statements, and then restores the
-previous value. As is always good practice in Java, it restores the previous
-environment using a finally clause. That way it gets restored even if an
-exception is thrown.</p>
+<p>这个新的方法在给定 <span
+name="param">环境</span> 的上下文中执行语句列表。到目前为止，Interpreter 中的 <code>environment</code> 字段始终指向同一个环境<span class="em">——</span>全局。现在，字段代表<em>当前</em> 环境。这就是环境对应最里面的作用域包含要执行的代码。</p>
+<p>为了在给定的作用域内执行代码，这个方法更新解释器的 <code>environment</code> 字段，访问所有语句，然后恢复以前的值。正如 Java 中一贯的良好做法，它使用 finally 子句恢复以前的环境。这样，即使抛出异常，它也会恢复。</p>
 <aside name="param">
-<p>Manually changing and restoring a mutable <code>environment</code> field feels inelegant.
-Another classic approach is to explicitly pass the environment as a parameter to
-each visit method. To &ldquo;change&rdquo; the environment, you pass a different one as you
-recurse down the tree. You don&rsquo;t have to restore the old one, since the new one
-lives on the Java stack and is implicitly discarded when the interpreter returns
-from the block&rsquo;s visit method.</p>
-<p>I considered that for jlox, but it&rsquo;s kind of tedious and verbose adding an
-environment parameter to every single visit method. To keep the book a little
-simpler, I went with the mutable field.</p>
+<p>手动更改和恢复可变的 <code>environment</code> 字段感觉不优雅。另一种经典方法是将环境作为形参显式传递给每次访问方法。要“更改”环境，你可以在递归树时传递一个不同的环境。你不必恢复旧的，因为新的位于 Java 栈上，并且当解释器从块的访问方法返回时被隐式丢弃。</p>
+<p>我考虑过 jlox，但在每次访问方法中添加环境形参有点乏味且冗长。为了使本书更简单一些，我使用了可变的字段。</p>
 </aside>
-<p>Surprisingly, that&rsquo;s all we need to do in order to fully support local
-variables, nesting, and shadowing. Go ahead and try this out:</p>
+<p>令人惊讶的是，这就是我们需要做的全部工作，以便完全支持局部变量、嵌套和遮蔽。继续尝试一下：</p>
 <div class="codehilite"><pre><span class="k">var</span> <span class="i">a</span> = <span class="s">&quot;global a&quot;</span>;
 <span class="k">var</span> <span class="i">b</span> = <span class="s">&quot;global b&quot;</span>;
 <span class="k">var</span> <span class="i">c</span> = <span class="s">&quot;global c&quot;</span>;
@@ -1455,23 +993,15 @@ variables, nesting, and shadowing. Go ahead and try this out:</p>
 <span class="k">print</span> <span class="i">b</span>;
 <span class="k">print</span> <span class="i">c</span>;
 </pre></div>
-<p>Our little interpreter can remember things now. We are inching closer to
-something resembling a full-featured programming language.</p>
+<p>我们的小解释器现在可以记住事情了。我们正在慢慢接近一种功能齐全的编程语言。</p>
 <div class="challenges">
-<h2><a href="#challenges" id="challenges">Challenges</a></h2>
+<h2><a href="#challenges" id="challenges">练习</a></h2>
 <ol>
 <li>
-<p>The REPL no longer supports entering a single expression and automatically
-printing its result value. That&rsquo;s a drag. Add support to the REPL to let
-users type in both statements and expressions. If they enter a statement,
-execute it. If they enter an expression, evaluate it and display the result
-value.</p>
+<p>REPL 不再支持输入单个表达式并自动打印其结果值。这是一个拖累。添加对 REPL 的支持，以允许用户同时输入语句和表达式。如果他们输入语句，则执行它。如果他们输入表达式，则对其进行求值并显示结果值。</p>
 </li>
 <li>
-<p>Maybe you want Lox to be a little more explicit about variable
-initialization. Instead of implicitly initializing variables to <code>nil</code>, make
-it a runtime error to access a variable that has not been initialized or
-assigned to, as in:</p>
+<p>也许你希望 Lox 对变量初始化的要求更明确一些。不要隐式地将变量初始化为 <code>nil</code>；对于尚未初始化或赋值的变量，一旦访问就报运行时错误，例如：</p>
 <div class="codehilite"><pre><span class="c">// No initializers.</span>
 <span class="k">var</span> <span class="i">a</span>;
 <span class="k">var</span> <span class="i">b</span>;
@@ -1483,128 +1013,68 @@ assigned to, as in:</p>
 </pre></div>
 </li>
 <li>
-<p>What does the following program do?</p>
+<p>下面的程序有什么作用？</p>
 <div class="codehilite"><pre><span class="k">var</span> <span class="i">a</span> = <span class="n">1</span>;
 {
   <span class="k">var</span> <span class="i">a</span> = <span class="i">a</span> + <span class="n">2</span>;
   <span class="k">print</span> <span class="i">a</span>;
 }
 </pre></div>
-<p>What did you <em>expect</em> it to do? Is it what you think it should do? What
-does analogous code in other languages you are familiar with do? What do
-you think users will expect this to do?</p>
+<p>你<em>期望</em>它做什么？这是你认为应该做的吗？你熟悉的其他语言中的类似代码会做什么？你认为用户会期望这样做做什么？</p>
 </li>
 </ol>
 </div>
 <div class="design-note">
-<h2><a href="#design-note" id="design-note">Design Note: Implicit Variable Declaration</a></h2>
-<p>Lox has distinct syntax for declaring a new variable and assigning to an
-existing one. Some languages collapse those to only assignment syntax. Assigning
-to a non-existent variable automatically brings it into being. This is called
-<strong>implicit variable declaration</strong> and exists in Python, Ruby, and CoffeeScript,
-among others. JavaScript has an explicit syntax to declare variables, but can
-also create new variables on assignment. Visual Basic has <a href="https://msdn.microsoft.com/en-us/library/xe53dz5w(v=vs.100).aspx">an option to enable
-or disable implicit variables</a>.</p>
-<p>When the same syntax can assign or create a variable, each language must decide
-what happens when it isn&rsquo;t clear about which behavior the user intends. In
-particular, each language must choose how implicit declaration interacts with
-shadowing, and which scope an implicitly declared variable goes into.</p>
+<h2><a href="#design-note" id="design-note">设计札记：隐式变量声明</a></h2>
+<p>Lox 具有不同的语法用于声明新变量并赋值给现有变量。有些语言将它们折叠为仅赋值语法。赋值给一个不存在的变量会自动使其生成。这称为<strong>隐式变量声明</strong>，存在于 Python、Ruby 和 CoffeeScript 等中。 JavaScript 有一个显式的语法来声明变量，但也可以在赋值时创建新变量。 Visual Basic 有<a href="https://msdn.microsoft.com/en-us/library/xe53dz5w(v=vs.100).aspx">启用或禁用隐式变量的选项</a>。</p>
+<p>当同一种语法既可以赋值、又可以创建变量时，每门语言都必须决定：如果用户想做哪一种操作并不明确，应该如何处理。尤其要决定隐式声明与遮蔽如何相互作用，以及隐式声明的变量属于哪个作用域。</p>
 <ul>
 <li>
-<p>In Python, assignment always creates a variable in the current function&rsquo;s
-scope, even if there is a variable with the same name declared outside of
-the function.</p>
+<p>在 Python 中，赋值总是在当前函数的作用域中创建一个变量，即使在函数之外声明了一个同名的变量。</p>
 </li>
 <li>
-<p>Ruby avoids some ambiguity by having different naming rules for local and
-global variables. However, blocks in Ruby (which are more like closures than
-like &ldquo;blocks&rdquo; in C) have their own scope, so it still has the problem.
-Assignment in Ruby assigns to an existing variable outside of the current
-block if there is one with the same name. Otherwise, it creates a new
-variable in the current block&rsquo;s scope.</p>
+<p>Ruby 通过为局部和全局变量采用不同的命名规则来避免一些歧义。然而，Ruby 中的块（更像是闭包，而不是 C 中的“块”）有自己的作用域，所以它仍然存在问题。如果存在同名变量，则 Ruby 中的赋值会赋值给当前块外部的现有变量。否则，它会在当前块的作用域中创建一个新变量。</p>
 </li>
 <li>
-<p>CoffeeScript, which takes after Ruby in many ways, is similar. It explicitly
-disallows shadowing by saying that assignment always assigns to a variable
-in an outer scope if there is one, all the way up to the outermost global
-scope. Otherwise, it creates the variable in the current function scope.</p>
+<p>CoffeeScript 在很多方面都与 Ruby 相似。它明确禁止遮蔽，表示赋值总是赋值给外部作用域中的变量（如果有的话），一直到最外部的全局作用域。否则，它在当前函数作用域中创建变量。</p>
 </li>
 <li>
-<p>In JavaScript, assignment modifies an existing variable in any enclosing
-scope, if found. If not, it implicitly creates a new variable in the
-<em>global</em> scope.</p>
+<p>在 JavaScript 中，如果在某个外围作用域找到了已有变量，赋值就会修改它。如果找不到，就会在<em>全局</em>作用域中隐式创建一个新变量。</p>
 </li>
 </ul>
-<p>The main advantage to implicit declaration is simplicity. There&rsquo;s less syntax
-and no &ldquo;declaration&rdquo; concept to learn. Users can just start assigning stuff and
-the language figures it out.</p>
-<p>Older, statically typed languages like C benefit from explicit declaration
-because they give the user a place to tell the compiler what type each variable
-has and how much storage to allocate for it. In a dynamically typed,
-garbage-collected language, that isn&rsquo;t really necessary, so you can get away
-with making declarations implicit. It feels a little more &ldquo;scripty&rdquo;, more &ldquo;you
-know what I mean&rdquo;.</p>
-<p>But is that a good idea? Implicit declaration has some problems.</p>
+<p>隐式声明的主要优势是简单：语法更少，也不需要学习“声明”这个概念。用户可以直接开始赋值，语言会自行处理。</p>
+<p>对于 C 之类较早出现的静态类型语言，显式声明很有用，因为它让用户有地方告诉编译器，每个变量是什么类型，以及需要为它分配多少存储空间。而在具有动态类型和垃圾回收的语言中，这并非必需，因此可以采用隐式声明。这种做法感觉更像“脚本”，更有一种“你明白我的意思”的味道。</p>
+<p>但这是个好主意吗？隐式声明存在一些问题。</p>
 <ul>
 <li>
-<p>A user may intend to assign to an existing variable, but may have misspelled
-it. The interpreter doesn&rsquo;t know that, so it goes ahead and silently creates
-some new variable and the variable the user wanted to assign to still has
-its old value. This is particularly heinous in JavaScript where a typo will
-create a <em>global</em> variable, which may in turn interfere with other code.</p>
+<p>用户可能想给已有变量赋值，却拼错了名称。解释器不知道这一点，就悄悄创建了新变量，而用户想赋值的变量仍保留旧值。在 JavaScript 中，这尤其糟糕，因为拼写错误会创建一个<em>全局</em>变量，进而可能干扰其他代码。</p>
 </li>
 <li>
-<p>JS, Ruby, and CoffeeScript use the presence of an existing variable with the
-same name<span class="em">&mdash;</span>even in an outer scope<span class="em">&mdash;</span>to determine whether or not an
-assignment creates a new variable or assigns to an existing one. That means
-adding a new variable in a surrounding scope can change the meaning of
-existing code. What was once a local variable may silently turn into an
-assignment to that new outer variable.</p>
+<p>JS、Ruby 和 CoffeeScript 根据是否已经存在同名变量<span class="em">——</span>哪怕是在外层作用域中<span class="em">——</span>来决定赋值是创建新变量，还是给已有变量赋值。这意味着，在外围作用域添加新变量，可能改变已有代码的含义。原本的局部变量可能悄然变成对这个新外层变量的赋值。</p>
 </li>
 <li>
-<p>In Python, you may <em>want</em> to assign to some variable outside of the current
-function instead of creating a new variable in the current one, but you
-can&rsquo;t.</p>
+<p>在 Python 中，你可能<em>想</em>给当前函数之外的某个变量赋值，而不是在当前函数中创建新变量，但你做不到。</p>
 </li>
 </ul>
-<p>Over time, the languages I know with implicit variable declaration ended up
-adding more features and complexity to deal with these problems.</p>
+<p>随着时间的推移，我所知道的带有隐式变量声明的语言最终增加了更多的功能和复杂性来处理这些问题。</p>
 <ul>
 <li>
-<p>Implicit declaration of global variables in JavaScript is universally
-considered a mistake today. &ldquo;Strict mode&rdquo; disables it and makes it a compile
-error.</p>
+<p>今天，在 JavaScript 中隐式声明全局变量被普遍认为是一个错误。 “严格模式”会禁用它并使其成为编译错误。</p>
 </li>
 <li>
-<p>Python added a <code>global</code> statement to let you explicitly assign to a global
-variable from within a function. Later, as functional programming and nested
-functions became more popular, they added a similar <code>nonlocal</code> statement to
-assign to variables in enclosing functions.</p>
+<p>Python 添加了 <code>global</code> 语句，以便你可以从函数中显式赋值给全局变量。后来，随着函数式编程和嵌套函数变得越来越流行，他们添加了类似的 <code>nonlocal</code> 语句来给外围函数中的变量赋值。</p>
 </li>
 <li>
-<p>Ruby extended its block syntax to allow declaring certain variables to be
-explicitly local to the block even if the same name exists in an outer
-scope.</p>
+<p>Ruby 扩展了其块语法，以允许将某些变量显式声明为局部到该块，即使外部作用域中存在相同的名称。</p>
 </li>
 </ul>
-<p>Given those, I think the simplicity argument is mostly lost. There is an
-argument that implicit declaration is the right <em>default</em> but I personally find
-that less compelling.</p>
-<p>My opinion is that implicit declaration made sense in years past when most
-scripting languages were heavily imperative and code was pretty flat. As
-programmers have gotten more comfortable with deep nesting, functional
-programming, and closures, it&rsquo;s become much more common to want access to
-variables in outer scopes. That makes it more likely that users will run into
-the tricky cases where it&rsquo;s not clear whether they intend their assignment to
-create a new variable or reuse a surrounding one.</p>
-<p>So I prefer explicitly declaring variables, which is why Lox requires it.</p>
+<p>考虑到这些，我认为简单性这个理由基本已经不成立了。也有人主张，隐式声明是正确的<em>默认做法</em>，但我个人觉得这种说法没那么有说服力。</p>
+<p>我认为，在过去，大多数脚本语言以命令式编程为主、代码结构比较平坦时，隐式声明有其道理。随着程序员越来越熟悉深层嵌套、函数式编程和闭包，访问外层作用域变量的需求也变得更常见。这使用户更容易遇到棘手的情况：无法判断一次赋值是想创建新变量，还是复用外围的变量。</p>
+<p>所以我更喜欢显式声明变量，这就是 Lox 需要它的原因。</p>
 </div>
 
 <footer>
-<a href="control-flow.html" class="next">
-  Next Chapter: &ldquo;Control Flow&rdquo; &rarr;
-</a>
-Handcrafted by Robert Nystrom&ensp;&mdash;&ensp;<a href="https://github.com/munificent/craftinginterpreters/blob/master/LICENSE" target="_blank">&copy; 2015&hairsp;&ndash;&hairsp;2021</a>
+<a href="control-flow.html" class="next">   下一章： “控制流” → </a> 由 Robert Nystrom 精心编写 — <a href="https://github.com/munificent/craftinginterpreters/blob/master/LICENSE" target="_blank">© 2015 – 2021</a>
 </footer>
 </article>
 

@@ -1,0 +1,703 @@
+{
+  "version": 1,
+  "page": "contents.html",
+  "source_revision": "4a840f70f69c6ddd17cfef4f6964f8e1bcd8c3d4",
+  "units": [
+    {
+      "source": "Table of Contents · Crafting Interpreters",
+      "translation": "目录 · 手写解释器",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§ Table of Contents§2§",
+      "translation": "§0§§1§目录§2§",
+      "placeholders": [
+        "<a href=\"#top\">",
+        "<small>&nbsp;</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Welcome§2§",
+      "translation": "§0§§1§欢迎§2§",
+      "placeholders": [
+        "<a href=\"#welcome\">",
+        "<small>I</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§A Tree-Walk Interpreter§2§",
+      "translation": "§0§§1§树遍历解释器§2§",
+      "placeholders": [
+        "<a href=\"#a-tree-walk-interpreter\">",
+        "<small>II</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§A Bytecode Virtual Machine§2§",
+      "translation": "§0§§1§字节码虚拟机§2§",
+      "placeholders": [
+        "<a href=\"#a-bytecode-virtual-machine\">",
+        "<small>III</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Backmatter§2§",
+      "translation": "§0§§1§书末资料§2§",
+      "placeholders": [
+        "<a href=\"#backmatter\">",
+        "<small>&#10087;</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§← Previous§1§         §2§↑ Up§3§         §4§Next →§5§",
+      "translation": "§0§← 上一页§1§ §2§↑ 首页§3§ §4§下一页 →§5§",
+      "placeholders": [
+        "<a href=\"acknowledgements.html\" title=\"Acknowledgements\" class=\"left\">",
+        "</a>",
+        "<a href=\"index.html\" title=\"Crafting Interpreters\">",
+        "</a>",
+        "<a href=\"welcome.html\" title=\"Welcome\" class=\"right\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Table of Contents§2§",
+      "translation": "§0§§1§目录§2§",
+      "placeholders": [
+        "<a href=\"#top\">",
+        "<small>&nbsp;</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Welcome§2§",
+      "translation": "§0§§1§欢迎§2§",
+      "placeholders": [
+        "<a href=\"#welcome\">",
+        "<small>I</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§A Tree-Walk Interpreter§2§",
+      "translation": "§0§§1§树遍历解释器§2§",
+      "placeholders": [
+        "<a href=\"#a-tree-walk-interpreter\">",
+        "<small>II</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§A Bytecode Virtual Machine§2§",
+      "translation": "§0§§1§字节码虚拟机§2§",
+      "placeholders": [
+        "<a href=\"#a-bytecode-virtual-machine\">",
+        "<small>III</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Backmatter§2§",
+      "translation": "§0§§1§书末资料§2§",
+      "placeholders": [
+        "<a href=\"#backmatter\">",
+        "<small>&#10087;</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§← Previous§1§         §2§↑ Up§3§         §4§Next →§5§",
+      "translation": "§0§← 上一页§1§ §2§↑ 首页§3§ §4§下一页 →§5§",
+      "placeholders": [
+        "<a href=\"acknowledgements.html\" title=\"Acknowledgements\" class=\"left\">",
+        "</a>",
+        "<a href=\"index.html\" title=\"Crafting Interpreters\">",
+        "</a>",
+        "<a href=\"welcome.html\" title=\"Welcome\" class=\"right\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Table of Contents",
+      "translation": "目录",
+      "placeholders": []
+    },
+    {
+      "source": "§0§Frontmatter",
+      "translation": "§0§书前资料",
+      "placeholders": [
+        "<span class=\"num\">&#10087;</span>"
+      ]
+    },
+    {
+      "source": "§0§§1§Dedication§2§",
+      "translation": "§0§§1§献辞§2§",
+      "placeholders": [
+        "<span class=\"num\">&nbsp;</span>",
+        "<a href=\"dedication.html\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Acknowledgements§2§",
+      "translation": "§0§§1§致谢§2§",
+      "placeholders": [
+        "<span class=\"num\">&nbsp;</span>",
+        "<a href=\"acknowledgements.html\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Welcome§2§",
+      "translation": "§0§§1§欢迎§2§",
+      "placeholders": [
+        "<span class=\"num\">I.</span>",
+        "<a href=\"welcome.html\" name=\"welcome\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Introduction§2§",
+      "translation": "§0§§1§引言§2§",
+      "placeholders": [
+        "<span class=\"num\">1.</span>",
+        "<a href=\"introduction.html\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Design Note: What’s in a Name?§2§",
+      "translation": "§0§§1§设计札记：名字里有什么？§2§",
+      "placeholders": [
+        "<span class=\"num\">&nbsp;</span>",
+        "<a href=\"introduction.html#design-note\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§A Map of the Territory§2§",
+      "translation": "§0§§1§全景图§2§",
+      "placeholders": [
+        "<span class=\"num\">2.</span>",
+        "<a href=\"a-map-of-the-territory.html\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§The Lox Language§2§",
+      "translation": "§0§§1§Lox 语言§2§",
+      "placeholders": [
+        "<span class=\"num\">3.</span>",
+        "<a href=\"the-lox-language.html\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Design Note: Expressions and Statements§2§",
+      "translation": "§0§§1§设计札记：表达式与语句§2§",
+      "placeholders": [
+        "<span class=\"num\">&nbsp;</span>",
+        "<a href=\"the-lox-language.html#design-note\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§A Tree-Walk Interpreter§2§",
+      "translation": "§0§§1§树遍历解释器§2§",
+      "placeholders": [
+        "<span class=\"num\">II.</span>",
+        "<a href=\"a-tree-walk-interpreter.html\" name=\"a-tree-walk-interpreter\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Scanning§2§",
+      "translation": "§0§§1§词法分析§2§",
+      "placeholders": [
+        "<span class=\"num\">4.</span>",
+        "<a href=\"scanning.html\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Design Note: Implicit Semicolons§2§",
+      "translation": "§0§§1§设计札记：隐式分号§2§",
+      "placeholders": [
+        "<span class=\"num\">&nbsp;</span>",
+        "<a href=\"scanning.html#design-note\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Representing Code§2§",
+      "translation": "§0§§1§表示代码§2§",
+      "placeholders": [
+        "<span class=\"num\">5.</span>",
+        "<a href=\"representing-code.html\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Parsing Expressions§2§",
+      "translation": "§0§§1§表达式的语法分析§2§",
+      "placeholders": [
+        "<span class=\"num\">6.</span>",
+        "<a href=\"parsing-expressions.html\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Design Note: Logic Versus History§2§",
+      "translation": "§0§§1§设计札记：逻辑与历史§2§",
+      "placeholders": [
+        "<span class=\"num\">&nbsp;</span>",
+        "<a href=\"parsing-expressions.html#design-note\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Evaluating Expressions§2§",
+      "translation": "§0§§1§表达式求值§2§",
+      "placeholders": [
+        "<span class=\"num\">7.</span>",
+        "<a href=\"evaluating-expressions.html\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Design Note: Static and Dynamic Typing§2§",
+      "translation": "§0§§1§设计札记：静态类型与动态类型§2§",
+      "placeholders": [
+        "<span class=\"num\">&nbsp;</span>",
+        "<a href=\"evaluating-expressions.html#design-note\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Statements and State§2§",
+      "translation": "§0§§1§语句与状态§2§",
+      "placeholders": [
+        "<span class=\"num\">8.</span>",
+        "<a href=\"statements-and-state.html\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Design Note: Implicit Variable Declaration§2§",
+      "translation": "§0§§1§设计札记：隐式变量声明§2§",
+      "placeholders": [
+        "<span class=\"num\">&nbsp;</span>",
+        "<a href=\"statements-and-state.html#design-note\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Control Flow§2§",
+      "translation": "§0§§1§控制流§2§",
+      "placeholders": [
+        "<span class=\"num\">9.</span>",
+        "<a href=\"control-flow.html\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Design Note: Spoonfuls of Syntactic Sugar§2§",
+      "translation": "§0§§1§设计札记：几勺语法糖§2§",
+      "placeholders": [
+        "<span class=\"num\">&nbsp;</span>",
+        "<a href=\"control-flow.html#design-note\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Functions§2§",
+      "translation": "§0§§1§函数§2§",
+      "placeholders": [
+        "<span class=\"num\">10.</span>",
+        "<a href=\"functions.html\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Resolving and Binding§2§",
+      "translation": "§0§§1§解析与绑定§2§",
+      "placeholders": [
+        "<span class=\"num\">11.</span>",
+        "<a href=\"resolving-and-binding.html\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Classes§2§",
+      "translation": "§0§§1§类§2§",
+      "placeholders": [
+        "<span class=\"num\">12.</span>",
+        "<a href=\"classes.html\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Design Note: Prototypes and Power§2§",
+      "translation": "§0§§1§设计札记：原型与能力§2§",
+      "placeholders": [
+        "<span class=\"num\">&nbsp;</span>",
+        "<a href=\"classes.html#design-note\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Inheritance§2§",
+      "translation": "§0§§1§继承§2§",
+      "placeholders": [
+        "<span class=\"num\">13.</span>",
+        "<a href=\"inheritance.html\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§A Bytecode Virtual Machine§2§",
+      "translation": "§0§§1§字节码虚拟机§2§",
+      "placeholders": [
+        "<span class=\"num\">III.</span>",
+        "<a href=\"a-bytecode-virtual-machine.html\" name=\"a-bytecode-virtual-machine\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Chunks of Bytecode§2§",
+      "translation": "§0§§1§字节码块§2§",
+      "placeholders": [
+        "<span class=\"num\">14.</span>",
+        "<a href=\"chunks-of-bytecode.html\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Design Note: Test Your Language§2§",
+      "translation": "§0§§1§设计札记：测试你的语言§2§",
+      "placeholders": [
+        "<span class=\"num\">&nbsp;</span>",
+        "<a href=\"chunks-of-bytecode.html#design-note\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§A Virtual Machine§2§",
+      "translation": "§0§§1§虚拟机§2§",
+      "placeholders": [
+        "<span class=\"num\">15.</span>",
+        "<a href=\"a-virtual-machine.html\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Design Note: Register-Based Bytecode§2§",
+      "translation": "§0§§1§设计札记：基于寄存器的字节码§2§",
+      "placeholders": [
+        "<span class=\"num\">&nbsp;</span>",
+        "<a href=\"a-virtual-machine.html#design-note\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Scanning on Demand§2§",
+      "translation": "§0§§1§按需词法分析§2§",
+      "placeholders": [
+        "<span class=\"num\">16.</span>",
+        "<a href=\"scanning-on-demand.html\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Compiling Expressions§2§",
+      "translation": "§0§§1§编译表达式§2§",
+      "placeholders": [
+        "<span class=\"num\">17.</span>",
+        "<a href=\"compiling-expressions.html\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Design Note: It’s Just Parsing§2§",
+      "translation": "§0§§1§设计札记：不过是语法分析§2§",
+      "placeholders": [
+        "<span class=\"num\">&nbsp;</span>",
+        "<a href=\"compiling-expressions.html#design-note\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Types of Values§2§",
+      "translation": "§0§§1§值的类型§2§",
+      "placeholders": [
+        "<span class=\"num\">18.</span>",
+        "<a href=\"types-of-values.html\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Strings§2§",
+      "translation": "§0§§1§字符串§2§",
+      "placeholders": [
+        "<span class=\"num\">19.</span>",
+        "<a href=\"strings.html\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Design Note: String Encoding§2§",
+      "translation": "§0§§1§设计札记：字符串编码§2§",
+      "placeholders": [
+        "<span class=\"num\">&nbsp;</span>",
+        "<a href=\"strings.html#design-note\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Hash Tables§2§",
+      "translation": "§0§§1§哈希表§2§",
+      "placeholders": [
+        "<span class=\"num\">20.</span>",
+        "<a href=\"hash-tables.html\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Global Variables§2§",
+      "translation": "§0§§1§全局变量§2§",
+      "placeholders": [
+        "<span class=\"num\">21.</span>",
+        "<a href=\"global-variables.html\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Local Variables§2§",
+      "translation": "§0§§1§局部变量§2§",
+      "placeholders": [
+        "<span class=\"num\">22.</span>",
+        "<a href=\"local-variables.html\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Jumping Back and Forth§2§",
+      "translation": "§0§§1§来回跳转§2§",
+      "placeholders": [
+        "<span class=\"num\">23.</span>",
+        "<a href=\"jumping-back-and-forth.html\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Design Note: Considering Goto Harmful§2§",
+      "translation": "§0§§1§设计札记：认为 Goto 有害§2§",
+      "placeholders": [
+        "<span class=\"num\">&nbsp;</span>",
+        "<a href=\"jumping-back-and-forth.html#design-note\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Calls and Functions§2§",
+      "translation": "§0§§1§调用与函数§2§",
+      "placeholders": [
+        "<span class=\"num\">24.</span>",
+        "<a href=\"calls-and-functions.html\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Closures§2§",
+      "translation": "§0§§1§闭包§2§",
+      "placeholders": [
+        "<span class=\"num\">25.</span>",
+        "<a href=\"closures.html\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Design Note: Closing Over the Loop Variable§2§",
+      "translation": "§0§§1§设计札记：闭包捕获循环变量§2§",
+      "placeholders": [
+        "<span class=\"num\">&nbsp;</span>",
+        "<a href=\"closures.html#design-note\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Garbage Collection§2§",
+      "translation": "§0§§1§垃圾回收§2§",
+      "placeholders": [
+        "<span class=\"num\">26.</span>",
+        "<a href=\"garbage-collection.html\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Design Note: Generational Collectors§2§",
+      "translation": "§0§§1§设计札记：分代回收器§2§",
+      "placeholders": [
+        "<span class=\"num\">&nbsp;</span>",
+        "<a href=\"garbage-collection.html#design-note\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Classes and Instances§2§",
+      "translation": "§0§§1§类与实例§2§",
+      "placeholders": [
+        "<span class=\"num\">27.</span>",
+        "<a href=\"classes-and-instances.html\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Methods and Initializers§2§",
+      "translation": "§0§§1§方法与初始化器§2§",
+      "placeholders": [
+        "<span class=\"num\">28.</span>",
+        "<a href=\"methods-and-initializers.html\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Design Note: Novelty Budget§2§",
+      "translation": "§0§§1§设计札记：新意预算§2§",
+      "placeholders": [
+        "<span class=\"num\">&nbsp;</span>",
+        "<a href=\"methods-and-initializers.html#design-note\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Superclasses§2§",
+      "translation": "§0§§1§超类§2§",
+      "placeholders": [
+        "<span class=\"num\">29.</span>",
+        "<a href=\"superclasses.html\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Optimization§2§",
+      "translation": "§0§§1§优化§2§",
+      "placeholders": [
+        "<span class=\"num\">30.</span>",
+        "<a href=\"optimization.html\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Backmatter§2§",
+      "translation": "§0§§1§书末资料§2§",
+      "placeholders": [
+        "<span class=\"num\">&#10087;</span>",
+        "<a href=\"backmatter.html\" name=\"backmatter\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Appendix I: Lox Grammar§2§",
+      "translation": "§0§§1§附录 I：Lox 文法§2§",
+      "placeholders": [
+        "<span class=\"num\">A1.</span>",
+        "<a href=\"appendix-i.html\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Appendix II: Generated Syntax Tree Classes§2§",
+      "translation": "§0§§1§附录 II：生成的语法树类§2§",
+      "placeholders": [
+        "<span class=\"num\">A2.</span>",
+        "<a href=\"appendix-ii.html\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§     First Part: “Welcome” →   §1§ Handcrafted by Robert Nystrom — §2§© 2015 – 2020§3§",
+      "translation": "§0§     第一部分： “欢迎” →   §1§ 由 Robert Nystrom 精心编写 — §2§© 2015 – 2020§3§",
+      "placeholders": [
+        "<a href=\"welcome.html\" class=\"next\">",
+        "</a>",
+        "<a href=\"https://github.com/munificent/craftinginterpreters/blob/master/LICENSE\" target=\"_blank\">",
+        "</a>"
+      ]
+    }
+  ],
+  "attributes": [
+    {
+      "tag": "img",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Acknowledgements",
+      "translation": "致谢"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Welcome",
+      "translation": "欢迎"
+    },
+    {
+      "tag": "img",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Acknowledgements",
+      "translation": "致谢"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Welcome",
+      "translation": "欢迎"
+    },
+    {
+      "tag": "img",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Acknowledgements",
+      "translation": "致谢"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Welcome",
+      "translation": "欢迎"
+    }
+  ],
+  "code_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+}

@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-CN">
 <head>
 <meta http-equiv="Content-type" content="text/html;charset=UTF-8" />
-<title>Calls and Functions &middot; Crafting Interpreters</title>
+<title>调用与函数 · 手写解释器</title>
 
 <!-- Tell mobile browsers we're optimized for them and they don't need to crop
      the viewport. -->
@@ -27,65 +27,64 @@
   ga('send', 'pageview');
 </script>
 
+<link rel="stylesheet" href="language.css" />
+<script src="language-data/calls-and-functions.js" defer></script>
+<script src="language.js" defer></script>
 </head>
 <body id="top">
 
 <!-- <div class="scrim"></div> -->
 <nav class="wide">
-  <a href="/"><img src="image/logotype.png" title="Crafting Interpreters"></a>
+  <a href="/"><img src="image/logotype.png" title="手写解释器"></a>
   <div class="contents">
-<h3><a href="#top">Calls and Functions<small>24</small></a></h3>
+<h3><a href="#top">调用与函数<small>24</small></a></h3>
 
 <ul>
-    <li><a href="#function-objects"><small>24.1</small> Function Objects</a></li>
-    <li><a href="#compiling-to-function-objects"><small>24.2</small> Compiling to Function Objects</a></li>
-    <li><a href="#call-frames"><small>24.3</small> Call Frames</a></li>
-    <li><a href="#function-declarations"><small>24.4</small> Function Declarations</a></li>
-    <li><a href="#function-calls"><small>24.5</small> Function Calls</a></li>
-    <li><a href="#return-statements"><small>24.6</small> Return Statements</a></li>
-    <li><a href="#native-functions"><small>24.7</small> Native Functions</a></li>
+    <li><a href="#function-objects"><small>24.1</small>函数对象</a></li>
+    <li><a href="#compiling-to-function-objects"><small>24.2</small>编译为函数对象</a></li>
+    <li><a href="#call-frames"><small>24.3</small>调用帧</a></li>
+    <li><a href="#function-declarations"><small>24.4</small>函数声明</a></li>
+    <li><a href="#function-calls"><small>24.5</small>函数调用</a></li>
+    <li><a href="#return-statements"><small>24.6</small>return 语句</a></li>
+    <li><a href="#native-functions"><small>24.7</small>原生函数</a></li>
     <li class="divider"></li>
-    <li class="end-part"><a href="#challenges">Challenges</a></li>
+    <li class="end-part"><a href="#challenges">练习</a></li>
 </ul>
 
 
 <div class="prev-next">
-    <a href="jumping-back-and-forth.html" title="Jumping Back and Forth" class="left">&larr;&nbsp;Previous</a>
-    <a href="a-bytecode-virtual-machine.html" title="A Bytecode Virtual Machine">&uarr;&nbsp;Up</a>
-    <a href="closures.html" title="Closures" class="right">Next&nbsp;&rarr;</a>
+    <a href="jumping-back-and-forth.html" title="来回跳转" class="left">← 上一页</a> <a href="a-bytecode-virtual-machine.html" title="字节码虚拟机">↑ 返回上级</a> <a href="closures.html" title="闭包" class="right">下一页 →</a>
 </div>  </div>
 </nav>
 
 <nav class="narrow">
-<a href="/"><img src="image/logotype.png" title="Crafting Interpreters"></a>
-<a href="jumping-back-and-forth.html" title="Jumping Back and Forth" class="prev">←</a>
-<a href="closures.html" title="Closures" class="next">→</a>
+<a href="/"><img src="image/logotype.png" title="手写解释器"></a>
+<a href="jumping-back-and-forth.html" title="来回跳转" class="prev">←</a>
+<a href="closures.html" title="闭包" class="next">→</a>
 </nav>
 
 <div class="page">
 <div class="nav-wrapper">
 <nav class="floating">
-  <a href="/"><img src="image/logotype.png" title="Crafting Interpreters"></a>
+  <a href="/"><img src="image/logotype.png" title="手写解释器"></a>
   <div class="expandable">
-<h3><a href="#top">Calls and Functions<small>24</small></a></h3>
+<h3><a href="#top">调用与函数<small>24</small></a></h3>
 
 <ul>
-    <li><a href="#function-objects"><small>24.1</small> Function Objects</a></li>
-    <li><a href="#compiling-to-function-objects"><small>24.2</small> Compiling to Function Objects</a></li>
-    <li><a href="#call-frames"><small>24.3</small> Call Frames</a></li>
-    <li><a href="#function-declarations"><small>24.4</small> Function Declarations</a></li>
-    <li><a href="#function-calls"><small>24.5</small> Function Calls</a></li>
-    <li><a href="#return-statements"><small>24.6</small> Return Statements</a></li>
-    <li><a href="#native-functions"><small>24.7</small> Native Functions</a></li>
+    <li><a href="#function-objects"><small>24.1</small>函数对象</a></li>
+    <li><a href="#compiling-to-function-objects"><small>24.2</small>编译为函数对象</a></li>
+    <li><a href="#call-frames"><small>24.3</small>调用帧</a></li>
+    <li><a href="#function-declarations"><small>24.4</small>函数声明</a></li>
+    <li><a href="#function-calls"><small>24.5</small>函数调用</a></li>
+    <li><a href="#return-statements"><small>24.6</small>return 语句</a></li>
+    <li><a href="#native-functions"><small>24.7</small>原生函数</a></li>
     <li class="divider"></li>
-    <li class="end-part"><a href="#challenges">Challenges</a></li>
+    <li class="end-part"><a href="#challenges">练习</a></li>
 </ul>
 
 
 <div class="prev-next">
-    <a href="jumping-back-and-forth.html" title="Jumping Back and Forth" class="left">&larr;&nbsp;Previous</a>
-    <a href="a-bytecode-virtual-machine.html" title="A Bytecode Virtual Machine">&uarr;&nbsp;Up</a>
-    <a href="closures.html" title="Closures" class="right">Next&nbsp;&rarr;</a>
+    <a href="jumping-back-and-forth.html" title="来回跳转" class="left">← 上一页</a> <a href="a-bytecode-virtual-machine.html" title="字节码虚拟机">↑ 返回上级</a> <a href="closures.html" title="闭包" class="right">下一页 →</a>
 </div>  </div>
   <a id="expand-nav">≡</a>
 </nav>
@@ -94,44 +93,23 @@
 <article class="chapter">
 
   <div class="number">24</div>
-  <h1>Calls and Functions</h1>
+  <h1>调用与函数</h1>
 
 <blockquote>
-<p>Any problem in computer science can be solved with another level of
-indirection. Except for the problem of too many layers of indirection.</p>
-<p><cite>David Wheeler</cite></p>
+<p>计算机科学中的任何问题都可以通过另一层间接解决。除了间接层太多的问题。</p>
+<p><cite>大卫惠勒</cite></p>
 </blockquote>
-<p>This chapter is a beast. I try to break features into bite-sized pieces, but
-sometimes you gotta swallow the whole <span name="eat">meal</span>. Our next
-task is functions. We could start with only function declarations, but that&rsquo;s
-not very useful when you can&rsquo;t call them. We could do calls, but there&rsquo;s nothing
-to call. And all of the runtime support needed in the VM to support both of
-those isn&rsquo;t very rewarding if it isn&rsquo;t hooked up to anything you can see. So
-we&rsquo;re going to do it all. It&rsquo;s a lot, but we&rsquo;ll feel good when we&rsquo;re done.</p>
+<p>这一章是个大家伙。我努力把各项特性拆成容易消化的小块，但有时也不得不一口吃下整份<span name="eat">大餐</span>。接下来要实现的是函数。可以先只实现函数声明，但不能调用就没有多大用处；也可以先实现调用，可又没有东西可调用。虚拟机为两者提供的运行时支持，如果没有接入任何能看到效果的功能，也很难带来成就感。所以，我们会一口气把它们都做完。工作不少，但做完后会很有满足感。</p>
 <aside name="eat">
-<p>Eating<span class="em">&mdash;</span>consumption<span class="em">&mdash;</span>is a weird metaphor for a creative act. But most of the
-biological processes that produce &ldquo;output&rdquo; are a little less, ahem, decorous.</p>
+<p>饮食<span class="em">——</span>消费<span class="em">——</span>是对创造性行为的一个奇怪的比喻。但大多数产生“输出”的生物过程都有点不那么正派。</p>
 </aside>
-<h2><a href="#function-objects" id="function-objects"><small>24&#8202;.&#8202;1</small>Function Objects</a></h2>
-<p>The most interesting structural change in the VM is around the stack. We already
-<em>have</em> a stack for local variables and temporaries, so we&rsquo;re partway there. But
-we have no notion of a <em>call</em> stack. Before we can make much progress, we&rsquo;ll
-have to fix that. But first, let&rsquo;s write some code. I always feel better once I
-start moving. We can&rsquo;t do much without having some kind of representation for
-functions, so we&rsquo;ll start there. From the VM&rsquo;s perspective, what is a function?</p>
-<p>A function has a body that can be executed, so that means some bytecode. We
-could compile the entire program and all of its function declarations into one
-big monolithic Chunk. Each function would have a pointer to the first
-instruction of its code inside the Chunk.</p>
-<p>This is roughly how compilation to native code works where you end up with one
-solid blob of machine code. But for our bytecode VM, we can do something a
-little higher level. I think a cleaner model is to give each function its own
-Chunk. We&rsquo;ll want some other metadata too, so let&rsquo;s go ahead and stuff it all in
-a struct now.</p>
+<h2><a href="#function-objects" id="function-objects"><small>24&#8202;.&#8202;1</small>函数对象</a></h2>
+<p>虚拟机中最有意思的结构变化发生在栈上。我们已经<em>有</em>一个存放局部变量和临时值的栈，因此已经完成了部分工作。但我们还没有<em>调用</em>栈的概念。想要继续推进，就必须解决这一点。不过，先写些代码吧。只要开始动手，我总会感觉更好。没有某种表示函数的方式，我们就做不了多少事情，因此先从这里开始。从虚拟机的角度看，函数是什么？</p>
+<p>函数有一个可以执行的主体，因此这意味着一些字节码。我们可以将整个程序及其所有函数声明编译为一个大的整体字节码块。每个函数将有一个指针到字节码块内其代码的第一条指令。</p>
+<p>这大致就是编译原生代码的工作方式，最终得到一整字节码块机器代码。但是对于我们的字节码 VM，我们可以做一些更高级别的事情。我认为更干净的模型是为每个函数提供自己的字节码块。我们还需要一些其他元数据，所以现在让我们继续将其全部填充到一个结构中。</p>
 <div class="codehilite"><pre class="insert-before">  struct Obj* next;
 };
-</pre><div class="source-file"><em>object.h</em><br>
-add after struct <em>Obj</em></div>
+</pre><div class="source-file"><em>object.h</em> <br> 在结构体 <em>Obj</em> 之后添加</div>
 <pre class="insert">
 
 <span class="k">typedef</span> <span class="k">struct</span> {
@@ -144,19 +122,13 @@ add after struct <em>Obj</em></div>
 
 struct ObjString {
 </pre></div>
-<div class="source-file-narrow"><em>object.h</em>, add after struct <em>Obj</em></div>
+<div class="source-file-narrow"><em>object.h</em>，添加在 struct <em>Obj</em> 之后</div>
 
-<p>Functions are first class in Lox, so they need to be actual Lox objects. Thus
-ObjFunction has the same Obj header that all object types share. The <code>arity</code>
-field stores the number of parameters the function expects. Then, in addition to
-the chunk, we store the function&rsquo;s <span name="name">name</span>. That will be
-handy for reporting readable runtime errors.</p>
+<p>函数在 Lox 中是一等值，因此必须是真正的 Lox 对象。ObjFunction 因而拥有所有对象类型共有的 Obj 头部。<code>arity</code> 字段保存函数期望的形参个数。除了字节码块，我们还保存函数的<span name="name">名称</span>，以便报告易读的运行时错误。</p>
 <aside name="name">
-<p>Humans don&rsquo;t seem to find numeric bytecode offsets particularly illuminating in
-crash dumps.</p>
+<p>人们似乎并没有发现数字字节码偏移量在故障转储中特别有启发性。</p>
 </aside>
-<p>This is the first time the &ldquo;object&rdquo; module has needed to reference Chunk, so we
-get an include.</p>
+<p>这是“object”模字节码块第一次需要引用 Chunk，因此需要添加一条 #include。</p>
 <div class="codehilite"><pre class="insert-before">#include &quot;common.h&quot;
 </pre><div class="source-file"><em>object.h</em></div>
 <pre class="insert"><span class="a">#include &quot;chunk.h&quot;</span>
@@ -164,22 +136,18 @@ get an include.</p>
 </pre></div>
 <div class="source-file-narrow"><em>object.h</em></div>
 
-<p>Like we did with strings, we define some accessories to make Lox functions
-easier to work with in C. Sort of a poor man&rsquo;s object orientation. First, we&rsquo;ll
-declare a C function to create a new Lox function.</p>
+<p>和字符串一样，我们定义一些配套工具，方便在 C 中操作 Lox 函数，算是一种简易的面向对象做法。首先，声明一个创建新 Lox 函数的 C 函数。</p>
 <div class="codehilite"><pre class="insert-before">  uint32_t hash;
 };
 
-</pre><div class="source-file"><em>object.h</em><br>
-add after struct <em>ObjString</em></div>
+</pre><div class="source-file"><em>object.h</em> <br> 在结构体 <em>ObjString</em> 之后添加</div>
 <pre class="insert"><span class="t">ObjFunction</span>* <span class="i">newFunction</span>();
 </pre><pre class="insert-after">ObjString* takeString(char* chars, int length);
 </pre></div>
-<div class="source-file-narrow"><em>object.h</em>, add after struct <em>ObjString</em></div>
+<div class="source-file-narrow"><em>object.h</em>，添加在 struct <em>ObjString</em> 之后</div>
 
-<p>The implementation is over here:</p>
-<div class="codehilite"><div class="source-file"><em>object.c</em><br>
-add after <em>allocateObject</em>()</div>
+<p>实现到这里就结束了：</p>
+<div class="codehilite"><div class="source-file"><em>object.c</em> <br>在<em>allocateObject</em> ()后添加</div>
 <pre><span class="t">ObjFunction</span>* <span class="i">newFunction</span>() {
   <span class="t">ObjFunction</span>* <span class="i">function</span> = <span class="a">ALLOCATE_OBJ</span>(<span class="t">ObjFunction</span>, <span class="a">OBJ_FUNCTION</span>);
   <span class="i">function</span>-&gt;<span class="i">arity</span> = <span class="n">0</span>;
@@ -188,28 +156,21 @@ add after <em>allocateObject</em>()</div>
   <span class="k">return</span> <span class="i">function</span>;
 }
 </pre></div>
-<div class="source-file-narrow"><em>object.c</em>, add after <em>allocateObject</em>()</div>
+<div class="source-file-narrow"><em>object.c</em>，添加在 <em>allocateObject</em> () 之后</div>
 
-<p>We use our friend <code>ALLOCATE_OBJ()</code> to allocate memory and initialize the
-object&rsquo;s header so that the VM knows what type of object it is. Instead of
-passing in arguments to initialize the function like we did with ObjString, we
-set the function up in a sort of blank state<span class="em">&mdash;</span>zero arity, no name, and no
-code. That will get filled in later after the function is created.</p>
-<p>Since we have a new kind of object, we need a new object type in the enum.</p>
+<p>我们使用我们的朋友 <code>ALLOCATE_OBJ()</code> 来分配内存并初始化对象的头，以便 VM 知道它是什么类型的对象。我们没有像 ObjString 那样传入实参来初始化函数，而是将函数设置为某种空白状态<span class="em">——</span>零元数，没有名称，也没有代码。这将在创建函数后填写。</p>
+<p>由于我们有一种新的对象，因此我们需要在枚举中使用新的对象类型。</p>
 <div class="codehilite"><pre class="insert-before">typedef enum {
-</pre><div class="source-file"><em>object.h</em><br>
-in enum <em>ObjType</em></div>
+</pre><div class="source-file"><em>object.h</em> <br> 枚举 <em>ObjType</em></div>
 <pre class="insert">  <span class="a">OBJ_FUNCTION</span>,
 </pre><pre class="insert-after">  OBJ_STRING,
 } ObjType;
 </pre></div>
-<div class="source-file-narrow"><em>object.h</em>, in enum <em>ObjType</em></div>
+<div class="source-file-narrow"><em>object.h</em>，枚举 <em>ObjType</em></div>
 
-<p>When we&rsquo;re done with a function object, we must return the bits it borrowed back
-to the operating system.</p>
+<p>当我们使用完函数对象后，我们必须将其借用的位返回给操作系统。</p>
 <div class="codehilite"><pre class="insert-before">  switch (object-&gt;type) {
-</pre><div class="source-file"><em>memory.c</em><br>
-in <em>freeObject</em>()</div>
+</pre><div class="source-file"><em>memory.c</em> <br> 在 <em>freeObject</em> ()</div>
 <pre class="insert">    <span class="k">case</span> <span class="a">OBJ_FUNCTION</span>: {
       <span class="t">ObjFunction</span>* <span class="i">function</span> = (<span class="t">ObjFunction</span>*)<span class="i">object</span>;
       <span class="i">freeChunk</span>(&amp;<span class="i">function</span>-&gt;<span class="i">chunk</span>);
@@ -218,40 +179,32 @@ in <em>freeObject</em>()</div>
     }
 </pre><pre class="insert-after">    case OBJ_STRING: {
 </pre></div>
-<div class="source-file-narrow"><em>memory.c</em>, in <em>freeObject</em>()</div>
+<div class="source-file-narrow"><em>memory.c</em>，在 <em>freeObject</em> ()</div>
 
-<p>This switch case is <span name="free-name">responsible</span> for freeing the
-ObjFunction itself as well as any other memory it owns. Functions own their
-chunk, so we call Chunk&rsquo;s destructor-like function.</p>
+<p>这个 switch 分支<span name="free-name">负责</span>释放 ObjFunction 自身，以及它拥有的其他内存。函数拥有自己的字节码块，所以还要调用 Chunk 的那个类似析构函数的函数。</p>
 <aside name="free-name">
-<p>We don&rsquo;t need to explicitly free the function&rsquo;s name because it&rsquo;s an ObjString.
-That means we can let the garbage collector manage its lifetime for us. Or, at
-least, we&rsquo;ll be able to once we <a href="garbage-collection.html">implement a garbage collector</a>.</p>
+<p>我们不需要显式释放函数的名称，因为它是 ObjString。这意味着我们可以让垃圾回收器为我们管理其生命周期。或者，至少，一旦我们<a href="garbage-collection.html">实现了垃圾回收器</a>，我们就能够做到这一点。</p>
 </aside>
-<p>Lox lets you print any object, and functions are first-class objects, so we
-need to handle them too.</p>
+<p>Lox 可以让你打印任何对象，而函数是第一类对象，所以我们也需要处理它们。</p>
 <div class="codehilite"><pre class="insert-before">  switch (OBJ_TYPE(value)) {
-</pre><div class="source-file"><em>object.c</em><br>
-in <em>printObject</em>()</div>
+</pre><div class="source-file"><em>object.c</em> <br> 在 <em>printObject</em> ()</div>
 <pre class="insert">    <span class="k">case</span> <span class="a">OBJ_FUNCTION</span>:
       <span class="i">printFunction</span>(<span class="a">AS_FUNCTION</span>(<span class="i">value</span>));
       <span class="k">break</span>;
 </pre><pre class="insert-after">    case OBJ_STRING:
 </pre></div>
-<div class="source-file-narrow"><em>object.c</em>, in <em>printObject</em>()</div>
+<div class="source-file-narrow"><em>object.c</em>，在 <em>printObject</em> ()</div>
 
-<p>This calls out to:</p>
-<div class="codehilite"><div class="source-file"><em>object.c</em><br>
-add after <em>copyString</em>()</div>
+<p>这呼吁：</p>
+<div class="codehilite"><div class="source-file"><em>object.c</em> <br>在<em>copyString</em> ()后添加</div>
 <pre><span class="k">static</span> <span class="t">void</span> <span class="i">printFunction</span>(<span class="t">ObjFunction</span>* <span class="i">function</span>) {
   <span class="i">printf</span>(<span class="s">&quot;&lt;fn %s&gt;&quot;</span>, <span class="i">function</span>-&gt;<span class="i">name</span>-&gt;<span class="i">chars</span>);
 }
 </pre></div>
-<div class="source-file-narrow"><em>object.c</em>, add after <em>copyString</em>()</div>
+<div class="source-file-narrow"><em>object.c</em>，添加在 <em>copyString</em> () 之后</div>
 
-<p>Since a function knows its name, it may as well say it.</p>
-<p>Finally, we have a couple of macros for converting values to functions. First,
-make sure your value actually <em>is</em> a function.</p>
+<p>既然函数知道它的名字，那就不妨说出来。</p>
+<p>最后，我们有几个宏用于将值转换为函数。首先，确保你的值实际上是 <em> 是 </em> 和函数。</p>
 <div class="codehilite"><pre class="insert-before">#define OBJ_TYPE(value)        (AS_OBJ(value)-&gt;type)
 
 </pre><div class="source-file"><em>object.h</em></div>
@@ -260,8 +213,7 @@ make sure your value actually <em>is</em> a function.</p>
 </pre></div>
 <div class="source-file-narrow"><em>object.h</em></div>
 
-<p>Assuming that evaluates to true, you can then safely cast the Value to an
-ObjFunction pointer using this:</p>
+<p>假设计算结果为 true，那么你可以使用以下命令安全地将 Value 转换为 ObjFunction 指针：</p>
 <div class="codehilite"><pre class="insert-before">#define IS_STRING(value)       isObjType(value, OBJ_STRING)
 
 </pre><div class="source-file"><em>object.h</em></div>
@@ -270,67 +222,40 @@ ObjFunction pointer using this:</p>
 </pre></div>
 <div class="source-file-narrow"><em>object.h</em></div>
 
-<p>With that, our object model knows how to represent functions. I&rsquo;m feeling warmed
-up now. You ready for something a little harder?</p>
-<h2><a href="#compiling-to-function-objects" id="compiling-to-function-objects"><small>24&#8202;.&#8202;2</small>Compiling to Function Objects</a></h2>
-<p>Right now, our compiler assumes it is always compiling to one single chunk. With
-each function&rsquo;s code living in separate chunks, that gets more complex. When the
-compiler reaches a function declaration, it needs to emit code into the
-function&rsquo;s chunk when compiling its body. At the end of the function body, the
-compiler needs to return to the previous chunk it was working with.</p>
-<p>That&rsquo;s fine for code inside function bodies, but what about code that isn&rsquo;t? The
-&ldquo;top level&rdquo; of a Lox program is also imperative code and we need a chunk to
-compile that into. We can simplify the compiler and VM by placing that top-level
-code inside an automatically defined function too. That way, the compiler is
-always within some kind of function body, and the VM always runs code by
-invoking a function. It&rsquo;s as if the entire program is <span
-name="wrap">wrapped</span> inside an implicit <code>main()</code> function.</p>
+<p>至此，对象模型已经知道如何表示函数。我感觉热身完毕了。准备好处理更难一点的东西了吗？</p>
+<h2><a href="#compiling-to-function-objects" id="compiling-to-function-objects"><small>24&#8202;.&#8202;2</small>编译为函数对象</a></h2>
+<p>现在，我们的编译器假设它始终编译为一个字节码块。由于每个函数的代码都位于单独的字节码块中，因此变得更加复杂。当编译器到达函数声明时，它需要在编译其主体时将代码发送到函数的字节码块中。在函数主体结束时，编译器需要返回到之前使用的字节码块。</p>
+<p>函数体内部的代码可以这样处理，那么函数体之外的代码呢？Lox 程序的“顶层”同样是命令式代码，也需要一个字节码块来存放编译结果。把顶层代码也放进一个自动定义的函数中，就能简化编译器和虚拟机。这样，编译器始终处于某个函数体内，虚拟机也始终通过调用函数来运行代码。整个程序就好像<span
+name="wrap">包裹</span>在一个隐式的 <code>main()</code> 函数中。</p>
 <aside name="wrap">
-<p>One semantic corner where that analogy breaks down is global variables. They
-have special scoping rules different from local variables, so in that way, the
-top level of a script isn&rsquo;t like a function body.</p>
+<p>这种类比不成立的一个语义角落是全局变量。它们具有与局部变量不同的特殊作用域规则，因此，脚本的顶层不像函数主体。</p>
 </aside>
-<p>Before we get to user-defined functions, then, let&rsquo;s do the reorganization to
-support that implicit top-level function. It starts with the Compiler struct.
-Instead of pointing directly to a Chunk that the compiler writes to, it instead
-has a reference to the function object being built.</p>
+<p>在我们讨论用户定义的函数之前，让我们进行重组以支持隐式顶级函数。它以 Compiler 结构开始。它不是直接指向编译器写入的字节码块，而是引用正在构建的函数对象。</p>
 <div class="codehilite"><pre class="insert-before">typedef struct {
-</pre><div class="source-file"><em>compiler.c</em><br>
-in struct <em>Compiler</em></div>
+</pre><div class="source-file"><em>compiler.c</em> <br> 结构体 <em>Compiler</em></div>
 <pre class="insert">  <span class="t">ObjFunction</span>* <span class="i">function</span>;
   <span class="t">FunctionType</span> <span class="i">type</span>;
 
 </pre><pre class="insert-after">  Local locals[UINT8_COUNT];
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, in struct <em>Compiler</em></div>
+<div class="source-file-narrow"><em>compiler.c</em>，结构体 <em>Compiler</em></div>
 
-<p>We also have a little FunctionType enum. This lets the compiler tell when it&rsquo;s
-compiling top-level code versus the body of a function. Most of the compiler
-doesn&rsquo;t care about this<span class="em">&mdash;</span>that&rsquo;s why it&rsquo;s a useful abstraction<span class="em">&mdash;</span>but in one or
-two places the distinction is meaningful. We&rsquo;ll get to one later.</p>
-<div class="codehilite"><div class="source-file"><em>compiler.c</em><br>
-add after struct <em>Local</em></div>
+<p>我们还有一些 FunctionType 枚举。这可以让编译器知道它何时编译顶级代码与函数的主体。大多数编译器并不关心这一点<span class="em">——</span>这就是为什么它是一个有用的抽象<span class="em">——</span>但在一两个地方这种区别是有意义的。我们稍后再讲。</p>
+<div class="codehilite"><div class="source-file"><em>compiler.c</em> <br> 在结构体 <em>Local</em> 之后添加</div>
 <pre><span class="k">typedef</span> <span class="k">enum</span> {
   <span class="a">TYPE_FUNCTION</span>,
   <span class="a">TYPE_SCRIPT</span>
 } <span class="t">FunctionType</span>;
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, add after struct <em>Local</em></div>
+<div class="source-file-narrow"><em>compiler.c</em>，添加在 struct <em>Local</em> 之后</div>
 
-<p>Every place in the compiler that was writing to the Chunk now needs to go
-through that <code>function</code> pointer. Fortunately, many <span
-name="current">chapters</span> ago, we encapsulated access to the chunk in the
-<code>currentChunk()</code> function. We only need to fix that and the rest of the compiler
-is happy.</p>
+<p>编译器中写入字节码块的每个位置现在都需要遍历 <code>function</code> 指针。幸运的是，在很多<span
+name="current">章节</span>之前，我们将对字节码块的访问封装在 <code>currentChunk()</code> 函数中。我们只需要解决这个问题，编译器的其余部分就很高兴了。</p>
 <aside name="current">
-<p>It&rsquo;s almost like I had a crystal ball that could see into the future and knew
-we&rsquo;d need to change the code later. But, really, it&rsquo;s because I wrote all the
-code for the book before any of the text.</p>
+<p>这几乎就像我有一个水晶球，可以预见未来并知道我们稍后需要更改代码。但实际上，这是因为我在编写任何文本之前编写了本书的所有代码。</p>
 </aside>
 <div class="codehilite"><pre class="insert-before">Compiler* current = NULL;
-</pre><div class="source-file"><em>compiler.c</em><br>
-add after variable <em>current</em><br>
-replace 5 lines</div>
+</pre><div class="source-file"><em>compiler.c</em><br> 在变量 <em>current</em><br> 后添加替换 5 行</div>
 <pre class="insert">
 
 <span class="k">static</span> <span class="t">Chunk</span>* <span class="i">currentChunk</span>() {
@@ -340,69 +265,49 @@ replace 5 lines</div>
 
 static void errorAt(Token* token, const char* message) {
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, add after variable <em>current</em>, replace 5 lines</div>
+<div class="source-file-narrow"><em>compiler.c</em>，在变量<em>current</em>后添加，替换 5 行</div>
 
-<p>The current chunk is always the chunk owned by the function we&rsquo;re in the middle
-of compiling. Next, we need to actually create that function. Previously, the VM
-passed a Chunk to the compiler which filled it with code. Instead, the compiler
-will create and return a function that contains the compiled top-level code<span class="em">&mdash;</span>which is all we support right now<span class="em">&mdash;</span>of the user&rsquo;s program.</p>
-<h3><a href="#creating-functions-at-compile-time" id="creating-functions-at-compile-time"><small>24&#8202;.&#8202;2&#8202;.&#8202;1</small>Creating functions at compile time</a></h3>
-<p>We start threading this through in <code>compile()</code>, which is the main entry point
-into the compiler.</p>
+<p>当前的字节码块始终是我们正在编译的函数拥有的字节码块。接下来，我们需要实际创建函数。此前，VM 将字节码块传递给编译器，后者填充了代码。相反，编译器将创建并返回一个函数，其中包含已编译的顶级代码<span class="em">——</span>这是我们现在支持的所有用户程序<span class="em">——</span>。</p>
+<h3><a href="#creating-functions-at-compile-time" id="creating-functions-at-compile-time"><small>24&#8202;.&#8202;2&#8202;.&#8202;1</small>在编译时创建函数</a></h3>
+<p>我们开始在 <code>compile()</code> 中对此进行线程化，这是编译器的主要入口点。</p>
 <div class="codehilite"><pre class="insert-before">  Compiler compiler;
-</pre><div class="source-file"><em>compiler.c</em><br>
-in <em>compile</em>()<br>
-replace 2 lines</div>
+</pre><div class="source-file"><em>compiler.c</em> <br>中的<em>compile</em>()<br>替换 2 行</div>
 <pre class="insert">  <span class="i">initCompiler</span>(&amp;<span class="i">compiler</span>, <span class="a">TYPE_SCRIPT</span>);
 </pre><pre class="insert-after">
 
   parser.hadError = false;
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, in <em>compile</em>(), replace 2 lines</div>
+<div class="source-file-narrow"><em>compiler.c</em>，在<em>compile</em>()中，替换 2 行</div>
 
-<p>There are a bunch of changes in how the compiler is initialized. First, we
-initialize the new Compiler fields.</p>
-<div class="codehilite"><div class="source-file"><em>compiler.c</em><br>
-function <em>initCompiler</em>()<br>
-replace 1 line</div>
+<p>编译器的初始化方式有很多变化。首先，我们初始化新的 Compiler 字段。</p>
+<div class="codehilite"><div class="source-file"><em>compiler.c</em><br> 函数 <em>initCompiler</em>()<br> 替换 1 行</div>
 <pre class="insert"><span class="k">static</span> <span class="t">void</span> <span class="i">initCompiler</span>(<span class="t">Compiler</span>* <span class="i">compiler</span>, <span class="t">FunctionType</span> <span class="i">type</span>) {
   <span class="i">compiler</span>-&gt;<span class="i">function</span> = <span class="a">NULL</span>;
   <span class="i">compiler</span>-&gt;<span class="i">type</span> = <span class="i">type</span>;
 </pre><pre class="insert-after">  compiler-&gt;localCount = 0;
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, function <em>initCompiler</em>(), replace 1 line</div>
+<div class="source-file-narrow"><em>compiler.c</em>、函数 <em>initCompiler</em>()，替换 1 行</div>
 
-<p>Then we allocate a new function object to compile into.</p>
+<p>然后我们分配一个新的函数对象来编译。</p>
 <div class="codehilite"><pre class="insert-before">  compiler-&gt;scopeDepth = 0;
-</pre><div class="source-file"><em>compiler.c</em><br>
-in <em>initCompiler</em>()</div>
+</pre><div class="source-file"><em>compiler.c</em> <br> 在 <em>initCompiler</em> ()</div>
 <pre class="insert">  <span class="i">compiler</span>-&gt;<span class="i">function</span> = <span class="i">newFunction</span>();
 </pre><pre class="insert-after">  current = compiler;
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, in <em>initCompiler</em>()</div>
+<div class="source-file-narrow"><em>compiler.c</em>，在 <em>initCompiler</em> ()</div>
 
 <p><span name="null"></span></p>
 <aside name="null">
-<p>I know, it looks dumb to null the <code>function</code> field only to immediately assign it
-a value a few lines later. More garbage collection-related paranoia.</p>
+<p>我知道，先把 <code>function</code> 字段置空，几行之后又立即给它赋值，看起来很傻。这又是出于对垃圾回收的过度小心。</p>
 </aside>
-<p>Creating an ObjFunction in the compiler might seem a little strange. A function
-object is the <em>runtime</em> representation of a function, but here we are creating
-it at compile time. The way to think of it is that a function is similar to a
-string or number literal. It forms a bridge between the compile time and runtime
-worlds. When we get to function <em>declarations</em>, those really <em>are</em> literals<span class="em">&mdash;</span>they are a notation that produces values of a built-in type. So the <span
-name="closure">compiler</span> creates function objects during compilation.
-Then, at runtime, they are simply invoked.</p>
+<p>在编译器中创建 ObjFunction 可能看起来有点奇怪。函数对象是函数的<em>运行时</em>表示，这里却在编译时创建它。可以把函数看成与字符串或数字字面量类似的东西，连接着编译时与运行时两个世界。讲到函数<em>声明</em>时，就会发现它们<em>确实是</em>字面量<span class="em">——</span>它们是一种产生内置类型的值的记法。因此，<span
+name="closure">编译器</span>在编译过程中创建函数对象，然后在运行时调用它们。</p>
 <aside name="closure">
-<p>We can create functions at compile time because they contain only data available
-at compile time. The function&rsquo;s code, name, and arity are all fixed. When we add
-closures in the <a href="closures.html">next chapter</a>, which capture variables at runtime,
-the story gets more complex.</p>
+<p>我们可以在编译时创建函数，因为它们仅包含编译时处可用的数据。 函数的代码、名称和元数都是固定的。当我们在<a href="closures.html">下一章</a>中添加闭包（捕获运行时处的变量）时，故事变得更加复杂。</p>
 </aside>
-<p>Here is another strange piece of code:</p>
+<p>这是另一段奇怪的代码：</p>
 <div class="codehilite"><pre class="insert-before">  current = compiler;
-</pre><div class="source-file"><em>compiler.c</em><br>
-in <em>initCompiler</em>()</div>
+</pre><div class="source-file"><em>compiler.c</em> <br> 在 <em>initCompiler</em> ()</div>
 <pre class="insert">
 
   <span class="t">Local</span>* <span class="i">local</span> = &amp;<span class="i">current</span>-&gt;<span class="i">locals</span>[<span class="i">current</span>-&gt;<span class="i">localCount</span>++];
@@ -411,164 +316,110 @@ in <em>initCompiler</em>()</div>
   <span class="i">local</span>-&gt;<span class="i">name</span>.<span class="i">length</span> = <span class="n">0</span>;
 </pre><pre class="insert-after">}
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, in <em>initCompiler</em>()</div>
+<div class="source-file-narrow"><em>compiler.c</em>，在 <em>initCompiler</em> ()</div>
 
-<p>Remember that the compiler&rsquo;s <code>locals</code> array keeps track of which stack slots are
-associated with which local variables or temporaries. From now on, the compiler
-implicitly claims stack slot zero for the VM&rsquo;s own internal use. We give it an
-empty name so that the user can&rsquo;t write an identifier that refers to it. I&rsquo;ll
-explain what this is about when it becomes useful.</p>
-<p>That&rsquo;s the initialization side. We also need a couple of changes on the other
-end when we finish compiling some code.</p>
-<div class="codehilite"><div class="source-file"><em>compiler.c</em><br>
-function <em>endCompiler</em>()<br>
-replace 1 line</div>
+<p>记住，编译器的 <code>locals</code> 数组会记录各个栈槽对应哪些局部变量或临时值。从现在起，编译器会隐式保留第零个栈槽，供虚拟机内部使用。我们给它一个空名称，让用户无法写出引用它的标识符。等它派上用场时，我会解释其中的缘由。</p>
+<p>这是初始化方面。当我们编译完一些代码后，我们还需要在另一端进行一些更改。</p>
+<div class="codehilite"><div class="source-file"><em>compiler.c</em><br> 函数 <em>endCompiler</em>()<br> 替换 1 行</div>
 <pre class="insert"><span class="k">static</span> <span class="t">ObjFunction</span>* <span class="i">endCompiler</span>() {
 </pre><pre class="insert-after">  emitReturn();
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, function <em>endCompiler</em>(), replace 1 line</div>
+<div class="source-file-narrow"><em>compiler.c</em>、函数 <em>endCompiler</em>()，替换 1 行</div>
 
-<p>Previously, when <code>interpret()</code> called into the compiler, it passed in a Chunk to
-be written to. Now that the compiler creates the function object itself, we
-return that function. We grab it from the current compiler here:</p>
+<p>以前，当 <code>interpret()</code> 调用编译器时，它传入要写入的字节码块。现在编译器创建了函数对象本身，我们返回该函数。我们从当前的编译器中获取它：</p>
 <div class="codehilite"><pre class="insert-before">  emitReturn();
-</pre><div class="source-file"><em>compiler.c</em><br>
-in <em>endCompiler</em>()</div>
+</pre><div class="source-file"><em>compiler.c</em> <br> 在 <em>endCompiler</em> ()</div>
 <pre class="insert">  <span class="t">ObjFunction</span>* <span class="i">function</span> = <span class="i">current</span>-&gt;<span class="i">function</span>;
 
 </pre><pre class="insert-after">#ifdef DEBUG_PRINT_CODE
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, in <em>endCompiler</em>()</div>
+<div class="source-file-narrow"><em>compiler.c</em>，在 <em>endCompiler</em> ()</div>
 
-<p>And then return it to <code>compile()</code> like so:</p>
+<p>然后将其返回到 <code>compile()</code>，如下所示：</p>
 <div class="codehilite"><pre class="insert-before">#endif
-</pre><div class="source-file"><em>compiler.c</em><br>
-in <em>endCompiler</em>()</div>
+</pre><div class="source-file"><em>compiler.c</em> <br> 在 <em>endCompiler</em> ()</div>
 <pre class="insert">
 
   <span class="k">return</span> <span class="i">function</span>;
 </pre><pre class="insert-after">}
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, in <em>endCompiler</em>()</div>
+<div class="source-file-narrow"><em>compiler.c</em>，在 <em>endCompiler</em> ()</div>
 
-<p>Now is a good time to make another tweak in this function. Earlier, we added
-some diagnostic code to have the VM dump the disassembled bytecode so we could
-debug the compiler. We should fix that to keep working now that the generated
-chunk is wrapped in a function.</p>
+<p>现在是对函数进行另一次调整的好时机。之前，我们添加了一些诊断代码，让 VM 转储反汇编的字节码，以便我们可以调试编译器。我们应该修复这个问题，以便继续工作，因为生成的字节码块被包装在函数中。</p>
 <div class="codehilite"><pre class="insert-before">#ifdef DEBUG_PRINT_CODE
   if (!parser.hadError) {
-</pre><div class="source-file"><em>compiler.c</em><br>
-in <em>endCompiler</em>()<br>
-replace 1 line</div>
+</pre><div class="source-file"><em>compiler.c</em><br>中的<em>endCompiler</em>()<br>替换 1 行</div>
 <pre class="insert">    <span class="i">disassembleChunk</span>(<span class="i">currentChunk</span>(), <span class="i">function</span>-&gt;<span class="i">name</span> != <span class="a">NULL</span>
         ? <span class="i">function</span>-&gt;<span class="i">name</span>-&gt;<span class="i">chars</span> : <span class="s">&quot;&lt;script&gt;&quot;</span>);
 </pre><pre class="insert-after">  }
 #endif
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, in <em>endCompiler</em>(), replace 1 line</div>
+<div class="source-file-narrow"><em>compiler.c</em>，在<em>endCompiler</em>()中，替换 1 行</div>
 
-<p>Notice the check in here to see if the function&rsquo;s name is <code>NULL</code>? User-defined
-functions have names, but the implicit function we create for the top-level code
-does not, and we need to handle that gracefully even in our own diagnostic code.
-Speaking of which:</p>
+<p>注意这里检查一下函数的名字是不是 <code>NULL</code>？用户定义的函数有名称，但我们为顶级代码创建的隐式函数没有名称，即使在我们自己的诊断代码中，我们也需要优雅地处理它。说到这里：</p>
 <div class="codehilite"><pre class="insert-before">static void printFunction(ObjFunction* function) {
-</pre><div class="source-file"><em>object.c</em><br>
-in <em>printFunction</em>()</div>
+</pre><div class="source-file"><em>object.c</em> <br> 在 <em>printFunction</em> ()</div>
 <pre class="insert">  <span class="k">if</span> (<span class="i">function</span>-&gt;<span class="i">name</span> == <span class="a">NULL</span>) {
     <span class="i">printf</span>(<span class="s">&quot;&lt;script&gt;&quot;</span>);
     <span class="k">return</span>;
   }
 </pre><pre class="insert-after">  printf(&quot;&lt;fn %s&gt;&quot;, function-&gt;name-&gt;chars);
 </pre></div>
-<div class="source-file-narrow"><em>object.c</em>, in <em>printFunction</em>()</div>
+<div class="source-file-narrow"><em>object.c</em>，在 <em>printFunction</em> ()</div>
 
-<p>There&rsquo;s no way for a <em>user</em> to get a reference to the top-level function and try
-to print it, but our <code>DEBUG_TRACE_EXECUTION</code> <span
-name="debug">diagnostic</span> code that prints the entire stack can and does.</p>
+<p><em>用户</em>无法获取对顶级函数的引用并尝试打印它，但我们的 <code>DEBUG_TRACE_EXECUTION</code> <span
+name="debug">诊断</span>代码可以打印整个栈。</p>
 <aside name="debug">
-<p>It is no fun if the diagnostic code we use to find bugs itself causes the VM to
-segfault!</p>
+<p>如果我们用来查找错误的诊断代码本身导致 VM 出现段错误，那就没什么意思了！</p>
 </aside>
-<p>Bumping up a level to <code>compile()</code>, we adjust its signature.</p>
+<p>将级别提升到 <code>compile()</code>，我们调整其签名。</p>
 <div class="codehilite"><pre class="insert-before">#include &quot;vm.h&quot;
 
-</pre><div class="source-file"><em>compiler.h</em><br>
-function <em>compile</em>()<br>
-replace 1 line</div>
+</pre><div class="source-file"><em>compiler.h</em><br> 函数 <em>compile</em>()<br> 替换 1 行</div>
 <pre class="insert"><span class="t">ObjFunction</span>* <span class="i">compile</span>(<span class="k">const</span> <span class="t">char</span>* <span class="i">source</span>);
 </pre><pre class="insert-after">
 
 #endif
 </pre></div>
-<div class="source-file-narrow"><em>compiler.h</em>, function <em>compile</em>(), replace 1 line</div>
+<div class="source-file-narrow"><em>compiler.h</em>、函数 <em>compile</em>()，替换 1 行</div>
 
-<p>Instead of taking a chunk, now it returns a function. Over in the
-implementation:</p>
-<div class="codehilite"><div class="source-file"><em>compiler.c</em><br>
-function <em>compile</em>()<br>
-replace 1 line</div>
+<p>现在它返回函数，而不是获取字节码块。在实施中结束：</p>
+<div class="codehilite"><div class="source-file"><em>compiler.c</em><br> 函数 <em>compile</em>()<br> 替换 1 行</div>
 <pre class="insert"><span class="t">ObjFunction</span>* <span class="i">compile</span>(<span class="k">const</span> <span class="t">char</span>* <span class="i">source</span>) {
 </pre><pre class="insert-after">  initScanner(source);
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, function <em>compile</em>(), replace 1 line</div>
+<div class="source-file-narrow"><em>compiler.c</em>、函数 <em>compile</em>()，替换 1 行</div>
 
-<p>Finally we get to some actual code. We change the very end of the function to
-this:</p>
+<p>最后我们得到一些实际的代码。我们将函数的最末尾更改为：</p>
 <div class="codehilite"><pre class="insert-before">  while (!match(TOKEN_EOF)) {
     declaration();
   }
 
-</pre><div class="source-file"><em>compiler.c</em><br>
-in <em>compile</em>()<br>
-replace 2 lines</div>
+</pre><div class="source-file"><em>compiler.c</em> <br>中的<em>compile</em>()<br>替换 2 行</div>
 <pre class="insert">  <span class="t">ObjFunction</span>* <span class="i">function</span> = <span class="i">endCompiler</span>();
   <span class="k">return</span> <span class="i">parser</span>.<span class="i">hadError</span> ? <span class="a">NULL</span> : <span class="i">function</span>;
 </pre><pre class="insert-after">}
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, in <em>compile</em>(), replace 2 lines</div>
+<div class="source-file-narrow"><em>compiler.c</em>，在<em>compile</em>()中，替换 2 行</div>
 
-<p>We get the function object from the compiler. If there were no compile errors,
-we return it. Otherwise, we signal an error by returning <code>NULL</code>. This way, the
-VM doesn&rsquo;t try to execute a function that may contain invalid bytecode.</p>
-<p>Eventually, we will update <code>interpret()</code> to handle the new declaration of
-<code>compile()</code>, but first we have some other changes to make.</p>
-<h2><a href="#call-frames" id="call-frames"><small>24&#8202;.&#8202;3</small>Call Frames</a></h2>
-<p>It&rsquo;s time for a big conceptual leap. Before we can implement function
-declarations and calls, we need to get the VM ready to handle them. There are
-two main problems we need to worry about:</p>
-<h3><a href="#allocating-local-variables" id="allocating-local-variables"><small>24&#8202;.&#8202;3&#8202;.&#8202;1</small>Allocating local variables</a></h3>
-<p>The compiler allocates stack slots for local variables. How should that work
-when the set of local variables in a program is distributed across multiple
-functions?</p>
-<p>One option would be to keep them totally separate. Each function would get its
-own dedicated set of slots in the VM stack that it would own <span
-name="static">forever</span>, even when the function isn&rsquo;t being called. Each
-local variable in the entire program would have a bit of memory in the VM that
-it keeps to itself.</p>
+<p>我们从编译器中获取函数对象。如果没有编译错误，我们将返回它。否则，我们将通过返回 <code>NULL</code> 来发出错误信号。这样，VM 就不会尝试执行可能包含无效字节码的函数。</p>
+<p>最终，我们将更新 <code>interpret()</code> 以处理 <code>compile()</code> 的新声明，但首先我们需要进行一些其他更改。</p>
+<h2><a href="#call-frames" id="call-frames"><small>24&#8202;.&#8202;3</small>调用帧</a></h2>
+<p>现在是概念上重大飞跃的时候了。在我们实现函数声明和调用之前，我们需要让 VM 准备好处理它们。我们需要担心两个主要问题：</p>
+<h3><a href="#allocating-local-variables" id="allocating-local-variables"><small>24&#8202;.&#8202;3&#8202;.&#8202;1</small>分配局部变量</a></h3>
+<p>编译器为局部变量分配栈槽位。当程序中的局部变量集合分布在多个函数上时，应该如何工作？</p>
+<p>一种选择是将它们完全分开。每个函数都会在 VM 栈中获得自己的专用插槽集，即使函数没有被调用，它也会<span
+name="static">永远</span>拥有这些插槽。整个程序中的每个局部变量都会在 VM 中拥有自己保留的一点内存。</p>
 <aside name="static">
-<p>It&rsquo;s basically what you&rsquo;d get if you declared every local variable in a C
-program using <code>static</code>.</p>
+<p>如果你使用 <code>static</code> 在 C 程序中声明每个局部变量，基本上就会得到这样的结果。</p>
 </aside>
-<p>Believe it or not, early programming language implementations worked this way.
-The first Fortran compilers statically allocated memory for each variable. The
-obvious problem is that it&rsquo;s really inefficient. Most functions are not in the
-middle of being called at any point in time, so sitting on unused memory for
-them is wasteful.</p>
-<p>The more fundamental problem, though, is recursion. With recursion, you can be
-&ldquo;in&rdquo; multiple calls to the same function at the same time. Each needs its <span
-name="fortran">own</span> memory for its local variables. In jlox, we solved
-this by dynamically allocating memory for an environment each time a function
-was called or a block entered. In clox, we don&rsquo;t want that kind of performance
-cost on every function call.</p>
+<p>不管你相信与否，早期的编程语言实现都是这样工作的。第一个 Fortran 编译器为每个变量静态分配内存。明显的问题是它的效率确实很低。大多数函数在任何时间点都不会被调用，因此占用未使用的内存对它们来说是浪费。</p>
+<p>不过，更根本的问题是递归。使用递归，你可以同时“参与”同一个函数的多个呼叫。每个局部变量都需要<span
+name="fortran">自己的</span>内存。在 jlox 中，我们通过每次调用函数或输入块时为环境动态分配内存来解决这个问题。在 clox 中，我们不希望每个函数调用都有这样的性能成本。</p>
 <aside name="fortran">
-<p>Fortran avoided this problem by disallowing recursion entirely. Recursion was
-considered an advanced, esoteric feature at the time.</p>
+<p>Fortran 通过完全禁止递归避免了这个问题。 递归在当时被认为是一项先进、深奥的功能。</p>
 </aside>
-<p>Instead, our solution lies somewhere between Fortran&rsquo;s static allocation and
-jlox&rsquo;s dynamic approach. The value stack in the VM works on the observation that
-local variables and temporaries behave in a last-in first-out fashion.
-Fortunately for us, that&rsquo;s still true even when you add function calls into the
-mix. Here&rsquo;s an example:</p>
+<p>相反，我们的解决方案介于 Fortran 的静态分配和 jlox 的动态方法之间。 VM 中的值栈基于局部变量和临时变量以后进先出方式表现的观察结果。对我们来说幸运的是，即使你将函数调用添加到其中，情况仍然如此。这是一个例子：</p>
 <div class="codehilite"><pre><span class="k">fun</span> <span class="i">first</span>() {
   <span class="k">var</span> <span class="i">a</span> = <span class="n">1</span>;
   <span class="i">second</span>();
@@ -582,22 +433,12 @@ mix. Here&rsquo;s an example:</p>
 
 <span class="i">first</span>();
 </pre></div>
-<p>Step through the program and look at which variables are in memory at each point
-in time:</p><img src="image/calls-and-functions/calls.png" alt="Tracing through the execution of the previous program, showing the stack of variables at each step." />
-<p>As execution flows through the two calls, every local variable obeys the
-principle that any variable declared after it will be discarded before the first
-variable needs to be. This is true even across calls. We know we&rsquo;ll be done with
-<code>c</code> and <code>d</code> before we are done with <code>a</code>. It seems we should be able to allocate
-local variables on the VM&rsquo;s value stack.</p>
-<p>Ideally, we still determine <em>where</em> on the stack each variable will go at
-compile time. That keeps the bytecode instructions for working with variables
-simple and fast. In the above example, we could <span
-name="imagine">imagine</span> doing so in a straightforward way, but that
-doesn&rsquo;t always work out. Consider:</p>
+<p>单步执行程序并查看每个时间点内存中有哪些变量：</p><img src="image/calls-and-functions/calls.png" alt="跟踪前面程序的执行，显示每一步的变量栈。" />
+<p>执行这两次调用时，每个局部变量都遵循一条原则：在它之后声明的变量，会在它需要被丢弃之前先被丢弃。即使跨越函数调用，这一点也成立。我们知道，<code>c</code> 和 <code>d</code> 会比 <code>a</code> 更早用完。看来，可以在虚拟机的值栈上分配局部变量。</p>
+<p>理想情况下，我们仍然确定 <em>，其中栈上的 </em> 每个变量将位于编译时。这使得字节码指令处理变量变得简单而快速。在上面的示例中，我们可以将 <span
+name="imagine"> 想象为 </span> 以简单的方式执行此操作，但这并不总是有效。考虑：</p>
 <aside name="imagine">
-<p>I say &ldquo;imagine&rdquo; because the compiler can&rsquo;t actually figure this out. Because
-functions are first class in Lox, we can&rsquo;t determine which functions call which
-others at compile time.</p>
+<p>我说“想象”，是因为编译器实际上无法确定这一点。Lox 中的函数是一等值，因此编译时无法确定哪些函数会调用哪些其他函数。</p>
 </aside>
 <div class="codehilite"><pre><span class="k">fun</span> <span class="i">first</span>() {
   <span class="k">var</span> <span class="i">a</span> = <span class="n">1</span>;
@@ -613,59 +454,21 @@ others at compile time.</p>
 
 <span class="i">first</span>();
 </pre></div>
-<p>In the first call to <code>second()</code>, <code>c</code> and <code>d</code> would go into slots 1 and 2. But in
-the second call, we need to have made room for <code>b</code>, so <code>c</code> and <code>d</code> need to be in
-slots 2 and 3. Thus the compiler can&rsquo;t pin down an exact slot for each local
-variable across function calls. But <em>within</em> a given function, the <em>relative</em>
-locations of each local variable are fixed. Variable <code>d</code> is always in the slot
-right after <code>c</code>. This is the key insight.</p>
-<p>When a function is called, we don&rsquo;t know where the top of the stack will be
-because it can be called from different contexts. But, wherever that top happens
-to be, we do know where all of the function&rsquo;s local variables will be relative
-to that starting point. So, like many problems, we solve our allocation problem
-with a level of indirection.</p>
-<p>At the beginning of each function call, the VM records the location of the first
-slot where that function&rsquo;s own locals begin. The instructions for working with
-local variables access them by a slot index relative to that, instead of
-relative to the bottom of the stack like they do today. At compile time, we
-calculate those relative slots. At runtime, we convert that relative slot to an
-absolute stack index by adding the function call&rsquo;s starting slot.</p>
-<p>It&rsquo;s as if the function gets a &ldquo;window&rdquo; or &ldquo;frame&rdquo; within the larger stack where
-it can store its locals. The position of the <strong>call frame</strong> is determined at
-runtime, but within and relative to that region, we know where to find things.</p><img src="image/calls-and-functions/window.png" alt="The stack at the two points when second() is called, with a window hovering over each one showing the pair of stack slots used by the function." />
-<p>The historical name for this recorded location where the function&rsquo;s locals start
-is a <strong>frame pointer</strong> because it points to the beginning of the function&rsquo;s call
-frame. Sometimes you hear <strong>base pointer</strong>, because it points to the base stack
-slot on top of which all of the function&rsquo;s variables live.</p>
-<p>That&rsquo;s the first piece of data we need to track. Every time we call a function,
-the VM determines the first stack slot where that function&rsquo;s variables begin.</p>
-<h3><a href="#return-addresses" id="return-addresses"><small>24&#8202;.&#8202;3&#8202;.&#8202;2</small>Return addresses</a></h3>
-<p>Right now, the VM works its way through the instruction stream by incrementing
-the <code>ip</code> field. The only interesting behavior is around control flow
-instructions which offset the <code>ip</code> by larger amounts. <em>Calling</em> a function is
-pretty straightforward<span class="em">&mdash;</span>simply set <code>ip</code> to point to the first instruction in
-that function&rsquo;s chunk. But what about when the function is done?</p>
-<p>The VM needs to <span name="return">return</span> back to the chunk where the
-function was called from and resume execution at the instruction immediately
-after the call. Thus, for each function call, we need to track where we jump
-back to when the call completes. This is called a <strong>return address</strong> because
-it&rsquo;s the address of the instruction that the VM returns to after the call.</p>
-<p>Again, thanks to recursion, there may be multiple return addresses for a single
-function, so this is a property of each <em>invocation</em> and not the function
-itself.</p>
+<p>在第一次调用 <code>second()</code> 时，<code>c</code> 和 <code>d</code> 将进入插槽 1 和 2。但是在第二次调用中，我们需要为 <code>b</code> 腾出空间，因此 <code>c</code> 和 <code>d</code> 需要位于插槽 2 和 3 中。因此编译器无法为函数调用中的每个局部变量确定确切的插槽。但是<em>在</em>内给定的函数中，每个局部变量的<em>相对</em>的位置是固定的。变量 <code>d</code> 始终位于 <code>c</code> 之后的插槽中。这是关键的见解。</p>
+<p>当调用函数时，我们不知道栈的顶部在哪里，因为它可以从不同的上下文中调用。但是，无论顶部在哪里，我们都知道函数的所有局部变量相对于该起点的位置。因此，像许多问题一样，我们通过一定程度的间接性来解决分配问题。</p>
+<p>在每个函数调用的开头，VM 记录了函数自己的局部变量开始的第一个槽的位置。使用局部变量的说明通过相对于该位置的槽索引来访问它们，而不是像今天那样相对于栈的底部。在编译时，我们计算这些相对的时隙。在运行时，我们通过添加函数调用的起始槽位来将该相对槽位转换为绝对栈索引。</p>
+<p>就好像函数在较大的栈中获得了一个“窗口”或“框架”，可以在其中存储局部变量。 <strong>调用帧</strong> 的位置是在运行时确定的，但在该区域内并相对于该区域，我们知道在哪里可以找到东西。</p><img src="image/calls-and-functions/window.png" alt="两次调用 second() 时的栈，每个栈上方的窗口显示该函数使用的一对栈槽。" />
+<p>函数的局部变量开头的记录位置的历史名称是<strong>帧指针</strong>，因为它指向函数调用帧的开头。有时你会听到<strong>base 指针</strong>，因为它指向基本栈槽，函数的所有变量都位于该插槽之上。</p>
+<p>这是我们需要跟踪的第一条数据。每次我们调用函数时，VM 都会确定函数变量开始的第一个栈槽。</p>
+<h3><a href="#return-addresses" id="return-addresses"><small>24&#8202;.&#8202;3&#8202;.&#8202;2</small>返回地址</a></h3>
+<p>现在，VM 通过递增 <code>ip</code> 字段在指令流中工作。唯一有趣的行为是围绕控制流指令，这些指令偏移了 <code>ip</code> 较大的量。 <em>调用</em> 函数非常简单<span class="em">——</span>只需将 <code>ip</code> 设置为指向函数的字节码块中的第一条指令即可。但是当函数完成后呢？</p>
+<p>VM 需要<span name="return">返回</span>回到调用函数的字节码块，并在调用后立即恢复执行指令。因此，对于每个函数调用，我们需要跟踪调用完成时跳回的位置。这称为<strong>返回地址</strong>，因为它是调用后 VM 返回的指令的地址。</p>
+<p>再次，感谢递归，单个函数可能有多个返回地址，因此这是每个 <em> 调用 </em> 的属性，而不是函数本身。</p>
 <aside name="return">
-<p>The authors of early Fortran compilers had a clever trick for implementing
-return addresses. Since they <em>didn&rsquo;t</em> support recursion, any given function
-needed only a single return address at any point in time. So when a function was
-called at runtime, the program would <em>modify its own code</em> to change a jump
-instruction at the end of the function to jump back to its caller. Sometimes the
-line between genius and madness is hair thin.</p>
+<p>早期 Fortran 编译器的作者有一个巧妙的技巧来实现返回地址。由于它们<em>不</em>支持递归，因此任何给定的函数在任何时间点都只需要一个返回地址。因此，当在运行时调用函数时，程序将<em>修改自己的代码</em>以更改函数末尾的跳转指令以跳转回其调用者。有时候，天才与疯狂之间的界限就如头发丝一样细小。</p>
 </aside>
-<h3><a href="#the-call-stack" id="the-call-stack"><small>24&#8202;.&#8202;3&#8202;.&#8202;3</small>The call stack</a></h3>
-<p>So for each live function invocation<span class="em">&mdash;</span>each call that hasn&rsquo;t returned yet<span class="em">&mdash;</span>we
-need to track where on the stack that function&rsquo;s locals begin, and where the
-caller should resume. We&rsquo;ll put this, along with some other stuff, in a new
-struct.</p>
+<h3><a href="#the-call-stack" id="the-call-stack"><small>24&#8202;.&#8202;3&#8202;.&#8202;3</small>调用栈</a></h3>
+<p>因此，对于每个实时函数调用<span class="em">——</span>每个尚未返回的调用<span class="em">——</span>，我们需要跟踪栈上函数的局部变量开始的位置，以及调用者应该从哪里恢复。我们将把它和其他一些东西一起放在一个新的结构中。</p>
 <div class="codehilite"><pre class="insert-before">#define STACK_MAX 256
 </pre><div class="source-file"><em>vm.h</em></div>
 <pre class="insert">
@@ -681,95 +484,61 @@ typedef struct {
 </pre></div>
 <div class="source-file-narrow"><em>vm.h</em></div>
 
-<p>A CallFrame represents a single ongoing function call. The <code>slots</code> field points
-into the VM&rsquo;s value stack at the first slot that this function can use. I gave
-it a plural name because<span class="em">&mdash;</span>thanks to C&rsquo;s weird &ldquo;pointers are sort of arrays&rdquo;
-thing<span class="em">&mdash;</span>we&rsquo;ll treat it like an array.</p>
-<p>The implementation of return addresses is a little different from what I
-described above. Instead of storing the return address in the callee&rsquo;s frame,
-the caller stores its own <code>ip</code>. When we return from a function, the VM will jump
-to the <code>ip</code> of the caller&rsquo;s CallFrame and resume from there.</p>
-<p>I also stuffed a pointer to the function being called in here. We&rsquo;ll use that to
-look up constants and for a few other things.</p>
-<p>Each time a function is called, we create one of these structs. We could <span
-name="heap">dynamically</span> allocate them on the heap, but that&rsquo;s slow.
-Function calls are a core operation, so they need to be as fast as possible.
-Fortunately, we can make the same observation we made for variables: function
-calls have stack semantics. If <code>first()</code> calls <code>second()</code>, the call to
-<code>second()</code> will complete before <code>first()</code> does.</p>
+<p>CallFrame 表示一次正在进行的函数调用。<code>slots</code> 字段指向 VM 值栈中该函数可以使用的第一个栈槽。我把它命名为复数，是因为<span class="em">——</span>借助 C 中“指针有点像数组”的古怪特性<span class="em">——</span>我们会把它当作数组使用。</p>
+<p>返回地址的实现与我上面描述的有点不同。调用者不是将返回地址存储在被调用者的帧中，而是存储自己的 <code>ip</code>。当我们从函数返回时，VM 将跳转到调用者的 CallFrame 的 <code>ip</code> 并从那里恢复。</p>
+<p>我还向这里调用的函数塞了一个指针。我们将用它来查找常量和其他一些事情。</p>
+<p>每次调用函数时，我们都会创建这些结构之一。我们可以在堆上<span
+name="heap">动态</span>分配它们，但这很慢。 函数调用是核心操作，因此它们需要尽可能快。幸运的是，我们可以对变量进行同样的观察：函数调用有栈语义。如果 <code>first()</code> 调用 <code>second()</code>，则对 <code>second()</code> 的调用将在 <code>first()</code> 之前完成。</p>
 <aside name="heap">
-<p>Many Lisp implementations dynamically allocate stack frames because it
-simplifies implementing <a href="https://en.wikipedia.org/wiki/Continuation">continuations</a>. If your language supports
-continuations, then function calls do <em>not</em> always have stack semantics.</p>
+<p>许多 Lisp 实现动态分配栈帧，因为它简化了 <a href="https://en.wikipedia.org/wiki/Continuation"> 延续 </a> 的实现。如果你的语言支持延续，则函数调用执行 <em> 而不是 </em> 始终具有栈语义。</p>
 </aside>
-<p>So over in the VM, we create an array of these CallFrame structs up front and
-treat it as a stack, like we do with the value array.</p>
+<p>因此，在 VM 中，我们预先创建这些 CallFrame 结构的数组并将其视为栈，就像我们对值数组所做的那样。</p>
 <div class="codehilite"><pre class="insert-before">typedef struct {
-</pre><div class="source-file"><em>vm.h</em><br>
-in struct <em>VM</em><br>
-replace 2 lines</div>
+</pre><div class="source-file"><em>vm.h</em><br> 结构体 <em>VM</em><br> 替换 2 行</div>
 <pre class="insert">  <span class="t">CallFrame</span> <span class="i">frames</span>[<span class="a">FRAMES_MAX</span>];
   <span class="t">int</span> <span class="i">frameCount</span>;
 
 </pre><pre class="insert-after">  Value stack[STACK_MAX];
 </pre></div>
-<div class="source-file-narrow"><em>vm.h</em>, in struct <em>VM</em>, replace 2 lines</div>
+<div class="source-file-narrow"><em>vm.h</em>，结构体<em>VM</em>中，替换 2 行</div>
 
-<p>This array replaces the <code>chunk</code> and <code>ip</code> fields we used to have directly in the
-VM. Now each CallFrame has its own <code>ip</code> and its own pointer to the ObjFunction
-that it&rsquo;s executing. From there, we can get to the function&rsquo;s chunk.</p>
-<p>The new <code>frameCount</code> field in the VM stores the current height of the CallFrame
-stack<span class="em">&mdash;</span>the number of ongoing function calls. To keep clox simple, the array&rsquo;s
-capacity is fixed. This means, as in many language implementations, there is a
-maximum call depth we can handle. For clox, it&rsquo;s defined here:</p>
+<p>这个数组取代了我们以前直接在 VM 中拥有的 <code>chunk</code> 和 <code>ip</code> 字段。现在，每个 CallFrame 都有自己的 <code>ip</code> 和自己的指针到它正在执行的 ObjFunction。从那里，我们可以到达函数的字节码块。</p>
+<p>虚拟机中新增的 <code>frameCount</code> 字段，记录 CallFrame 栈当前的高度<span class="em">——</span>也就是尚未结束的函数调用数量。为保持 clox 简单，数组容量是固定的。因此，与许多语言实现一样，我们能处理的调用深度有一个上限。在 clox 中，它定义在这里：</p>
 <div class="codehilite"><pre class="insert-before">#include &quot;value.h&quot;
 
-</pre><div class="source-file"><em>vm.h</em><br>
-replace 1 line</div>
+</pre><div class="source-file"><em>vm.h</em><br> 替换 1 行</div>
 <pre class="insert"><span class="a">#define FRAMES_MAX 64</span>
 <span class="a">#define STACK_MAX (FRAMES_MAX * UINT8_COUNT)</span>
 </pre><pre class="insert-after">
 
 typedef struct {
 </pre></div>
-<div class="source-file-narrow"><em>vm.h</em>, replace 1 line</div>
+<div class="source-file-narrow"><em>vm.h</em>，替换 1 行</div>
 
-<p>We also redefine the value stack&rsquo;s <span name="plenty">size</span> in terms of
-that to make sure we have plenty of stack slots even in very deep call trees.
-When the VM starts up, the CallFrame stack is empty.</p>
+<p>我们还重新定义了值栈的 <span name="plenty">size</span>，以确保即使在非常深的调用树中我们也有足够的栈槽。当 VM 启动时，CallFrame 栈为空。</p>
 <aside name="plenty">
-<p>It is still possible to overflow the stack if enough function calls use enough
-temporaries in addition to locals. A robust implementation would guard against
-this, but I&rsquo;m trying to keep things simple.</p>
+<p>如果除了局部变量之外还有足够多的函数调用使用足够的临时变量，则仍然有可能溢出栈。一个强大的实现可以防止这种情况，但我试图让事情变得简单。</p>
 </aside>
 <div class="codehilite"><pre class="insert-before">  vm.stackTop = vm.stack;
-</pre><div class="source-file"><em>vm.c</em><br>
-in <em>resetStack</em>()</div>
+</pre><div class="source-file"><em>vm.c</em> <br> 在 <em>resetStack</em> ()</div>
 <pre class="insert">  <span class="i">vm</span>.<span class="i">frameCount</span> = <span class="n">0</span>;
 </pre><pre class="insert-after">}
 </pre></div>
-<div class="source-file-narrow"><em>vm.c</em>, in <em>resetStack</em>()</div>
+<div class="source-file-narrow"><em>vm.c</em>，在 <em>resetStack</em> ()</div>
 
-<p>The &ldquo;vm.h&rdquo; header needs access to ObjFunction, so we add an include.</p>
+<p>“vm.h”标头需要访问 ObjFunction，因此我们添加一个包含。</p>
 <div class="codehilite"><pre class="insert-before">#define clox_vm_h
 
-</pre><div class="source-file"><em>vm.h</em><br>
-replace 1 line</div>
+</pre><div class="source-file"><em>vm.h</em><br> 替换 1 行</div>
 <pre class="insert"><span class="a">#include &quot;object.h&quot;</span>
 </pre><pre class="insert-after">#include &quot;table.h&quot;
 </pre></div>
-<div class="source-file-narrow"><em>vm.h</em>, replace 1 line</div>
+<div class="source-file-narrow"><em>vm.h</em>，替换 1 行</div>
 
-<p>Now we&rsquo;re ready to move over to the VM&rsquo;s implementation file. We&rsquo;ve got some
-grunt work ahead of us. We&rsquo;ve moved <code>ip</code> out of the VM struct and into
-CallFrame. We need to fix every line of code in the VM that touches <code>ip</code> to
-handle that. Also, the instructions that access local variables by stack slot
-need to be updated to do so relative to the current CallFrame&rsquo;s <code>slots</code> field.</p>
-<p>We&rsquo;ll start at the top and plow through it.</p>
+<p>现在我们准备转向 VM 的实现文件。我们还有一些繁重的工作要做。我们已将 <code>ip</code> 从 VM 结构中移出并移至 CallFrame 中。我们需要修复 VM 中涉及 <code>ip</code> 的每一行代码来处理该问题。此外，通过栈槽访问局部变量的指令需要相对于当前 CallFrame 的 <code>slots</code> 字段进行更新。</p>
+<p>我们将从顶部开始并努力完成它。</p>
 <div class="codehilite"><pre class="insert-before">static InterpretResult run() {
-</pre><div class="source-file"><em>vm.c</em><br>
-in <em>run</em>()<br>
-replace 4 lines</div>
+</pre><div class="source-file"><em>vm.c</em><br>中的<em>run</em>()<br>替换 4 行</div>
 <pre class="insert">  <span class="t">CallFrame</span>* <span class="i">frame</span> = &amp;<span class="i">vm</span>.<span class="i">frames</span>[<span class="i">vm</span>.<span class="i">frameCount</span> - <span class="n">1</span>];
 
 <span class="a">#define READ_BYTE() (*frame-&gt;ip++)</span>
@@ -783,100 +552,72 @@ replace 4 lines</div>
 
 </pre><pre class="insert-after">#define READ_STRING() AS_STRING(READ_CONSTANT())
 </pre></div>
-<div class="source-file-narrow"><em>vm.c</em>, in <em>run</em>(), replace 4 lines</div>
+<div class="source-file-narrow"><em>vm.c</em>，在<em>run</em>()中，替换 4 行</div>
 
-<p>First, we store the current topmost CallFrame in a <span
-name="local">local</span> variable inside the main bytecode execution function.
-Then we replace the bytecode access macros with versions that access <code>ip</code>
-through that variable.</p>
+<p>首先，我们将当前最顶层的 CallFrame 存储在主字节码执行函数内的 <span
+name="local">局部</span> 变量中。然后，我们将字节码访问宏替换为通过该变量访问 <code>ip</code> 的版本。</p>
 <aside name="local">
-<p>We could access the current frame by going through the CallFrame array every
-time, but that&rsquo;s verbose. More importantly, storing the frame in a local
-variable encourages the C compiler to keep that pointer in a register. That
-speeds up access to the frame&rsquo;s <code>ip</code>. There&rsquo;s no <em>guarantee</em> that the compiler
-will do this, but there&rsquo;s a good chance it will.</p>
+<p>每次都通过 CallFrame 数组访问当前调用帧当然可以，但写起来很繁琐。更重要的是，把调用帧存入局部变量，有助于 C 编译器把这个指针保存在寄存器中，从而加快访问调用帧的 <code>ip</code>。编译器并不<em>保证</em>这样做，但很有可能会这样处理。</p>
 </aside>
-<p>Now onto each instruction that needs a little tender loving care.</p>
+<p>现在来看看每一条需要一点温柔关爱的指令。</p>
 <div class="codehilite"><pre class="insert-before">      case OP_GET_LOCAL: {
         uint8_t slot = READ_BYTE();
-</pre><div class="source-file"><em>vm.c</em><br>
-in <em>run</em>()<br>
-replace 1 line</div>
+</pre><div class="source-file"><em>vm.c</em><br>中的<em>run</em>()<br>替换 1 行</div>
 <pre class="insert">        <span class="i">push</span>(<span class="i">frame</span>-&gt;<span class="i">slots</span>[<span class="i">slot</span>]);
 </pre><pre class="insert-after">        break;
 </pre></div>
-<div class="source-file-narrow"><em>vm.c</em>, in <em>run</em>(), replace 1 line</div>
+<div class="source-file-narrow"><em>vm.c</em>，在<em>run</em>()中，替换 1 行</div>
 
-<p>Previously, <code>OP_GET_LOCAL</code> read the given local slot directly from the VM&rsquo;s
-stack array, which meant it indexed the slot starting from the bottom of the
-stack. Now, it accesses the current frame&rsquo;s <code>slots</code> array, which means it
-accesses the given numbered slot relative to the beginning of that frame.</p>
-<p>Setting a local variable works the same way.</p>
+<p>此前，<code>OP_GET_LOCAL</code> 直接从 VM 的栈数组读取给定的局部槽，这意味着它从栈的底部开始索引该槽。现在，它访问当前帧的 <code>slots</code> 数组，这意味着它访问相对于该帧开头的给定编号槽。</p>
+<p>设置局部变量的工作方式相同。</p>
 <div class="codehilite"><pre class="insert-before">      case OP_SET_LOCAL: {
         uint8_t slot = READ_BYTE();
-</pre><div class="source-file"><em>vm.c</em><br>
-in <em>run</em>()<br>
-replace 1 line</div>
+</pre><div class="source-file"><em>vm.c</em><br>中的<em>run</em>()<br>替换 1 行</div>
 <pre class="insert">        <span class="i">frame</span>-&gt;<span class="i">slots</span>[<span class="i">slot</span>] = <span class="i">peek</span>(<span class="n">0</span>);
 </pre><pre class="insert-after">        break;
 </pre></div>
-<div class="source-file-narrow"><em>vm.c</em>, in <em>run</em>(), replace 1 line</div>
+<div class="source-file-narrow"><em>vm.c</em>，在<em>run</em>()中，替换 1 行</div>
 
-<p>The jump instructions used to modify the VM&rsquo;s <code>ip</code> field. Now, they do the same
-for the current frame&rsquo;s <code>ip</code>.</p>
+<p>用于修改 VM 的 <code>ip</code> 字段的跳转指令。现在，他们对当前帧的 <code>ip</code> 执行相同的操作。</p>
 <div class="codehilite"><pre class="insert-before">      case OP_JUMP: {
         uint16_t offset = READ_SHORT();
-</pre><div class="source-file"><em>vm.c</em><br>
-in <em>run</em>()<br>
-replace 1 line</div>
+</pre><div class="source-file"><em>vm.c</em><br>中的<em>run</em>()<br>替换 1 行</div>
 <pre class="insert">        <span class="i">frame</span>-&gt;<span class="i">ip</span> += <span class="i">offset</span>;
 </pre><pre class="insert-after">        break;
 </pre></div>
-<div class="source-file-narrow"><em>vm.c</em>, in <em>run</em>(), replace 1 line</div>
+<div class="source-file-narrow"><em>vm.c</em>，在<em>run</em>()中，替换 1 行</div>
 
-<p>Same with the conditional jump:</p>
+<p>与条件跳转相同：</p>
 <div class="codehilite"><pre class="insert-before">      case OP_JUMP_IF_FALSE: {
         uint16_t offset = READ_SHORT();
-</pre><div class="source-file"><em>vm.c</em><br>
-in <em>run</em>()<br>
-replace 1 line</div>
+</pre><div class="source-file"><em>vm.c</em><br>中的<em>run</em>()<br>替换 1 行</div>
 <pre class="insert">        <span class="k">if</span> (<span class="i">isFalsey</span>(<span class="i">peek</span>(<span class="n">0</span>))) <span class="i">frame</span>-&gt;<span class="i">ip</span> += <span class="i">offset</span>;
 </pre><pre class="insert-after">        break;
 </pre></div>
-<div class="source-file-narrow"><em>vm.c</em>, in <em>run</em>(), replace 1 line</div>
+<div class="source-file-narrow"><em>vm.c</em>，在<em>run</em>()中，替换 1 行</div>
 
-<p>And our backward-jumping loop instruction:</p>
+<p>我们的向后跳转循环指令：</p>
 <div class="codehilite"><pre class="insert-before">      case OP_LOOP: {
         uint16_t offset = READ_SHORT();
-</pre><div class="source-file"><em>vm.c</em><br>
-in <em>run</em>()<br>
-replace 1 line</div>
+</pre><div class="source-file"><em>vm.c</em><br>中的<em>run</em>()<br>替换 1 行</div>
 <pre class="insert">        <span class="i">frame</span>-&gt;<span class="i">ip</span> -= <span class="i">offset</span>;
 </pre><pre class="insert-after">        break;
 </pre></div>
-<div class="source-file-narrow"><em>vm.c</em>, in <em>run</em>(), replace 1 line</div>
+<div class="source-file-narrow"><em>vm.c</em>，在<em>run</em>()中，替换 1 行</div>
 
-<p>We have some diagnostic code that prints each instruction as it executes to help
-us debug our VM. That needs to work with the new structure too.</p>
+<p>我们有一些诊断代码，可以在执行时打印每条指令，以帮助我们调试 VM。这也需要与新结构配合使用。</p>
 <div class="codehilite"><pre class="insert-before">    printf(&quot;\n&quot;);
-</pre><div class="source-file"><em>vm.c</em><br>
-in <em>run</em>()<br>
-replace 2 lines</div>
+</pre><div class="source-file"><em>vm.c</em> <br>中的<em>run</em>()<br>替换 2 行</div>
 <pre class="insert">    <span class="i">disassembleInstruction</span>(&amp;<span class="i">frame</span>-&gt;<span class="i">function</span>-&gt;<span class="i">chunk</span>,
         (<span class="t">int</span>)(<span class="i">frame</span>-&gt;<span class="i">ip</span> - <span class="i">frame</span>-&gt;<span class="i">function</span>-&gt;<span class="i">chunk</span>.<span class="i">code</span>));
 </pre><pre class="insert-after">#endif
 </pre></div>
-<div class="source-file-narrow"><em>vm.c</em>, in <em>run</em>(), replace 2 lines</div>
+<div class="source-file-narrow"><em>vm.c</em>，在<em>run</em>()中，替换 2 行</div>
 
-<p>Instead of passing in the VM&rsquo;s <code>chunk</code> and <code>ip</code> fields, now we read from the
-current CallFrame.</p>
-<p>You know, that wasn&rsquo;t too bad, actually. Most instructions just use the macros
-so didn&rsquo;t need to be touched. Next, we jump up a level to the code that calls
-<code>run()</code>.</p>
+<p>现在我们从当前的 CallFrame 中读取，而不是传入 VM 的 <code>chunk</code> 和 <code>ip</code> 字段。</p>
+<p>你知道，实际上这还不错。大多数指令只使用宏，因此不需要触及。接下来，我们跳转到调用 <code>run()</code> 的代码。</p>
 <div class="codehilite"><pre class="insert-before">InterpretResult interpret(const char* source) {
-</pre><div class="source-file"><em>vm.c</em><br>
-in <em>interpret</em>()<br>
-replace 10 lines</div>
+</pre><div class="source-file"><em>vm.c</em><br>中的<em>interpret</em>()<br>替换 10 行</div>
 <pre class="insert">  <span class="t">ObjFunction</span>* <span class="i">function</span> = <span class="i">compile</span>(<span class="i">source</span>);
   <span class="k">if</span> (<span class="i">function</span> == <span class="a">NULL</span>) <span class="k">return</span> <span class="a">INTERPRET_COMPILE_ERROR</span>;
 
@@ -889,74 +630,48 @@ replace 10 lines</div>
 
   InterpretResult result = run();
 </pre></div>
-<div class="source-file-narrow"><em>vm.c</em>, in <em>interpret</em>(), replace 10 lines</div>
+<div class="source-file-narrow"><em>vm.c</em>，在<em>interpret</em>()中，替换 10 行</div>
 
-<p>We finally get to wire up our earlier compiler changes to the back-end changes
-we just made. First, we pass the source code to the compiler. It returns us a
-new ObjFunction containing the compiled top-level code. If we get <code>NULL</code> back,
-it means there was some compile-time error which the compiler has already
-reported. In that case, we bail out since we can&rsquo;t run anything.</p>
-<p>Otherwise, we store the function on the stack and prepare an initial CallFrame
-to execute its code. Now you can see why the compiler sets aside stack slot zero<span class="em">&mdash;</span>that stores the function being called. In the new CallFrame, we point to the
-function, initialize its <code>ip</code> to point to the beginning of the function&rsquo;s
-bytecode, and set up its stack window to start at the very bottom of the VM&rsquo;s
-value stack.</p>
-<p>This gets the interpreter ready to start executing code. After finishing, the VM
-used to free the hardcoded chunk. Now that the ObjFunction owns that code, we
-don&rsquo;t need to do that anymore, so the end of <code>interpret()</code> is simply this:</p>
+<p>我们终于可以将之前的编译器更改连接到我们刚刚所做的后端更改。首先，我们将源代码传递给编译器。它返回给我们一个新的 ObjFunction，其中包含已编译的顶级代码。如果我们返回 <code>NULL</code>，则意味着编译器已经报告了一些编译时错误。在这种情况下，我们会退出，因为我们无法运行任何东西。</p>
+<p>否则，我们把函数放到栈上，并准备一个初始 CallFrame 来执行它的代码。现在你能明白，为什么编译器要预留第零个栈槽<span class="em">——</span>它保存被调用的函数。在新的 CallFrame 中，我们让它指向该函数，将其 <code>ip</code> 初始化为函数字节码的起点，并让它的栈窗口从虚拟机值栈的最底部开始。</p>
+<p>这使得解释器准备好开始执行代码。完成后，VM 用来释放硬编码的字节码块。现在 ObjFunction 拥有该代码，我们不需要再这样做了，所以 <code>interpret()</code> 的结尾很简单：</p>
 <div class="codehilite"><pre class="insert-before">  frame-&gt;slots = vm.stack;
 
-</pre><div class="source-file"><em>vm.c</em><br>
-in <em>interpret</em>()<br>
-replace 4 lines</div>
+</pre><div class="source-file"><em>vm.c</em><br>中的<em>interpret</em>()<br>替换 4 行</div>
 <pre class="insert">  <span class="k">return</span> <span class="i">run</span>();
 </pre><pre class="insert-after">}
 </pre></div>
-<div class="source-file-narrow"><em>vm.c</em>, in <em>interpret</em>(), replace 4 lines</div>
+<div class="source-file-narrow"><em>vm.c</em>，在<em>interpret</em>()中，替换 4 行</div>
 
-<p>The last piece of code referring to the old VM fields is <code>runtimeError()</code>. We&rsquo;ll
-revisit that later in the chapter, but for now let&rsquo;s change it to this:</p>
+<p>最后一段代码引用旧的 VM 字段是 <code>runtimeError()</code>。我们将在本章后面重新讨论这一点，但现在让我们将其更改为：</p>
 <div class="codehilite"><pre class="insert-before">  fputs(&quot;\n&quot;, stderr);
 
-</pre><div class="source-file"><em>vm.c</em><br>
-in <em>runtimeError</em>()<br>
-replace 2 lines</div>
+</pre><div class="source-file"><em>vm.c</em> <br>中的<em>runtimeError</em>()<br>替换 2 行</div>
 <pre class="insert">  <span class="t">CallFrame</span>* <span class="i">frame</span> = &amp;<span class="i">vm</span>.<span class="i">frames</span>[<span class="i">vm</span>.<span class="i">frameCount</span> - <span class="n">1</span>];
   <span class="t">size_t</span> <span class="i">instruction</span> = <span class="i">frame</span>-&gt;<span class="i">ip</span> - <span class="i">frame</span>-&gt;<span class="i">function</span>-&gt;<span class="i">chunk</span>.<span class="i">code</span> - <span class="n">1</span>;
   <span class="t">int</span> <span class="i">line</span> = <span class="i">frame</span>-&gt;<span class="i">function</span>-&gt;<span class="i">chunk</span>.<span class="i">lines</span>[<span class="i">instruction</span>];
 </pre><pre class="insert-after">  fprintf(stderr, &quot;[line %d] in script\n&quot;, line);
 </pre></div>
-<div class="source-file-narrow"><em>vm.c</em>, in <em>runtimeError</em>(), replace 2 lines</div>
+<div class="source-file-narrow"><em>vm.c</em>，在<em>runtimeError</em>()中，替换 2 行</div>
 
-<p>Instead of reading the chunk and <code>ip</code> directly from the VM, it pulls those from
-the topmost CallFrame on the stack. That should get the function working again
-and behaving as it did before.</p>
-<p>Assuming we did all of that correctly, we got clox back to a runnable
-state. Fire it up and it does<span class="ellipse">&thinsp;.&thinsp;.&thinsp;.&nbsp;</span>exactly what it did before. We haven&rsquo;t added
-any new features yet, so this is kind of a let down. But all of the
-infrastructure is there and ready for us now. Let&rsquo;s take advantage of it.</p>
-<h2><a href="#function-declarations" id="function-declarations"><small>24&#8202;.&#8202;4</small>Function Declarations</a></h2>
-<p>Before we can do call expressions, we need something to call, so we&rsquo;ll do
-function declarations first. The <span name="fun">fun</span> starts with a
-keyword.</p>
+<p>它不是直接从 VM 读取字节码块和 <code>ip</code>，而是从栈上最顶层的 CallFrame 中提取这些内容。这应该会让函数再次工作并像以前一样运行。</p>
+<p>假设我们正确地完成了所有这些操作，我们就使 clox 回到了可运行状态。启动它，它就会<span class="ellipse"> …… </span>正是它之前所做的。我们还没有添加任何新功能，所以这有点令人失望。但所有基础设施都已准备就绪，可供我们使用。让我们利用它。</p>
+<h2><a href="#function-declarations" id="function-declarations"><small>24&#8202;.&#8202;4</small>函数声明</a></h2>
+<p>在我们调用表达式之前，我们需要调用一些东西，所以我们首先要做函数声明。 <span name="fun">乐趣</span>从关键字开始。</p>
 <aside name="fun">
-<p>Yes, I am going to make a dumb joke about the <code>fun</code> keyword every time it
-comes up.</p>
+<p>是的，每次出现 <code>fun</code> 关键字时我都会开一个愚蠢的玩笑。</p>
 </aside>
 <div class="codehilite"><pre class="insert-before">static void declaration() {
-</pre><div class="source-file"><em>compiler.c</em><br>
-in <em>declaration</em>()<br>
-replace 1 line</div>
+</pre><div class="source-file"><em>compiler.c</em><br>中的<em>declaration</em>()<br>替换 1 行</div>
 <pre class="insert">  <span class="k">if</span> (<span class="i">match</span>(<span class="a">TOKEN_FUN</span>)) {
     <span class="i">funDeclaration</span>();
   } <span class="k">else</span> <span class="k">if</span> (<span class="i">match</span>(<span class="a">TOKEN_VAR</span>)) {
 </pre><pre class="insert-after">    varDeclaration();
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, in <em>declaration</em>(), replace 1 line</div>
+<div class="source-file-narrow"><em>compiler.c</em>，在<em>declaration</em>()中，替换 1 行</div>
 
-<p>That passes control to here:</p>
-<div class="codehilite"><div class="source-file"><em>compiler.c</em><br>
-add after <em>block</em>()</div>
+<p>将控制权传递到这里：</p>
+<div class="codehilite"><div class="source-file"><em>compiler.c</em> <br>在<em>block</em> ()后添加</div>
 <pre><span class="k">static</span> <span class="t">void</span> <span class="i">funDeclaration</span>() {
   <span class="t">uint8_t</span> <span class="i">global</span> = <span class="i">parseVariable</span>(<span class="s">&quot;Expect function name.&quot;</span>);
   <span class="i">markInitialized</span>();
@@ -964,48 +679,24 @@ add after <em>block</em>()</div>
   <span class="i">defineVariable</span>(<span class="i">global</span>);
 }
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, add after <em>block</em>()</div>
+<div class="source-file-narrow"><em>compiler.c</em>，添加在 <em>block</em> () 之后</div>
 
-<p>Functions are first-class values, and a function declaration simply creates and
-stores one in a newly declared variable. So we parse the name just like any
-other variable declaration. A function declaration at the top level will bind
-the function to a global variable. Inside a block or other function, a function
-declaration creates a local variable.</p>
-<p>In an earlier chapter, I explained how variables <a href="local-variables.html#another-scope-edge-case">get defined in two
-stages</a>. This ensures you can&rsquo;t access a variable&rsquo;s value inside the
-variable&rsquo;s own initializer. That would be bad because the variable doesn&rsquo;t
-<em>have</em> a value yet.</p>
-<p>Functions don&rsquo;t suffer from this problem. It&rsquo;s safe for a function to refer to
-its own name inside its body. You can&rsquo;t <em>call</em> the function and execute the body
-until after it&rsquo;s fully defined, so you&rsquo;ll never see the variable in an
-uninitialized state. Practically speaking, it&rsquo;s useful to allow this in order to
-support recursive local functions.</p>
-<p>To make that work, we mark the function declaration&rsquo;s variable &ldquo;initialized&rdquo; as
-soon as we compile the name, before we compile the body. That way the name can
-be referenced inside the body without generating an error.</p>
-<p>We do need one check, though.</p>
+<p>函数是一等值，函数声明只是创建一个值并将其存储在新声明的变量中。因此，我们像解析任何其他变量声明一样解析该名称。顶层的函数声明会将函数绑定到全局变量。在块或其他函数内，函数声明创建局部变量。</p>
+<p>前面的章节介绍过，变量<a href="local-variables.html#another-scope-edge-case">分两步定义</a>。这样可以保证，在变量自身的初始化器中，不能访问这个变量的值；否则会有问题，因为此时它还<em>没有</em>值。</p>
+<p>函数不会遇到这个问题。 函数在其体内引用自己的名称是安全的。在完全定义之前，你无法<em>调用</em> 函数并执行主体，因此你永远不会看到处于未初始化状态的变量。实际上，允许这样做以支持递归的局部函数很有用。</p>
+<p>为了实现这一点，我们在编译名称后，在编译主体之前，将函数声明的变量标记为“已初始化”。这样，可以在主体中引用该名称，而不会产生错误。</p>
+<p>不过，还需要做一项检查。</p>
 <div class="codehilite"><pre class="insert-before">static void markInitialized() {
-</pre><div class="source-file"><em>compiler.c</em><br>
-in <em>markInitialized</em>()</div>
+</pre><div class="source-file"><em>compiler.c</em> <br> 在 <em>markInitialized</em> ()</div>
 <pre class="insert">  <span class="k">if</span> (<span class="i">current</span>-&gt;<span class="i">scopeDepth</span> == <span class="n">0</span>) <span class="k">return</span>;
 </pre><pre class="insert-after">  current-&gt;locals[current-&gt;localCount - 1].depth =
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, in <em>markInitialized</em>()</div>
+<div class="source-file-narrow"><em>compiler.c</em>，在 <em>markInitialized</em> ()</div>
 
-<p>Before, we called <code>markInitialized()</code> only when we already knew we were in a
-local scope. Now, a top-level function declaration will also call this function.
-When that happens, there is no local variable to mark initialized<span class="em">&mdash;</span>the
-function is bound to a global variable.</p>
-<p>Next, we compile the function itself<span class="em">&mdash;</span>its parameter list and block body. For
-that, we use a separate helper function. That helper generates code that
-leaves the resulting function object on top of the stack. After that, we call
-<code>defineVariable()</code> to store that function back into the variable we declared for
-it.</p>
-<p>I split out the code to compile the parameters and body because we&rsquo;ll reuse it
-later for parsing method declarations inside classes. Let&rsquo;s build it
-incrementally, starting with this:</p>
-<div class="codehilite"><div class="source-file"><em>compiler.c</em><br>
-add after <em>block</em>()</div>
+<p>之前，只有当我们已经知道我们处于局部作用域中时，我们才调用 <code>markInitialized()</code>。现在，顶级函数声明也将调用此函数。发生这种情况时，没有局部变量来标记已初始化<span class="em">——</span>函数绑定到全局变量。</p>
+<p>接下来，我们编译函数本身<span class="em">——</span>它的形参列表和块体。为此，我们使用一个单独的辅助函数。该帮助程序生成的代码将生成的函数对象保留在栈之上。之后，我们调用 <code>defineVariable()</code> 将函数存储回我们为其声明的变量中。</p>
+<p>我拆分了代码来编译形参和主体，因为稍后我们将在类内的语法分析方法声明中重用它。让我们从以下开始逐步构建它：</p>
+<div class="codehilite"><div class="source-file"><em>compiler.c</em> <br>在<em>block</em> ()后添加</div>
 <pre><span class="k">static</span> <span class="t">void</span> <span class="i">function</span>(<span class="t">FunctionType</span> <span class="i">type</span>) {
   <span class="t">Compiler</span> <span class="i">compiler</span>;
   <span class="i">initCompiler</span>(&amp;<span class="i">compiler</span>, <span class="i">type</span>);
@@ -1020,96 +711,55 @@ add after <em>block</em>()</div>
   <span class="i">emitBytes</span>(<span class="a">OP_CONSTANT</span>, <span class="i">makeConstant</span>(<span class="a">OBJ_VAL</span>(<span class="i">function</span>)));
 }
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, add after <em>block</em>()</div>
+<div class="source-file-narrow"><em>compiler.c</em>，添加在 <em>block</em> () 之后</div>
 
 <aside name="no-end-scope">
-<p>This <code>beginScope()</code> doesn&rsquo;t have a corresponding <code>endScope()</code> call. Because we
-end Compiler completely when we reach the end of the function body, there&rsquo;s no
-need to close the lingering outermost scope.</p>
+<p>此 <code>beginScope()</code> 没有相应的 <code>endScope()</code> 调用。因为当我们到达函数主体的末尾时，我们就完全结束了 Compiler，所以不需要关闭挥之不去的最外层作用域。</p>
 </aside>
-<p>For now, we won&rsquo;t worry about parameters. We parse an empty pair of parentheses
-followed by the body. The body starts with a left curly brace, which we parse
-here. Then we call our existing <code>block()</code> function, which knows how to compile
-the rest of a block including the closing brace.</p>
-<h3><a href="#a-stack-of-compilers" id="a-stack-of-compilers"><small>24&#8202;.&#8202;4&#8202;.&#8202;1</small>A stack of compilers</a></h3>
-<p>The interesting parts are the compiler stuff at the top and bottom. The Compiler
-struct stores data like which slots are owned by which local variables, how many
-blocks of nesting we&rsquo;re currently in, etc. All of that is specific to a single
-function. But now the front end needs to handle compiling multiple functions
-<span name="nested">nested</span> within each other.</p>
+<p>现在，我们不用担心形参。我们解析一对空括号，后跟主体。主体以左大括号开头，我们在这里对其进行解析。然后我们调用现有的 <code>block()</code> 函数，它知道如何编译块的其余部分，包括右大括号。</p>
+<h3><a href="#a-stack-of-compilers" id="a-stack-of-compilers"><small>24&#8202;.&#8202;4&#8202;.&#8202;1</small>编译器栈</a></h3>
+<p>值得注意的是开头和结尾的编译器相关代码。Compiler 结构体保存的信息包括：哪些槽位属于哪些局部变量，当前嵌套了多少层代码块，等等。这些信息都只针对一个函数。但现在，前端必须处理多个相互<span name="nested">嵌套</span>的函数的编译。</p>
 <aside name="nested">
-<p>Remember that the compiler treats top-level code as the body of an implicit
-function, so as soon as we add <em>any</em> function declarations, we&rsquo;re in a world of
-nested functions.</p>
+<p>请记住，编译器将顶级代码视为隐式函数的主体，因此一旦我们添加<em>任何</em> 函数声明，我们就处于嵌套函数的世界中。</p>
 </aside>
-<p>The trick for managing that is to create a separate Compiler for each function
-being compiled. When we start compiling a function declaration, we create a new
-Compiler on the C stack and initialize it. <code>initCompiler()</code> sets that Compiler
-to be the current one. Then, as we compile the body, all of the functions that
-emit bytecode write to the chunk owned by the new Compiler&rsquo;s function.</p>
-<p>After we reach the end of the function&rsquo;s block body, we call <code>endCompiler()</code>.
-That yields the newly compiled function object, which we store as a constant in
-the <em>surrounding</em> function&rsquo;s constant table. But, wait, how do we get back to
-the surrounding function? We lost it when <code>initCompiler()</code> overwrote the current
-compiler pointer.</p>
-<p>We fix that by treating the series of nested Compiler structs as a stack. Unlike
-the Value and CallFrame stacks in the VM, we won&rsquo;t use an array. Instead, we use
-a linked list. Each Compiler points back to the Compiler for the function that
-encloses it, all the way back to the root Compiler for the top-level code.</p>
+<p>管理这些信息的办法，是为每个正在编译的函数创建一个独立的 Compiler。开始编译函数声明时，我们在 C 栈上创建一个新的 Compiler，并初始化它。<code>initCompiler()</code> 会把这个 Compiler 设为当前编译器。接下来编译函数体时，所有生成字节码的函数，都把字节码写入这个新 Compiler 的函数所拥有的字节码块。</p>
+<p>当我们到达函数块体的末尾后，我们调用 <code>endCompiler()</code>。这会生成新编译的函数对象，我们将其作为常量存储在<em>周围</em> 函数的常量表中。但是，等等，我们如何回到周围的函数呢？当 <code>initCompiler()</code> 覆盖当前的编译器指针时，我们丢失了它。</p>
+<p>我们通过将一系列嵌套的 Compiler 结构视为栈来解决这个问题。与 VM 中的 Value 和 CallFrame 堆栈不同，我们不会使用数组。相反，我们使用链表。每个 Compiler 都指向包含它的函数的 Compiler，一直指向顶级代码的根 Compiler。</p>
 <div class="codehilite"><pre class="insert-before">} FunctionType;
 
-</pre><div class="source-file"><em>compiler.c</em><br>
-add after enum <em>FunctionType</em><br>
-replace 1 line</div>
+</pre><div class="source-file"><em>compiler.c</em><br> 在枚举 <em>FunctionType</em><br> 后添加替换 1 行</div>
 <pre class="insert"><span class="k">typedef</span> <span class="k">struct</span> <span class="t">Compiler</span> {
   <span class="k">struct</span> <span class="t">Compiler</span>* <span class="i">enclosing</span>;
 </pre><pre class="insert-after">  ObjFunction* function;
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, add after enum <em>FunctionType</em>, replace 1 line</div>
+<div class="source-file-narrow"><em>compiler.c</em>，在枚举<em>FunctionType</em>后添加，替换 1 行</div>
 
-<p>Inside the Compiler struct, we can&rsquo;t reference the Compiler <em>typedef</em> since that
-declaration hasn&rsquo;t finished yet. Instead, we give a name to the struct itself
-and use that for the field&rsquo;s type. C is weird.</p>
-<p>When initializing a new Compiler, we capture the about-to-no-longer-be-current
-one in that pointer.</p>
+<p>在 Compiler 结构体中，我们无法引用 Compiler <em>typedef</em>，因为该声明尚未完成。相反，我们为结构本身指定一个名称，并将其用于字段的类型。 C 很奇怪。</p>
+<p>当初始化一个新的 Compiler 时，我们捕获该指针中即将不再存在的那个。</p>
 <div class="codehilite"><pre class="insert-before">static void initCompiler(Compiler* compiler, FunctionType type) {
-</pre><div class="source-file"><em>compiler.c</em><br>
-in <em>initCompiler</em>()</div>
+</pre><div class="source-file"><em>compiler.c</em> <br> 在 <em>initCompiler</em> ()</div>
 <pre class="insert">  <span class="i">compiler</span>-&gt;<span class="i">enclosing</span> = <span class="i">current</span>;
 </pre><pre class="insert-after">  compiler-&gt;function = NULL;
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, in <em>initCompiler</em>()</div>
+<div class="source-file-narrow"><em>compiler.c</em>，在 <em>initCompiler</em> ()</div>
 
-<p>Then when a Compiler finishes, it pops itself off the stack by restoring the
-previous compiler to be the new current one.</p>
+<p>当一个 Compiler 完成工作时，它会恢复先前的编译器，让先前的编译器重新成为当前编译器，相当于把自己从栈中弹出。</p>
 <div class="codehilite"><pre class="insert-before">#endif
 
-</pre><div class="source-file"><em>compiler.c</em><br>
-in <em>endCompiler</em>()</div>
+</pre><div class="source-file"><em>compiler.c</em> <br> 在 <em>endCompiler</em> ()</div>
 <pre class="insert">  <span class="i">current</span> = <span class="i">current</span>-&gt;<span class="i">enclosing</span>;
 </pre><pre class="insert-after">  return function;
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, in <em>endCompiler</em>()</div>
+<div class="source-file-narrow"><em>compiler.c</em>，在 <em>endCompiler</em> ()</div>
 
-<p>Note that we don&rsquo;t even need to <span name="compiler">dynamically</span>
-allocate the Compiler structs. Each is stored as a local variable in the C stack<span class="em">&mdash;</span>either in <code>compile()</code> or <code>function()</code>. The linked list of Compilers threads
-through the C stack. The reason we can get an unbounded number of them is
-because our compiler uses recursive descent, so <code>function()</code> ends up calling
-itself recursively when you have nested function declarations.</p>
+<p>注意，我们甚至不必<span name="compiler">动态</span>分配 Compiler 结构体。每个结构体都作为局部变量保存在 C 栈上<span class="em">——</span>位于 <code>compile()</code> 或 <code>function()</code> 中。Compiler 链表就这样穿行在 C 栈中。之所以可以有任意多个这样的结构体，是因为编译器使用递归下降：出现嵌套函数声明时，<code>function()</code> 最终会递归调用自身。</p>
 <aside name="compiler">
-<p>Using the native stack for Compiler structs does mean our compiler has a
-practical limit on how deeply nested function declarations can be. Go too far
-and you could overflow the C stack. If we want the compiler to be more robust
-against pathological or even malicious code<span class="em">&mdash;</span>a real concern for tools like
-JavaScript VMs<span class="em">&mdash;</span>it would be good to have our compiler artificially limit the
-amount of function nesting it permits.</p>
+<p>把 Compiler 结构体放在原生栈上，意味着函数声明的嵌套深度存在实际限制；嵌套过深可能导致 C 栈溢出。如果希望编译器能更稳健地应对异常甚至恶意代码<span class="em">——</span>JavaScript VM 等工具确实需要考虑这种问题<span class="em">——</span>最好让编译器人为限制允许的函数嵌套层数。</p>
 </aside>
-<h3><a href="#function-parameters" id="function-parameters"><small>24&#8202;.&#8202;4&#8202;.&#8202;2</small>Function parameters</a></h3>
-<p>Functions aren&rsquo;t very useful if you can&rsquo;t pass arguments to them, so let&rsquo;s do
-parameters next.</p>
+<h3><a href="#function-parameters" id="function-parameters"><small>24&#8202;.&#8202;4&#8202;.&#8202;2</small>函数形参</a></h3>
+<p>如果你无法将实参传递给它们，那么函数就不是很有用，所以接下来让我们传递形参。</p>
 <div class="codehilite"><pre class="insert-before">  consume(TOKEN_LEFT_PAREN, &quot;Expect '(' after function name.&quot;);
-</pre><div class="source-file"><em>compiler.c</em><br>
-in <em>function</em>()</div>
+</pre><div class="source-file"><em>compiler.c</em> <br> 在 <em>function</em> ()</div>
 <pre class="insert">  <span class="k">if</span> (!<span class="i">check</span>(<span class="a">TOKEN_RIGHT_PAREN</span>)) {
     <span class="k">do</span> {
       <span class="i">current</span>-&gt;<span class="i">function</span>-&gt;<span class="i">arity</span>++;
@@ -1122,22 +772,12 @@ in <em>function</em>()</div>
   }
 </pre><pre class="insert-after">  consume(TOKEN_RIGHT_PAREN, &quot;Expect ')' after parameters.&quot;);
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, in <em>function</em>()</div>
+<div class="source-file-narrow"><em>compiler.c</em>，在 <em>function</em> ()</div>
 
-<p>Semantically, a parameter is simply a local variable declared in the outermost
-lexical scope of the function body. We get to use the existing compiler support
-for declaring named local variables to parse and compile parameters. Unlike
-local variables, which have initializers, there&rsquo;s no code here to initialize the
-parameter&rsquo;s value. We&rsquo;ll see how they are initialized later when we do argument
-passing in function calls.</p>
-<p>While we&rsquo;re at it, we note the function&rsquo;s arity by counting how many parameters
-we parse. The other piece of metadata we store with a function is its name. When
-compiling a function declaration, we call <code>initCompiler()</code> right after we parse
-the function&rsquo;s name. That means we can grab the name right then from the
-previous token.</p>
+<p>从语义上说，形参就是在函数体最外层词法作用域中声明的局部变量。因此，我们可以复用编译器已有的、用于声明具名局部变量的支持，来分析并编译形参。普通局部变量有初始化器，形参则不同：这里没有初始化形参值的代码。稍后实现函数调用的实参传递时，我们就会看到它们如何初始化。</p>
+<p>与此同时，我们统计解析出的形参数量，记录函数的元数。函数中保存的另一项元数据是名称。编译函数声明时，刚解析完函数名称就会调用 <code>initCompiler()</code>，因此可以立即从前一个词法单元中取出名称。</p>
 <div class="codehilite"><pre class="insert-before">  current = compiler;
-</pre><div class="source-file"><em>compiler.c</em><br>
-in <em>initCompiler</em>()</div>
+</pre><div class="source-file"><em>compiler.c</em> <br> 在 <em>initCompiler</em> ()</div>
 <pre class="insert">  <span class="k">if</span> (<span class="i">type</span> != <span class="a">TYPE_SCRIPT</span>) {
     <span class="i">current</span>-&gt;<span class="i">function</span>-&gt;<span class="i">name</span> = <span class="i">copyString</span>(<span class="i">parser</span>.<span class="i">previous</span>.<span class="i">start</span>,
                                          <span class="i">parser</span>.<span class="i">previous</span>.<span class="i">length</span>);
@@ -1146,61 +786,42 @@ in <em>initCompiler</em>()</div>
 
   Local* local = &amp;current-&gt;locals[current-&gt;localCount++];
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, in <em>initCompiler</em>()</div>
+<div class="source-file-narrow"><em>compiler.c</em>，在 <em>initCompiler</em> ()</div>
 
-<p>Note that we&rsquo;re careful to create a copy of the name string. Remember, the
-lexeme points directly into the original source code string. That string may get
-freed once the code is finished compiling. The function object we create in the
-compiler outlives the compiler and persists until runtime. So it needs its own
-heap-allocated name string that it can keep around.</p>
-<p>Rad. Now we can compile function declarations, like this:</p>
+<p>请注意，我们会小心创建名称字符串的副本。请记住，词素直接指向原始源代码字符串。一旦代码完成编译，该字符串可能会被释放。我们在编译器中创建的函数对象比编译器的寿命更长，并且一直持续到运行时。因此它需要自己可以保留的堆分配的名称字符串。</p>
+<p>太棒了。现在可以编译这样的函数声明：</p>
 <div class="codehilite"><pre><span class="k">fun</span> <span class="i">areWeHavingItYet</span>() {
   <span class="k">print</span> <span class="s">&quot;Yes we are!&quot;</span>;
 }
 
 <span class="k">print</span> <span class="i">areWeHavingItYet</span>;
 </pre></div>
-<p>We just can&rsquo;t do anything <span name="useful">useful</span> with them.</p>
+<p>我们只是无法用它们做任何<span name="useful">有用</span>的事情。</p>
 <aside name="useful">
-<p>We can print them! I guess that&rsquo;s not very useful, though.</p>
+<p>我们可以打印它们！不过我想这不是很有用。</p>
 </aside>
-<h2><a href="#function-calls" id="function-calls"><small>24&#8202;.&#8202;5</small>Function Calls</a></h2>
-<p>By the end of this section, we&rsquo;ll start to see some interesting behavior. The
-next step is calling functions. We don&rsquo;t usually think of it this way, but a
-function call expression is kind of an infix <code>(</code> operator. You have a
-high-precedence expression on the left for the thing being called<span class="em">&mdash;</span>usually
-just a single identifier. Then the <code>(</code> in the middle, followed by the argument
-expressions separated by commas, and a final <code>)</code> to wrap it up at the end.</p>
-<p>That odd grammatical perspective explains how to hook the syntax into our
-parsing table.</p>
+<h2><a href="#function-calls" id="function-calls"><small>24&#8202;.&#8202;5</small>函数调用</a></h2>
+<p>在本节结束时，我们将开始看到一些有趣的行为。下一步是调用函数。我们通常不会这样想，但函数调用表达式是一种中缀 <code>(</code> 运算符。你在左侧有一个高优先级表达式来表示被调用的东西<span class="em">——</span>通常只是一个标识符。然后是中间的 <code>(</code>，后面是用逗号分隔的实参表达式，最后是 <code>)</code> 将其包裹起来。</p>
+<p>这种奇怪的语法视角解释了如何将语法挂接到我们的语法分析表中。</p>
 <div class="codehilite"><pre class="insert-before">ParseRule rules[] = {
-</pre><div class="source-file"><em>compiler.c</em><br>
-add after <em>unary</em>()<br>
-replace 1 line</div>
+</pre><div class="source-file"><em>compiler.c</em><br> 在 <em>unary</em>()<br> 后添加替换 1 行</div>
 <pre class="insert">  [<span class="a">TOKEN_LEFT_PAREN</span>]    = {<span class="i">grouping</span>, <span class="i">call</span>,   <span class="a">PREC_CALL</span>},
 </pre><pre class="insert-after">  [TOKEN_RIGHT_PAREN]   = {NULL,     NULL,   PREC_NONE},
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, add after <em>unary</em>(), replace 1 line</div>
+<div class="source-file-narrow"><em>compiler.c</em>，在<em>unary</em>()后面添加，替换 1 行</div>
 
-<p>When the parser encounters a left parenthesis following an expression, it
-dispatches to a new parser function.</p>
-<div class="codehilite"><div class="source-file"><em>compiler.c</em><br>
-add after <em>binary</em>()</div>
+<p>当语法分析器在表达式后面遇到左括号时，它会分派到新的语法分析器函数。</p>
+<div class="codehilite"><div class="source-file"><em>compiler.c</em> <br>在<em>binary</em> ()后添加</div>
 <pre><span class="k">static</span> <span class="t">void</span> <span class="i">call</span>(<span class="t">bool</span> <span class="i">canAssign</span>) {
   <span class="t">uint8_t</span> <span class="i">argCount</span> = <span class="i">argumentList</span>();
   <span class="i">emitBytes</span>(<span class="a">OP_CALL</span>, <span class="i">argCount</span>);
 }
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, add after <em>binary</em>()</div>
+<div class="source-file-narrow"><em>compiler.c</em>，添加在 <em>binary</em> () 之后</div>
 
-<p>We&rsquo;ve already consumed the <code>(</code> token, so next we compile the arguments using a
-separate <code>argumentList()</code> helper. That function returns the number of arguments
-it compiled. Each argument expression generates code that leaves its value on
-the stack in preparation for the call. After that, we emit a new <code>OP_CALL</code>
-instruction to invoke the function, using the argument count as an operand.</p>
-<p>We compile the arguments using this friend:</p>
-<div class="codehilite"><div class="source-file"><em>compiler.c</em><br>
-add after <em>defineVariable</em>()</div>
+<p>我们已经使用了 <code>(</code> 词法单元，因此接下来我们使用单独的 <code>argumentList()</code> 帮助程序编译实参。 函数返回它编译的实参的数量。每个实参表达式都会生成代码，将其值保留在栈上以准备调用。之后，我们发出一条新的 <code>OP_CALL</code> 指令来调用函数，使用实参计数作为操作数。</p>
+<p>我们使用这个朋友编译实参：</p>
+<div class="codehilite"><div class="source-file"><em>compiler.c</em> <br>在<em>defineVariable</em> ()后添加</div>
 <pre><span class="k">static</span> <span class="t">uint8_t</span> <span class="i">argumentList</span>() {
   <span class="t">uint8_t</span> <span class="i">argCount</span> = <span class="n">0</span>;
   <span class="k">if</span> (!<span class="i">check</span>(<span class="a">TOKEN_RIGHT_PAREN</span>)) {
@@ -1213,83 +834,47 @@ add after <em>defineVariable</em>()</div>
   <span class="k">return</span> <span class="i">argCount</span>;
 }
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, add after <em>defineVariable</em>()</div>
+<div class="source-file-narrow"><em>compiler.c</em>，添加在 <em>defineVariable</em> () 之后</div>
 
-<p>That code should look familiar from jlox. We chew through arguments as long as
-we find commas after each expression. Once we run out, we consume the final
-closing parenthesis and we&rsquo;re done.</p>
-<p>Well, almost. Back in jlox, we added a compile-time check that you don&rsquo;t pass
-more than 255 arguments to a call. At the time, I said that was because clox
-would need a similar limit. Now you can see why<span class="em">&mdash;</span>since we stuff the argument
-count into the bytecode as a single-byte operand, we can only go up to 255. We
-need to verify that in this compiler too.</p>
+<p>这段代码应该让你想起 jlox。只要每个表达式后面还有逗号，就继续处理下一个实参。没有逗号后，消费最后的右括号，就完成了。</p>
+<p>嗯，差不多了。回到 jlox，我们添加了编译时检查，确保你不会向调用传递超过 255 个实参。当时，我说那是因为 clox 需要类似的限制。现在你可以明白为什么<span class="em">了——</span>由于我们将实参计数作为单字节操作数填充到字节码中，所以我们最多只能达到 255。我们也需要在这个编译器中验证这一点。</p>
 <div class="codehilite"><pre class="insert-before">      expression();
-</pre><div class="source-file"><em>compiler.c</em><br>
-in <em>argumentList</em>()</div>
+</pre><div class="source-file"><em>compiler.c</em> <br> 在 <em>argumentList</em> ()</div>
 <pre class="insert">      <span class="k">if</span> (<span class="i">argCount</span> == <span class="n">255</span>) {
         <span class="i">error</span>(<span class="s">&quot;Can&#39;t have more than 255 arguments.&quot;</span>);
       }
 </pre><pre class="insert-after">      argCount++;
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, in <em>argumentList</em>()</div>
+<div class="source-file-narrow"><em>compiler.c</em>，在 <em>argumentList</em> ()</div>
 
-<p>That&rsquo;s the front end. Let&rsquo;s skip over to the back end, with a quick stop in the
-middle to declare the new instruction.</p>
+<p>这就是前端。让我们跳到后端，在中间快速停下来声明新指令。</p>
 <div class="codehilite"><pre class="insert-before">  OP_LOOP,
-</pre><div class="source-file"><em>chunk.h</em><br>
-in enum <em>OpCode</em></div>
+</pre><div class="source-file"><em>chunk.h</em> <br> 枚举 <em>OpCode</em></div>
 <pre class="insert">  <span class="a">OP_CALL</span>,
 </pre><pre class="insert-after">  OP_RETURN,
 </pre></div>
-<div class="source-file-narrow"><em>chunk.h</em>, in enum <em>OpCode</em></div>
+<div class="source-file-narrow"><em>chunk.h</em>，枚举 <em>OpCode</em></div>
 
-<h3><a href="#binding-arguments-to-parameters" id="binding-arguments-to-parameters"><small>24&#8202;.&#8202;5&#8202;.&#8202;1</small>Binding arguments to parameters</a></h3>
-<p>Before we get to the implementation, we should think about what the stack looks
-like at the point of a call and what we need to do from there. When we reach the
-call instruction, we have already executed the expression for the function being
-called, followed by its arguments. Say our program looks like this:</p>
+<h3><a href="#binding-arguments-to-parameters" id="binding-arguments-to-parameters"><small>24&#8202;.&#8202;5&#8202;.&#8202;1</small>将实参绑定到形参</a></h3>
+<p>在实现之前，我们应该考虑栈在调用时是什么样子，以及我们需要从那里做什么。当我们到达调用指令时，我们已经执行了被调用的函数的表达式，然后是它的实参。假设我们的程序如下所示：</p>
 <div class="codehilite"><pre><span class="k">fun</span> <span class="i">sum</span>(<span class="i">a</span>, <span class="i">b</span>, <span class="i">c</span>) {
   <span class="k">return</span> <span class="i">a</span> + <span class="i">b</span> + <span class="i">c</span>;
 }
 
 <span class="k">print</span> <span class="n">4</span> + <span class="i">sum</span>(<span class="n">5</span>, <span class="n">6</span>, <span class="n">7</span>);
 </pre></div>
-<p>If we pause the VM right on the <code>OP_CALL</code> instruction for that call to <code>sum()</code>,
-the stack looks like this:</p><img src="image/calls-and-functions/argument-stack.png" alt="Stack: 4, fn sum, 5, 6, 7." />
-<p>Picture this from the perspective of <code>sum()</code> itself. When the compiler compiled
-<code>sum()</code>, it automatically allocated slot zero. Then, after that, it allocated
-local slots for the parameters <code>a</code>, <code>b</code>, and <code>c</code>, in order. To perform a call to
-<code>sum()</code>, we need a CallFrame initialized with the function being called and a
-region of stack slots that it can use. Then we need to collect the arguments
-passed to the function and get them into the corresponding slots for the
-parameters.</p>
-<p>When the VM starts executing the body of <code>sum()</code>, we want its stack window to
-look like this:</p><img src="image/calls-and-functions/parameter-window.png" alt="The same stack with the sum() function's call frame window surrounding fn sum, 5, 6, and 7." />
-<p>Do you notice how the argument slots that the caller sets up and the parameter
-slots the callee needs are both in exactly the right order? How convenient! This
-is no coincidence. When I talked about each CallFrame having its own window into
-the stack, I never said those windows must be <em>disjoint</em>. There&rsquo;s nothing
-preventing us from overlapping them, like this:</p><img src="image/calls-and-functions/overlapping-windows.png" alt="The same stack with the top-level call frame covering the entire stack and the sum() function's call frame window surrounding fn sum, 5, 6, and 7." />
-<p><span name="lua">The</span> top of the caller&rsquo;s stack contains the function
-being called followed by the arguments in order. We know the caller doesn&rsquo;t have
-any other slots above those in use because any temporaries needed when
-evaluating argument expressions have been discarded by now. The bottom of the
-callee&rsquo;s stack overlaps so that the parameter slots exactly line up with where
-the argument values already live.</p>
+<p>如果我们在 <code>OP_CALL</code> 指令上暂停 VM 以调用 <code>sum()</code>，则栈如下所示：</p><img src="image/calls-and-functions/argument-stack.png" alt="栈：4、fn sum、5、6、7。" />
+<p>从 <code>sum()</code> 自身的角度想想。编译器编译 <code>sum()</code> 时，自动分配了第零个栈槽。随后，它依次为形参 <code>a</code>、<code>b</code> 和 <code>c</code> 分配局部栈槽。要调用 <code>sum()</code>，需要初始化一个 CallFrame，记录被调用的函数，以及它可以使用的栈槽区域。然后，还需要把传入函数的实参收集起来，放进各个形参对应的栈槽。</p>
+<p>当 VM 开始执行 <code>sum()</code> 的主体时，我们希望它的栈窗口如下所示：</p><img src="image/calls-and-functions/parameter-window.png" alt="同一个栈，sum() 函数的调用帧窗口包含 fn sum、5、6 和 7。" />
+<p>你是否注意到调用者设置的实参插槽和被调用者需要的形参插槽的顺序都完全正确？多么方便啊！这并非巧合。当我谈到每个 CallFrame 在栈中都有自己的窗口时，我从未说过这些窗口必须<em>不相交</em>。没有什么可以阻止我们重叠它们，就像这样：</p><img src="image/calls-and-functions/overlapping-windows.png" alt="同一个栈，顶层调用帧覆盖整个栈，sum() 函数的调用帧窗口包含 fn sum、5、6 和 7。" />
+<p><span name="lua"> 调用者栈顶部的 </span> 包含被调用的函数，后面按顺序包含实参。我们知道调用者没有任何其他正在使用的插槽，因为求值实参表达式时所需的任何临时插槽现在都已被丢弃。被调用者的栈的底部重叠，以便形参插槽与实参值已存在的位置完全对齐。</p>
 <aside name="lua">
-<p>Different bytecode VMs and real CPU architectures have different <em>calling
-conventions</em>, which is the specific mechanism they use to pass arguments, store
-the return address, etc. The mechanism I use here is based on Lua&rsquo;s clean, fast
-virtual machine.</p>
+<p>不同的字节码 VM 和实际 CPU 架构有不同的<em>调用约定</em>，也就是传递实参、保存返回地址等操作的具体机制。这里采用的机制，借鉴了 Lua 简洁而快速的虚拟机。</p>
 </aside>
-<p>This means that we don&rsquo;t need to do <em>any</em> work to &ldquo;bind an argument to a
-parameter&rdquo;. There&rsquo;s no copying values between slots or across environments. The
-arguments are already exactly where they need to be. It&rsquo;s hard to beat that for
-performance.</p>
-<p>Time to implement the call instruction.</p>
+<p>这意味着我们不需要执行 <em> 任何 </em> 工作来“将实参绑定到形参”。插槽之间或环境之间不存在复制值。 实参已经准确地定位在它们需要的位置。在性能方面很难击败它。</p>
+<p>是时候执行调用指令了。</p>
 <div class="codehilite"><pre class="insert-before">      }
-</pre><div class="source-file"><em>vm.c</em><br>
-in <em>run</em>()</div>
+</pre><div class="source-file"><em>vm.c</em> <br> 在 <em>run</em> ()</div>
 <pre class="insert">      <span class="k">case</span> <span class="a">OP_CALL</span>: {
         <span class="t">int</span> <span class="i">argCount</span> = <span class="a">READ_BYTE</span>();
         <span class="k">if</span> (!<span class="i">callValue</span>(<span class="i">peek</span>(<span class="i">argCount</span>), <span class="i">argCount</span>)) {
@@ -1299,32 +884,20 @@ in <em>run</em>()</div>
       }
 </pre><pre class="insert-after">      case OP_RETURN: {
 </pre></div>
-<div class="source-file-narrow"><em>vm.c</em>, in <em>run</em>()</div>
+<div class="source-file-narrow"><em>vm.c</em>，在 <em>run</em> ()</div>
 
-<p>We need to know the function being called and the number of arguments passed to
-it. We get the latter from the instruction&rsquo;s operand. That also tells us where
-to find the function on the stack by counting past the argument slots from the
-top of the stack. We hand that data off to a separate <code>callValue()</code> function. If
-that returns <code>false</code>, it means the call caused some sort of runtime error. When
-that happens, we abort the interpreter.</p>
-<p>If <code>callValue()</code> is successful, there will be a new frame on the CallFrame stack
-for the called function. The <code>run()</code> function has its own cached pointer to the
-current frame, so we need to update that.</p>
+<p>我们需要知道被调用的函数以及传递给它的实参的数量。我们从指令的操作数中得到后者。这还告诉我们通过从栈顶部数过实参插槽，可以在栈上找到函数。我们将该数据交给单独的 <code>callValue()</code> 函数。如果返回 <code>false</code>，则意味着调用导致了某种运行时错误。当这种情况发生时，我们中止解释器。</p>
+<p>如果 <code>callValue()</code> 成功，CallFrame 栈上会新增一个对应被调用函数的帧。<code>run()</code> 自己缓存了当前帧的指针，因此需要更新它。</p>
 <div class="codehilite"><pre class="insert-before">          return INTERPRET_RUNTIME_ERROR;
         }
-</pre><div class="source-file"><em>vm.c</em><br>
-in <em>run</em>()</div>
+</pre><div class="source-file"><em>vm.c</em> <br> 在 <em>run</em> ()</div>
 <pre class="insert">        <span class="i">frame</span> = &amp;<span class="i">vm</span>.<span class="i">frames</span>[<span class="i">vm</span>.<span class="i">frameCount</span> - <span class="n">1</span>];
 </pre><pre class="insert-after">        break;
 </pre></div>
-<div class="source-file-narrow"><em>vm.c</em>, in <em>run</em>()</div>
+<div class="source-file-narrow"><em>vm.c</em>，在 <em>run</em> ()</div>
 
-<p>Since the bytecode dispatch loop reads from that <code>frame</code> variable, when the VM
-goes to execute the next instruction, it will read the <code>ip</code> from the newly
-called function&rsquo;s CallFrame and jump to its code. The work for executing that
-call begins here:</p>
-<div class="codehilite"><div class="source-file"><em>vm.c</em><br>
-add after <em>peek</em>()</div>
+<p>由于字节码调度循环从 <code>frame</code> 变量中读取，因此当 VM 去执行下一条指令时，它将从新调用的函数的 CallFrame 中读取 <code>ip</code> 并跳转到其代码。执行该调用的工作从这里开始：</p>
+<div class="codehilite"><div class="source-file"><em>vm.c</em> <br>在<em>peek</em> ()后添加</div>
 <pre><span class="k">static</span> <span class="t">bool</span> <span class="i">callValue</span>(<span class="t">Value</span> <span class="i">callee</span>, <span class="t">int</span> <span class="i">argCount</span>) {
   <span class="k">if</span> (<span class="a">IS_OBJ</span>(<span class="i">callee</span>)) {
     <span class="k">switch</span> (<span class="a">OBJ_TYPE</span>(<span class="i">callee</span>)) {
@@ -1338,23 +911,17 @@ add after <em>peek</em>()</div>
   <span class="k">return</span> <span class="k">false</span>;
 }
 </pre></div>
-<div class="source-file-narrow"><em>vm.c</em>, add after <em>peek</em>()</div>
+<div class="source-file-narrow"><em>vm.c</em>，添加在 <em>peek</em> () 之后</div>
 
 <aside name="switch">
-<p>Using a <code>switch</code> statement to check a single type is overkill now, but will make
-sense when we add cases to handle other callable types.</p>
+<p>现在使用 <code>switch</code> 语句检查单个类型有点过分了，但是当我们添加案例来处理其他可调用类型时，这是有意义的。</p>
 </aside>
-<p>There&rsquo;s more going on here than just initializing a new CallFrame. Because Lox
-is dynamically typed, there&rsquo;s nothing to prevent a user from writing bad code
-like:</p>
+<p>这里发生的事情不仅仅是初始化一个新的 CallFrame。因为 Lox 是动态类型的，所以没有什么可以阻止用户编写不良代码，例如：</p>
 <div class="codehilite"><pre><span class="k">var</span> <span class="i">notAFunction</span> = <span class="n">123</span>;
 <span class="i">notAFunction</span>();
 </pre></div>
-<p>If that happens, the runtime needs to safely report an error and halt. So the
-first thing we do is check the type of the value that we&rsquo;re trying to call. If
-it&rsquo;s not a function, we error out. Otherwise, the actual call happens here:</p>
-<div class="codehilite"><div class="source-file"><em>vm.c</em><br>
-add after <em>peek</em>()</div>
+<p>如果发生这种情况，运行时需要安全地报告错误并停止。因此，我们要做的第一件事就是检查我们尝试调用的值的类型。如果不是函数，我们就会出错。否则，实际的调用发生在这里：</p>
+<div class="codehilite"><div class="source-file"><em>vm.c</em> <br>在<em>peek</em> ()后添加</div>
 <pre><span class="k">static</span> <span class="t">bool</span> <span class="i">call</span>(<span class="t">ObjFunction</span>* <span class="i">function</span>, <span class="t">int</span> <span class="i">argCount</span>) {
   <span class="t">CallFrame</span>* <span class="i">frame</span> = &amp;<span class="i">vm</span>.<span class="i">frames</span>[<span class="i">vm</span>.<span class="i">frameCount</span>++];
   <span class="i">frame</span>-&gt;<span class="i">function</span> = <span class="i">function</span>;
@@ -1363,50 +930,34 @@ add after <em>peek</em>()</div>
   <span class="k">return</span> <span class="k">true</span>;
 }
 </pre></div>
-<div class="source-file-narrow"><em>vm.c</em>, add after <em>peek</em>()</div>
+<div class="source-file-narrow"><em>vm.c</em>，添加在 <em>peek</em> () 之后</div>
 
-<p>This simply initializes the next CallFrame on the stack. It stores a pointer to
-the function being called and points the frame&rsquo;s <code>ip</code> to the beginning of the
-function&rsquo;s bytecode. Finally, it sets up the <code>slots</code> pointer to give the frame
-its window into the stack. The arithmetic there ensures that the arguments
-already on the stack line up with the function&rsquo;s parameters:</p><img src="image/calls-and-functions/arithmetic.png" alt="The arithmetic to calculate frame-&gt;slots from stackTop and argCount." />
-<p>The funny little <code>- 1</code> is to account for stack slot zero which the compiler set
-aside for when we add methods later. The parameters start at slot one so we
-make the window start one slot earlier to align them with the arguments.</p>
-<p>Before we move on, let&rsquo;s add the new instruction to our disassembler.</p>
+<p>这只是初始化栈上的下一个 CallFrame。它将指针存储到被调用的函数并将帧的 <code>ip</code> 指向函数的字节码的开头。最后，它设置 <code>slots</code> 指针，将框架的窗口提供给栈。那里的算法确保栈上已有的实参与函数的形参对齐：</p><img src="image/calls-and-functions/arithmetic.png" alt="根据 stackTop 和 argCount 计算 frame-&gt;slots 的运算。" />
+<p>有趣的小 <code>- 1</code> 是为了说明栈槽零，当我们稍后添加方法时，编译器会为它预留。 形参从第一个插槽开始，因此我们使窗口提前一个插槽开始，以将它们与实参对齐。</p>
+<p>在继续之前，让我们将新指令添加到反汇编器中。</p>
 <div class="codehilite"><pre class="insert-before">      return jumpInstruction(&quot;OP_LOOP&quot;, -1, chunk, offset);
-</pre><div class="source-file"><em>debug.c</em><br>
-in <em>disassembleInstruction</em>()</div>
+</pre><div class="source-file"><em>debug.c</em> <br> 在 <em>disassembleInstruction</em> ()</div>
 <pre class="insert">    <span class="k">case</span> <span class="a">OP_CALL</span>:
       <span class="k">return</span> <span class="i">byteInstruction</span>(<span class="s">&quot;OP_CALL&quot;</span>, <span class="i">chunk</span>, <span class="i">offset</span>);
 </pre><pre class="insert-after">    case OP_RETURN:
 </pre></div>
-<div class="source-file-narrow"><em>debug.c</em>, in <em>disassembleInstruction</em>()</div>
+<div class="source-file-narrow"><em>debug.c</em>，在 <em>disassembleInstruction</em> ()</div>
 
-<p>And one more quick side trip. Now that we have a handy function for initiating a
-CallFrame, we may as well use it to set up the first frame for executing the
-top-level code.</p>
+<p>再顺便处理一件小事。既然已经有一个方便的函数来初始化 CallFrame，就可以用它设置执行顶层代码的第一个帧。</p>
 <div class="codehilite"><pre class="insert-before">  push(OBJ_VAL(function));
-</pre><div class="source-file"><em>vm.c</em><br>
-in <em>interpret</em>()<br>
-replace 4 lines</div>
+</pre><div class="source-file"><em>vm.c</em><br>中的<em>interpret</em>()<br>替换 4 行</div>
 <pre class="insert">  <span class="i">call</span>(<span class="i">function</span>, <span class="n">0</span>);
 </pre><pre class="insert-after">
 
   return run();
 </pre></div>
-<div class="source-file-narrow"><em>vm.c</em>, in <em>interpret</em>(), replace 4 lines</div>
+<div class="source-file-narrow"><em>vm.c</em>，在<em>interpret</em>()中，替换 4 行</div>
 
-<p>OK, now back to calls<span class="ellipse">&thinsp;.&thinsp;.&thinsp;.&nbsp;</span></p>
-<h3><a href="#runtime-error-checking" id="runtime-error-checking"><small>24&#8202;.&#8202;5&#8202;.&#8202;2</small>Runtime error checking</a></h3>
-<p>The overlapping stack windows work based on the assumption that a call passes
-exactly one argument for each of the function&rsquo;s parameters. But, again, because
-Lox ain&rsquo;t statically typed, a foolish user could pass too many or too few
-arguments. In Lox, we&rsquo;ve defined that to be a runtime error, which we report
-like so:</p>
+<p>OK，现在回到通话<span class="ellipse"> …… </span></p>
+<h3><a href="#runtime-error-checking" id="runtime-error-checking"><small>24&#8202;.&#8202;5&#8202;.&#8202;2</small>运行时错误检查</a></h3>
+<p>重叠的栈窗口的工作原理基于以下假设：调用为函数的每个形参传递恰好一个实参。但是，同样，因为 Lox 不是静态类型的，所以愚蠢的用户可能会传递太多或太少的实参。在 Lox 中，我们将其定义为运行时错误，我们的报告如下：</p>
 <div class="codehilite"><pre class="insert-before">static bool call(ObjFunction* function, int argCount) {
-</pre><div class="source-file"><em>vm.c</em><br>
-in <em>call</em>()</div>
+</pre><div class="source-file"><em>vm.c</em> <br> 在 <em>call</em> ()</div>
 <pre class="insert">  <span class="k">if</span> (<span class="i">argCount</span> != <span class="i">function</span>-&gt;<span class="i">arity</span>) {
     <span class="i">runtimeError</span>(<span class="s">&quot;Expected %d arguments but got %d.&quot;</span>,
         <span class="i">function</span>-&gt;<span class="i">arity</span>, <span class="i">argCount</span>);
@@ -1415,17 +966,13 @@ in <em>call</em>()</div>
 
 </pre><pre class="insert-after">  CallFrame* frame = &amp;vm.frames[vm.frameCount++];
 </pre></div>
-<div class="source-file-narrow"><em>vm.c</em>, in <em>call</em>()</div>
+<div class="source-file-narrow"><em>vm.c</em>，在 <em>call</em> ()</div>
 
-<p>Pretty straightforward. This is why we store the arity of each function inside
-the ObjFunction for it.</p>
-<p>There&rsquo;s another error we need to report that&rsquo;s less to do with the user&rsquo;s
-foolishness than our own. Because the CallFrame array has a fixed size, we need
-to ensure a deep call chain doesn&rsquo;t overflow it.</p>
+<p>非常简单。这就是为什么我们将每个函数的元数存储在 ObjFunction 内部。</p>
+<p>我们需要报告另一个错误，它与用户的愚蠢无关，而与我们自己的愚蠢有关。由于 CallFrame 数组的大小是固定的，因此我们需要确保深度调用链不会溢出它。</p>
 <div class="codehilite"><pre class="insert-before">  }
 
-</pre><div class="source-file"><em>vm.c</em><br>
-in <em>call</em>()</div>
+</pre><div class="source-file"><em>vm.c</em> <br> 在 <em>call</em> ()</div>
 <pre class="insert">  <span class="k">if</span> (<span class="i">vm</span>.<span class="i">frameCount</span> == <span class="a">FRAMES_MAX</span>) {
     <span class="i">runtimeError</span>(<span class="s">&quot;Stack overflow.&quot;</span>);
     <span class="k">return</span> <span class="k">false</span>;
@@ -1433,26 +980,15 @@ in <em>call</em>()</div>
 
 </pre><pre class="insert-after">  CallFrame* frame = &amp;vm.frames[vm.frameCount++];
 </pre></div>
-<div class="source-file-narrow"><em>vm.c</em>, in <em>call</em>()</div>
+<div class="source-file-narrow"><em>vm.c</em>，在 <em>call</em> ()</div>
 
-<p>In practice, if a program gets anywhere close to this limit, there&rsquo;s most likely
-a bug in some runaway recursive code.</p>
-<h3><a href="#printing-stack-traces" id="printing-stack-traces"><small>24&#8202;.&#8202;5&#8202;.&#8202;3</small>Printing stack traces</a></h3>
-<p>While we&rsquo;re on the subject of runtime errors, let&rsquo;s spend a little time making
-them more useful. Stopping on a runtime error is important to prevent the VM
-from crashing and burning in some ill-defined way. But simply aborting doesn&rsquo;t
-help the user fix their code that <em>caused</em> that error.</p>
-<p>The classic tool to aid debugging runtime failures is a <strong>stack trace</strong><span class="em">&mdash;</span>a
-print out of each function that was still executing when the program died, and
-where the execution was at the point that it died. Now that we have a call stack
-and we&rsquo;ve conveniently stored each function&rsquo;s name, we can show that entire
-stack when a runtime error disrupts the harmony of the user&rsquo;s existence. It
-looks like this:</p>
+<p>实际上，如果程序接近这个限制，多半是某段失控的递归代码存在错误。</p>
+<h3><a href="#printing-stack-traces" id="printing-stack-traces"><small>24&#8202;.&#8202;5&#8202;.&#8202;3</small>打印栈跟踪</a></h3>
+<p>既然说到运行时错误，就花一点时间让错误报告更有用。发生运行时错误时停止执行很重要，可以防止 VM 以某种不确定的方式崩溃。但仅仅终止执行，并不能帮助用户修复<em>导致</em>该错误的代码。</p>
+<p>帮助调试运行时错误的经典工具，是<strong>栈跟踪</strong><span class="em">——</span>打印程序终止时仍在执行的每个函数，以及终止时的执行位置。现在有了调用栈，又保存了每个函数的名称，当运行时错误打乱用户的平静时，就能显示整个调用栈。如下所示：</p>
 <div class="codehilite"><pre class="insert-before">  fputs(&quot;\n&quot;, stderr);
 
-</pre><div class="source-file"><em>vm.c</em><br>
-in <em>runtimeError</em>()<br>
-replace 4 lines</div>
+</pre><div class="source-file"><em>vm.c</em><br>中的<em>runtimeError</em>()<br>替换 4 行</div>
 <pre class="insert">  <span class="k">for</span> (<span class="t">int</span> <span class="i">i</span> = <span class="i">vm</span>.<span class="i">frameCount</span> - <span class="n">1</span>; <span class="i">i</span> &gt;= <span class="n">0</span>; <span class="i">i</span>--) {
     <span class="t">CallFrame</span>* <span class="i">frame</span> = &amp;<span class="i">vm</span>.<span class="i">frames</span>[<span class="i">i</span>];
     <span class="t">ObjFunction</span>* <span class="i">function</span> = <span class="i">frame</span>-&gt;<span class="i">function</span>;
@@ -1469,32 +1005,18 @@ replace 4 lines</div>
 </pre><pre class="insert-after">  resetStack();
 }
 </pre></div>
-<div class="source-file-narrow"><em>vm.c</em>, in <em>runtimeError</em>(), replace 4 lines</div>
+<div class="source-file-narrow"><em>vm.c</em>，在<em>runtimeError</em>()中，替换 4 行</div>
 
 <aside name="minus">
-<p>The <code>- 1</code> is because the IP is already sitting on the next instruction to be
-executed but we want the stack trace to point to the previous failed
-instruction.</p>
+<p><code>- 1</code> 是因为 IP 已经位于下一条要执行的指令上，但我们希望栈跟踪指向上一条失败的指令。</p>
 </aside>
-<p>After printing the error message itself, we walk the call stack from <span
-name="top">top</span> (the most recently called function) to bottom (the
-top-level code). For each frame, we find the line number that corresponds to the
-current <code>ip</code> inside that frame&rsquo;s function. Then we print that line number along
-with the function name.</p>
+<p>打印错误消息后，从<span
+name="top">栈顶</span>（最近调用的函数）向栈底（顶层代码）遍历调用栈。对每个帧，找出其函数中当前 <code>ip</code> 对应的行号，再将行号和函数名一起打印。</p>
 <aside name="top">
-<p>There is some disagreement on which order stack frames should be shown in a
-trace. Most put the innermost function as the first line and work their way
-towards the bottom of the stack. Python prints them out in the opposite order.
-So reading from top to bottom tells you how your program got to where it is, and
-the last line is where the error actually occurred.</p>
-<p>There&rsquo;s a logic to that style. It ensures you can always see the innermost
-function even if the stack trace is too long to fit on one screen. On the other
-hand, the &ldquo;<a href="https://en.wikipedia.org/wiki/Inverted_pyramid_(journalism)">inverted pyramid</a>&rdquo; from journalism tells us we should put the most
-important information <em>first</em> in a block of text. In a stack trace, that&rsquo;s the
-function where the error actually occurred. Most other language implementations
-do that.</p>
+<p>对于应在跟踪中显示哪个顺序栈帧存在一些分歧。大多数将最里面的函数作为第一行，然后向栈的底部移动。 Python 以相反的顺序打印它们。因此，从上到下阅读会告诉你程序如何到达当前位置，最后一行是实际发生错误的位置。</p>
+<p>这种风格有它的道理：即使栈跟踪太长，一屏显示不下，也能始终看到最内层函数。另一方面，新闻写作中的“<a href="https://en.wikipedia.org/wiki/Inverted_pyramid_(journalism)">倒金字塔</a>”原则告诉我们，最重要的信息应该<em>先</em>出现在一段文本中。对于栈跟踪，就是实际发生错误的那个函数。大多数其他语言实现采用这种方式。</p>
 </aside>
-<p>For example, if you run this broken program:</p>
+<p>例如，如果你运行这个损坏的程序：</p>
 <div class="codehilite"><pre><span class="k">fun</span> <span class="i">a</span>() { <span class="i">b</span>(); }
 <span class="k">fun</span> <span class="i">b</span>() { <span class="i">c</span>(); }
 <span class="k">fun</span> <span class="i">c</span>() {
@@ -1503,24 +1025,18 @@ do that.</p>
 
 <span class="i">a</span>();
 </pre></div>
-<p>It prints out:</p>
+<p>它打印出：</p>
 <div class="codehilite"><pre>Expected 0 arguments but got 2.
 [line 4] in c()
 [line 2] in b()
 [line 1] in a()
 [line 7] in script
 </pre></div>
-<p>That doesn&rsquo;t look too bad, does it?</p>
-<h3><a href="#returning-from-functions" id="returning-from-functions"><small>24&#8202;.&#8202;5&#8202;.&#8202;4</small>Returning from functions</a></h3>
-<p>We&rsquo;re getting close. We can call functions, and the VM will execute them. But we
-can&rsquo;t <em>return</em> from them yet. We&rsquo;ve had an <code>OP_RETURN</code> instruction for quite
-some time, but it&rsquo;s always had some kind of temporary code hanging out in it
-just to get us out of the bytecode loop. The time has arrived for a real
-implementation.</p>
+<p>看起来还不错，不是吗？</p>
+<h3><a href="#returning-from-functions" id="returning-from-functions"><small>24&#8202;.&#8202;5&#8202;.&#8202;4</small>从函数中返回</a></h3>
+<p>我们快要完成了。已经可以调用函数，虚拟机也会执行它们，但还不能从中<em>返回</em>。我们有 <code>OP_RETURN</code> 指令已经很久了，但里面一直放着某种临时代码，仅仅让我们退出字节码循环。现在该真正实现它了。</p>
 <div class="codehilite"><pre class="insert-before">      case OP_RETURN: {
-</pre><div class="source-file"><em>vm.c</em><br>
-in <em>run</em>()<br>
-replace 2 lines</div>
+</pre><div class="source-file"><em>vm.c</em> <br>中的<em>run</em>()<br>替换 2 行</div>
 <pre class="insert">        <span class="t">Value</span> <span class="i">result</span> = <span class="i">pop</span>();
         <span class="i">vm</span>.<span class="i">frameCount</span>--;
         <span class="k">if</span> (<span class="i">vm</span>.<span class="i">frameCount</span> == <span class="n">0</span>) {
@@ -1534,26 +1050,12 @@ replace 2 lines</div>
         <span class="k">break</span>;
 </pre><pre class="insert-after">      }
 </pre></div>
-<div class="source-file-narrow"><em>vm.c</em>, in <em>run</em>(), replace 2 lines</div>
+<div class="source-file-narrow"><em>vm.c</em>，在<em>run</em>()中，替换 2 行</div>
 
-<p>When a function returns a value, that value will be on top of the stack. We&rsquo;re
-about to discard the called function&rsquo;s entire stack window, so we pop that
-return value off and hang on to it. Then we discard the CallFrame for the
-returning function. If that was the very last CallFrame, it means we&rsquo;ve finished
-executing the top-level code. The entire program is done, so we pop the main
-script function from the stack and then exit the interpreter.</p>
-<p>Otherwise, we discard all of the slots the callee was using for its parameters
-and local variables. That includes the same slots the caller used to pass the
-arguments. Now that the call is done, the caller doesn&rsquo;t need them anymore. This
-means the top of the stack ends up right at the beginning of the returning
-function&rsquo;s stack window.</p>
-<p>We push the return value back onto the stack at that new, lower location. Then
-we update the <code>run()</code> function&rsquo;s cached pointer to the current frame. Just like
-when we began a call, on the next iteration of the bytecode dispatch loop, the
-VM will read <code>ip</code> from that frame, and execution will jump back to the caller,
-right where it left off, immediately after the <code>OP_CALL</code> instruction.</p><img src="image/calls-and-functions/return.png" alt="Each step of the return process: popping the return value, discarding the call frame, pushing the return value." />
-<p>Note that we assume here that the function <em>did</em> actually return a value, but
-a function can implicitly return by reaching the end of its body:</p>
+<p>函数返回值位于栈顶。我们马上要丢弃被调用函数的整个栈窗口，所以先弹出返回值并保存它，再丢弃正在返回的函数的 CallFrame。如果这是最后一个 CallFrame，说明顶层代码执行完毕，整个程序已经结束；此时弹出栈上的主脚本函数，退出解释器。</p>
+<p>否则，丢弃被调用者用于形参和局部变量的所有槽位，其中也包括调用者传递实参的那些槽位。调用已经结束，调用者不再需要它们。因此，栈顶最终回到正在返回的函数的栈窗口起点。</p>
+<p>我们将返回值推回到新的较低位置的栈上。然后我们将 <code>run()</code> 函数的缓存指针更新为当前帧。就像我们开始调用时一样，在字节码调度循环的下一次迭代中，VM 将从该帧读取 <code>ip</code>，并且执行将在 <code>OP_CALL</code> 指令之后立即跳回调用者，就在它停止的位置。</p><img src="image/calls-and-functions/return.png" alt="返回过程的每一步：弹出返回值，丢弃调用帧，压入返回值。" />
+<p>注意，这里假定函数<em>确实</em>返回了一个值，但函数也可以在执行到函数体末尾时隐式返回：</p>
 <div class="codehilite"><pre><span class="k">fun</span> <span class="i">noReturn</span>() {
   <span class="k">print</span> <span class="s">&quot;Do stuff&quot;</span>;
   <span class="c">// No return here.</span>
@@ -1561,36 +1063,28 @@ a function can implicitly return by reaching the end of its body:</p>
 
 <span class="k">print</span> <span class="i">noReturn</span>(); <span class="c">// ???</span>
 </pre></div>
-<p>We need to handle that correctly too. The language is specified to implicitly
-return <code>nil</code> in that case. To make that happen, we add this:</p>
+<p>我们也需要正确处理这个问题。在这种情况下，该语言被指定为隐式返回 <code>nil</code>。为了实现这一点，我们添加以下内容：</p>
 <div class="codehilite"><pre class="insert-before">static void emitReturn() {
-</pre><div class="source-file"><em>compiler.c</em><br>
-in <em>emitReturn</em>()</div>
+</pre><div class="source-file"><em>compiler.c</em> <br> 在 <em>emitReturn</em> ()</div>
 <pre class="insert">  <span class="i">emitByte</span>(<span class="a">OP_NIL</span>);
 </pre><pre class="insert-after">  emitByte(OP_RETURN);
 }
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, in <em>emitReturn</em>()</div>
+<div class="source-file-narrow"><em>compiler.c</em>，在 <em>emitReturn</em> ()</div>
 
-<p>The compiler calls <code>emitReturn()</code> to write the <code>OP_RETURN</code> instruction at the
-end of a function body. Now, before that, it emits an instruction to push <code>nil</code>
-onto the stack. And with that, we have working function calls! They can even
-take parameters! It almost looks like we know what we&rsquo;re doing here.</p>
-<h2><a href="#return-statements" id="return-statements"><small>24&#8202;.&#8202;6</small>Return Statements</a></h2>
-<p>If you want a function that returns something other than the implicit <code>nil</code>, you
-need a <code>return</code> statement. Let&rsquo;s get that working.</p>
+<p>编译器调用 <code>emitReturn()</code>，在函数体末尾写入 <code>OP_RETURN</code> 指令。现在，在它之前还会生成一条把 <code>nil</code> 压入栈的指令。这样，函数调用就能正常工作了，甚至可以接收形参！看起来我们还真知道自己在做什么。</p>
+<h2><a href="#return-statements" id="return-statements"><small>24&#8202;.&#8202;6</small>return 语句</a></h2>
+<p>如果你想要函数返回隐式 <code>nil</code> 以外的内容，则需要 <code>return</code> 语句。让我们开始吧。</p>
 <div class="codehilite"><pre class="insert-before">    ifStatement();
-</pre><div class="source-file"><em>compiler.c</em><br>
-in <em>statement</em>()</div>
+</pre><div class="source-file"><em>compiler.c</em> <br> 在 <em>statement</em> ()</div>
 <pre class="insert">  } <span class="k">else</span> <span class="k">if</span> (<span class="i">match</span>(<span class="a">TOKEN_RETURN</span>)) {
     <span class="i">returnStatement</span>();
 </pre><pre class="insert-after">  } else if (match(TOKEN_WHILE)) {
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, in <em>statement</em>()</div>
+<div class="source-file-narrow"><em>compiler.c</em>，在 <em>statement</em> ()</div>
 
-<p>When the compiler sees a <code>return</code> keyword, it goes here:</p>
-<div class="codehilite"><div class="source-file"><em>compiler.c</em><br>
-add after <em>printStatement</em>()</div>
+<p>当编译器看到 <code>return</code> 关键字时，它会出现在这里：</p>
+<div class="codehilite"><div class="source-file"><em>compiler.c</em> <br>在<em>printStatement</em> ()后添加</div>
 <pre><span class="k">static</span> <span class="t">void</span> <span class="i">returnStatement</span>() {
   <span class="k">if</span> (<span class="i">match</span>(<span class="a">TOKEN_SEMICOLON</span>)) {
     <span class="i">emitReturn</span>();
@@ -1601,80 +1095,38 @@ add after <em>printStatement</em>()</div>
   }
 }
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, add after <em>printStatement</em>()</div>
+<div class="source-file-narrow"><em>compiler.c</em>，添加在 <em>printStatement</em> () 之后</div>
 
-<p>The return value expression is optional, so the parser looks for a semicolon
-token to tell if a value was provided. If there is no return value, the
-statement implicitly returns <code>nil</code>. We implement that by calling <code>emitReturn()</code>,
-which emits an <code>OP_NIL</code> instruction. Otherwise, we compile the return value
-expression and return it with an <code>OP_RETURN</code> instruction.</p>
-<p>This is the same <code>OP_RETURN</code> instruction we&rsquo;ve already implemented<span class="em">&mdash;</span>we don&rsquo;t
-need any new runtime code. This is quite a difference from jlox. There, we had
-to use exceptions to unwind the stack when a <code>return</code> statement was executed.
-That was because you could return from deep inside some nested blocks. Since
-jlox recursively walks the AST, that meant there were a bunch of Java method
-calls we needed to escape out of.</p>
-<p>Our bytecode compiler flattens that all out. We do recursive descent during
-parsing, but at runtime, the VM&rsquo;s bytecode dispatch loop is completely flat.
-There is no recursion going on at the C level at all. So returning, even from
-within some nested blocks, is as straightforward as returning from the end of
-the function&rsquo;s body.</p>
-<p>We&rsquo;re not totally done, though. The new <code>return</code> statement gives us a new
-compile error to worry about. Returns are useful for returning from functions
-but the top level of a Lox program is imperative code too. You shouldn&rsquo;t be able
-to <span name="worst">return</span> from there.</p>
+<p>返回值表达式是可选的，因此语法分析器查找分号词法单元来判断是否提供了值。如果没有返回值，则语句隐式返回 <code>nil</code>。我们通过调用 <code>emitReturn()</code> 来实现这一点，它会发出 <code>OP_NIL</code> 指令。否则，我们编译返回值表达式并使用 <code>OP_RETURN</code> 指令返回它。</p>
+<p>这与我们已经实现的 <code>OP_RETURN</code> 指令相同<span class="em">——</span>我们不需要任何新的运行时代码。这与 jlox 有很大不同。在那里，当执行 <code>return</code> 语句时，我们必须使用异常来展开栈。那是因为你可以从某些嵌套块的深处返回。由于 jlox 递归地遍历 AST，这意味着我们需要逃脱一堆 Java 方法调用。</p>
+<p>我们的字节码编译器使一切变得平坦。我们在语法分析期间执行递归下降，但在运行时，VM 的字节码调度循环是完全平坦的。 C 级别根本不存在递归发生。因此，即使从某些嵌套块内返回，也与从函数主体末尾返回一样简单。</p>
+<p>不过，我们还没有完全完成。新的 <code>return</code> 语句给我们带来了一个新的编译错误需要担心。返回对于从函数返回很有用，但 Lox 程序的顶层也是命令式代码。你不应该能够从那里<span name="worst">返回</span>。</p>
 <div class="codehilite"><pre><span class="k">return</span> <span class="s">&quot;What?!&quot;</span>;
 </pre></div>
 <aside name="worst">
-<p>Allowing <code>return</code> at the top level isn&rsquo;t the worst idea in the world. It would
-give you a natural way to terminate a script early. You could maybe even use a
-returned number to indicate the process&rsquo;s exit code.</p>
+<p>允许 <code>return</code> 处于顶层并不是世界上最糟糕的主意。它将为你提供一种提前终止脚本的自然方法。你甚至可以使用返回的数字来指示进程的退出代码。</p>
 </aside>
-<p>We&rsquo;ve specified that it&rsquo;s a compile error to have a <code>return</code> statement outside
-of any function, which we implement like so:</p>
+<p>我们已经指定在任何函数之外有一个 <code>return</code> 语句是一个编译错误，我们的实现如下：</p>
 <div class="codehilite"><pre class="insert-before">static void returnStatement() {
-</pre><div class="source-file"><em>compiler.c</em><br>
-in <em>returnStatement</em>()</div>
+</pre><div class="source-file"><em>compiler.c</em> <br> 在 <em>returnStatement</em> ()</div>
 <pre class="insert">  <span class="k">if</span> (<span class="i">current</span>-&gt;<span class="i">type</span> == <span class="a">TYPE_SCRIPT</span>) {
     <span class="i">error</span>(<span class="s">&quot;Can&#39;t return from top-level code.&quot;</span>);
   }
 
 </pre><pre class="insert-after">  if (match(TOKEN_SEMICOLON)) {
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, in <em>returnStatement</em>()</div>
+<div class="source-file-narrow"><em>compiler.c</em>，在 <em>returnStatement</em> ()</div>
 
-<p>This is one of the reasons we added that FunctionType enum to the compiler.</p>
-<h2><a href="#native-functions" id="native-functions"><small>24&#8202;.&#8202;7</small>Native Functions</a></h2>
-<p>Our VM is getting more powerful. We&rsquo;ve got functions, calls, parameters,
-returns. You can define lots of different functions that can call each other in
-interesting ways. But, ultimately, they can&rsquo;t really <em>do</em> anything. The only
-user-visible thing a Lox program can do, regardless of its complexity, is print.
-To add more capabilities, we need to expose them to the user.</p>
-<p>A programming language implementation reaches out and touches the material world
-through <strong>native functions</strong>. If you want to be able to write programs that
-check the time, read user input, or access the file system, we need to add
-native functions<span class="em">&mdash;</span>callable from Lox but implemented in C<span class="em">&mdash;</span>that expose those
-capabilities.</p>
-<p>At the language level, Lox is fairly complete<span class="em">&mdash;</span>it&rsquo;s got closures, classes,
-inheritance, and other fun stuff. One reason it feels like a toy language is
-because it has almost no native capabilities. We could turn it into a real
-language by adding a long list of them.</p>
-<p>However, grinding through a pile of OS operations isn&rsquo;t actually very
-educational. Once you&rsquo;ve seen how to bind one piece of C code to Lox, you get
-the idea. But you do need to see <em>one</em>, and even a single native function
-requires us to build out all the machinery for interfacing Lox with C. So we&rsquo;ll
-go through that and do all the hard work. Then, when that&rsquo;s done, we&rsquo;ll add one
-tiny native function just to prove that it works.</p>
-<p>The reason we need new machinery is because, from the implementation&rsquo;s
-perspective, native functions are different from Lox functions. When they are
-called, they don&rsquo;t push a CallFrame, because there&rsquo;s no bytecode code for that
-frame to point to. They have no bytecode chunk. Instead, they somehow reference
-a piece of native C code.</p>
-<p>We handle this in clox by defining native functions as an entirely different
-object type.</p>
+<p>这是我们将 FunctionType 枚举添加到编译器的原因之一。</p>
+<h2><a href="#native-functions" id="native-functions"><small>24&#8202;.&#8202;7</small>原生函数</a></h2>
+<p>虚拟机越来越强大了。我们已经有了函数、调用、形参和返回，可以定义许多函数，让它们以各种有趣的方式相互调用。但归根结底，它们还不能真正<em>做</em>什么事。不论 Lox 程序多复杂，唯一能让用户看到的效果都是打印。要增加更多能力，就需要把这些能力开放给用户。</p>
+<p>编程语言的实现通过<strong>原生函数</strong>与现实世界交互。如果希望编写能查看时间、读取用户输入或访问文件系统的程序，就需要添加原生函数<span class="em">——</span>能从 Lox 调用，但用 C 实现的函数<span class="em">——</span>把这些能力开放出来。</p>
+<p>在语言层面，Lox 相当完整<span class="em">——</span>它有闭包、类、继承和其他有趣的东西。它感觉像一种玩具语言的一个原因是它几乎没有原生功能。我们可以通过添加一长串它们将其变成真正的语言。</p>
+<p>然而，磨练一堆 OS 操作实际上并没有多大教育意义。一旦你了解了如何将一段 C 代码绑定到 Lox，你就会明白了。但你确实需要看到 <em> 和 </em>，甚至单个原生函数也需要我们构建用于连接 Lox 与 C 的所有机制。因此，我们将经历这一过程并完成所有艰苦的工作。然后，完成后，我们将添加一个小型原生函数只是为了证明它有效。</p>
+<p>我们需要新机制的原因是，从实现的角度来看，原生函数与 Lox 函数不同。当它们被调用时，它们不会推送 CallFrame，因为该帧没有指向的字节码代码。他们没有字节码块。相反，它们以某种方式引用了一段原生 C 代码。</p>
+<p>我们通过将原生函数定义为完全不同的对象类型来在 clox 中处理此问题。</p>
 <div class="codehilite"><pre class="insert-before">} ObjFunction;
-</pre><div class="source-file"><em>object.h</em><br>
-add after struct <em>ObjFunction</em></div>
+</pre><div class="source-file"><em>object.h</em> <br> 在结构体 <em>ObjFunction</em> 之后添加</div>
 <pre class="insert">
 
 <span class="k">typedef</span> <span class="t">Value</span> (*<span class="t">NativeFn</span>)(<span class="t">int</span> <span class="i">argCount</span>, <span class="t">Value</span>* <span class="i">args</span>);
@@ -1687,72 +1139,58 @@ add after struct <em>ObjFunction</em></div>
 
 struct ObjString {
 </pre></div>
-<div class="source-file-narrow"><em>object.h</em>, add after struct <em>ObjFunction</em></div>
+<div class="source-file-narrow"><em>object.h</em>，添加在 struct <em>ObjFunction</em> 之后</div>
 
-<p>The representation is simpler than ObjFunction<span class="em">&mdash;</span>merely an Obj header and a
-pointer to the C function that implements the native behavior. The native
-function takes the argument count and a pointer to the first argument on the
-stack. It accesses the arguments through that pointer. Once it&rsquo;s done, it
-returns the result value.</p>
-<p>As always, a new object type carries some accoutrements with it. To create an
-ObjNative, we declare a constructor-like function.</p>
+<p>这种表示比 ObjFunction 更简单<span class="em">——</span>只有一个 Obj 头部，以及一个指向实现原生行为的 C 函数的指针。原生函数接收实参个数和指向栈上第一个实参的指针，通过这个指针访问各个实参，完成后返回结果值。</p>
+<p>与往常一样，新的对象类型会附带一些装备。为了创建 ObjNative，我们声明一个类似构造函数的函数。</p>
 <div class="codehilite"><pre class="insert-before">ObjFunction* newFunction();
-</pre><div class="source-file"><em>object.h</em><br>
-add after <em>newFunction</em>()</div>
+</pre><div class="source-file"><em>object.h</em> <br>在<em>newFunction</em> ()后添加</div>
 <pre class="insert"><span class="t">ObjNative</span>* <span class="i">newNative</span>(<span class="t">NativeFn</span> <span class="i">function</span>);
 </pre><pre class="insert-after">ObjString* takeString(char* chars, int length);
 </pre></div>
-<div class="source-file-narrow"><em>object.h</em>, add after <em>newFunction</em>()</div>
+<div class="source-file-narrow"><em>object.h</em>，添加在 <em>newFunction</em> () 之后</div>
 
-<p>We implement that like so:</p>
-<div class="codehilite"><div class="source-file"><em>object.c</em><br>
-add after <em>newFunction</em>()</div>
+<p>我们像这样实现：</p>
+<div class="codehilite"><div class="source-file"><em>object.c</em> <br>在<em>newFunction</em> ()后添加</div>
 <pre><span class="t">ObjNative</span>* <span class="i">newNative</span>(<span class="t">NativeFn</span> <span class="i">function</span>) {
   <span class="t">ObjNative</span>* <span class="i">native</span> = <span class="a">ALLOCATE_OBJ</span>(<span class="t">ObjNative</span>, <span class="a">OBJ_NATIVE</span>);
   <span class="i">native</span>-&gt;<span class="i">function</span> = <span class="i">function</span>;
   <span class="k">return</span> <span class="i">native</span>;
 }
 </pre></div>
-<div class="source-file-narrow"><em>object.c</em>, add after <em>newFunction</em>()</div>
+<div class="source-file-narrow"><em>object.c</em>，添加在 <em>newFunction</em> () 之后</div>
 
-<p>The constructor takes a C function pointer to wrap in an ObjNative. It sets up
-the object header and stores the function. For the header, we need a new object
-type.</p>
+<p>构造函数将 C 函数指针封装在 ObjNative 中。它设置对象头并存储函数。对于标头，我们需要一个新的对象类型。</p>
 <div class="codehilite"><pre class="insert-before">typedef enum {
   OBJ_FUNCTION,
-</pre><div class="source-file"><em>object.h</em><br>
-in enum <em>ObjType</em></div>
+</pre><div class="source-file"><em>object.h</em> <br> 枚举 <em>ObjType</em></div>
 <pre class="insert">  <span class="a">OBJ_NATIVE</span>,
 </pre><pre class="insert-after">  OBJ_STRING,
 } ObjType;
 </pre></div>
-<div class="source-file-narrow"><em>object.h</em>, in enum <em>ObjType</em></div>
+<div class="source-file-narrow"><em>object.h</em>，枚举 <em>ObjType</em></div>
 
-<p>The VM also needs to know how to deallocate a native function object.</p>
+<p>VM 还需要知道如何释放原生函数对象。</p>
 <div class="codehilite"><pre class="insert-before">    }
-</pre><div class="source-file"><em>memory.c</em><br>
-in <em>freeObject</em>()</div>
+</pre><div class="source-file"><em>memory.c</em> <br> 在 <em>freeObject</em> ()</div>
 <pre class="insert">    <span class="k">case</span> <span class="a">OBJ_NATIVE</span>:
       <span class="a">FREE</span>(<span class="t">ObjNative</span>, <span class="i">object</span>);
       <span class="k">break</span>;
 </pre><pre class="insert-after">    case OBJ_STRING: {
 </pre></div>
-<div class="source-file-narrow"><em>memory.c</em>, in <em>freeObject</em>()</div>
+<div class="source-file-narrow"><em>memory.c</em>，在 <em>freeObject</em> ()</div>
 
-<p>There isn&rsquo;t much here since ObjNative doesn&rsquo;t own any extra memory. The other
-capability all Lox objects support is being printed.</p>
+<p>这里没有多少工作，因为 ObjNative 不拥有额外的内存。所有 Lox 对象都支持的另一项能力，是可以被打印。</p>
 <div class="codehilite"><pre class="insert-before">      break;
-</pre><div class="source-file"><em>object.c</em><br>
-in <em>printObject</em>()</div>
+</pre><div class="source-file"><em>object.c</em> <br> 在 <em>printObject</em> ()</div>
 <pre class="insert">    <span class="k">case</span> <span class="a">OBJ_NATIVE</span>:
       <span class="i">printf</span>(<span class="s">&quot;&lt;native fn&gt;&quot;</span>);
       <span class="k">break</span>;
 </pre><pre class="insert-after">    case OBJ_STRING:
 </pre></div>
-<div class="source-file-narrow"><em>object.c</em>, in <em>printObject</em>()</div>
+<div class="source-file-narrow"><em>object.c</em>，在 <em>printObject</em> ()</div>
 
-<p>In order to support dynamic typing, we have a macro to see if a value is a
-native function.</p>
+<p>为了支持动态类型，我们有一个宏来查看一个值是否是原生函数。</p>
 <div class="codehilite"><pre class="insert-before">#define IS_FUNCTION(value)     isObjType(value, OBJ_FUNCTION)
 </pre><div class="source-file"><em>object.h</em></div>
 <pre class="insert"><span class="a">#define IS_NATIVE(value)       isObjType(value, OBJ_NATIVE)</span>
@@ -1760,8 +1198,7 @@ native function.</p>
 </pre></div>
 <div class="source-file-narrow"><em>object.h</em></div>
 
-<p>Assuming that returns true, this macro extracts the C function pointer from a
-Value representing a native function:</p>
+<p>假设返回 true，此宏从表示原生函数的 Value 中提取 C 函数指针：</p>
 <div class="codehilite"><pre class="insert-before">#define AS_FUNCTION(value)     ((ObjFunction*)AS_OBJ(value))
 </pre><div class="source-file"><em>object.h</em></div>
 <pre class="insert"><span class="a">#define AS_NATIVE(value) \</span>
@@ -1770,15 +1207,11 @@ Value representing a native function:</p>
 </pre></div>
 <div class="source-file-narrow"><em>object.h</em></div>
 
-<p>All of this baggage lets the VM treat native functions like any other object.
-You can store them in variables, pass them around, throw them birthday parties,
-etc. Of course, the operation we actually care about is <em>calling</em> them<span class="em">&mdash;</span>using
-one as the left-hand operand in a call expression.</p>
-<p>Over in <code>callValue()</code> we add another type case.</p>
+<p>所有这些包袱让 VM 像任何其他物体一样对待原生函数。你可以将它们存储在变量中，传递它们，为它们举办生日派对等。当然，我们真正关心的操作是<em>调用</em>它们<span class="em">——</span>在调用表达式中使用一个作为左手操作数。</p>
+<p>在 <code>callValue()</code> 中我们添加了另一种类型的情况。</p>
 <div class="codehilite"><pre class="insert-before">      case OBJ_FUNCTION:<span name="switch"> </span>
         return call(AS_FUNCTION(callee), argCount);
-</pre><div class="source-file"><em>vm.c</em><br>
-in <em>callValue</em>()</div>
+</pre><div class="source-file"><em>vm.c</em> <br> 在 <em>callValue</em> ()</div>
 <pre class="insert">      <span class="k">case</span> <span class="a">OBJ_NATIVE</span>: {
         <span class="t">NativeFn</span> <span class="i">native</span> = <span class="a">AS_NATIVE</span>(<span class="i">callee</span>);
         <span class="t">Value</span> <span class="i">result</span> = <span class="i">native</span>(<span class="i">argCount</span>, <span class="i">vm</span>.<span class="i">stackTop</span> - <span class="i">argCount</span>);
@@ -1788,18 +1221,11 @@ in <em>callValue</em>()</div>
       }
 </pre><pre class="insert-after">      default:
 </pre></div>
-<div class="source-file-narrow"><em>vm.c</em>, in <em>callValue</em>()</div>
+<div class="source-file-narrow"><em>vm.c</em>，在 <em>callValue</em> ()</div>
 
-<p>If the object being called is a native function, we invoke the C function right
-then and there. There&rsquo;s no need to muck with CallFrames or anything. We just
-hand off to C, get the result, and stuff it back in the stack. This makes native
-functions as fast as we can get.</p>
-<p>With this, users should be able to call native functions, but there aren&rsquo;t any
-to call. Without something like a foreign function interface, users can&rsquo;t define
-their own native functions. That&rsquo;s our job as VM implementers. We&rsquo;ll start with
-a helper to define a new native function exposed to Lox programs.</p>
-<div class="codehilite"><div class="source-file"><em>vm.c</em><br>
-add after <em>runtimeError</em>()</div>
+<p>如果被调用对象是原生函数，就立即调用对应的 C 函数，不需要操作 CallFrame 等结构。只需交给 C 处理，取得结果，再放回栈中。这样就让原生函数尽可能快。</p>
+<p>这样，用户应该能够调用原生函数，但没有任何可调用的。如果没有类似外部函数接口的东西，用户就无法定义自己的原生函数。这就是我们作为 VM 实施者的工作。我们将从一个帮助程序开始，定义一个暴露给 Lox 程序的新原生函数。</p>
+<div class="codehilite"><div class="source-file"><em>vm.c</em> <br>在<em>runtimeError</em> ()后添加</div>
 <pre><span class="k">static</span> <span class="t">void</span> <span class="i">defineNative</span>(<span class="k">const</span> <span class="t">char</span>* <span class="i">name</span>, <span class="t">NativeFn</span> <span class="i">function</span>) {
   <span class="i">push</span>(<span class="a">OBJ_VAL</span>(<span class="i">copyString</span>(<span class="i">name</span>, (<span class="t">int</span>)<span class="i">strlen</span>(<span class="i">name</span>))));
   <span class="i">push</span>(<span class="a">OBJ_VAL</span>(<span class="i">newNative</span>(<span class="i">function</span>)));
@@ -1808,47 +1234,32 @@ add after <em>runtimeError</em>()</div>
   <span class="i">pop</span>();
 }
 </pre></div>
-<div class="source-file-narrow"><em>vm.c</em>, add after <em>runtimeError</em>()</div>
+<div class="source-file-narrow"><em>vm.c</em>，添加在 <em>runtimeError</em> () 之后</div>
 
-<p>It takes a pointer to a C function and the name it will be known as in Lox.
-We wrap the function in an ObjNative and then store that in a global variable
-with the given name.</p>
-<p>You&rsquo;re probably wondering why we push and pop the name and function on the
-stack. That looks weird, right? This is the kind of stuff you have to worry
-about when <span name="worry">garbage</span> collection gets involved. Both
-<code>copyString()</code> and <code>newNative()</code> dynamically allocate memory. That means once we
-have a GC, they can potentially trigger a collection. If that happens, we need
-to ensure the collector knows we&rsquo;re not done with the name and ObjFunction so
-that it doesn&rsquo;t free them out from under us. Storing them on the value stack
-accomplishes that.</p>
+<p>它采用指针到 C 函数以及 Lox 中的名称。我们将函数包装在 ObjNative 中，然后将其存储在具有给定名称的全局变量中。</p>
+<p>你可能想知道，我们为什么要把名称和函数压入栈中，然后又将它们弹出。看起来很奇怪，对吧？这就是引入<span name="worry">垃圾</span>回收后必须操心的事情。<code>copyString()</code> 和 <code>newNative()</code> 都会动态分配内存。这意味着，一旦实现了垃圾回收，它们就可能触发回收。如果真的发生回收，我们必须让回收器知道，这个名称和 ObjFunction 仍然要用，免得它在我们使用期间将它们释放。把它们存放在值栈上，就能做到这一点。</p>
 <aside name="worry">
-<p>Don&rsquo;t worry if you didn&rsquo;t follow all that. It will make a lot more sense once we
-get around to <a href="garbage-collection.html">implementing the GC</a>.</p>
+<p>如果没有完全理解这些，不用担心。等到<a href="garbage-collection.html">实现 GC</a>时，它们就会清楚得多。</p>
 </aside>
-<p>It feels silly, but after all of that work, we&rsquo;re going to add only one
-little native function.</p>
-<div class="codehilite"><div class="source-file"><em>vm.c</em><br>
-add after variable <em>vm</em></div>
+<p>这感觉很傻，但在完成所有这些工作之后，我们将只添加一个小的原生函数。</p>
+<div class="codehilite"><div class="source-file"><em>vm.c</em> <br>在变量<em>vm</em>后添加</div>
 <pre><span class="k">static</span> <span class="t">Value</span> <span class="i">clockNative</span>(<span class="t">int</span> <span class="i">argCount</span>, <span class="t">Value</span>* <span class="i">args</span>) {
   <span class="k">return</span> <span class="a">NUMBER_VAL</span>((<span class="t">double</span>)<span class="i">clock</span>() / <span class="a">CLOCKS_PER_SEC</span>);
 }
 </pre></div>
-<div class="source-file-narrow"><em>vm.c</em>, add after variable <em>vm</em></div>
+<div class="source-file-narrow"><em>vm.c</em>，在变量 <em>vm</em> 之后添加</div>
 
-<p>This returns the elapsed time since the program started running, in seconds. It&rsquo;s
-handy for benchmarking Lox programs. In Lox, we&rsquo;ll name it <code>clock()</code>.</p>
+<p>这将返回自程序开始运行以来经过的时间（以秒为单位）。它可以方便地对 Lox 程序进行基准测试。在 Lox 中，我们将其命名为 <code>clock()</code>。</p>
 <div class="codehilite"><pre class="insert-before">  initTable(&amp;vm.strings);
-</pre><div class="source-file"><em>vm.c</em><br>
-in <em>initVM</em>()</div>
+</pre><div class="source-file"><em>vm.c</em> <br> 在 <em>initVM</em> ()</div>
 <pre class="insert">
 
   <span class="i">defineNative</span>(<span class="s">&quot;clock&quot;</span>, <span class="i">clockNative</span>);
 </pre><pre class="insert-after">}
 </pre></div>
-<div class="source-file-narrow"><em>vm.c</em>, in <em>initVM</em>()</div>
+<div class="source-file-narrow"><em>vm.c</em>，在 <em>initVM</em> ()</div>
 
-<p>To get to the C standard library <code>clock()</code> function, the &ldquo;vm&rdquo; module needs an
-include.</p>
+<p>要访问 C 标准库 <code>clock()</code> 函数，“vm”模块需要包含。</p>
 <div class="codehilite"><pre class="insert-before">#include &lt;string.h&gt;
 </pre><div class="source-file"><em>vm.c</em></div>
 <pre class="insert"><span class="a">#include &lt;time.h&gt;</span>
@@ -1858,8 +1269,7 @@ include.</p>
 </pre></div>
 <div class="source-file-narrow"><em>vm.c</em></div>
 
-<p>That was a lot of material to work through, but we did it! Type this in and try
-it out:</p>
+<p>有很多材料需要完成，但我们做到了！输入以下内容并尝试一下：</p>
 <div class="codehilite"><pre><span class="k">fun</span> <span class="i">fib</span>(<span class="i">n</span>) {
   <span class="k">if</span> (<span class="i">n</span> &lt; <span class="n">2</span>) <span class="k">return</span> <span class="i">n</span>;
   <span class="k">return</span> <span class="i">fib</span>(<span class="i">n</span> - <span class="n">2</span>) + <span class="i">fib</span>(<span class="i">n</span> - <span class="n">1</span>);
@@ -1869,64 +1279,33 @@ it out:</p>
 <span class="k">print</span> <span class="i">fib</span>(<span class="n">35</span>);
 <span class="k">print</span> <span class="i">clock</span>() - <span class="i">start</span>;
 </pre></div>
-<p>We can write a really inefficient recursive Fibonacci function. Even better, we
-can measure just <span name="faster"><em>how</em></span> inefficient it is. This is, of
-course, not the smartest way to calculate a Fibonacci number. But it is a good
-way to stress test a language implementation&rsquo;s support for function calls. On my
-machine, running this in clox is about five times faster than in jlox. That&rsquo;s
-quite an improvement.</p>
+<p>我们可以写一个效率很低的递归的斐波那契函数。更好的是，我们可以衡量它的效率<span name="faster"><em>有多低</em></span>。当然，这不是计算斐波那契数列的最聪明方法。但这是压力测试语言实现对函数调用的支持的好方法。在我的机器上，在 clox 中运行它比在 jlox 中运行大约快五倍。这是一个很大的进步。</p>
 <aside name="faster">
-<p>It&rsquo;s a little slower than a comparable Ruby program run in Ruby 2.4.3p205, and
-about 3x faster than one run in Python 3.7.3. And we still have a lot of simple
-optimizations we can do in our VM.</p>
+<p>它比在 Ruby 2.4.3p205 中运行的同类 Ruby 程序慢一点，比在 Python 3.7.3 中运行快约 3 倍。我们仍然可以在 VM 中进行许多简单的优化。</p>
 </aside>
 <div class="challenges">
-<h2><a href="#challenges" id="challenges">Challenges</a></h2>
+<h2><a href="#challenges" id="challenges">练习</a></h2>
 <ol>
 <li>
-<p>Reading and writing the <code>ip</code> field is one of the most frequent operations
-inside the bytecode loop. Right now, we access it through a pointer to the
-current CallFrame. That requires a pointer indirection which may force the
-CPU to bypass the cache and hit main memory. That can be a real performance
-sink.</p>
-<p>Ideally, we&rsquo;d keep the <code>ip</code> in a native CPU register. C doesn&rsquo;t let us
-<em>require</em> that without dropping into inline assembly, but we can structure
-the code to encourage the compiler to make that optimization. If we store
-the <code>ip</code> directly in a C local variable and mark it <code>register</code>, there&rsquo;s a
-good chance the C compiler will accede to our polite request.</p>
-<p>This does mean we need to be careful to load and store the local <code>ip</code> back
-into the correct CallFrame when starting and ending function calls.
-Implement this optimization. Write a couple of benchmarks and see how it
-affects the performance. Do you think the extra code complexity is worth it?</p>
+<p>读写 <code>ip</code> 字段是字节码循环内最频繁的操作之一。现在，我们通过指针访问它到当前的 CallFrame。这需要指针间接寻址，这可能会强制 CPU 绕过缓存并命中主内存。这可能是真正的性能下降。</p>
+<p>理想情况下，我们将 <code>ip</code> 保留在本机 CPU 寄存器中。 C 不允许我们在不进行内联汇编的情况下<em>要求</em>这一点，但我们可以构建代码以鼓励编译器进行优化。如果我们将 <code>ip</code> 直接存储在 C 局部变量中并将其标记为 <code>register</code>，则 C 编译器很有可能会接受我们礼貌的请求。</p>
+<p>这确实意味着我们在开始和结束函数调用时需要小心地将局部变量 <code>ip</code> 加载并存储回正确的 CallFrame 中。实施此优化。编写几个基准测试，看看它如何影响性能。你认为额外的代码复杂性值得吗？</p>
 </li>
 <li>
-<p>Native function calls are fast in part because we don&rsquo;t validate that the
-call passes as many arguments as the function expects. We really should, or
-an incorrect call to a native function without enough arguments could cause
-the function to read uninitialized memory. Add arity checking.</p>
+<p>原生函数调用速度很快，部分原因是我们没有验证调用传递的实参数量是否与函数预期的一样多。我们确实应该这样做，否则在没有足够实参的情况下对原生函数的错误调用可能会导致函数读取未初始化的内存。添加元数检查。</p>
 </li>
 <li>
-<p>Right now, there&rsquo;s no way for a native function to signal a runtime error.
-In a real implementation, this is something we&rsquo;d need to support because
-native functions live in the statically typed world of C but are called
-from dynamically typed Lox land. If a user, say, tries to pass a string to
-<code>sqrt()</code>, that native function needs to report a runtime error.</p>
-<p>Extend the native function system to support that. How does this capability
-affect the performance of native calls?</p>
+<p>目前，原生函数无法发出运行时错误信号。在实际实现中，这是我们需要支持的，因为原生函数存在于 C 的静态类型的世界中，但从动态类型的 Lox 土地调用。例如，如果用户尝试将字符串传递给 <code>sqrt()</code>，则原生函数需要报告运行时错误。</p>
+<p>扩展原生函数系统以支持该功能。此功能如何影响原生调用的性能？</p>
 </li>
 <li>
-<p>Add some more native functions to do things you find useful. Write some
-programs using those. What did you add? How do they affect the feel of the
-language and how practical it is?</p>
+<p>添加一些更多原生函数来完成你认为有用的事情。使用它们编写一些程序。你添加了什么？它们如何影响语言的感觉以及它的实用性？</p>
 </li>
 </ol>
 </div>
 
 <footer>
-<a href="closures.html" class="next">
-  Next Chapter: &ldquo;Closures&rdquo; &rarr;
-</a>
-Handcrafted by Robert Nystrom&ensp;&mdash;&ensp;<a href="https://github.com/munificent/craftinginterpreters/blob/master/LICENSE" target="_blank">&copy; 2015&hairsp;&ndash;&hairsp;2021</a>
+<a href="closures.html" class="next">   下一章： “闭包” → </a> 由 Robert Nystrom 精心编写 — <a href="https://github.com/munificent/craftinginterpreters/blob/master/LICENSE" target="_blank">© 2015 – 2021</a>
 </footer>
 </article>
 

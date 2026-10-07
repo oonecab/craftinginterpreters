@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-CN">
 <head>
 <meta http-equiv="Content-type" content="text/html;charset=UTF-8" />
-<title>Global Variables &middot; Crafting Interpreters</title>
+<title>全局变量 · 手写解释器</title>
 
 <!-- Tell mobile browsers we're optimized for them and they don't need to crop
      the viewport. -->
@@ -27,59 +27,58 @@
   ga('send', 'pageview');
 </script>
 
+<link rel="stylesheet" href="language.css" />
+<script src="language-data/global-variables.js" defer></script>
+<script src="language.js" defer></script>
 </head>
 <body id="top">
 
 <!-- <div class="scrim"></div> -->
 <nav class="wide">
-  <a href="/"><img src="image/logotype.png" title="Crafting Interpreters"></a>
+  <a href="/"><img src="image/logotype.png" title="手写解释器"></a>
   <div class="contents">
-<h3><a href="#top">Global Variables<small>21</small></a></h3>
+<h3><a href="#top">全局变量<small>21</small></a></h3>
 
 <ul>
-    <li><a href="#statements"><small>21.1</small> Statements</a></li>
-    <li><a href="#variable-declarations"><small>21.2</small> Variable Declarations</a></li>
-    <li><a href="#reading-variables"><small>21.3</small> Reading Variables</a></li>
-    <li><a href="#assignment"><small>21.4</small> Assignment</a></li>
+    <li><a href="#statements"><small>21.1</small>语句</a></li>
+    <li><a href="#variable-declarations"><small>21.2</small>变量声明</a></li>
+    <li><a href="#reading-variables"><small>21.3</small>读取变量</a></li>
+    <li><a href="#assignment"><small>21.4</small>赋值</a></li>
     <li class="divider"></li>
-    <li class="end-part"><a href="#challenges">Challenges</a></li>
+    <li class="end-part"><a href="#challenges">练习</a></li>
 </ul>
 
 
 <div class="prev-next">
-    <a href="hash-tables.html" title="Hash Tables" class="left">&larr;&nbsp;Previous</a>
-    <a href="a-bytecode-virtual-machine.html" title="A Bytecode Virtual Machine">&uarr;&nbsp;Up</a>
-    <a href="local-variables.html" title="Local Variables" class="right">Next&nbsp;&rarr;</a>
+    <a href="hash-tables.html" title="哈希表" class="left">← 上一页</a> <a href="a-bytecode-virtual-machine.html" title="字节码虚拟机">↑ 返回上级</a> <a href="local-variables.html" title="局部变量" class="right">下一页 →</a>
 </div>  </div>
 </nav>
 
 <nav class="narrow">
-<a href="/"><img src="image/logotype.png" title="Crafting Interpreters"></a>
-<a href="hash-tables.html" title="Hash Tables" class="prev">←</a>
-<a href="local-variables.html" title="Local Variables" class="next">→</a>
+<a href="/"><img src="image/logotype.png" title="手写解释器"></a>
+<a href="hash-tables.html" title="哈希表" class="prev">←</a>
+<a href="local-variables.html" title="局部变量" class="next">→</a>
 </nav>
 
 <div class="page">
 <div class="nav-wrapper">
 <nav class="floating">
-  <a href="/"><img src="image/logotype.png" title="Crafting Interpreters"></a>
+  <a href="/"><img src="image/logotype.png" title="手写解释器"></a>
   <div class="expandable">
-<h3><a href="#top">Global Variables<small>21</small></a></h3>
+<h3><a href="#top">全局变量<small>21</small></a></h3>
 
 <ul>
-    <li><a href="#statements"><small>21.1</small> Statements</a></li>
-    <li><a href="#variable-declarations"><small>21.2</small> Variable Declarations</a></li>
-    <li><a href="#reading-variables"><small>21.3</small> Reading Variables</a></li>
-    <li><a href="#assignment"><small>21.4</small> Assignment</a></li>
+    <li><a href="#statements"><small>21.1</small>语句</a></li>
+    <li><a href="#variable-declarations"><small>21.2</small>变量声明</a></li>
+    <li><a href="#reading-variables"><small>21.3</small>读取变量</a></li>
+    <li><a href="#assignment"><small>21.4</small>赋值</a></li>
     <li class="divider"></li>
-    <li class="end-part"><a href="#challenges">Challenges</a></li>
+    <li class="end-part"><a href="#challenges">练习</a></li>
 </ul>
 
 
 <div class="prev-next">
-    <a href="hash-tables.html" title="Hash Tables" class="left">&larr;&nbsp;Previous</a>
-    <a href="a-bytecode-virtual-machine.html" title="A Bytecode Virtual Machine">&uarr;&nbsp;Up</a>
-    <a href="local-variables.html" title="Local Variables" class="right">Next&nbsp;&rarr;</a>
+    <a href="hash-tables.html" title="哈希表" class="left">← 上一页</a> <a href="a-bytecode-virtual-machine.html" title="字节码虚拟机">↑ 返回上级</a> <a href="local-variables.html" title="局部变量" class="right">下一页 →</a>
 </div>  </div>
   <a id="expand-nav">≡</a>
 </nav>
@@ -88,45 +87,20 @@
 <article class="chapter">
 
   <div class="number">21</div>
-  <h1>Global Variables</h1>
+  <h1>全局变量</h1>
 
 <blockquote>
-<p>If only there could be an invention that bottled up a memory, like scent. And
-it never faded, and it never got stale. And then, when one wanted it, the
-bottle could be uncorked, and it would be like living the moment all over
-again.</p>
-<p><cite>Daphne du Maurier, <em>Rebecca</em></cite></p>
+<p>要是有一种发明能够像气味一样储存记忆就好了。它永远不会褪色，也永远不会变得陈旧。然后，当有人想要的时候，瓶子就可以被打开，这就像是再次经历了这一刻。</p>
+<p><cite>达芙妮·杜穆里埃，<em>丽贝卡</em></cite></p>
 </blockquote>
-<p>The <a href="hash-tables.html">previous chapter</a> was a long exploration of one big, deep,
-fundamental computer science data structure. Heavy on theory and concept. There
-may have been some discussion of big-O notation and algorithms. This chapter has
-fewer intellectual pretensions. There are no large ideas to learn. Instead, it&rsquo;s
-a handful of straightforward engineering tasks. Once we&rsquo;ve completed them, our
-virtual machine will support variables.</p>
-<p>Actually, it will support only <em>global</em> variables. Locals are coming in the
-<a href="local-variables.html">next chapter</a>. In jlox, we managed to cram them both into a single chapter
-because we used the same implementation technique for all variables. We built a
-chain of environments, one for each scope, all the way up to the top. That was a
-simple, clean way to learn how to manage state.</p>
-<p>But it&rsquo;s also <em>slow</em>. Allocating a new hash table each time you enter a block or
-call a function is not the road to a fast VM. Given how much code is concerned
-with using variables, if variables go slow, everything goes slow. For clox,
-we&rsquo;ll improve that by using a much more efficient strategy for <span
-name="different">local</span> variables, but globals aren&rsquo;t as easily optimized.</p>
+<p><a href="hash-tables.html">上一章</a>深入探讨了一种规模大、层次深、又十分基础的计算机科学数据结构，内容侧重理论和概念，可能还涉及了大 O 记号和算法。这一章就没有那么高深了。没有宏大的新思想要学，只有几项简单的工程任务。完成它们之后，我们的虚拟机就能支持变量。</p>
+<p>实际上，它仅支持 <em>全局</em> 变量。 局部变量将在<a href="local-variables.html">下一章</a>中出现。在 jlox 中，我们成功地将它们都塞进了一章中，因为我们对所有变量使用了相同的实现技术。我们构建了一条环境链，每个作用域一个，一直到顶部。这是学习如何管理状态的一种简单、干净的方法。</p>
+<p>但它也<em>慢</em>。每次进入区块或调用函数时分配一个新的哈希表并不是通往快速 VM 的道路。考虑到有多少代码与使用变量有关，如果变量变慢，一切都会变慢。对于 clox，我们将通过对 <span
+name="different">局部</span> 变量使用更有效的策略来改进这一点，但全局变量并不那么容易优化。</p>
 <aside name="different">
-<p>This is a common meta-strategy in sophisticated language implementations. Often,
-the same language feature will have multiple implementation techniques, each
-tuned for different use patterns. For example, JavaScript VMs often have a
-faster representation for objects that are used more like instances of classes
-compared to other objects whose set of properties is more freely modified. C and
-C++ compilers usually have a variety of ways to compile <code>switch</code> statements
-based on the number of cases and how densely packed the case values are.</p>
+<p>这是成熟的语言实现中常见的一种总体策略：同一种语言特性往往有多种实现技术，每一种都针对不同的使用模式进行调整。例如，相比属性集合可以随意增删的对象，JavaScript 虚拟机通常会为那些用起来更像类实例的对象提供一种更快的表示方式。C 和 C++ 编译器通常也有多种编译 <code>switch</code> 语句的方式，会根据分支数量以及分支值的分布密度来选择。</p>
 </aside>
-<p>A quick refresher on Lox semantics: Global variables in Lox are &ldquo;late bound&rdquo;, or
-resolved dynamically. This means you can compile a chunk of code that refers to
-a global variable before it&rsquo;s defined. As long as the code doesn&rsquo;t <em>execute</em>
-before the definition happens, everything is fine. In practice, that means you
-can refer to later variables inside the body of functions.</p>
+<p>简单回顾一下 Lox 的语义：全局变量采用“后期绑定”，也就是动态解析。这意味着，可以在全局变量定义之前，编译引用它的代码。只要这段代码不在变量定义之前<em>执行</em>，就没有问题。实际使用中，这意味着可以在函数体中引用之后才定义的变量。</p>
 <div class="codehilite"><pre><span class="k">fun</span> <span class="i">showVariable</span>() {
   <span class="k">print</span> <span class="i">global</span>;
 }
@@ -134,27 +108,13 @@ can refer to later variables inside the body of functions.</p>
 <span class="k">var</span> <span class="i">global</span> = <span class="s">&quot;after&quot;</span>;
 <span class="i">showVariable</span>();
 </pre></div>
-<p>Code like this might seem odd, but it&rsquo;s handy for defining mutually recursive
-functions. It also plays nicer with the REPL. You can write a little function in
-one line, then define the variable it uses in the next.</p>
-<p>Local variables work differently. Since a local variable&rsquo;s declaration <em>always</em>
-occurs before it is used, the VM can resolve them at compile time, even in a
-simple single-pass compiler. That will let us use a smarter representation for
-locals. But that&rsquo;s for the next chapter. Right now, let&rsquo;s just worry about
-globals.</p>
-<h2><a href="#statements" id="statements"><small>21&#8202;.&#8202;1</small>Statements</a></h2>
-<p>Variables come into being using variable declarations, which means now is also
-the time to add support for statements to our compiler. If you recall, Lox
-splits statements into two categories. &ldquo;Declarations&rdquo; are those statements that
-bind a new name to a value. The other kinds of statements<span class="em">&mdash;</span>control flow,
-print, etc.<span class="em">&mdash;</span>are just called &ldquo;statements&rdquo;. We disallow declarations directly
-inside control flow statements, like this:</p>
+<p>这样的代码看起来可能有些奇怪，但它便于定义相互递归的函数，也更适合 REPL：可以先用一行写一个小函数，再在下一行定义它使用的变量。</p>
+<p>局部变量的工作方式不同。由于局部变量的声明<em>总是</em>在使用之前发生，因此 VM 可以在编译时解析它们，即使在简单的单遍编译器中也是如此。这将使我们能够对局部变量使用更智能的表示。但这是下一章的内容。现在，我们只关心全局变量。</p>
+<h2><a href="#statements" id="statements"><small>21&#8202;.&#8202;1</small>语句</a></h2>
+<p>变量是通过变量声明产生的，这意味着现在也是时候在我们的编译器中添加对语句的支持了。如果你还记得的话，Lox 将语句分为两类。 “声明”是将新名称绑定到值的语句。其他种类的语句<span class="em">——</span>控制流、打印等<span class="em">——</span>简称为“语句”。我们不允许直接在控制流语句内部进行声明，如下所示：</p>
 <div class="codehilite"><pre><span class="k">if</span> (<span class="i">monday</span>) <span class="k">var</span> <span class="i">croissant</span> = <span class="s">&quot;yes&quot;</span>; <span class="c">// Error.</span>
 </pre></div>
-<p>Allowing it would raise confusing questions around the scope of the variable.
-So, like other languages, we prohibit it syntactically by having a separate
-grammar rule for the subset of statements that <em>are</em> allowed inside a control
-flow body.</p>
+<p>如果允许这样写，就会让变量的作用域变得难以解释。因此，与其他语言一样，我们用一条独立的文法规则，规定控制流主体内<em>允许</em>出现的语句子集，从文法层面禁止这种写法。</p>
 <div class="codehilite"><pre><span class="i">statement</span>      → <span class="i">exprStmt</span>
                | <span class="i">forStmt</span>
                | <span class="i">ifStmt</span>
@@ -163,37 +123,27 @@ flow body.</p>
                | <span class="i">whileStmt</span>
                | <span class="i">block</span> ;
 </pre></div>
-<p>Then we use a separate rule for the top level of a script and inside a block.</p>
+<p>然后我们对脚本的顶层和块内部使用单独的规则。</p>
 <div class="codehilite"><pre><span class="i">declaration</span>    → <span class="i">classDecl</span>
                | <span class="i">funDecl</span>
                | <span class="i">varDecl</span>
                | <span class="i">statement</span> ;
 </pre></div>
-<p>The <code>declaration</code> rule contains the statements that declare names, and also
-includes <code>statement</code> so that all statement types are allowed. Since <code>block</code>
-itself is in <code>statement</code>, you can put declarations <span
-name="parens">inside</span> a control flow construct by nesting them inside a
-block.</p>
+<p><code>declaration</code> 规则包含声明名称的语句，还包含 <code>statement</code>，以便允许所有语句类型。由于 <code>block</code> 本身位于 <code>statement</code> 中，因此你可以通过将声明嵌套在块内来将声明放入控制流构造<span
+name="parens">内部</span>。</p>
 <aside name="parens">
-<p>Blocks work sort of like parentheses do for expressions. A block lets you put
-the &ldquo;lower-precedence&rdquo; declaration statements in places where only a
-&ldquo;higher-precedence&rdquo; non-declaring statement is allowed.</p>
+<p>块的工作方式有点像表达式的括号。块允许你将“lower-优先级”声明语句放置在仅允许“higher-优先级”非声明语句的位置。</p>
 </aside>
-<p>In this chapter, we&rsquo;ll cover only a couple of statements and one
-declaration.</p>
+<p>在本章中，我们将仅介绍几个语句和一个声明。</p>
 <div class="codehilite"><pre><span class="i">statement</span>      → <span class="i">exprStmt</span>
                | <span class="i">printStmt</span> ;
 
 <span class="i">declaration</span>    → <span class="i">varDecl</span>
                | <span class="i">statement</span> ;
 </pre></div>
-<p>Up to now, our VM considered a &ldquo;program&rdquo; to be a single expression since that&rsquo;s
-all we could parse and compile. In a full Lox implementation, a program is a
-sequence of declarations. We&rsquo;re ready to support that now.</p>
+<p>到目前为止，我们的 VM 认为“程序”是单个表达式，因为这是我们可以解析和编译的全部内容。在完整的 Lox 实现中，程序是一系列声明。我们现在已准备好支持这一点。</p>
 <div class="codehilite"><pre class="insert-before">  advance();
-</pre><div class="source-file"><em>compiler.c</em><br>
-in <em>compile</em>()<br>
-replace 2 lines</div>
+</pre><div class="source-file"><em>compiler.c</em> <br>中的<em>compile</em>()<br>替换 2 行</div>
 <pre class="insert">
 
   <span class="k">while</span> (!<span class="i">match</span>(<span class="a">TOKEN_EOF</span>)) {
@@ -202,108 +152,82 @@ replace 2 lines</div>
 
 </pre><pre class="insert-after">  endCompiler();
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, in <em>compile</em>(), replace 2 lines</div>
+<div class="source-file-narrow"><em>compiler.c</em>，在<em>compile</em>()中，替换 2 行</div>
 
-<p>We keep compiling declarations until we hit the end of the source file. We
-compile a single declaration using this:</p>
-<div class="codehilite"><div class="source-file"><em>compiler.c</em><br>
-add after <em>expression</em>()</div>
+<p>我们继续编译声明，直到到达源文件的末尾。我们使用以下方法编译单个声明：</p>
+<div class="codehilite"><div class="source-file"><em>compiler.c</em> <br>在<em>expression</em> ()后添加</div>
 <pre><span class="k">static</span> <span class="t">void</span> <span class="i">declaration</span>() {
   <span class="i">statement</span>();
 }
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, add after <em>expression</em>()</div>
+<div class="source-file-narrow"><em>compiler.c</em>，添加在 <em>expression</em> () 之后</div>
 
-<p>We&rsquo;ll get to variable declarations later in the chapter, so for now, we simply
-forward to <code>statement()</code>.</p>
-<div class="codehilite"><div class="source-file"><em>compiler.c</em><br>
-add after <em>declaration</em>()</div>
+<p>我们将在本章后面讨论变量声明，所以现在我们简单地转向 <code>statement()</code>。</p>
+<div class="codehilite"><div class="source-file"><em>compiler.c</em> <br>在<em>declaration</em> ()后添加</div>
 <pre><span class="k">static</span> <span class="t">void</span> <span class="i">statement</span>() {
   <span class="k">if</span> (<span class="i">match</span>(<span class="a">TOKEN_PRINT</span>)) {
     <span class="i">printStatement</span>();
   }
 }
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, add after <em>declaration</em>()</div>
+<div class="source-file-narrow"><em>compiler.c</em>，添加在 <em>declaration</em> () 之后</div>
 
-<p>Blocks can contain declarations, and control flow statements can contain other
-statements. That means these two functions will eventually be recursive. We may
-as well write out the forward declarations now.</p>
+<p>代码块可以包含声明，控制流语句也可以包含其他语句，因此这两个函数最终会相互递归。现在就把前向声明写出来。</p>
 <div class="codehilite"><pre class="insert-before">static void expression();
-</pre><div class="source-file"><em>compiler.c</em><br>
-add after <em>expression</em>()</div>
+</pre><div class="source-file"><em>compiler.c</em> <br>在<em>expression</em> ()后添加</div>
 <pre class="insert"><span class="k">static</span> <span class="t">void</span> <span class="i">statement</span>();
 <span class="k">static</span> <span class="t">void</span> <span class="i">declaration</span>();
 </pre><pre class="insert-after">static ParseRule* getRule(TokenType type);
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, add after <em>expression</em>()</div>
+<div class="source-file-narrow"><em>compiler.c</em>，添加在 <em>expression</em> () 之后</div>
 
-<h3><a href="#print-statements" id="print-statements"><small>21&#8202;.&#8202;1&#8202;.&#8202;1</small>Print statements</a></h3>
-<p>We have two statement types to support in this chapter. Let&rsquo;s start with <code>print</code>
-statements, which begin, naturally enough, with a <code>print</code> token. We detect that
-using this helper function:</p>
-<div class="codehilite"><div class="source-file"><em>compiler.c</em><br>
-add after <em>consume</em>()</div>
+<h3><a href="#print-statements" id="print-statements"><small>21&#8202;.&#8202;1&#8202;.&#8202;1</small>打印语句</a></h3>
+<p>本章要支持两种语句类型。先从 <code>print</code> 语句开始，它自然以 <code>print</code> 词法单元开头。我们用下面这个辅助函数来检测：</p>
+<div class="codehilite"><div class="source-file"><em>compiler.c</em> <br>在<em>consume</em> ()后添加</div>
 <pre><span class="k">static</span> <span class="t">bool</span> <span class="i">match</span>(<span class="t">TokenType</span> <span class="i">type</span>) {
   <span class="k">if</span> (!<span class="i">check</span>(<span class="i">type</span>)) <span class="k">return</span> <span class="k">false</span>;
   <span class="i">advance</span>();
   <span class="k">return</span> <span class="k">true</span>;
 }
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, add after <em>consume</em>()</div>
+<div class="source-file-narrow"><em>compiler.c</em>，添加在 <em>consume</em> () 之后</div>
 
-<p>You may recognize it from jlox. If the current token has the given type, we
-consume the token and return <code>true</code>. Otherwise we leave the token alone and
-return <code>false</code>. This <span name="turtles">helper</span> function is implemented
-in terms of this other helper:</p>
+<p>你可能还记得 jlox 中的这个函数。如果当前词法单元属于给定类型，就消耗它并返回 <code>true</code>；否则，保留它并返回 <code>false</code>。这个<span name="turtles">辅助</span>函数借助另一个辅助函数来实现：</p>
 <aside name="turtles">
-<p>It&rsquo;s helpers all the way down!</p>
+<p>一路往下，全是辅助函数！</p>
 </aside>
-<div class="codehilite"><div class="source-file"><em>compiler.c</em><br>
-add after <em>consume</em>()</div>
+<div class="codehilite"><div class="source-file"><em>compiler.c</em> <br>在<em>consume</em> ()后添加</div>
 <pre><span class="k">static</span> <span class="t">bool</span> <span class="i">check</span>(<span class="t">TokenType</span> <span class="i">type</span>) {
   <span class="k">return</span> <span class="i">parser</span>.<span class="i">current</span>.<span class="i">type</span> == <span class="i">type</span>;
 }
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, add after <em>consume</em>()</div>
+<div class="source-file-narrow"><em>compiler.c</em>，添加在 <em>consume</em> () 之后</div>
 
-<p>The <code>check()</code> function returns <code>true</code> if the current token has the given type.
-It seems a little <span name="read">silly</span> to wrap this in a function, but
-we&rsquo;ll use it more later, and I think short verb-named functions like this make
-the parser easier to read.</p>
+<p>如果当前词法单元具有给定类型，则 <code>check()</code> 函数返回 <code>true</code>。将其包装在函数中似乎有点<span name="read">愚蠢</span>，但我们稍后会更多地使用它，并且我认为像这样的简短动词命名为函数会使语法分析器更易于阅读。</p>
 <aside name="read">
-<p>This sounds trivial, but handwritten parsers for non-toy languages get pretty
-big. When you have thousands of lines of code, a utility function that turns two
-lines into one and makes the result a little more readable easily earns its
-keep.</p>
+<p>这听起来微不足道，但对于非玩具语言来说，手写的语法分析器变得相当大。当你有数千行代码时，一个实用程序函数可以轻松地将两行变成一行并使结果更具可读性，从而轻松获得保留。</p>
 </aside>
-<p>If we did match the <code>print</code> token, then we compile the rest of the statement
-here:</p>
-<div class="codehilite"><div class="source-file"><em>compiler.c</em><br>
-add after <em>expression</em>()</div>
+<p>如果我们确实匹配了 <code>print</code> 词法单元，那么我们在这里编译语句的其余部分：</p>
+<div class="codehilite"><div class="source-file"><em>compiler.c</em> <br>在<em>expression</em> ()后添加</div>
 <pre><span class="k">static</span> <span class="t">void</span> <span class="i">printStatement</span>() {
   <span class="i">expression</span>();
   <span class="i">consume</span>(<span class="a">TOKEN_SEMICOLON</span>, <span class="s">&quot;Expect &#39;;&#39; after value.&quot;</span>);
   <span class="i">emitByte</span>(<span class="a">OP_PRINT</span>);
 }
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, add after <em>expression</em>()</div>
+<div class="source-file-narrow"><em>compiler.c</em>，添加在 <em>expression</em> () 之后</div>
 
-<p>A <code>print</code> statement evaluates an expression and prints the result, so we first
-parse and compile that expression. The grammar expects a semicolon after that,
-so we consume it. Finally, we emit a new instruction to print the result.</p>
+<p><code>print</code> 语句求值表达式并打印结果，因此我们首先解析并编译表达式。 文法期望后面有一个分号，因此我们使用它。最后，我们发出一条新指令来打印结果。</p>
 <div class="codehilite"><pre class="insert-before">  OP_NEGATE,
-</pre><div class="source-file"><em>chunk.h</em><br>
-in enum <em>OpCode</em></div>
+</pre><div class="source-file"><em>chunk.h</em> <br> 枚举 <em>OpCode</em></div>
 <pre class="insert">  <span class="a">OP_PRINT</span>,
 </pre><pre class="insert-after">  OP_RETURN,
 </pre></div>
-<div class="source-file-narrow"><em>chunk.h</em>, in enum <em>OpCode</em></div>
+<div class="source-file-narrow"><em>chunk.h</em>，枚举 <em>OpCode</em></div>
 
-<p>At runtime, we execute this instruction like so:</p>
+<p>在运行时，我们像这样执行这条指令：</p>
 <div class="codehilite"><pre class="insert-before">        break;
-</pre><div class="source-file"><em>vm.c</em><br>
-in <em>run</em>()</div>
+</pre><div class="source-file"><em>vm.c</em> <br> 在 <em>run</em> ()</div>
 <pre class="insert">      <span class="k">case</span> <span class="a">OP_PRINT</span>: {
         <span class="i">printValue</span>(<span class="i">pop</span>());
         <span class="i">printf</span>(<span class="s">&quot;</span><span class="e">\n</span><span class="s">&quot;</span>);
@@ -311,153 +235,108 @@ in <em>run</em>()</div>
       }
 </pre><pre class="insert-after">      case OP_RETURN: {
 </pre></div>
-<div class="source-file-narrow"><em>vm.c</em>, in <em>run</em>()</div>
+<div class="source-file-narrow"><em>vm.c</em>，在 <em>run</em> ()</div>
 
-<p>When the interpreter reaches this instruction, it has already executed the code
-for the expression, leaving the result value on top of the stack. Now we simply
-pop and print it.</p>
-<p>Note that we don&rsquo;t push anything else after that. This is a key difference
-between expressions and statements in the VM. Every bytecode instruction has a
-<span name="effect"><strong>stack effect</strong></span> that describes how the instruction
-modifies the stack. For example, <code>OP_ADD</code> pops two values and pushes one,
-leaving the stack one element smaller than before.</p>
+<p>当解释器到达该指令时，它已经执行了表达式的代码，将结果值保留在栈的顶部。现在我们只需弹出并打印它。</p>
+<p>注意，此后不再压入任何其他值。这是 VM 中表达式与语句的关键区别。每条字节码指令都有<span name="effect"><strong>栈效应</strong></span>，描述它如何改变栈。例如，<code>OP_ADD</code> 弹出两个值、压入一个值，使栈比之前少一个元素。</p>
 <aside name="effect">
-<p>The stack is one element shorter after an <code>OP_ADD</code>, so its effect is -1:</p><img src="image/global-variables/stack-effect.png" alt="The stack effect of an OP_ADD instruction." />
+<p>栈比 <code>OP_ADD</code> 短一个元素，因此其效果为 -1：</p><img src="image/global-variables/stack-effect.png" alt="OP_ADD 指令对栈的影响。" />
 </aside>
-<p>You can sum the stack effects of a series of instructions to get their total
-effect. When you add the stack effects of the series of instructions compiled
-from any complete expression, it will total one. Each expression leaves one
-result value on the stack.</p>
-<p>The bytecode for an entire statement has a total stack effect of zero. Since a
-statement produces no values, it ultimately leaves the stack unchanged, though
-it of course uses the stack while it&rsquo;s doing its thing. This is important
-because when we get to control flow and looping, a program might execute a long
-series of statements. If each statement grew or shrank the stack, it might
-eventually overflow or underflow.</p>
-<p>While we&rsquo;re in the interpreter loop, we should delete a bit of code.</p>
+<p>把一系列指令的栈效应相加，就能得到总栈效应。任何完整表达式编译出的指令序列，其栈效应之和都是一，因为每个表达式都会在栈上留下一个结果值。</p>
+<p>整个语句的字节码的总栈效应为零。由于语句不产生任何值，因此它最终使栈保持不变，尽管它在执行操作时当然使用了栈。这很重要，因为当我们到达控制流并循环时，程序可能会执行一长串语句。如果每个语句增大或缩小栈，它最终可能会溢出或下溢。</p>
+<p>当我们处于解释器循环中时，我们应该删除一些代码。</p>
 <div class="codehilite"><pre class="insert-before">      case OP_RETURN: {
-</pre><div class="source-file"><em>vm.c</em><br>
-in <em>run</em>()<br>
-replace 2 lines</div>
+</pre><div class="source-file"><em>vm.c</em> <br>中的<em>run</em>()<br>替换 2 行</div>
 <pre class="insert">        <span class="c">// Exit interpreter.</span>
 </pre><pre class="insert-after">        return INTERPRET_OK;
 </pre></div>
-<div class="source-file-narrow"><em>vm.c</em>, in <em>run</em>(), replace 2 lines</div>
+<div class="source-file-narrow"><em>vm.c</em>，在<em>run</em>()中，替换 2 行</div>
 
-<p>When the VM only compiled and evaluated a single expression, we had some
-temporary code in <code>OP_RETURN</code> to output the value. Now that we have statements
-and <code>print</code>, we don&rsquo;t need that anymore. We&rsquo;re one <span
-name="return">step</span> closer to the complete implementation of clox.</p>
+<p>虚拟机还只能编译和求值单个表达式时，我们在 <code>OP_RETURN</code> 中加入了一些临时代码，用来输出结果。现在已经有了语句和 <code>print</code>，就不再需要它们了。我们离完整的 clox 实现又近了<span
+name="return">一步</span>。</p>
 <aside name="return">
-<p>We&rsquo;re only one step closer, though. We will revisit <code>OP_RETURN</code> again when we
-add functions. Right now, it exits the entire interpreter loop.</p>
+<p>不过，我们距离这一目标仅一步之遥。当我们添加函数时，我们将再次回顾 <code>OP_RETURN</code>。现在，它退出整个解释器循环。</p>
 </aside>
-<p>As usual, a new instruction needs support in the disassembler.</p>
+<p>与往常一样，新指令需要反汇编器的支持。</p>
 <div class="codehilite"><pre class="insert-before">      return simpleInstruction(&quot;OP_NEGATE&quot;, offset);
-</pre><div class="source-file"><em>debug.c</em><br>
-in <em>disassembleInstruction</em>()</div>
+</pre><div class="source-file"><em>debug.c</em> <br> 在 <em>disassembleInstruction</em> ()</div>
 <pre class="insert">    <span class="k">case</span> <span class="a">OP_PRINT</span>:
       <span class="k">return</span> <span class="i">simpleInstruction</span>(<span class="s">&quot;OP_PRINT&quot;</span>, <span class="i">offset</span>);
 </pre><pre class="insert-after">    case OP_RETURN:
 </pre></div>
-<div class="source-file-narrow"><em>debug.c</em>, in <em>disassembleInstruction</em>()</div>
+<div class="source-file-narrow"><em>debug.c</em>，在 <em>disassembleInstruction</em> ()</div>
 
-<p>That&rsquo;s our <code>print</code> statement. If you want, give it a whirl:</p>
+<p>这就是我们的 <code>print</code> 语句。如果你愿意，请尝试一下：</p>
 <div class="codehilite"><pre><span class="k">print</span> <span class="n">1</span> + <span class="n">2</span>;
 <span class="k">print</span> <span class="n">3</span> * <span class="n">4</span>;
 </pre></div>
-<p>Exciting! OK, maybe not thrilling, but we can build scripts that contain as many
-statements as we want now, which feels like progress.</p>
-<h3><a href="#expression-statements" id="expression-statements"><small>21&#8202;.&#8202;1&#8202;.&#8202;2</small>Expression statements</a></h3>
-<p>Wait until you see the next statement. If we <em>don&rsquo;t</em> see a <code>print</code> keyword, then
-we must be looking at an expression statement.</p>
+<p>令人兴奋！ OK，也许并不令人兴奋，但我们现在可以构建包含尽可能多的语句的脚本，这感觉像是进步。</p>
+<h3><a href="#expression-statements" id="expression-statements"><small>21&#8202;.&#8202;1&#8202;.&#8202;2</small>表达式语句</a></h3>
+<p>等到看到下一个语句。如果我们<em>没有</em>看到 <code>print</code> 关键字，那么我们一定看到的是表达式语句。</p>
 <div class="codehilite"><pre class="insert-before">    printStatement();
-</pre><div class="source-file"><em>compiler.c</em><br>
-in <em>statement</em>()</div>
+</pre><div class="source-file"><em>compiler.c</em> <br> 在 <em>statement</em> ()</div>
 <pre class="insert">  } <span class="k">else</span> {
     <span class="i">expressionStatement</span>();
 </pre><pre class="insert-after">  }
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, in <em>statement</em>()</div>
+<div class="source-file-narrow"><em>compiler.c</em>，在 <em>statement</em> ()</div>
 
-<p>It&rsquo;s parsed like so:</p>
-<div class="codehilite"><div class="source-file"><em>compiler.c</em><br>
-add after <em>expression</em>()</div>
+<p>解析如下：</p>
+<div class="codehilite"><div class="source-file"><em>compiler.c</em> <br>在<em>expression</em> ()后添加</div>
 <pre><span class="k">static</span> <span class="t">void</span> <span class="i">expressionStatement</span>() {
   <span class="i">expression</span>();
   <span class="i">consume</span>(<span class="a">TOKEN_SEMICOLON</span>, <span class="s">&quot;Expect &#39;;&#39; after expression.&quot;</span>);
   <span class="i">emitByte</span>(<span class="a">OP_POP</span>);
 }
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, add after <em>expression</em>()</div>
+<div class="source-file-narrow"><em>compiler.c</em>，添加在 <em>expression</em> () 之后</div>
 
-<p>An &ldquo;expression statement&rdquo; is simply an expression followed by a semicolon.
-They&rsquo;re how you write an expression in a context where a statement is expected.
-Usually, it&rsquo;s so that you can call a function or evaluate an assignment for its
-side effect, like this:</p>
+<p>“表达式语句”只是一个表达式后跟一个分号。它们是你在需要语句的上下文中编写表达式的方式。通常，这样你就可以调用函数或求值赋值的副作用，如下所示：</p>
 <div class="codehilite"><pre><span class="i">brunch</span> = <span class="s">&quot;quiche&quot;</span>;
 <span class="i">eat</span>(<span class="i">brunch</span>);
 </pre></div>
-<p>Semantically, an expression statement evaluates the expression and discards the
-result. The compiler directly encodes that behavior. It compiles the expression,
-and then emits an <code>OP_POP</code> instruction.</p>
+<p>从语义上讲，表达式语句求值表达式并丢弃结果。 编译器直接对该行为进行编码。它编译表达式，然后发出 <code>OP_POP</code> 指令。</p>
 <div class="codehilite"><pre class="insert-before">  OP_FALSE,
-</pre><div class="source-file"><em>chunk.h</em><br>
-in enum <em>OpCode</em></div>
+</pre><div class="source-file"><em>chunk.h</em> <br> 枚举 <em>OpCode</em></div>
 <pre class="insert">  <span class="a">OP_POP</span>,
 </pre><pre class="insert-after">  OP_EQUAL,
 </pre></div>
-<div class="source-file-narrow"><em>chunk.h</em>, in enum <em>OpCode</em></div>
+<div class="source-file-narrow"><em>chunk.h</em>，枚举 <em>OpCode</em></div>
 
-<p>As the name implies, that instruction pops the top value off the stack and
-forgets it.</p>
+<p>顾名思义，该指令将栈的最高值弹出并忘记它。</p>
 <div class="codehilite"><pre class="insert-before">      case OP_FALSE: push(BOOL_VAL(false)); break;
-</pre><div class="source-file"><em>vm.c</em><br>
-in <em>run</em>()</div>
+</pre><div class="source-file"><em>vm.c</em> <br> 在 <em>run</em> ()</div>
 <pre class="insert">      <span class="k">case</span> <span class="a">OP_POP</span>: <span class="i">pop</span>(); <span class="k">break</span>;
 </pre><pre class="insert-after">      case OP_EQUAL: {
 </pre></div>
-<div class="source-file-narrow"><em>vm.c</em>, in <em>run</em>()</div>
+<div class="source-file-narrow"><em>vm.c</em>，在 <em>run</em> ()</div>
 
-<p>We can disassemble it too.</p>
+<p>我们也可以反汇编。</p>
 <div class="codehilite"><pre class="insert-before">      return simpleInstruction(&quot;OP_FALSE&quot;, offset);
-</pre><div class="source-file"><em>debug.c</em><br>
-in <em>disassembleInstruction</em>()</div>
+</pre><div class="source-file"><em>debug.c</em> <br> 在 <em>disassembleInstruction</em> ()</div>
 <pre class="insert">    <span class="k">case</span> <span class="a">OP_POP</span>:
       <span class="k">return</span> <span class="i">simpleInstruction</span>(<span class="s">&quot;OP_POP&quot;</span>, <span class="i">offset</span>);
 </pre><pre class="insert-after">    case OP_EQUAL:
 </pre></div>
-<div class="source-file-narrow"><em>debug.c</em>, in <em>disassembleInstruction</em>()</div>
+<div class="source-file-narrow"><em>debug.c</em>，在 <em>disassembleInstruction</em> ()</div>
 
-<p>Expression statements aren&rsquo;t very useful yet since we can&rsquo;t create any
-expressions that have side effects, but they&rsquo;ll be essential when we
-<a href="calls-and-functions.html">add functions later</a>. The <span name="majority">majority</span> of
-statements in real-world code in languages like C are expression statements.</p>
+<p>表达式语句还不是很有用，因为我们无法创建任何有副作用的表达式，但当我们<a href="calls-and-functions.html">稍后添加函数</a> 时，它们将是必不可少的。在 C 等语言的实际代码中，语句的<span name="majority">大多数</span>是表达式语句。</p>
 <aside name="majority">
-<p>By my count, 80 of the 149 statements, in the version of &ldquo;compiler.c&rdquo; that we
-have at the end of this chapter are expression statements.</p>
+<p>据我统计，本章末尾的“compiler.c”版本中的 149 个语句中有 80 个是表达式语句。</p>
 </aside>
-<h3><a href="#error-synchronization" id="error-synchronization"><small>21&#8202;.&#8202;1&#8202;.&#8202;3</small>Error synchronization</a></h3>
-<p>While we&rsquo;re getting this initial work done in the compiler, we can tie off a
-loose end we left <a href="compiling-expressions.html#handling-syntax-errors">several chapters back</a>. Like jlox, clox uses panic
-mode error recovery to minimize the number of cascaded compile errors that it
-reports. The compiler exits panic mode when it reaches a synchronization point.
-For Lox, we chose statement boundaries as that point. Now that we have
-statements, we can implement synchronization.</p>
+<h3><a href="#error-synchronization" id="error-synchronization"><small>21&#8202;.&#8202;1&#8202;.&#8202;3</small>错误后的同步</a></h3>
+<p>完成编译器的这些初步工作时，也可以处理<a href="compiling-expressions.html#handling-syntax-errors">前面几章</a>留下的一件事。和 jlox 一样，clox 使用恐慌模式错误恢复，尽量减少报告级联编译错误。编译器到达同步点时会退出恐慌模式。Lox 选择语句边界作为同步点。既然现在有了语句，就可以实现同步了。</p>
 <div class="codehilite"><pre class="insert-before">  statement();
-</pre><div class="source-file"><em>compiler.c</em><br>
-in <em>declaration</em>()</div>
+</pre><div class="source-file"><em>compiler.c</em> <br> 在 <em>declaration</em> ()</div>
 <pre class="insert">
 
   <span class="k">if</span> (<span class="i">parser</span>.<span class="i">panicMode</span>) <span class="i">synchronize</span>();
 </pre><pre class="insert-after">}
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, in <em>declaration</em>()</div>
+<div class="source-file-narrow"><em>compiler.c</em>，在 <em>declaration</em> ()</div>
 
-<p>If we hit a compile error while parsing the previous statement, we enter panic
-mode. When that happens, after the statement we start synchronizing.</p>
-<div class="codehilite"><div class="source-file"><em>compiler.c</em><br>
-add after <em>printStatement</em>()</div>
+<p>如果分析前一条语句时遇到编译错误，就进入恐慌模式。发生这种情况后，我们在语句结束处开始同步。</p>
+<div class="codehilite"><div class="source-file"><em>compiler.c</em> <br>在<em>printStatement</em> ()后添加</div>
 <pre><span class="k">static</span> <span class="t">void</span> <span class="i">synchronize</span>() {
   <span class="i">parser</span>.<span class="i">panicMode</span> = <span class="k">false</span>;
 
@@ -482,33 +361,22 @@ add after <em>printStatement</em>()</div>
   }
 }
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, add after <em>printStatement</em>()</div>
+<div class="source-file-narrow"><em>compiler.c</em>，添加在 <em>printStatement</em> () 之后</div>
 
-<p>We skip tokens indiscriminately until we reach something that looks like a
-statement boundary. We recognize the boundary by looking for a preceding token
-that can end a statement, like a semicolon. Or we&rsquo;ll look for a subsequent token
-that begins a statement, usually one of the control flow or declaration
-keywords.</p>
-<h2><a href="#variable-declarations" id="variable-declarations"><small>21&#8202;.&#8202;2</small>Variable Declarations</a></h2>
-<p>Merely being able to <em>print</em> doesn&rsquo;t win your language any prizes at the
-programming language <span name="fair">fair</span>, so let&rsquo;s move on to
-something a little more ambitious and get variables going. There are three
-operations we need to support:</p>
+<p>我们不加区分地跳过词法单元，直到遇到看起来像语句边界的位置。识别边界有两种方式：前一个词法单元能够结束语句，例如分号；或者后一个词法单元能够开始语句，通常是控制流或声明的关键字。</p>
+<h2><a href="#variable-declarations" id="variable-declarations"><small>21&#8202;.&#8202;2</small>变量声明</a></h2>
+<p>仅仅能够<em>打印</em>，还不足以让你的语言在编程语言<span name="fair">集市</span>上获奖。来做点更有雄心的事，让变量工作起来。我们需要支持三种操作：</p>
 <aside name="fair">
-<p>I can&rsquo;t help but imagine a &ldquo;language fair&rdquo; like some country 4H thing. Rows of
-straw-lined stalls full of baby languages <em>moo</em>ing and <em>baa</em>ing at each other.</p>
+<p>我忍不住想象一个像乡村 4H 活动那样的“语言集市”：一排排铺着稻草的围栏里，满是刚出生的小语言，彼此<em>哞哞</em>、<em>咩咩</em>地叫着。</p>
 </aside>
 <ul>
-<li>Declaring a new variable using a <code>var</code> statement.</li>
-<li>Accessing the value of a variable using an identifier expression.</li>
-<li>Storing a new value in an existing variable using an assignment expression.</li>
+<li>使用 <code>var</code> 语句声明新变量。</li>
+<li>使用标识符表达式访问变量的值。</li>
+<li>使用赋值表达式将新值存储在现有变量中。</li>
 </ul>
-<p>We can&rsquo;t do either of the last two until we have some variables, so we start
-with declarations.</p>
+<p>在拥有一些变量之前，我们无法执行后两项操作，因此我们从声明开始。</p>
 <div class="codehilite"><pre class="insert-before">static void declaration() {
-</pre><div class="source-file"><em>compiler.c</em><br>
-in <em>declaration</em>()<br>
-replace 1 line</div>
+</pre><div class="source-file"><em>compiler.c</em><br>中的<em>declaration</em>()<br>替换 1 行</div>
 <pre class="insert">  <span class="k">if</span> (<span class="i">match</span>(<span class="a">TOKEN_VAR</span>)) {
     <span class="i">varDeclaration</span>();
   } <span class="k">else</span> {
@@ -518,12 +386,10 @@ replace 1 line</div>
 
   if (parser.panicMode) synchronize();
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, in <em>declaration</em>(), replace 1 line</div>
+<div class="source-file-narrow"><em>compiler.c</em>，在<em>declaration</em>()中，替换 1 行</div>
 
-<p>The placeholder parsing function we sketched out for the declaration grammar
-rule has an actual production now. If we match a <code>var</code> token, we jump here:</p>
-<div class="codehilite"><div class="source-file"><em>compiler.c</em><br>
-add after <em>expression</em>()</div>
+<p>之前为声明文法规则写的占位语法分析函数，现在终于有了一条真正的产生式。如果匹配到 <code>var</code> 词法单元，就进入这里：</p>
+<div class="codehilite"><div class="source-file"><em>compiler.c</em> <br>在<em>expression</em> ()后添加</div>
 <pre><span class="k">static</span> <span class="t">void</span> <span class="i">varDeclaration</span>() {
   <span class="t">uint8_t</span> <span class="i">global</span> = <span class="i">parseVariable</span>(<span class="s">&quot;Expect variable name.&quot;</span>);
 
@@ -538,93 +404,66 @@ add after <em>expression</em>()</div>
   <span class="i">defineVariable</span>(<span class="i">global</span>);
 }
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, add after <em>expression</em>()</div>
+<div class="source-file-narrow"><em>compiler.c</em>，添加在 <em>expression</em> () 之后</div>
 
-<p>The keyword is followed by the variable name. That&rsquo;s compiled by
-<code>parseVariable()</code>, which we&rsquo;ll get to in a second. Then we look for an <code>=</code>
-followed by an initializer expression. If the user doesn&rsquo;t initialize the
-variable, the compiler implicitly initializes it to <span
-name="nil"><code>nil</code></span> by emitting an <code>OP_NIL</code> instruction. Either way, we
-expect the statement to be terminated with a semicolon.</p>
+<p>关键字之后是变量名，由 <code>parseVariable()</code> 编译，稍后就会讲到它。随后，寻找 <code>=</code>，再接一个初始化表达式。如果用户没有初始化变量，编译器会隐式将其初始化为 <span
+name="nil"><code>nil</code></span>，为此生成一条 <code>OP_NIL</code> 指令。无论哪种情况，语句都应以分号结束。</p>
 <aside name="nil" class="bottom">
-<p>Essentially, the compiler desugars a variable declaration like:</p>
+<p>本质上，编译器对变量声明进行了脱糖处理，例如：</p>
 <div class="codehilite"><pre><span class="k">var</span> <span class="i">a</span>;
 </pre></div>
-<p>into:</p>
+<p>进入：</p>
 <div class="codehilite"><pre><span class="k">var</span> <span class="i">a</span> = <span class="k">nil</span>;
 </pre></div>
-<p>The code it generates for the former is identical to what it produces for the
-latter.</p>
+<p>它为前者生成的代码与为后者生成的代码相同。</p>
 </aside>
-<p>There are two new functions here for working with variables and identifiers.
-Here is the first:</p>
+<p>这里有两个新的函数用于处理变量和标识符。这是第一个：</p>
 <div class="codehilite"><pre class="insert-before">static void parsePrecedence(Precedence precedence);
 
-</pre><div class="source-file"><em>compiler.c</em><br>
-add after <em>parsePrecedence</em>()</div>
+</pre><div class="source-file"><em>compiler.c</em> <br>在<em>parsePrecedence</em> ()后添加</div>
 <pre class="insert"><span class="k">static</span> <span class="t">uint8_t</span> <span class="i">parseVariable</span>(<span class="k">const</span> <span class="t">char</span>* <span class="i">errorMessage</span>) {
   <span class="i">consume</span>(<span class="a">TOKEN_IDENTIFIER</span>, <span class="i">errorMessage</span>);
   <span class="k">return</span> <span class="i">identifierConstant</span>(&amp;<span class="i">parser</span>.<span class="i">previous</span>);
 }
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, add after <em>parsePrecedence</em>()</div>
+<div class="source-file-narrow"><em>compiler.c</em>，添加在 <em>parsePrecedence</em> () 之后</div>
 
-<p>It requires the next token to be an identifier, which it consumes and sends
-here:</p>
+<p>它要求下一个词法单元是标识符，它在此处使用并发送：</p>
 <div class="codehilite"><pre class="insert-before">static void parsePrecedence(Precedence precedence);
 
-</pre><div class="source-file"><em>compiler.c</em><br>
-add after <em>parsePrecedence</em>()</div>
+</pre><div class="source-file"><em>compiler.c</em> <br>在<em>parsePrecedence</em> ()后添加</div>
 <pre class="insert"><span class="k">static</span> <span class="t">uint8_t</span> <span class="i">identifierConstant</span>(<span class="t">Token</span>* <span class="i">name</span>) {
   <span class="k">return</span> <span class="i">makeConstant</span>(<span class="a">OBJ_VAL</span>(<span class="i">copyString</span>(<span class="i">name</span>-&gt;<span class="i">start</span>,
                                          <span class="i">name</span>-&gt;<span class="i">length</span>)));
 }
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, add after <em>parsePrecedence</em>()</div>
+<div class="source-file-narrow"><em>compiler.c</em>，添加在 <em>parsePrecedence</em> () 之后</div>
 
-<p>This function takes the given token and adds its lexeme to the chunk&rsquo;s constant
-table as a string. It then returns the index of that constant in the constant
-table.</p>
-<p>Global variables are looked up <em>by name</em> at runtime. That means the VM<span class="em">&mdash;</span>the
-bytecode interpreter loop<span class="em">&mdash;</span>needs access to the name. A whole string is too big
-to stuff into the bytecode stream as an operand. Instead, we store the string in
-the constant table and the instruction then refers to the name by its index in
-the table.</p>
-<p>This function returns that index all the way to <code>varDeclaration()</code> which later
-hands it over to here:</p>
-<div class="codehilite"><div class="source-file"><em>compiler.c</em><br>
-add after <em>parseVariable</em>()</div>
+<p>这个函数接受给定的词法单元并将其词素作为字符串添加到字节码块的常量表中。然后它返回常量表中该常量的索引。</p>
+<p>运行时，全局变量是<em>按名字</em>查找的。因此，虚拟机<span class="em">——</span>也就是字节码解释执行循环<span class="em">——</span>必须能够访问变量名。整段字符串太大，不适合直接作为操作数塞进字节码流。所以，我们把字符串保存在常量表中，让指令通过表中的索引引用这个名字。</p>
+<p>这个函数将该索引一直返回到 <code>varDeclaration()</code>，稍后将其移交给此处：</p>
+<div class="codehilite"><div class="source-file"><em>compiler.c</em> <br>在<em>parseVariable</em> ()后添加</div>
 <pre><span class="k">static</span> <span class="t">void</span> <span class="i">defineVariable</span>(<span class="t">uint8_t</span> <span class="i">global</span>) {
   <span class="i">emitBytes</span>(<span class="a">OP_DEFINE_GLOBAL</span>, <span class="i">global</span>);
 }
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, add after <em>parseVariable</em>()</div>
+<div class="source-file-narrow"><em>compiler.c</em>，添加在 <em>parseVariable</em> () 之后</div>
 
-<p><span name="helper">This</span> outputs the bytecode instruction that defines
-the new variable and stores its initial value. The index of the variable&rsquo;s name
-in the constant table is the instruction&rsquo;s operand. As usual in a stack-based
-VM, we emit this instruction last. At runtime, we execute the code for the
-variable&rsquo;s initializer first. That leaves the value on the stack. Then this
-instruction takes that value and stores it away for later.</p>
+<p><span name="helper">此</span>输出定义新变量并存储其初始值的字节码指令。变量名在常量表中的索引是指令的操作数。像往常一样，在基于栈的 VM 中，我们最后发出此指令。在运行时，我们首先执行变量初始化器的代码。这将值保留在栈上。然后该指令获取该值并将其存储起来供以后使用。</p>
 <aside name="helper">
-<p>I know some of these functions seem pretty pointless right now. But we&rsquo;ll get
-more mileage out of them as we add more language features for working with
-names. Function and class declarations both declare new variables, and variable
-and assignment expressions access them.</p>
+<p>我知道其中一些函数现在看起来毫无意义。但是，随着我们添加更多用于处理名称的语言功能，我们将从中获得更多收益。 函数和类声明都声明新变量，变量和赋值表达式访问它们。</p>
 </aside>
-<p>Over in the runtime, we begin with this new instruction:</p>
+<p>在运行时，我们从这条新指令开始：</p>
 <div class="codehilite"><pre class="insert-before">  OP_POP,
-</pre><div class="source-file"><em>chunk.h</em><br>
-in enum <em>OpCode</em></div>
+</pre><div class="source-file"><em>chunk.h</em> <br> 枚举 <em>OpCode</em></div>
 <pre class="insert">  <span class="a">OP_DEFINE_GLOBAL</span>,
 </pre><pre class="insert-after">  OP_EQUAL,
 </pre></div>
-<div class="source-file-narrow"><em>chunk.h</em>, in enum <em>OpCode</em></div>
+<div class="source-file-narrow"><em>chunk.h</em>，枚举 <em>OpCode</em></div>
 
-<p>Thanks to our handy-dandy hash table, the implementation isn&rsquo;t too hard.</p>
+<p>感谢我们方便的哈希表，实施起来并不太难。</p>
 <div class="codehilite"><pre class="insert-before">      case OP_POP: pop(); break;
-</pre><div class="source-file"><em>vm.c</em><br>
-in <em>run</em>()</div>
+</pre><div class="source-file"><em>vm.c</em> <br> 在 <em>run</em> ()</div>
 <pre class="insert">      <span class="k">case</span> <span class="a">OP_DEFINE_GLOBAL</span>: {
         <span class="t">ObjString</span>* <span class="i">name</span> = <span class="a">READ_STRING</span>();
         <span class="i">tableSet</span>(&amp;<span class="i">vm</span>.<span class="i">globals</span>, <span class="i">name</span>, <span class="i">peek</span>(<span class="n">0</span>));
@@ -633,141 +472,108 @@ in <em>run</em>()</div>
       }
 </pre><pre class="insert-after">      case OP_EQUAL: {
 </pre></div>
-<div class="source-file-narrow"><em>vm.c</em>, in <em>run</em>()</div>
+<div class="source-file-narrow"><em>vm.c</em>，在 <em>run</em> ()</div>
 
-<p>We get the name of the variable from the constant table. Then we <span
-name="pop">take</span> the value from the top of the stack and store it in a
-hash table with that name as the key.</p>
+<p>我们从常量表中取得变量名，再<span
+name="pop">取出</span>栈顶的值，以这个名字为键，把值存入哈希表。</p>
 <aside name="pop">
-<p>Note that we don&rsquo;t <em>pop</em> the value until <em>after</em> we add it to the hash table.
-That ensures the VM can still find the value if a garbage collection is
-triggered right in the middle of adding it to the hash table. That&rsquo;s a distinct
-possibility since the hash table requires dynamic allocation when it resizes.</p>
+<p>注意，值不会立即<em>弹出</em>，而是在加入哈希表<em>之后</em>才弹出。这样，如果加入哈希表的过程中触发了垃圾回收，虚拟机仍然能找到这个值。这确实可能发生，因为哈希表扩容时需要动态分配内存。</p>
 </aside>
-<p>This code doesn&rsquo;t check to see if the key is already in the table. Lox is pretty
-lax with global variables and lets you redefine them without error. That&rsquo;s
-useful in a REPL session, so the VM supports that by simply overwriting the
-value if the key happens to already be in the hash table.</p>
-<p>There&rsquo;s another little helper macro:</p>
+<p>此代码不会检查键是否已在表中。 Lox 与全局变量相当宽松，可以让你重新定义它们而不会出现错误。这在 REPL 会话中很有用，因此如果键恰好已经在哈希表中，则 VM 通过简单地覆盖该值来支持这一点。</p>
+<p>还有另一个小辅助宏：</p>
 <div class="codehilite"><pre class="insert-before">#define READ_CONSTANT() (vm.chunk-&gt;constants.values[READ_BYTE()])
-</pre><div class="source-file"><em>vm.c</em><br>
-in <em>run</em>()</div>
+</pre><div class="source-file"><em>vm.c</em> <br> 在 <em>run</em> ()</div>
 <pre class="insert"><span class="a">#define READ_STRING() AS_STRING(READ_CONSTANT())</span>
 </pre><pre class="insert-after">#define BINARY_OP(valueType, op) \
 </pre></div>
-<div class="source-file-narrow"><em>vm.c</em>, in <em>run</em>()</div>
+<div class="source-file-narrow"><em>vm.c</em>，在 <em>run</em> ()</div>
 
-<p>It reads a one-byte operand from the bytecode chunk. It treats that as an index
-into the chunk&rsquo;s constant table and returns the string at that index. It doesn&rsquo;t
-check that the value <em>is</em> a string<span class="em">&mdash;</span>it just indiscriminately casts it. That&rsquo;s
-safe because the compiler never emits an instruction that refers to a non-string
-constant.</p>
-<p>Because we care about lexical hygiene, we also undefine this macro at the end of
-the interpret function.</p>
+<p>它从字节码块中读取一个字节操作数。它将其视为字节码块常量表的索引，并返回该索引处的字符串。它不会检查值<em>是否</em>是一个字符串<span class="em">——</span>它只是不加区别地进行转换。这是安全的，因为编译器永远不会发出引用非字符串常量的指令。</p>
+<p>因为我们关心词法卫生，所以我们也在解释函数的末尾取消定义这个宏。</p>
 <div class="codehilite"><pre class="insert-before">#undef READ_CONSTANT
-</pre><div class="source-file"><em>vm.c</em><br>
-in <em>run</em>()</div>
+</pre><div class="source-file"><em>vm.c</em> <br> 在 <em>run</em> ()</div>
 <pre class="insert"><span class="a">#undef READ_STRING</span>
 </pre><pre class="insert-after">#undef BINARY_OP
 </pre></div>
-<div class="source-file-narrow"><em>vm.c</em>, in <em>run</em>()</div>
+<div class="source-file-narrow"><em>vm.c</em>，在 <em>run</em> ()</div>
 
-<p>I keep saying &ldquo;the hash table&rdquo;, but we don&rsquo;t actually have one yet. We need a
-place to store these globals. Since we want them to persist as long as clox is
-running, we store them right in the VM.</p>
+<p>我一直说“哈希表”，但我们实际上还没有。我们需要一个地方来存储这些全局变量。由于我们希望它们在 clox 运行期间持续存在，因此我们将它们存储在 VM 中。</p>
 <div class="codehilite"><pre class="insert-before">  Value* stackTop;
-</pre><div class="source-file"><em>vm.h</em><br>
-in struct <em>VM</em></div>
+</pre><div class="source-file"><em>vm.h</em> <br> 结构体 <em>VM</em></div>
 <pre class="insert">  <span class="t">Table</span> <span class="i">globals</span>;
 </pre><pre class="insert-after">  Table strings;
 </pre></div>
-<div class="source-file-narrow"><em>vm.h</em>, in struct <em>VM</em></div>
+<div class="source-file-narrow"><em>vm.h</em>，结构体 <em>VM</em></div>
 
-<p>As we did with the string table, we need to initialize the hash table to a valid
-state when the VM boots up.</p>
+<p>正如我们对字符串表所做的那样，我们需要在 VM 启动时将哈希表初始化为有效状态。</p>
 <div class="codehilite"><pre class="insert-before">  vm.objects = NULL;
-</pre><div class="source-file"><em>vm.c</em><br>
-in <em>initVM</em>()</div>
+</pre><div class="source-file"><em>vm.c</em> <br> 在 <em>initVM</em> ()</div>
 <pre class="insert">
 
   <span class="i">initTable</span>(&amp;<span class="i">vm</span>.<span class="i">globals</span>);
 </pre><pre class="insert-after">  initTable(&amp;vm.strings);
 </pre></div>
-<div class="source-file-narrow"><em>vm.c</em>, in <em>initVM</em>()</div>
+<div class="source-file-narrow"><em>vm.c</em>，在 <em>initVM</em> ()</div>
 
-<p>And we <span name="tear">tear</span> it down when we exit.</p>
+<p>当我们退出时，我们<span name="tear">撕掉</span>它。</p>
 <aside name="tear">
-<p>The process will free everything on exit, but it feels undignified to require
-the operating system to clean up our mess.</p>
+<p>该进程将在退出时释放所有内容，但要求操作系统清理我们的烂摊子感觉有失尊严。</p>
 </aside>
 <div class="codehilite"><pre class="insert-before">void freeVM() {
-</pre><div class="source-file"><em>vm.c</em><br>
-in <em>freeVM</em>()</div>
+</pre><div class="source-file"><em>vm.c</em> <br> 在 <em>freeVM</em> ()</div>
 <pre class="insert">  <span class="i">freeTable</span>(&amp;<span class="i">vm</span>.<span class="i">globals</span>);
 </pre><pre class="insert-after">  freeTable(&amp;vm.strings);
 </pre></div>
-<div class="source-file-narrow"><em>vm.c</em>, in <em>freeVM</em>()</div>
+<div class="source-file-narrow"><em>vm.c</em>，在 <em>freeVM</em> ()</div>
 
-<p>As usual, we want to be able to disassemble the new instruction too.</p>
+<p>像往常一样，我们也希望能够反汇编新指令。</p>
 <div class="codehilite"><pre class="insert-before">      return simpleInstruction(&quot;OP_POP&quot;, offset);
-</pre><div class="source-file"><em>debug.c</em><br>
-in <em>disassembleInstruction</em>()</div>
+</pre><div class="source-file"><em>debug.c</em> <br> 在 <em>disassembleInstruction</em> ()</div>
 <pre class="insert">    <span class="k">case</span> <span class="a">OP_DEFINE_GLOBAL</span>:
       <span class="k">return</span> <span class="i">constantInstruction</span>(<span class="s">&quot;OP_DEFINE_GLOBAL&quot;</span>, <span class="i">chunk</span>,
                                  <span class="i">offset</span>);
 </pre><pre class="insert-after">    case OP_EQUAL:
 </pre></div>
-<div class="source-file-narrow"><em>debug.c</em>, in <em>disassembleInstruction</em>()</div>
+<div class="source-file-narrow"><em>debug.c</em>，在 <em>disassembleInstruction</em> ()</div>
 
-<p>And with that, we can define global variables. Not that users can <em>tell</em> that
-they&rsquo;ve done so, because they can&rsquo;t actually <em>use</em> them. So let&rsquo;s fix that next.</p>
-<h2><a href="#reading-variables" id="reading-variables"><small>21&#8202;.&#8202;3</small>Reading Variables</a></h2>
-<p>As in every programming language ever, we access a variable&rsquo;s value using its
-name. We hook up identifier tokens to the expression parser here:</p>
+<p>这样，我们就可以定义全局变量。用户不能<em>告诉</em>他们已经这样做了，因为他们实际上<em>无法使用</em>它们。那么接下来让我们解决这个问题。</p>
+<h2><a href="#reading-variables" id="reading-variables"><small>21&#8202;.&#8202;3</small>读取变量</a></h2>
+<p>与以往的每种编程语言一样，我们使用变量的名称来访问变量的值。我们在这里将标识符词法单元连接到表达式语法分析器：</p>
 <div class="codehilite"><pre class="insert-before">  [TOKEN_LESS_EQUAL]    = {NULL,     binary, PREC_COMPARISON},
-</pre><div class="source-file"><em>compiler.c</em><br>
-replace 1 line</div>
+</pre><div class="source-file"><em>compiler.c</em><br> 替换 1 行</div>
 <pre class="insert">  [<span class="a">TOKEN_IDENTIFIER</span>]    = {<span class="i">variable</span>, <span class="a">NULL</span>,   <span class="a">PREC_NONE</span>},
 </pre><pre class="insert-after">  [TOKEN_STRING]        = {string,   NULL,   PREC_NONE},
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, replace 1 line</div>
+<div class="source-file-narrow"><em>compiler.c</em>，替换 1 行</div>
 
-<p>That calls this new parser function:</p>
-<div class="codehilite"><div class="source-file"><em>compiler.c</em><br>
-add after <em>string</em>()</div>
+<p>它会调用这个新的语法分析函数：</p>
+<div class="codehilite"><div class="source-file"><em>compiler.c</em> <br>在<em>string</em> ()后添加</div>
 <pre><span class="k">static</span> <span class="t">void</span> <span class="i">variable</span>() {
   <span class="i">namedVariable</span>(<span class="i">parser</span>.<span class="i">previous</span>);
 }
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, add after <em>string</em>()</div>
+<div class="source-file-narrow"><em>compiler.c</em>，添加在 <em>string</em> () 之后</div>
 
-<p>Like with declarations, there are a couple of tiny helper functions that seem
-pointless now but will become more useful in later chapters. I promise.</p>
-<div class="codehilite"><div class="source-file"><em>compiler.c</em><br>
-add after <em>string</em>()</div>
+<p>与声明一样，有几个小辅助函数现在看起来毫无意义，但在后面的章节中将变得更加有用。我保证。</p>
+<div class="codehilite"><div class="source-file"><em>compiler.c</em> <br>在<em>string</em> ()后添加</div>
 <pre><span class="k">static</span> <span class="t">void</span> <span class="i">namedVariable</span>(<span class="t">Token</span> <span class="i">name</span>) {
   <span class="t">uint8_t</span> <span class="i">arg</span> = <span class="i">identifierConstant</span>(&amp;<span class="i">name</span>);
   <span class="i">emitBytes</span>(<span class="a">OP_GET_GLOBAL</span>, <span class="i">arg</span>);
 }
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, add after <em>string</em>()</div>
+<div class="source-file-narrow"><em>compiler.c</em>，添加在 <em>string</em> () 之后</div>
 
-<p>This calls the same <code>identifierConstant()</code> function from before to take the
-given identifier token and add its lexeme to the chunk&rsquo;s constant table as a
-string. All that remains is to emit an instruction that loads the global
-variable with that name. Here&rsquo;s the instruction:</p>
+<p>它调用之前的 <code>identifierConstant()</code> 函数，取得标识符词法单元，将其词素作为字符串添加到字节码块的常量表中。剩下的就是生成一条指令，加载指定名称的全局变量。这条指令是：</p>
 <div class="codehilite"><pre class="insert-before">  OP_POP,
-</pre><div class="source-file"><em>chunk.h</em><br>
-in enum <em>OpCode</em></div>
+</pre><div class="source-file"><em>chunk.h</em> <br> 枚举 <em>OpCode</em></div>
 <pre class="insert">  <span class="a">OP_GET_GLOBAL</span>,
 </pre><pre class="insert-after">  OP_DEFINE_GLOBAL,
 </pre></div>
-<div class="source-file-narrow"><em>chunk.h</em>, in enum <em>OpCode</em></div>
+<div class="source-file-narrow"><em>chunk.h</em>，枚举 <em>OpCode</em></div>
 
-<p>Over in the interpreter, the implementation mirrors <code>OP_DEFINE_GLOBAL</code>.</p>
+<p>在解释器中，实现镜像 <code>OP_DEFINE_GLOBAL</code>。</p>
 <div class="codehilite"><pre class="insert-before">      case OP_POP: pop(); break;
-</pre><div class="source-file"><em>vm.c</em><br>
-in <em>run</em>()</div>
+</pre><div class="source-file"><em>vm.c</em> <br> 在 <em>run</em> ()</div>
 <pre class="insert">      <span class="k">case</span> <span class="a">OP_GET_GLOBAL</span>: {
         <span class="t">ObjString</span>* <span class="i">name</span> = <span class="a">READ_STRING</span>();
         <span class="t">Value</span> <span class="i">value</span>;
@@ -780,69 +586,41 @@ in <em>run</em>()</div>
       }
 </pre><pre class="insert-after">      case OP_DEFINE_GLOBAL: {
 </pre></div>
-<div class="source-file-narrow"><em>vm.c</em>, in <em>run</em>()</div>
+<div class="source-file-narrow"><em>vm.c</em>，在 <em>run</em> ()</div>
 
-<p>We pull the constant table index from the instruction&rsquo;s operand and get the
-variable name. Then we use that as a key to look up the variable&rsquo;s value in the
-globals hash table.</p>
-<p>If the key isn&rsquo;t present in the hash table, it means that global variable has
-never been defined. That&rsquo;s a runtime error in Lox, so we report it and exit the
-interpreter loop if that happens. Otherwise, we take the value and push it
-onto the stack.</p>
+<p>我们从指令的操作数中提取常量表索引并获取变量名称。然后我们用它作为键在全局变量哈希表中查找变量的值。</p>
+<p>如果哈希表中不存在该键，则意味着全局变量从未被定义。这是 Lox 中的运行时错误，因此如果发生这种情况，我们会报告它并退出解释器循环。否则，我们获取该值并将其推送到栈上。</p>
 <div class="codehilite"><pre class="insert-before">      return simpleInstruction(&quot;OP_POP&quot;, offset);
-</pre><div class="source-file"><em>debug.c</em><br>
-in <em>disassembleInstruction</em>()</div>
+</pre><div class="source-file"><em>debug.c</em> <br> 在 <em>disassembleInstruction</em> ()</div>
 <pre class="insert">    <span class="k">case</span> <span class="a">OP_GET_GLOBAL</span>:
       <span class="k">return</span> <span class="i">constantInstruction</span>(<span class="s">&quot;OP_GET_GLOBAL&quot;</span>, <span class="i">chunk</span>, <span class="i">offset</span>);
 </pre><pre class="insert-after">    case OP_DEFINE_GLOBAL:
 </pre></div>
-<div class="source-file-narrow"><em>debug.c</em>, in <em>disassembleInstruction</em>()</div>
+<div class="source-file-narrow"><em>debug.c</em>，在 <em>disassembleInstruction</em> ()</div>
 
-<p>A little bit of disassembling, and we&rsquo;re done. Our interpreter is now able to
-run code like this:</p>
+<p>一点点反汇编，我们就完成了。我们的解释器现在可以运行如下代码：</p>
 <div class="codehilite"><pre><span class="k">var</span> <span class="i">beverage</span> = <span class="s">&quot;cafe au lait&quot;</span>;
 <span class="k">var</span> <span class="i">breakfast</span> = <span class="s">&quot;beignets with &quot;</span> + <span class="i">beverage</span>;
 <span class="k">print</span> <span class="i">breakfast</span>;
 </pre></div>
-<p>There&rsquo;s only one operation left.</p>
-<h2><a href="#assignment" id="assignment"><small>21&#8202;.&#8202;4</small>Assignment</a></h2>
-<p>Throughout this book, I&rsquo;ve tried to keep you on a fairly safe and easy path. I
-don&rsquo;t avoid hard <em>problems</em>, but I try to not make the <em>solutions</em> more complex
-than they need to be. Alas, other design choices in our <span
-name="jlox">bytecode</span> compiler make assignment annoying to implement.</p>
+<p>只剩下一项操作了。</p>
+<h2><a href="#assignment" id="assignment"><small>21&#8202;.&#8202;4</small>赋值</a></h2>
+<p>本书一直尽量带你走安全而平坦的路。我不回避困难的<em>问题</em>，但会避免把<em>解决方案</em>搞得比必要的更复杂。可惜，<span
+name="jlox">字节码</span>编译器中的其他设计选择，让赋值的实现变得麻烦。</p>
 <aside name="jlox">
-<p>If you recall, assignment was pretty easy in jlox.</p>
+<p>如果你还记得的话，在 jlox 中赋值非常容易。</p>
 </aside>
-<p>Our bytecode VM uses a single-pass compiler. It parses and generates bytecode
-on the fly without any intermediate AST. As soon as it recognizes a piece of
-syntax, it emits code for it. Assignment doesn&rsquo;t naturally fit that. Consider:</p>
+<p>我们的字节码 VM 使用单遍编译器。它动态解析并生成字节码，无需任何中间 AST。一旦它识别出一块语法，它就会为其发出代码。赋值自然不适合这种情况。考虑：</p>
 <div class="codehilite"><pre><span class="i">menu</span>.<span class="i">brunch</span>(<span class="i">sunday</span>).<span class="i">beverage</span> = <span class="s">&quot;mimosa&quot;</span>;
 </pre></div>
-<p>In this code, the parser doesn&rsquo;t realize <code>menu.brunch(sunday).beverage</code> is the
-target of an assignment and not a normal expression until it reaches <code>=</code>, many
-tokens after the first <code>menu</code>. By then, the compiler has already emitted
-bytecode for the whole thing.</p>
-<p>The problem is not as dire as it might seem, though. Look at how the parser sees that example:</p><img src="image/global-variables/setter.png" alt="The 'menu.brunch(sunday).beverage = &quot;mimosa&quot;' statement, showing that 'menu.brunch(sunday)' is an expression." />
-<p>Even though the <code>.beverage</code> part must not be compiled as a get expression,
-everything to the left of the <code>.</code> is an expression, with the normal expression
-semantics. The <code>menu.brunch(sunday)</code> part can be compiled and executed as usual.</p>
-<p>Fortunately for us, the only semantic differences on the left side of an
-assignment appear at the very right-most end of the tokens, immediately
-preceding the <code>=</code>. Even though the receiver of a setter may be an arbitrarily
-long expression, the part whose behavior differs from a get expression is only
-the trailing identifier, which is right before the <code>=</code>. We don&rsquo;t need much
-lookahead to realize <code>beverage</code> should be compiled as a set expression and not a
-getter.</p>
-<p>Variables are even easier since they are just a single bare identifier before an
-<code>=</code>. The idea then is that right <em>before</em> compiling an expression that can also
-be used as an assignment target, we look for a subsequent <code>=</code> token. If we see
-one, we compile it as an assignment or setter instead of a variable access or
-getter.</p>
-<p>We don&rsquo;t have setters to worry about yet, so all we need to handle are variables.</p>
+<p>这段代码中，语法分析器并不知道 <code>menu.brunch(sunday).beverage</code> 是赋值目标而非普通表达式，直到读到 <code>=</code> 才明白；此时距离第一个 <code>menu</code> 已经经过了许多词法单元。到那时，编译器已经为整个表达式生成了字节码。</p>
+<p>不过，问题并不像看上去那么严重。看看语法分析器如何看待该示例：</p><img src="image/global-variables/setter.png" alt="“menu.brunch(sunday).beverage = &quot;mimosa&quot;”语句，显示“menu.brunch(sunday)”是一个表达式。" />
+<p>即使 <code>.beverage</code> 部分不得编译为取值表达式，<code>.</code> 左侧的所有内容都是表达式，以及正常的表达式语义。 <code>menu.brunch(sunday)</code> 部分可以照常编译和执行。</p>
+<p>幸运的是，赋值左侧的语义差异只出现在词法单元序列的最末端，紧邻 <code>=</code> 之前。虽然属性设置的接收者可以是任意长的表达式，但与获取表达式行为不同的部分，仅仅是 <code>=</code> 前面的末尾标识符。因此，只需很少的向前查看，就能判断 <code>beverage</code> 应当编译为属性设置表达式，而不是属性获取表达式。</p>
+<p>变量更简单，因为 <code>=</code> 前面只有一个独立的标识符。我们的思路是，在<em>即将</em>编译一个也能作为赋值目标的表达式时，检查后面是否跟着 <code>=</code> 词法单元。如果存在，就把它编译为赋值或设值表达式，而不是变量访问或取值表达式。</p>
+<p>我们还不用担心设值器，所以我们需要处理的只是变量。</p>
 <div class="codehilite"><pre class="insert-before">  uint8_t arg = identifierConstant(&amp;name);
-</pre><div class="source-file"><em>compiler.c</em><br>
-in <em>namedVariable</em>()<br>
-replace 1 line</div>
+</pre><div class="source-file"><em>compiler.c</em><br>中的<em>namedVariable</em>()<br>替换 1 行</div>
 <pre class="insert">
 
   <span class="k">if</span> (<span class="i">match</span>(<span class="a">TOKEN_EQUAL</span>)) {
@@ -853,24 +631,20 @@ replace 1 line</div>
   }
 </pre><pre class="insert-after">}
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, in <em>namedVariable</em>(), replace 1 line</div>
+<div class="source-file-narrow"><em>compiler.c</em>，在<em>namedVariable</em>()中，替换 1 行</div>
 
-<p>In the parse function for identifier expressions, we look for an equals sign
-after the identifier. If we find one, instead of emitting code for a variable
-access, we compile the assigned value and then emit an assignment instruction.</p>
-<p>That&rsquo;s the last instruction we need to add in this chapter.</p>
+<p>在对标识符表达式的语法分析函数中，我们在标识符后面查找等号。如果我们找到一个，我们不会发出用于变量访问的代码，而是编译赋值的值，然后发出赋值指令。</p>
+<p>这是我们需要在本章中添加的最后一条指令。</p>
 <div class="codehilite"><pre class="insert-before">  OP_DEFINE_GLOBAL,
-</pre><div class="source-file"><em>chunk.h</em><br>
-in enum <em>OpCode</em></div>
+</pre><div class="source-file"><em>chunk.h</em> <br> 枚举 <em>OpCode</em></div>
 <pre class="insert">  <span class="a">OP_SET_GLOBAL</span>,
 </pre><pre class="insert-after">  OP_EQUAL,
 </pre></div>
-<div class="source-file-narrow"><em>chunk.h</em>, in enum <em>OpCode</em></div>
+<div class="source-file-narrow"><em>chunk.h</em>，枚举 <em>OpCode</em></div>
 
-<p>As you&rsquo;d expect, its runtime behavior is similar to defining a new variable.</p>
+<p>正如你所期望的，其运行时行为类似于定义新变量。</p>
 <div class="codehilite"><pre class="insert-before">      }
-</pre><div class="source-file"><em>vm.c</em><br>
-in <em>run</em>()</div>
+</pre><div class="source-file"><em>vm.c</em> <br> 在 <em>run</em> ()</div>
 <pre class="insert">      <span class="k">case</span> <span class="a">OP_SET_GLOBAL</span>: {
         <span class="t">ObjString</span>* <span class="i">name</span> = <span class="a">READ_STRING</span>();
         <span class="k">if</span> (<span class="i">tableSet</span>(&amp;<span class="i">vm</span>.<span class="i">globals</span>, <span class="i">name</span>, <span class="i">peek</span>(<span class="n">0</span>))) {
@@ -882,129 +656,85 @@ in <em>run</em>()</div>
       }
 </pre><pre class="insert-after">      case OP_EQUAL: {
 </pre></div>
-<div class="source-file-narrow"><em>vm.c</em>, in <em>run</em>()</div>
+<div class="source-file-narrow"><em>vm.c</em>，在 <em>run</em> ()</div>
 
-<p>The main difference is what happens when the key doesn&rsquo;t already exist in the
-globals hash table. If the variable hasn&rsquo;t been defined yet, it&rsquo;s a runtime
-error to try to assign to it. Lox <a href="statements-and-state.html#design-note">doesn&rsquo;t do implicit variable
-declaration</a>.</p>
+<p>主要区别是当全局变量哈希表中尚不存在键时会发生什么。如果该变量尚未定义，则尝试赋值给它会出现运行时错误。 Lox <a href="statements-and-state.html#design-note">不做隐式变量声明</a>。</p>
 <aside name="delete">
-<p>The call to <code>tableSet()</code> stores the value in the global variable table even if
-the variable wasn&rsquo;t previously defined. That fact is visible in a REPL session,
-since it keeps running even after the runtime error is reported. So we also take
-care to delete that zombie value from the table.</p>
+<p>即使先前未定义该变量，对 <code>tableSet()</code> 的调用也会将值存储在全局变量表中。这一事实在 REPL 会话中可见，因为即使在报告运行时错误后它仍继续运行。因此，我们还要小心地从表中删除该僵尸值。</p>
 </aside>
-<p>The other difference is that setting a variable doesn&rsquo;t pop the value off the
-stack. Remember, assignment is an expression, so it needs to leave that value
-there in case the assignment is nested inside some larger expression.</p>
-<p>Add a dash of disassembly:</p>
+<p>另一个区别是设置变量不会将值从栈中弹出。请记住，赋值是一个表达式，因此需要将该值保留在那里，以防赋值嵌套在某个更大的表达式中。</p>
+<p>再加一点反汇编：</p>
 <div class="codehilite"><pre class="insert-before">      return constantInstruction(&quot;OP_DEFINE_GLOBAL&quot;, chunk,
                                  offset);
-</pre><div class="source-file"><em>debug.c</em><br>
-in <em>disassembleInstruction</em>()</div>
+</pre><div class="source-file"><em>debug.c</em> <br> 在 <em>disassembleInstruction</em> ()</div>
 <pre class="insert">    <span class="k">case</span> <span class="a">OP_SET_GLOBAL</span>:
       <span class="k">return</span> <span class="i">constantInstruction</span>(<span class="s">&quot;OP_SET_GLOBAL&quot;</span>, <span class="i">chunk</span>, <span class="i">offset</span>);
 </pre><pre class="insert-after">    case OP_EQUAL:
 </pre></div>
-<div class="source-file-narrow"><em>debug.c</em>, in <em>disassembleInstruction</em>()</div>
+<div class="source-file-narrow"><em>debug.c</em>，在 <em>disassembleInstruction</em> ()</div>
 
-<p>So we&rsquo;re done, right? Well<span class="ellipse">&thinsp;.&thinsp;.&thinsp;.&nbsp;</span>not quite. We&rsquo;ve made a mistake! Take a gander at:</p>
+<p>这样就完成了，对吧？嗯<span class="ellipse">……</span>还没有。我们犯了一个错误！看看：</p>
 <div class="codehilite"><pre><span class="i">a</span> * <span class="i">b</span> = <span class="i">c</span> + <span class="i">d</span>;
 </pre></div>
-<p>According to Lox&rsquo;s grammar, <code>=</code> has the lowest precedence, so this should be
-parsed roughly like:</p><img src="image/global-variables/ast-good.png" alt="The expected parse, like '(a * b) = (c + d)'." />
-<p>Obviously, <code>a * b</code> isn&rsquo;t a <span name="do">valid</span> assignment target, so
-this should be a syntax error. But here&rsquo;s what our parser does:</p>
+<p>根据 Lox 的文法，<code>=</code> 具有最低的优先级，所以这应该大致解析为：</p><img src="image/global-variables/ast-good.png" alt="预期的解析方式，类似“(a * b) = (c + d)”。" />
+<p>显然，<code>a * b</code> 不是<span name="do">有效的</span>赋值目标，所以应该产生语法错误。但我们的语法分析器却是这样处理的：</p>
 <aside name="do">
-<p>Wouldn&rsquo;t it be wild if <code>a * b</code> <em>was</em> a valid assignment target, though? You
-could imagine some algebra-like language that tried to divide the assigned value
-up in some reasonable way and distribute it to <code>a</code> and <code>b</code><span class="ellipse">&thinsp;.&thinsp;.&thinsp;.&nbsp;</span>that&rsquo;s probably
-a terrible idea.</p>
+<p>如果 <code>a * b</code> <em>真的能</em>作为赋值目标，岂不是很奇妙？可以想象某种类似代数的语言，把赋进去的值以合理方式拆开，分别赋值给 <code>a</code> 和 <code>b</code><span class="ellipse">……</span>这大概是个很糟的主意。</p>
 </aside>
 <ol>
-<li>First, <code>parsePrecedence()</code> parses <code>a</code> using the <code>variable()</code> prefix parser.</li>
-<li>After that, it enters the infix parsing loop.</li>
-<li>It reaches the <code>*</code> and calls <code>binary()</code>.</li>
-<li>That recursively calls <code>parsePrecedence()</code> to parse the right-hand operand.</li>
-<li>That calls <code>variable()</code> again for parsing <code>b</code>.</li>
-<li>Inside that call to <code>variable()</code>, it looks for a trailing <code>=</code>. It sees one
-and thus parses the rest of the line as an assignment.</li>
+<li>首先，<code>parsePrecedence()</code> 解析 <code>a</code>，使用的是 <code>variable()</code> 前缀解析函数。</li>
+<li>之后，进入中缀语法分析的循环。</li>
+<li>它到达 <code>*</code> 并调用 <code>binary()</code>。</li>
+<li>这会递归调用 <code>parsePrecedence()</code> 来解析右侧的操作数。</li>
+<li>这再次调用 <code>variable()</code> 为语法分析 <code>b</code>。</li>
+<li>在对 <code>variable()</code> 的调用中，它会查找尾随的 <code>=</code>。它看到一个，因此将行的其余部分解析为赋值。</li>
 </ol>
-<p>In other words, the parser sees the above code like:</p><img src="image/global-variables/ast-bad.png" alt="The actual parse, like 'a * (b = c + d)'." />
-<p>We&rsquo;ve messed up the precedence handling because <code>variable()</code> doesn&rsquo;t take into
-account the precedence of the surrounding expression that contains the variable.
-If the variable happens to be the right-hand side of an infix operator, or the
-operand of a unary operator, then that containing expression is too high
-precedence to permit the <code>=</code>.</p>
-<p>To fix this, <code>variable()</code> should look for and consume the <code>=</code> only if it&rsquo;s in
-the context of a low-precedence expression. The code that knows the current
-precedence is, logically enough, <code>parsePrecedence()</code>. The <code>variable()</code> function
-doesn&rsquo;t need to know the actual level. It just cares that the precedence is low
-enough to allow assignment, so we pass that fact in as a Boolean.</p>
+<p>换句话说，语法分析器看到上面的代码是这样的：</p><img src="image/global-variables/ast-bad.png" alt="实际的解析方式，类似“a * (b = c + d)”。" />
+<p>我们搞乱了优先级处理，因为 <code>variable()</code> 没有考虑包含该变量的外层表达式的优先级。如果变量处于中缀运算符的右侧，或是一元运算符的操作数，那么包含它的那个表达式优先级就太高，不允许出现 <code>=</code>。</p>
+<p>要修正这个问题，<code>variable()</code> 只能在低优先级表达式的上下文中寻找并消费 <code>=</code>。知道当前优先级的代码，自然是 <code>parsePrecedence()</code>。<code>variable()</code> 不需要知道具体的优先级，只需知道它是否低到足以允许赋值，所以我们用一个布尔值传入这个信息。</p>
 <div class="codehilite"><pre class="insert-before">    error(&quot;Expect expression.&quot;);
     return;
   }
 
-</pre><div class="source-file"><em>compiler.c</em><br>
-in <em>parsePrecedence</em>()<br>
-replace 1 line</div>
+</pre><div class="source-file"><em>compiler.c</em><br>中的<em>parsePrecedence</em>()<br>替换 1 行</div>
 <pre class="insert">  <span class="t">bool</span> <span class="i">canAssign</span> = <span class="i">precedence</span> &lt;= <span class="a">PREC_ASSIGNMENT</span>;
   <span class="i">prefixRule</span>(<span class="i">canAssign</span>);
 </pre><pre class="insert-after">
 
   while (precedence &lt;= getRule(parser.current.type)-&gt;precedence) {
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, in <em>parsePrecedence</em>(), replace 1 line</div>
+<div class="source-file-narrow"><em>compiler.c</em>，在<em>parsePrecedence</em>()中，替换 1 行</div>
 
-<p>Since assignment is the lowest-precedence expression, the only time we allow an
-assignment is when parsing an assignment expression or top-level expression like
-in an expression statement. That flag makes its way to the parser function here:</p>
-<div class="codehilite"><div class="source-file"><em>compiler.c</em><br>
-function <em>variable</em>()<br>
-replace 3 lines</div>
+<p>由于赋值是最低的 - 优先级表达式，所以我们允许赋值的唯一时间是当语法分析赋值表达式或顶级表达式时，如表达式语句中。该标志在此处到达语法分析器函数：</p>
+<div class="codehilite"><div class="source-file"><em>compiler.c</em><br> 函数 <em>variable</em>()<br> 替换 3 行</div>
 <pre><span class="k">static</span> <span class="t">void</span> <span class="i">variable</span>(<span class="t">bool</span> <span class="i">canAssign</span>) {
   <span class="i">namedVariable</span>(<span class="i">parser</span>.<span class="i">previous</span>, <span class="i">canAssign</span>);
 }
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, function <em>variable</em>(), replace 3 lines</div>
+<div class="source-file-narrow"><em>compiler.c</em>、函数 <em>variable</em>()，替换 3 行</div>
 
-<p>Which passes it through a new parameter:</p>
-<div class="codehilite"><div class="source-file"><em>compiler.c</em><br>
-function <em>namedVariable</em>()<br>
-replace 1 line</div>
+<p>它通过一个新的形参传递它：</p>
+<div class="codehilite"><div class="source-file"><em>compiler.c</em><br> 函数 <em>namedVariable</em>()<br> 替换 1 行</div>
 <pre class="insert"><span class="k">static</span> <span class="t">void</span> <span class="i">namedVariable</span>(<span class="t">Token</span> <span class="i">name</span>, <span class="t">bool</span> <span class="i">canAssign</span>) {
 </pre><pre class="insert-after">  uint8_t arg = identifierConstant(&amp;name);
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, function <em>namedVariable</em>(), replace 1 line</div>
+<div class="source-file-narrow"><em>compiler.c</em>、函数 <em>namedVariable</em>()，替换 1 行</div>
 
-<p>And then finally uses it here:</p>
+<p>最后在这里使用它：</p>
 <div class="codehilite"><pre class="insert-before">  uint8_t arg = identifierConstant(&amp;name);
 
-</pre><div class="source-file"><em>compiler.c</em><br>
-in <em>namedVariable</em>()<br>
-replace 1 line</div>
+</pre><div class="source-file"><em>compiler.c</em><br>中的<em>namedVariable</em>()<br>替换 1 行</div>
 <pre class="insert">  <span class="k">if</span> (<span class="i">canAssign</span> &amp;&amp; <span class="i">match</span>(<span class="a">TOKEN_EQUAL</span>)) {
 </pre><pre class="insert-after">    expression();
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, in <em>namedVariable</em>(), replace 1 line</div>
+<div class="source-file-narrow"><em>compiler.c</em>，在<em>namedVariable</em>()中，替换 1 行</div>
 
-<p>That&rsquo;s a lot of plumbing to get literally one bit of data to the right place in
-the compiler, but arrived it has. If the variable is nested inside some
-expression with higher precedence, <code>canAssign</code> will be <code>false</code> and this will
-ignore the <code>=</code> even if there is one there. Then <code>namedVariable()</code> returns, and
-execution eventually makes its way back to <code>parsePrecedence()</code>.</p>
-<p>Then what? What does the compiler do with our broken example from before? Right
-now, <code>variable()</code> won&rsquo;t consume the <code>=</code>, so that will be the current token. The
-compiler returns back to <code>parsePrecedence()</code> from the <code>variable()</code> prefix parser
-and then tries to enter the infix parsing loop. There is no parsing function
-associated with <code>=</code>, so it skips that loop.</p>
-<p>Then <code>parsePrecedence()</code> silently returns back to the caller. That also isn&rsquo;t
-right. If the <code>=</code> doesn&rsquo;t get consumed as part of the expression, nothing else
-is going to consume it. It&rsquo;s an error and we should report it.</p>
+<p>为了将一位数据传输到编译器中的正确位置，需要进行大量的管道工作，但它已经到达了。如果该变量嵌套在具有更高优先级的某个表达式中，则 <code>canAssign</code> 将是 <code>false</code>，这将忽略 <code>=</code>，即使那里有一个。然后 <code>namedVariable()</code> 返回，执行最终回到 <code>parsePrecedence()</code>。</p>
+<p>接下来呢？编译器会怎样处理之前那个错误示例？目前，<code>variable()</code> 不会消耗 <code>=</code>，因此它仍是当前词法单元。编译器返回 <code>parsePrecedence()</code>，此前执行的是 <code>variable()</code> 前缀语法分析函数，然后尝试进入中缀解析循环。<code>=</code> 没有关联的语法分析函数，因此跳过该循环。</p>
+<p>然后 <code>parsePrecedence()</code> 默默地返回给调用者。这也是不对的。如果 <code>=</code> 没有作为表达式的一部分被消耗，那么其他任何东西都不会消耗它。这是一个错误，我们应该报告它。</p>
 <div class="codehilite"><pre class="insert-before">    infixRule();
   }
-</pre><div class="source-file"><em>compiler.c</em><br>
-in <em>parsePrecedence</em>()</div>
+</pre><div class="source-file"><em>compiler.c</em> <br> 在 <em>parsePrecedence</em> ()</div>
 <pre class="insert">
 
   <span class="k">if</span> (<span class="i">canAssign</span> &amp;&amp; <span class="i">match</span>(<span class="a">TOKEN_EQUAL</span>)) {
@@ -1012,157 +742,108 @@ in <em>parsePrecedence</em>()</div>
   }
 </pre><pre class="insert-after">}
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, in <em>parsePrecedence</em>()</div>
+<div class="source-file-narrow"><em>compiler.c</em>，在 <em>parsePrecedence</em> ()</div>
 
-<p>With that, the previous bad program correctly gets an error at compile time. OK,
-<em>now</em> are we done? Still not quite. See, we&rsquo;re passing an argument to one of the
-parse functions. But those functions are stored in a table of function pointers,
-so all of the parse functions need to have the same type. Even though most parse
-functions don&rsquo;t support being used as an assignment target<span class="em">&mdash;</span>setters are the
-<span name="index">only</span> other one<span class="em">&mdash;</span>our friendly C compiler requires
-them <em>all</em> to accept the parameter.</p>
+<p>这样，前面那个错误程序就会在编译时正确地报错。好了，<em>现在</em>完成了吗？还差一点。我们给某个语法分析函数传入了实参，但这些函数存储在函数指针表中，因此必须具有相同的类型。即使多数语法分析函数不支持用作赋值目标<span class="em">——</span>设值器是<span name="index">唯一</span>的另一种情况<span class="em">——</span>友好的 C 编译器也要求它们<em>全都</em>接受这个形参。</p>
 <aside name="index">
-<p>If Lox had arrays and subscript operators like <code>array[index]</code> then an infix <code>[</code>
-would also allow assignment to support <code>array[index] = value</code>.</p>
+<p>如果 Lox 具有数组和下标运算符（如 <code>array[index]</code>），则中缀 <code>[</code> 也将允许赋值以支持 <code>array[index] = value</code>。</p>
 </aside>
-<p>So we&rsquo;re going to finish off this chapter with some grunt work. First, let&rsquo;s go
-ahead and pass the flag to the infix parse functions.</p>
+<p>本章最后还要做一些机械性的工作。先把这个标志传给中缀语法分析函数。</p>
 <div class="codehilite"><pre class="insert-before">    ParseFn infixRule = getRule(parser.previous.type)-&gt;infix;
-</pre><div class="source-file"><em>compiler.c</em><br>
-in <em>parsePrecedence</em>()<br>
-replace 1 line</div>
+</pre><div class="source-file"><em>compiler.c</em><br>中的<em>parsePrecedence</em>()<br>替换 1 行</div>
 <pre class="insert">    <span class="i">infixRule</span>(<span class="i">canAssign</span>);
 </pre><pre class="insert-after">  }
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, in <em>parsePrecedence</em>(), replace 1 line</div>
+<div class="source-file-narrow"><em>compiler.c</em>，在<em>parsePrecedence</em>()中，替换 1 行</div>
 
-<p>We&rsquo;ll need that for setters eventually. Then we&rsquo;ll fix the typedef for the
-function type.</p>
+<p>我们最终需要设值器。然后我们将修复函数类型的 typedef。</p>
 <div class="codehilite"><pre class="insert-before">} Precedence;
 
-</pre><div class="source-file"><em>compiler.c</em><br>
-add after enum <em>Precedence</em><br>
-replace 1 line</div>
+</pre><div class="source-file"><em>compiler.c</em><br> 在枚举 <em>Precedence</em><br> 后添加替换 1 行</div>
 <pre class="insert"><span class="k">typedef</span> <span class="t">void</span> (*<span class="t">ParseFn</span>)(<span class="t">bool</span> <span class="i">canAssign</span>);
 </pre><pre class="insert-after">
 
 typedef struct {
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, add after enum <em>Precedence</em>, replace 1 line</div>
+<div class="source-file-narrow"><em>compiler.c</em>，在枚举<em>Precedence</em>后添加，替换 1 行</div>
 
-<p>And some completely tedious code to accept this parameter in all of our existing
-parse functions. Here:</p>
-<div class="codehilite"><div class="source-file"><em>compiler.c</em><br>
-function <em>binary</em>()<br>
-replace 1 line</div>
+<p>还有一些乏味的代码，让所有现有的语法分析函数都接受这个形参。如下：</p>
+<div class="codehilite"><div class="source-file"><em>compiler.c</em><br> 函数 <em>binary</em>()<br> 替换 1 行</div>
 <pre class="insert"><span class="k">static</span> <span class="t">void</span> <span class="i">binary</span>(<span class="t">bool</span> <span class="i">canAssign</span>) {
 </pre><pre class="insert-after">  TokenType operatorType = parser.previous.type;
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, function <em>binary</em>(), replace 1 line</div>
+<div class="source-file-narrow"><em>compiler.c</em>、函数 <em>binary</em>()，替换 1 行</div>
 
-<p>And here:</p>
-<div class="codehilite"><div class="source-file"><em>compiler.c</em><br>
-function <em>literal</em>()<br>
-replace 1 line</div>
+<p>这里：</p>
+<div class="codehilite"><div class="source-file"><em>compiler.c</em><br> 函数 <em>literal</em>()<br> 替换 1 行</div>
 <pre class="insert"><span class="k">static</span> <span class="t">void</span> <span class="i">literal</span>(<span class="t">bool</span> <span class="i">canAssign</span>) {
 </pre><pre class="insert-after">  switch (parser.previous.type) {
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, function <em>literal</em>(), replace 1 line</div>
+<div class="source-file-narrow"><em>compiler.c</em>、函数 <em>literal</em>()，替换 1 行</div>
 
-<p>And here:</p>
-<div class="codehilite"><div class="source-file"><em>compiler.c</em><br>
-function <em>grouping</em>()<br>
-replace 1 line</div>
+<p>这里：</p>
+<div class="codehilite"><div class="source-file"><em>compiler.c</em><br> 函数 <em>grouping</em>()<br> 替换 1 行</div>
 <pre class="insert"><span class="k">static</span> <span class="t">void</span> <span class="i">grouping</span>(<span class="t">bool</span> <span class="i">canAssign</span>) {
 </pre><pre class="insert-after">  expression();
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, function <em>grouping</em>(), replace 1 line</div>
+<div class="source-file-narrow"><em>compiler.c</em>、函数 <em>grouping</em>()，替换 1 行</div>
 
-<p>And here:</p>
-<div class="codehilite"><div class="source-file"><em>compiler.c</em><br>
-function <em>number</em>()<br>
-replace 1 line</div>
+<p>这里：</p>
+<div class="codehilite"><div class="source-file"><em>compiler.c</em><br> 函数 <em>number</em>()<br> 替换 1 行</div>
 <pre class="insert"><span class="k">static</span> <span class="t">void</span> <span class="i">number</span>(<span class="t">bool</span> <span class="i">canAssign</span>) {
 </pre><pre class="insert-after">  double value = strtod(parser.previous.start, NULL);
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, function <em>number</em>(), replace 1 line</div>
+<div class="source-file-narrow"><em>compiler.c</em>、函数 <em>number</em>()，替换 1 行</div>
 
-<p>And here too:</p>
-<div class="codehilite"><div class="source-file"><em>compiler.c</em><br>
-function <em>string</em>()<br>
-replace 1 line</div>
+<p>这里也是：</p>
+<div class="codehilite"><div class="source-file"><em>compiler.c</em><br> 函数 <em>string</em>()<br> 替换 1 行</div>
 <pre class="insert"><span class="k">static</span> <span class="t">void</span> <span class="i">string</span>(<span class="t">bool</span> <span class="i">canAssign</span>) {
 </pre><pre class="insert-after">  emitConstant(OBJ_VAL(copyString(parser.previous.start + 1,
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, function <em>string</em>(), replace 1 line</div>
+<div class="source-file-narrow"><em>compiler.c</em>、函数 <em>string</em>()，替换 1 行</div>
 
-<p>And, finally:</p>
-<div class="codehilite"><div class="source-file"><em>compiler.c</em><br>
-function <em>unary</em>()<br>
-replace 1 line</div>
+<p>最后：</p>
+<div class="codehilite"><div class="source-file"><em>compiler.c</em><br> 函数 <em>unary</em>()<br> 替换 1 行</div>
 <pre class="insert"><span class="k">static</span> <span class="t">void</span> <span class="i">unary</span>(<span class="t">bool</span> <span class="i">canAssign</span>) {
 </pre><pre class="insert-after">  TokenType operatorType = parser.previous.type;
 </pre></div>
-<div class="source-file-narrow"><em>compiler.c</em>, function <em>unary</em>(), replace 1 line</div>
+<div class="source-file-narrow"><em>compiler.c</em>、函数 <em>unary</em>()，替换 1 行</div>
 
-<p>Phew! We&rsquo;re back to a C program we can compile. Fire it up and now you can run
-this:</p>
+<p>唷！我们回到了可以编译的 C 程序。启动它，现在你可以运行这个：</p>
 <div class="codehilite"><pre><span class="k">var</span> <span class="i">breakfast</span> = <span class="s">&quot;beignets&quot;</span>;
 <span class="k">var</span> <span class="i">beverage</span> = <span class="s">&quot;cafe au lait&quot;</span>;
 <span class="i">breakfast</span> = <span class="s">&quot;beignets with &quot;</span> + <span class="i">beverage</span>;
 
 <span class="k">print</span> <span class="i">breakfast</span>;
 </pre></div>
-<p>It&rsquo;s starting to look like real code for an actual language!</p>
+<p>它开始看起来像实际语言的真实代码！</p>
 <div class="challenges">
-<h2><a href="#challenges" id="challenges">Challenges</a></h2>
+<h2><a href="#challenges" id="challenges">练习</a></h2>
 <ol>
 <li>
-<p>The compiler adds a global variable&rsquo;s name to the constant table as a string
-every time an identifier is encountered. It creates a new constant each
-time, even if that variable name is already in a previous slot in the
-constant table. That&rsquo;s wasteful in cases where the same variable is
-referenced multiple times by the same function. That, in turn, increases the
-odds of filling up the constant table and running out of slots since we
-allow only 256 constants in a single chunk.</p>
-<p>Optimize this. How does your optimization affect the performance of the
-compiler compared to the runtime? Is this the right trade-off?</p>
+<p>每次遇到标识符时，编译器都会将全局变量的名称作为字符串添加到常量表中。它每次都会创建一个新常量，即使该变量名称已经位于常量表的前一个槽中。当同一个变量被同一个函数多次引用时，这是浪费的。这反过来又增加了填满常量表和用完槽的可能性，因为我们只允许在单个字节码块中使用 256 个常量。</p>
+<p>优化这个。与运行时相比，你的优化对编译器的性能有何影响？这是正确的权衡吗？</p>
 </li>
 <li>
-<p>Looking up a global variable by name in a hash table each time it is used
-is pretty slow, even with a good hash table. Can you come up with a more
-efficient way to store and access global variables without changing the
-semantics?</p>
+<p>每次使用时在哈希表中按名称查找全局变量的速度相当慢，即使有一个好的哈希表也是如此。你能想出一种更有效的方法来存储和访问全局变量而不更改语义吗？</p>
 </li>
 <li>
-<p>When running in the REPL, a user might write a function that references an
-unknown global variable. Then, in the next line, they declare the variable.
-Lox should handle this gracefully by not reporting an &ldquo;unknown variable&rdquo;
-compile error when the function is first defined.</p>
-<p>But when a user runs a Lox <em>script</em>, the compiler has access to the full
-text of the entire program before any code is run. Consider this program:</p>
+<p>在 REPL 中运行时，用户可能会编写引用未知全局变量的函数。然后，在下一行中，他们声明变量。 Lox 应该通过在首次定义函数时不报告“未知变量”编译错误来妥善处理此问题。</p>
+<p>但是，当用户运行 Lox <em>脚本</em>时，编译器可以在运行任何代码之前访问整个程序的全文。考虑这个程序：</p>
 <div class="codehilite"><pre><span class="k">fun</span> <span class="i">useVar</span>() {
   <span class="k">print</span> <span class="i">oops</span>;
 }
 
 <span class="k">var</span> <span class="i">ooops</span> = <span class="s">&quot;too many o&#39;s!&quot;</span>;
 </pre></div>
-<p>Here, we can tell statically that <code>oops</code> will not be defined because there
-is <em>no</em> declaration of that global anywhere in the program. Note that
-<code>useVar()</code> is never called either, so even though the variable isn&rsquo;t
-defined, no runtime error will occur because it&rsquo;s never used either.</p>
-<p>We could report mistakes like this as compile errors, at least when running
-from a script. Do you think we should? Justify your answer. What do other
-scripting languages you know do?</p>
+<p>在这里，我们可以静态地判断 <code>oops</code> 不会被定义，因为程序中的任何地方都<em>没有</em>声明全局。请注意，<code>useVar()</code> 也从未被调用，因此即使未定义该变量，也不会出现运行时错误，因为它也从未被使用过。</p>
+<p>这类错误也可以报告为编译错误，至少从脚本运行时可以。你认为应该这样做吗？论证你的回答。你知道的其他脚本语言是怎样处理的？</p>
 </li>
 </ol>
 </div>
 
 <footer>
-<a href="local-variables.html" class="next">
-  Next Chapter: &ldquo;Local Variables&rdquo; &rarr;
-</a>
-Handcrafted by Robert Nystrom&ensp;&mdash;&ensp;<a href="https://github.com/munificent/craftinginterpreters/blob/master/LICENSE" target="_blank">&copy; 2015&hairsp;&ndash;&hairsp;2021</a>
+<a href="local-variables.html" class="next">   下一章： “局部变量” → </a> 由 Robert Nystrom 精心编写 — <a href="https://github.com/munificent/craftinginterpreters/blob/master/LICENSE" target="_blank">© 2015 – 2021</a>
 </footer>
 </article>
 

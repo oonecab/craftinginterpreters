@@ -1,0 +1,1276 @@
+{
+  "version": 1,
+  "page": "a-map-of-the-territory.html",
+  "source_revision": "4a840f70f69c6ddd17cfef4f6964f8e1bcd8c3d4",
+  "units": [
+    {
+      "source": "A Map of the Territory · Crafting Interpreters",
+      "translation": "全景图 · 手写解释器",
+      "placeholders": []
+    },
+    {
+      "source": "§0§A Map of the Territory§1§§2§",
+      "translation": "§0§全景图§1§§2§",
+      "placeholders": [
+        "<a href=\"#top\">",
+        "<small>2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ The Parts of a Language§2§",
+      "translation": "§0§§1§语言的各个部分§2§",
+      "placeholders": [
+        "<a href=\"#the-parts-of-a-language\">",
+        "<small>2.1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Shortcuts and Alternate Routes§2§",
+      "translation": "§0§§1§捷径与其他路线§2§",
+      "placeholders": [
+        "<a href=\"#shortcuts-and-alternate-routes\">",
+        "<small>2.2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Compilers and Interpreters§2§",
+      "translation": "§0§§1§编译器与解释器§2§",
+      "placeholders": [
+        "<a href=\"#compilers-and-interpreters\">",
+        "<small>2.3</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Our Journey§2§",
+      "translation": "§0§§1§我们的旅程§2§",
+      "placeholders": [
+        "<a href=\"#our-journey\">",
+        "<small>2.4</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§Challenges§1§",
+      "translation": "§0§练习§1§",
+      "placeholders": [
+        "<a href=\"#challenges\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§← Previous§1§     §2§↑ Up§3§     §4§Next →§5§",
+      "translation": "§0§← 上一页§1§ §2§↑ 返回上级§3§ §4§下一页 →§5§",
+      "placeholders": [
+        "<a href=\"introduction.html\" title=\"Introduction\" class=\"left\">",
+        "</a>",
+        "<a href=\"welcome.html\" title=\"Welcome\">",
+        "</a>",
+        "<a href=\"the-lox-language.html\" title=\"The Lox Language\" class=\"right\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§A Map of the Territory§1§§2§",
+      "translation": "§0§全景图§1§§2§",
+      "placeholders": [
+        "<a href=\"#top\">",
+        "<small>2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ The Parts of a Language§2§",
+      "translation": "§0§§1§语言的各个部分§2§",
+      "placeholders": [
+        "<a href=\"#the-parts-of-a-language\">",
+        "<small>2.1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Shortcuts and Alternate Routes§2§",
+      "translation": "§0§§1§捷径与其他路线§2§",
+      "placeholders": [
+        "<a href=\"#shortcuts-and-alternate-routes\">",
+        "<small>2.2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Compilers and Interpreters§2§",
+      "translation": "§0§§1§编译器与解释器§2§",
+      "placeholders": [
+        "<a href=\"#compilers-and-interpreters\">",
+        "<small>2.3</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Our Journey§2§",
+      "translation": "§0§§1§我们的旅程§2§",
+      "placeholders": [
+        "<a href=\"#our-journey\">",
+        "<small>2.4</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§Challenges§1§",
+      "translation": "§0§练习§1§",
+      "placeholders": [
+        "<a href=\"#challenges\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§← Previous§1§     §2§↑ Up§3§     §4§Next →§5§",
+      "translation": "§0§← 上一页§1§ §2§↑ 返回上级§3§ §4§下一页 →§5§",
+      "placeholders": [
+        "<a href=\"introduction.html\" title=\"Introduction\" class=\"left\">",
+        "</a>",
+        "<a href=\"welcome.html\" title=\"Welcome\">",
+        "</a>",
+        "<a href=\"the-lox-language.html\" title=\"The Lox Language\" class=\"right\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "A Map of the Territory",
+      "translation": "全景图",
+      "placeholders": []
+    },
+    {
+      "source": "You must have a map, no matter how rough. Otherwise you wander all over the place. In §0§The Lord of the Rings§1§ I never made anyone go farther than he could on a given day.",
+      "translation": "你必须有一张地图，无论多么粗糙。不然你就到处乱逛。在§0§指环王§1§中，我从未让任何人在某一天走得比他能走得更远。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§J. R. R. Tolkien§1§",
+      "translation": "§0§ J.R.R.托尔金 §1§",
+      "placeholders": [
+        "<cite>",
+        "</cite>"
+      ]
+    },
+    {
+      "source": "We don’t want to wander all over the place, so before we set off, let’s scan the territory charted by previous language implementers. It will help us understand where we are going and the alternate routes others have taken.",
+      "translation": "为了不漫无目的地四处游荡，出发前先看看前人已经绘制好的语言实现地图。这样能帮助我们了解目的地，以及别人走过的其他路线。",
+      "placeholders": []
+    },
+    {
+      "source": "First, let me establish a shorthand. Much of this book is about a language’s §0§implementation§1§, which is distinct from the §2§language itself§3§ in some sort of Platonic ideal form. Things like “stack”, “bytecode”, and “recursive descent”, are nuts and bolts one particular implementation might use. From the user’s perspective, as long as the resulting contraption faithfully follows the language’s specification, it’s all implementation detail.",
+      "translation": "先约定一种简称。本书的大部分内容讨论的是语言的§0§实现§1§，它与柏拉图式理想形态的§2§语言本身§3§有所区别。“栈”“字节码”“递归下降”等，都是某个具体实现可能采用的技术细节。从用户的角度，只要最终的系统忠实遵循语言规范，这些就都属于实现细节。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "We’re going to spend a lot of time on those details, so if I have to write “language §0§implementation§1§” every single time I mention them, I’ll wear my fingers off. Instead, I’ll use “language” to refer to either a language or an implementation of it, or both, unless the distinction matters.",
+      "translation": "我们会花很多时间讨论这些细节。如果每次提到它们都要写“语言§0§实现§1§”，我的手指恐怕都要磨坏了。因此，除非有必要区分，我会用“语言”指代语言本身、它的实现，或者两者。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§§1§The Parts of a Language§2§",
+      "translation": "§0§§1§语言的各个部分§2§",
+      "placeholders": [
+        "<a href=\"#the-parts-of-a-language\" id=\"the-parts-of-a-language\">",
+        "<small>2&#8202;.&#8202;1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Engineers have been building programming languages since the Dark Ages of computing. As soon as we could talk to computers, we discovered doing so was too hard, and we enlisted their help. I find it fascinating that even though today’s machines are literally a million times faster and have orders of magnitude more storage, the way we build programming languages is virtually unchanged.",
+      "translation": "自计算的黑暗时代以来，工程师们一直在构建编程语言。当我们能够与计算机对话时，我们发现这样做太难了，于是我们寻求了他们的帮助。我觉得很有趣的是，尽管今天的机器速度确实快了一百万倍并且​​存储量增加了几个数量级，但我们构建编程语言的方式几乎没有改变。",
+      "placeholders": []
+    },
+    {
+      "source": "Though the area explored by language designers is vast, the trails they’ve carved through it are §0§few§1§. Not every language takes the exact same path§2§—§3§some take a shortcut or two§4§—§5§but otherwise they are reassuringly similar, from Rear Admiral Grace Hopper’s first COBOL compiler all the way to some hot, new, transpile-to-JavaScript language whose “documentation” consists entirely of a single, poorly edited README in a Git repository somewhere.",
+      "translation": "尽管语言设计者探索的领域广阔，他们开辟的道路却§0§屈指可数§1§。并非每种语言都走完全相同的路径§2§——§3§有些会抄一两条近路§4§——§5§但除此之外，它们相似得令人安心。从海军少将 Grace Hopper 的第一个 COBOL 编译器，到某种热门的新语言——可以转译为 JavaScript，而全部“文档”不过是某个 Git 仓库中一份编辑粗糙的 README——都是如此。",
+      "placeholders": [
+        "<span name=\"dead\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "There are certainly dead ends, sad little cul-de-sacs of CS papers with zero citations and now-forgotten optimizations that only made sense when memory was measured in individual bytes.",
+      "translation": "当然存在死胡同，零引用的 CS 论文的悲伤小死胡同，以及现在被遗忘的优化，只有当内存以单个字节来衡量时才有意义。",
+      "placeholders": []
+    },
+    {
+      "source": "I visualize the network of paths an implementation may choose as climbing a mountain. You start off at the bottom with the program as raw source text, literally just a string of characters. Each phase analyzes the program and transforms it to some higher-level representation where the semantics§0§—§1§what the author wants the computer to do§2§—§3§become more apparent.",
+      "translation": "我把语言实现可能选择的各条路线想象成登山。起点在山脚，此时程序只是原始的源文本，也就是一串字符。每个阶段都会分析程序，把它转换成更高层次的表示，使语义§0§——§1§作者希望计算机做什么§2§——§3§越来越清晰。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Eventually we reach the peak. We have a bird’s-eye view of the user’s program and can see what their code §0§means§1§. We begin our descent down the other side of the mountain. We transform this highest-level representation down to successively lower-level forms to get closer and closer to something we know how to make the CPU actually execute.",
+      "translation": "最终，我们到达山顶，可以俯瞰用户的程序，理解代码的§0§含义§1§。随后，我们从山的另一侧下行，把最高层次的表示逐步转换成更低层次的形式，越来越接近我们知道如何让 CPU 真正执行的代码。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Let’s trace through each of those trails and points of interest. Our journey begins on the left with the bare text of the user’s source code:",
+      "translation": "让我们追踪每一条路线和兴趣点。我们的旅程从左侧的用户源代码的裸文本开始：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§Scanning§2§",
+      "translation": "§0§§1§词法分析§2§",
+      "placeholders": [
+        "<a href=\"#scanning\" id=\"scanning\">",
+        "<small>2&#8202;.&#8202;1&#8202;.&#8202;1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "The first step is §0§scanning§1§, also known as §2§lexing§3§, or (if you’re trying to impress someone) §4§lexical analysis§5§. They all mean pretty much the same thing. I like “lexing” because it sounds like something an evil supervillain would do, but I’ll use “scanning” because it seems to be marginally more commonplace.",
+      "translation": "第一步是§0§扫描§1§，也称为§2§词法切分§3§，或者，如果你想显得专业一些，就称为§4§词法分析§5§。这些名称的含义基本相同。我喜欢“lexing”，因为它听起来像邪恶的超级反派会做的事；但本书使用“scanning”，因为这个称呼似乎更常见一点。",
+      "placeholders": [
+        "<strong>",
+        "</strong>",
+        "<strong>",
+        "</strong>",
+        "<strong>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "A §0§scanner§1§ (or §2§lexer§3§) takes in the linear stream of characters and chunks them together into a series of something more akin to §4§“words”§5§. In programming languages, each of these words is called a §6§token§7§. Some tokens are single characters, like §8§ and §9§. Others may be several characters long, like numbers (§10§), string literals (§11§), and identifiers (§12§).",
+      "translation": "§0§扫描器§1§（也叫§2§词法分析器§3§）接收线性的字符流，把字符组合成一系列更像§4§“单词”§5§的东西。在编程语言中，每个这样的单词称为一个§6§词法单元§7§。有些词法单元只有一个字符，例如 §8§ 和 §9§；另一些有多个字符，例如数字（§10§）、字符串字面量（§11§）和标识符（§12§）。",
+      "placeholders": [
+        "<strong>",
+        "</strong>",
+        "<strong>",
+        "</strong>",
+        "<span\nname=\"word\">",
+        "</span>",
+        "<strong>",
+        "</strong>",
+        "<code>(</code>",
+        "<code>,</code>",
+        "<code>123</code>",
+        "<code>\"hi!\"</code>",
+        "<code>min</code>"
+      ]
+    },
+    {
+      "source": "“Lexical” comes from the Greek root “lex”, meaning “word”.",
+      "translation": "“Lexical”源自希腊语词根“lex”，意思是“词”。",
+      "placeholders": []
+    },
+    {
+      "source": "Some characters in a source file don’t actually mean anything. Whitespace is often insignificant, and comments, by definition, are ignored by the language. The scanner usually discards these, leaving a clean sequence of meaningful tokens.",
+      "translation": "源文件中的某些字符实际上没有任何意义。空格通常是无关紧要的，并且根据定义，注释会被语言忽略。 扫描器通常会丢弃这些，留下有意义的词法单元的干净序列。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§Parsing§2§",
+      "translation": "§0§§1§语法分析§2§",
+      "placeholders": [
+        "<a href=\"#parsing\" id=\"parsing\">",
+        "<small>2&#8202;.&#8202;1&#8202;.&#8202;2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "The next step is §0§parsing§1§. This is where our syntax gets a §2§grammar§3§§4§—§5§the ability to compose larger expressions and statements out of smaller parts. Did you ever diagram sentences in English class? If so, you’ve done what a parser does, except that English has thousands and thousands of “keywords” and an overflowing cornucopia of ambiguity. Programming languages are much simpler.",
+      "translation": "下一步是§0§语法分析§1§。在这一步，语法有了§2§文法§3§§4§——§5§也就是把较小的部分组合成较大的表达式和语句的能力。你在英语课上画过句子结构图吗？如果画过，你做的就与语法分析器的工作相似，只不过英语有成千上万的“关键字”，歧义更是多得数不清。编程语言要简单得多。",
+      "placeholders": [
+        "<strong>",
+        "</strong>",
+        "<strong>",
+        "</strong>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "A §0§parser§1§ takes the flat sequence of tokens and builds a tree structure that mirrors the nested nature of the grammar. These trees have a couple of different names§2§—§3§§4§parse tree§5§ or §6§abstract syntax tree§7§§8§—§9§depending on how close to the bare syntactic structure of the source language they are. In practice, language hackers usually call them §10§syntax trees§11§, §12§ASTs§13§, or often just §14§trees§15§.",
+      "translation": "§0§语法分析器§1§把平铺的词法单元序列组织成树结构，反映文法的嵌套性质。根据树与源语言具体语法结构的接近程度，这些树有不同的名字§2§——§3§§4§分析树§5§或§6§抽象语法树§7§§8§——§9§。实际工作中，语言开发者通常统称它们为§10§语法树§11§、§12§AST§13§，或者简称§14§树§15§。",
+      "placeholders": [
+        "<strong>",
+        "</strong>",
+        "<span class=\"em\">",
+        "</span>",
+        "<strong>",
+        "</strong>",
+        "<strong>",
+        "</strong>",
+        "<span class=\"em\">",
+        "</span>",
+        "<strong>",
+        "</strong>",
+        "<strong>",
+        "</strong>",
+        "<strong>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "Parsing has a long, rich history in computer science that is closely tied to the artificial intelligence community. Many of the techniques used today to parse programming languages were originally conceived to parse §0§human§1§ languages by AI researchers who were trying to get computers to talk to us.",
+      "translation": "语法分析在计算机科学领域拥有悠久而丰富的历史，与人工智能界密切相关。如今用于解析编程语言的许多技术最初是由 AI 研究人员为了解析 §0§ 人类 §1§ 语言而构想的，他们试图让计算机与我们对话。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "It turns out human languages were too messy for the rigid grammars those parsers could handle, but they were a perfect fit for the simpler artificial grammars of programming languages. Alas, we flawed humans still manage to use those simple grammars incorrectly, so the parser’s job also includes letting us know when we do by reporting §0§syntax errors§1§.",
+      "translation": "事实证明，人类语言对于语法分析器能够处理的严格文法来说太混乱了，但它们非常适合更简单的人工编程语言文法。唉，我们有缺陷的人类仍然设法错误地使用这些简单的文法，因此语法分析器的工作还包括通过报告 §0§语法错误§1§ 让我们知道。",
+      "placeholders": [
+        "<strong>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "§0§§1§Static analysis§2§",
+      "translation": "§0§§1§静态分析§2§",
+      "placeholders": [
+        "<a href=\"#static-analysis\" id=\"static-analysis\">",
+        "<small>2&#8202;.&#8202;1&#8202;.&#8202;3</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "The first two stages are pretty similar across all implementations. Now, the individual characteristics of each language start coming into play. At this point, we know the syntactic structure of the code§0§—§1§things like which expressions are nested in which§2§—§3§but we don’t know much more than that.",
+      "translation": "不同实现的前两个阶段都很相似。从现在开始，各门语言自身的特点逐渐发挥作用。此时，我们已经知道代码的语法结构§0§——§1§例如哪些表达式嵌套在哪些表达式中§2§——§3§，但除此之外所知还很有限。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "In an expression like §0§, we know we are adding §1§ and §2§, but we don’t know what those names refer to. Are they local variables? Global? Where are they defined?",
+      "translation": "对于 §0§ 这样的表达式，我们知道要把 §1§ 和 §2§ 相加，却不知道这些名字指代什么。它们是局部变量吗？是全局变量吗？在哪里定义？",
+      "placeholders": [
+        "<code>a + b</code>",
+        "<code>a</code>",
+        "<code>b</code>"
+      ]
+    },
+    {
+      "source": "The first bit of analysis that most languages do is called §0§binding§1§ or §2§resolution§3§. For each §4§identifier§5§, we find out where that name is defined and wire the two together. This is where §6§scope§7§ comes into play§8§—§9§the region of source code where a certain name can be used to refer to a certain declaration.",
+      "translation": "大多数语言最先进行的分析称为§0§绑定§1§或§2§解析§3§。对于每个§4§标识符§5§，我们找出它所指名称的定义位置，把两者关联起来。这就涉及§6§作用域§7§§8§——§9§在源代码中，一个名称能够指代某个声明的那片区域。",
+      "placeholders": [
+        "<strong>",
+        "</strong>",
+        "<strong>",
+        "</strong>",
+        "<strong>",
+        "</strong>",
+        "<strong>",
+        "</strong>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "If the language is §0§statically typed§1§, this is when we type check. Once we know where §2§ and §3§ are declared, we can also figure out their types. Then if those types don’t support being added to each other, we report a §4§type error§5§.",
+      "translation": "如果语言是§0§静态类型的§1§，这时就会进行类型检查。知道 §2§ 和 §3§ 在哪里声明后，我们也就能确定它们的类型。如果这些类型不支持相加，就报告一个§4§类型错误§5§。",
+      "placeholders": [
+        "<span name=\"type\">",
+        "</span>",
+        "<code>a</code>",
+        "<code>b</code>",
+        "<strong>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "The language we’ll build in this book is dynamically typed, so it will do its type checking later, at runtime.",
+      "translation": "我们将在本书中构建的语言是动态类型的，因此它将稍后在运行时进行类型检查。",
+      "placeholders": []
+    },
+    {
+      "source": "Take a deep breath. We have attained the summit of the mountain and a sweeping view of the user’s program. All this semantic insight that is visible to us from analysis needs to be stored somewhere. There are a few places we can squirrel it away:",
+      "translation": "深吸一口气。我们已经登上了山顶，对用户的程序一览无余。我们通过分析可以看到的所有这些语义洞察都需要存储在某个地方。我们可以将其存放在几个地方：",
+      "placeholders": []
+    },
+    {
+      "source": "Often, it gets stored right back as §0§attributes§1§ on the syntax tree itself§2§—§3§extra fields in the nodes that aren’t initialized during parsing but get filled in later.",
+      "translation": "通常，这些信息会直接作为§0§属性§1§存回语法树本身§2§——§3§它们是节点上的额外字段，在语法分析时尚未初始化，随后再填入。",
+      "placeholders": [
+        "<strong>",
+        "</strong>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Other times, we may store data in a lookup table off to the side. Typically, the keys to this table are identifiers§0§—§1§names of variables and declarations. In that case, we call it a §2§symbol table§3§ and the values it associates with each key tell us what that identifier refers to.",
+      "translation": "其他时候，我们可能会将数据存储在旁边的查找表中。通常，该表的键是标识符§0§——§1§变量和声明的名称。在这种情况下，我们将其称为§2§符号表§3§，它与每个键关联的值告诉我们标识符指的是什么。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<strong>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "The most powerful bookkeeping tool is to transform the tree into an entirely new data structure that more directly expresses the semantics of the code. That’s the next section.",
+      "translation": "最强大的信息记录方式，是把树转换成一种全新的数据结构，更直接地表达代码的语义。这就是下一节的内容。",
+      "placeholders": []
+    },
+    {
+      "source": "Everything up to this point is considered the §0§front end§1§ of the implementation. You might guess everything after this is the §2§back end§3§, but no. Back in the days of yore when “front end” and “back end” were coined, compilers were much simpler. Later researchers invented new phases to stuff between the two halves. Rather than discard the old terms, William Wulf and company lumped those new phases into the charming but spatially paradoxical name §4§middle end§5§.",
+      "translation": "到这一步为止的所有阶段，都属于实现的§0§前端§1§。你可能会猜，后面的一切都属于§2§后端§3§，但并非如此。当年创造“前端”和“后端”这两个术语时，编译器还简单得多。后来，研究者在两者之间加入了新的阶段。William Wulf 等人没有抛弃旧术语，而是把这些阶段归到一个有趣、但在空间概念上有些矛盾的名称之下：§4§中端§5§。",
+      "placeholders": [
+        "<strong>",
+        "</strong>",
+        "<strong>",
+        "</strong>",
+        "<strong>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "§0§§1§Intermediate representations§2§",
+      "translation": "§0§§1§中间表示§2§",
+      "placeholders": [
+        "<a href=\"#intermediate-representations\" id=\"intermediate-representations\">",
+        "<small>2&#8202;.&#8202;1&#8202;.&#8202;4</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "You can think of the compiler as a pipeline where each stage’s job is to organize the data representing the user’s code in a way that makes the next stage simpler to implement. The front end of the pipeline is specific to the source language the program is written in. The back end is concerned with the final architecture where the program will run.",
+      "translation": "你可以将编译器视为一个管道，其中每个阶段的工作是以一种使下一阶段更易于实现的方式组织表示用户代码的数据。管道的前端特定于编写程序所用的源语言。​​后端涉及程序将运行的最终架构。",
+      "placeholders": []
+    },
+    {
+      "source": "In the middle, the code may be stored in some §0§§1§intermediate representation§2§§3§ (§4§IR§5§) that isn’t tightly tied to either the source or destination forms (hence “intermediate”). Instead, the IR acts as an interface between these two languages.",
+      "translation": "在中间，代码可能存储在一些§0§§1§中间表示§2§§3§ (§4§IR§5§)中，该表示与源或目标形式不紧密相关（因此是“中间”）。相反，IR 充当这两种语言之间的接口。",
+      "placeholders": [
+        "<span name=\"ir\">",
+        "<strong>",
+        "</strong>",
+        "</span>",
+        "<strong>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "There are a few well-established styles of IRs out there. Hit your search engine of choice and look for “control flow graph”, “static single-assignment”, “continuation-passing style”, and “three-address code”.",
+      "translation": "IRs 有一些成熟的款式。点击你选择的搜索引擎并查找“控制流图”、“静态单赋值”、“连续传递样式”和“三地址代码”。",
+      "placeholders": []
+    },
+    {
+      "source": "This lets you support multiple source languages and target platforms with less effort. Say you want to implement Pascal, C, and Fortran compilers, and you want to target x86, ARM, and, I dunno, SPARC. Normally, that means you’re signing up to write §0§nine§1§ full compilers: Pascal→x86, C→ARM, and every other combination.",
+      "translation": "这使你可以轻松支持多种源语言和目标平台。假设你想要实现 Pascal、C 和 Fortran 编译器，并且你想要以 x86、ARM 和（我不知道）SPARC 为目标。通常，这意味着你要注册编写§0§九§1§个完整的编译器：Pascal→x86、C→ARM 以及所有其他组合。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "A §0§shared§1§ intermediate representation reduces that dramatically. You write §2§one§3§ front end for each source language that produces the IR. Then §4§one§5§ back end for each target architecture. Now you can mix and match those to get every combination.",
+      "translation": "§0§ 共享 §1§ 中间表示大大减少了这种情况。你为生成 IR 的每种源语言编写一个 §2§ 一个 §3§ 前端。然后 §4§ 每个目标架构都有一个 §5§ 后端。现在你可以混合搭配它们以获得每种组合。",
+      "placeholders": [
+        "<span name=\"gcc\">",
+        "</span>",
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "If you’ve ever wondered how §0§GCC§1§ supports so many crazy languages and architectures, like Modula-3 on Motorola 68k, now you know. Language front ends target one of a handful of IRs, mainly §2§GIMPLE§3§ and §4§RTL§5§. Target back ends like the one for 68k then take those IRs and produce native code.",
+      "translation": "如果你曾好奇 §0§GCC§1§ 如何支持那么多稀奇古怪的语言和架构组合，例如在 Motorola 68k 上运行 Modula-3，现在你知道答案了。语言前端会生成几种中间表示之一，主要是 §2§GIMPLE§3§ 和 §4§RTL§5§。随后，像 68k 后端这样的目标后端接收这些中间表示，生成原生代码。",
+      "placeholders": [
+        "<a href=\"https://en.wikipedia.org/wiki/GNU_Compiler_Collection\">",
+        "</a>",
+        "<a href=\"https://gcc.gnu.org/onlinedocs/gccint/GIMPLE.html\">",
+        "</a>",
+        "<a href=\"https://gcc.gnu.org/onlinedocs/gccint/RTL.html\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "There’s another big reason we might want to transform the code into a form that makes the semantics more apparent§0§ . . . §1§",
+      "translation": "我们可能希望将代码转换为一种使语义更加明显的形式还有另一个重要原因§0§。。。 §1§",
+      "placeholders": [
+        "<span class=\"ellipse\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "§0§§1§Optimization§2§",
+      "translation": "§0§§1§优化§2§",
+      "placeholders": [
+        "<a href=\"#optimization\" id=\"optimization\">",
+        "<small>2&#8202;.&#8202;1&#8202;.&#8202;5</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Once we understand what the user’s program means, we are free to swap it out with a different program that has the §0§same semantics§1§ but implements them more efficiently§2§—§3§we can §4§optimize§5§ it.",
+      "translation": "一旦理解了用户程序的含义，就可以换成另一个§0§语义相同§1§、但执行效率更高的程序§2§——§3§也就是对程序进行§4§优化§5§。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<span class=\"em\">",
+        "</span>",
+        "<strong>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "A simple example is §0§constant folding§1§: if some expression always evaluates to the exact same value, we can do the evaluation at compile time and replace the code for the expression with its result. If the user typed in this:",
+      "translation": "一个简单的例子是§0§常量折叠§1§：如果某个表达式总是求值得到完全相同的值，就可以在编译时完成求值，并用结果替换表达式的代码。如果用户输入：",
+      "placeholders": [
+        "<strong>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "we could do all of that arithmetic in the compiler and change the code to:",
+      "translation": "我们可以在编译器中完成所有算术并将代码更改为：",
+      "placeholders": []
+    },
+    {
+      "source": "Optimization is a huge part of the programming language business. Many language hackers spend their entire careers here, squeezing every drop of performance they can out of their compilers to get their benchmarks a fraction of a percent faster. It can become a sort of obsession.",
+      "translation": "优化是编程语言业务的重要组成部分。许多语言黑客将他们的整个职业生涯都花在了这里，从编译器中榨取每一滴性能，以使他们的基准测试速度加快百分之一。它可能会成为一种痴迷。",
+      "placeholders": []
+    },
+    {
+      "source": "We’re mostly going to §0§hop over that rathole§1§ in this book. Many successful languages have surprisingly few compile-time optimizations. For example, Lua and CPython generate relatively unoptimized code, and focus most of their performance effort on the runtime.",
+      "translation": "在这本书中，我们主要是要§0§跳过那个老鼠洞§1§。许多成功的语言的编译时优化少之又少。例如，Lua 和 CPython 生成相对未优化的代码，并将大部分性能工作集中在运行时。",
+      "placeholders": [
+        "<span name=\"rathole\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "If you can’t resist poking your foot into that hole, some keywords to get you started are “constant propagation”, “common subexpression elimination”, “loop invariant code motion”, “global value numbering”, “strength reduction”, “scalar replacement of aggregates”, “dead code elimination”, and “loop unrolling”.",
+      "translation": "如果你忍不住想踏进这个洞，可以从这些关键词入手：“常量传播”“公共子表达式消除”“循环不变代码外提”“全局值编号”“强度削减”“聚合对象的标量替换”“死代码消除”和“循环展开”。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§Code generation§2§",
+      "translation": "§0§§1§代码生成§2§",
+      "placeholders": [
+        "<a href=\"#code-generation\" id=\"code-generation\">",
+        "<small>2&#8202;.&#8202;1&#8202;.&#8202;6</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "We have applied all of the optimizations we can think of to the user’s program. The last step is converting it to a form the machine can actually run. In other words, §0§generating code§1§ (or §2§code gen§3§), where “code” here usually refers to the kind of primitive assembly-like instructions a CPU runs and not the kind of “source code” a human might want to read.",
+      "translation": "我们已经将所有能想到的优化应用到了用户的程序中。最后一步是将其转换为机器可以实际运行的形式。换句话说，§0§生成代码§1§（或§2§代码生成§3§），这里的“代码”通常指的是 CPU 运行的原始汇编指令，而不是人类可能想要阅读的“源代码”。",
+      "placeholders": [
+        "<strong>",
+        "</strong>",
+        "<strong>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "Finally, we are in the §0§back end§1§, descending the other side of the mountain. From here on out, our representation of the code becomes more and more primitive, like evolution run in reverse, as we get closer to something our simple-minded machine can understand.",
+      "translation": "最后，我们到达了§0§后端§1§，从山的另一边下山。从现在开始，当我们越来越接近我们头脑简单的机器可以理解的东西时，我们对代码的表示变得越来越原始，就像逆向进化一样。",
+      "placeholders": [
+        "<strong>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "We have a decision to make. Do we generate instructions for a real CPU or a virtual one? If we generate real machine code, we get an executable that the OS can load directly onto the chip. Native code is lightning fast, but generating it is a lot of work. Today’s architectures have piles of instructions, complex pipelines, and enough §0§historical baggage§1§ to fill a 747’s luggage bay.",
+      "translation": "我们需要做一个选择：为真实的 CPU 还是虚拟的 CPU 生成指令？如果生成真正的机器代码，就能得到操作系统可以直接加载到芯片上执行的可执行文件。原生代码快如闪电，但生成它需要大量工作。如今的架构拥有成堆的指令、复杂的流水线，以及足以填满一架 747 行李舱的§0§历史包袱§1§。",
+      "placeholders": [
+        "<span name=\"aad\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Speaking the chip’s language also means your compiler is tied to a specific architecture. If your compiler targets §0§x86§1§ machine code, it’s not going to run on an §2§ARM§3§ device. All the way back in the ’60s, during the Cambrian explosion of computer architectures, that lack of portability was a real obstacle.",
+      "translation": "使用芯片的语言也意味着你的编译器与特定的架构相关联。如果你的编译器目标为 §0§x86§1§ 机器代码，则它不会在 §2§ARM§3§ 设备上运行。早在 20 世纪 60 年代，在计算机架构的寒武纪大爆发期间，缺乏可移植性是一个真正的障碍。",
+      "placeholders": [
+        "<a href=\"https://en.wikipedia.org/wiki/X86\">",
+        "</a>",
+        "<a href=\"https://en.wikipedia.org/wiki/ARM_architecture\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "For example, the §0§AAD§1§ (“ASCII Adjust AX Before Division”) instruction lets you perform division, which sounds useful. Except that instruction takes, as operands, two binary-coded decimal digits packed into a single 16-bit register. When was the last time §2§you§3§ needed BCD on a 16-bit machine?",
+      "translation": "例如，§0§AAD§1§（“除法前对 AX 做 ASCII 调整”）指令让你能够执行除法，听起来很有用。只不过，它的操作数是打包在单个 16 位寄存器中的两个二进制编码的十进制数字。§2§你§3§上次需要在 16 位机器上使用 BCD 是什么时候？",
+      "placeholders": [
+        "<a href=\"http://www.felixcloutier.com/x86/AAD.html\">",
+        "</a>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "To get around that, hackers like Martin Richards and Niklaus Wirth, of BCPL and Pascal fame, respectively, made their compilers produce §0§virtual§1§ machine code. Instead of instructions for some real chip, they produced code for a hypothetical, idealized machine. Wirth called this §2§p-code§3§ for §4§portable§5§, but today, we generally call it §6§bytecode§7§ because each instruction is often a single byte long.",
+      "translation": "为了绕过这一难题，分别因 BCPL 和 Pascal 而闻名的 Martin Richards 和 Niklaus Wirth 等开发者，让编译器生成§0§虚拟§1§机器代码。他们不为某种真实芯片生成指令，而是为一台假想的、理想化的机器生成代码。Wirth 称之为 §2§p-code§3§，其中 p 表示§4§可移植§5§。如今，我们通常称它为§6§字节码§7§，因为每条指令往往只有一个字节。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<strong>",
+        "</strong>",
+        "<em>",
+        "</em>",
+        "<strong>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "These synthetic instructions are designed to map a little more closely to the language’s semantics, and not be so tied to the peculiarities of any one computer architecture and its accumulated historical cruft. You can think of it like a dense, binary encoding of the language’s low-level operations.",
+      "translation": "这些合成指令旨在更紧密地映射到该语言的语义，而不是与任何一种计算机体系结构的特殊性及其积累的历史缺陷紧密相关。你可以将其视为该语言的低级操作的密集二进制编码。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§Virtual machine§2§",
+      "translation": "§0§§1§虚拟机§2§",
+      "placeholders": [
+        "<a href=\"#virtual-machine\" id=\"virtual-machine\">",
+        "<small>2&#8202;.&#8202;1&#8202;.&#8202;7</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "If your compiler produces bytecode, your work isn’t over once that’s done. Since there is no chip that speaks that bytecode, it’s your job to translate. Again, you have two options. You can write a little mini-compiler for each target architecture that converts the bytecode to native code for that machine. You still have to do work for §0§each§1§ chip you support, but this last stage is pretty simple and you get to reuse the rest of the compiler pipeline across all of the machines you support. You’re basically using your bytecode as an intermediate representation.",
+      "translation": "如果编译器生成字节码，生成完之后工作还没有结束。没有芯片能够直接执行这种字节码，所以翻译的工作还得由你来做。同样，有两个选择。可以为每种目标架构编写一个小型编译器，把字节码转换为该机器的原生代码。仍然要为支持的§0§每一种§1§芯片分别工作，但这个最后阶段相当简单，编译流水线的其余部分也能在所有支持的机器之间复用。这实质上就是把字节码作为中间表示。",
+      "placeholders": [
+        "<span name=\"shared\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "The basic principle here is that the farther down the pipeline you push the architecture-specific work, the more of the earlier phases you can share across architectures.",
+      "translation": "这里的基本原则是，你将特定于架构的工作推向管道越远，你可以跨架构共享的早期阶段就越多。",
+      "placeholders": []
+    },
+    {
+      "source": "There is a tension, though. Many optimizations, like register allocation and instruction selection, work best when they know the strengths and capabilities of a specific chip. Figuring out which parts of your compiler can be shared and which should be target-specific is an art.",
+      "translation": "不过，还是有一种紧张感。许多优化（例如寄存器分配和指令选择）在了解特定芯片的优势和功能时效果最佳。弄清楚编译器的哪些部分可以共享以及哪些部分应该针对特定目标是一门艺术。",
+      "placeholders": []
+    },
+    {
+      "source": "Or you can write a §0§§1§virtual machine§2§§3§ (§4§VM§5§), a program that emulates a hypothetical chip supporting your virtual architecture at runtime. Running bytecode in a VM is slower than translating it to native code ahead of time because every instruction must be simulated at runtime each time it executes. In return, you get simplicity and portability. Implement your VM in, say, C, and you can run your language on any platform that has a C compiler. This is how the second interpreter we build in this book works.",
+      "translation": "或者，你可以编写一个 §0§§1§虚拟机§2§§3§ (§4§VM§5§)，一个模拟支持运行时虚拟架构的假设芯片的程序。在 VM 中运行字节码比提前将其转换为原生代码要慢，因为每条指令每次执行时都必须在运行时进行模拟。作为回报，你将获得简单性和便携性。例如，在 C 中实现 VM，并且你可以在具有 C 编译器的任何平台上运行你的语言。这就是我们在本书中构建的第二个解释器的工作原理。",
+      "placeholders": [
+        "<span name=\"vm\">",
+        "<strong>",
+        "</strong>",
+        "</span>",
+        "<strong>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "The term “virtual machine” also refers to a different kind of abstraction. A §0§system virtual machine§1§ emulates an entire hardware platform and operating system in software. This is how you can play Windows games on your Linux machine, and how cloud providers give customers the user experience of controlling their own “server” without needing to physically allocate separate computers for each user.",
+      "translation": "术语“虚拟机”也指的是一种不同类型的抽象。 §0§系统虚拟机§1§用软件模拟整个硬件平台和操作系统。这就是你在 Linux 计算机上玩 Windows 游戏的方式，以及云提供商如何为客户提供控制自己的“服务器”的用户体验，而无需为每个用户物理分配单独的计算机。",
+      "placeholders": [
+        "<strong>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "The kind of VMs we’ll talk about in this book are §0§language virtual machines§1§ or §2§process virtual machines§3§ if you want to be unambiguous.",
+      "translation": "如果你想明确的话，我们在本书中讨论的 VM 类型是§0§语言虚拟机§1§ 或§2§进程虚拟机§3§。",
+      "placeholders": [
+        "<strong>",
+        "</strong>",
+        "<strong>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "§0§§1§Runtime§2§",
+      "translation": "§0§§1§运行时§2§",
+      "placeholders": [
+        "<a href=\"#runtime\" id=\"runtime\">",
+        "<small>2&#8202;.&#8202;1&#8202;.&#8202;8</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "We have finally hammered the user’s program into a form that we can execute. The last step is running it. If we compiled it to machine code, we simply tell the operating system to load the executable and off it goes. If we compiled it to bytecode, we need to start up the VM and load the program into that.",
+      "translation": "我们终于把用户的程序锤炼成了我们可以执行的形式。最后一步是运行它。如果我们将其编译为机器代码，我们只需告诉操作系统加载可执行文件即可。如果我们将其编译为字节码，则需要启动 VM 并将程序加载到其中。",
+      "placeholders": []
+    },
+    {
+      "source": "In both cases, for all but the basest of low-level languages, we usually need some services that our language provides while the program is running. For example, if the language automatically manages memory, we need a garbage collector going in order to reclaim unused bits. If our language supports “instance of” tests so you can see what kind of object you have, then we need some representation to keep track of the type of each object during execution.",
+      "translation": "无论哪种情况，除最底层的低级语言外，程序运行时通常还需要语言提供某些服务。例如，语言自动管理内存时，就需要垃圾回收器来回收不再使用的内存。如果语言支持“instance of”测试，让你判断对象属于哪种类型，就需要某种表示，在执行时记录每个对象的类型。",
+      "placeholders": []
+    },
+    {
+      "source": "All of this stuff is going at runtime, so it’s called, appropriately, the §0§runtime§1§. In a fully compiled language, the code implementing the runtime gets inserted directly into the resulting executable. In, say, §2§Go§3§, each compiled application has its own copy of Go’s runtime directly embedded in it. If the language is run inside an interpreter or VM, then the runtime lives there. This is how most implementations of languages like Java, Python, and JavaScript work.",
+      "translation": "所有这些东西都在运行时进行，因此它被恰当地称为 §0§运行时§1§。在完全编译的语言中，实现运行时的代码直接插入到生成的可执行文件中。比如说，在 §2§Go§3§ 中，每个编译的应用程序都有自己的 Go 的运行时副本直接嵌入其中。如果该语言在解释器或 VM 内部运行，则运行时就驻留在其中。这就是 Java、Python 和 JavaScript 等语言的大多数实现的工作方式。",
+      "placeholders": [
+        "<strong>",
+        "</strong>",
+        "<a href=\"https://golang.org/\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Shortcuts and Alternate Routes§2§",
+      "translation": "§0§§1§捷径与其他路线§2§",
+      "placeholders": [
+        "<a href=\"#shortcuts-and-alternate-routes\" id=\"shortcuts-and-alternate-routes\">",
+        "<small>2&#8202;.&#8202;2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "That’s the long path covering every possible phase you might implement. Many languages do walk the entire route, but there are a few shortcuts and alternate paths.",
+      "translation": "这是一条涵盖你可能实施的每个可能阶段的漫长道路。许多语言确实走完整条路线，但也有一些捷径和替代路径。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§Single-pass compilers§2§",
+      "translation": "§0§§1§单遍编译器§2§",
+      "placeholders": [
+        "<a href=\"#single-pass-compilers\" id=\"single-pass-compilers\">",
+        "<small>2&#8202;.&#8202;2&#8202;.&#8202;1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Some simple compilers interleave parsing, analysis, and code generation so that they produce output code directly in the parser, without ever allocating any syntax trees or other IRs. These §0§§1§single-pass compilers§2§§3§ restrict the design of the language. You have no intermediate data structures to store global information about the program, and you don’t revisit any previously parsed part of the code. That means as soon as you see some expression, you need to know enough to correctly compile it.",
+      "translation": "一些简单的编译器交织语法分析、分析和代码生成，以便它们直接在语法分析器中生成输出代码，而无需分配任何语法树或其他 IRs。这些§0§§1§单遍编译器§2§§3§限制了语言的设计。你没有中间数据结构来存储有关程序的全局信息，并且你无需重新访问任何先前解析的代码部分。这意味着一旦你看到一些表达式，你就需要足够的了解才能正确编译它。",
+      "placeholders": [
+        "<span name=\"sdt\">",
+        "<strong>",
+        "</strong>",
+        "</span>"
+      ]
+    },
+    {
+      "source": "§0§§1§Syntax-directed translation§2§§3§ is a structured technique for building these all-at-once compilers. You associate an §4§action§5§ with each piece of the grammar, usually one that generates output code. Then, whenever the parser matches that chunk of syntax, it executes the action, building up the target code one rule at a time.",
+      "translation": "§0§§1§语法制导翻译§2§§3§ 是一种用于一次性构建这些编译器的结构化技术。你将一个§4§操作§5§与文法的每一部分关联起来，通常是生成输出代码的操作。然后，每当语法分析器与语法的块匹配时，它就会执行该操作，一次构建一个规则的目标代码。",
+      "placeholders": [
+        "<a href=\"https://en.wikipedia.org/wiki/Syntax-directed_translation\">",
+        "<strong>",
+        "</strong>",
+        "</a>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Pascal and C were designed around this limitation. At the time, memory was so precious that a compiler might not even be able to hold an entire §0§source file§1§ in memory, much less the whole program. This is why Pascal’s grammar requires type declarations to appear first in a block. It’s why in C you can’t call a function above the code that defines it unless you have an explicit forward declaration that tells the compiler what it needs to know to generate code for a call to the later function.",
+      "translation": "Pascal 和 C 就是围绕这个限制而设计的。当时，内存非常宝贵，编译器甚至可能无法在内存中保存整个§0§源文件§1§，更不用说整个程序了。这就是为什么 Pascal 的文法要求类型声明首先出现在块中。这就是为什么在 C 中，你不能在定义它的代码之上调用函数，除非你有一个显式的前向声明，告诉编译器它需要知道什么来生成调用后面的函数的代码。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§§1§Tree-walk interpreters§2§",
+      "translation": "§0§§1§树遍历解释器§2§",
+      "placeholders": [
+        "<a href=\"#tree-walk-interpreters\" id=\"tree-walk-interpreters\">",
+        "<small>2&#8202;.&#8202;2&#8202;.&#8202;2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Some programming languages begin executing code right after parsing it to an AST (with maybe a bit of static analysis applied). To run the program, the interpreter traverses the syntax tree one branch and leaf at a time, evaluating each node as it goes.",
+      "translation": "某些编程语言在语法分析之后立即开始执行代码到 AST（可能应用了一些静态分析）。为了运行该程序，解释器一次一个分支和一个叶子地遍历语法树，同时求值每个节点。",
+      "placeholders": []
+    },
+    {
+      "source": "This implementation style is common for student projects and little languages, but is not widely used for §0§general-purpose§1§ languages since it tends to be slow. Some people use “interpreter” to mean only these kinds of implementations, but others define that word more generally, so I’ll use the inarguably explicit §2§tree-walk interpreter§3§ to refer to these. Our first interpreter rolls this way.",
+      "translation": "这种实现风格对于学生项目和小语言来说很常见，但没有广泛用于§0§通用§1§语言，因为它往往很慢。有些人使用“解释器”来仅表示这些类型的实现，但其他人则更广泛地定义该词，因此我将使用毫无争议的明确的 §2§树遍历解释器§3§ 来指代这些实现。我们的第一个解释器就是这样滚动的。",
+      "placeholders": [
+        "<span name=\"ruby\">",
+        "</span>",
+        "<strong>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "A notable exception is early versions of Ruby, which were tree walkers. At 1.9, the canonical implementation of Ruby switched from the original MRI (Matz’s Ruby Interpreter) to Koichi Sasada’s YARV (Yet Another Ruby VM). YARV is a bytecode virtual machine.",
+      "translation": "一个值得注意的例外是 Ruby 的早期版本，它是树行者。在 1.9 中，Ruby 的规范实现从原来的 MRI（Matz 的 Ruby Interpreter）切换到 Koichi Sasada 的 YARV（又一个 Ruby） VM）。 YARV 是字节码虚拟机。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§Transpilers§2§",
+      "translation": "§0§§1§转译器§2§",
+      "placeholders": [
+        "<a href=\"#transpilers\" id=\"transpilers\">",
+        "<small>2&#8202;.&#8202;2&#8202;.&#8202;3</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§Writing§1§ a complete back end for a language can be a lot of work. If you have some existing generic IR to target, you could bolt your front end onto that. Otherwise, it seems like you’re stuck. But what if you treated some other §2§source language§3§ as if it were an intermediate representation?",
+      "translation": "§0§编写§1§一种语言的完整后端可能需要大量工作。如果你有一些现有的通用 IR 目标，你可以将前端固定在其上。否则，你似乎被困住了。但是，如果你将其他§2§源语言§3§视为中间表示形式，该怎么办？",
+      "placeholders": [
+        "<span name=\"gary\">",
+        "</span>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "You write a front end for your language. Then, in the back end, instead of doing all the work to §0§lower§1§ the semantics to some primitive target language, you produce a string of valid source code for some other language that’s about as high level as yours. Then, you use the existing compilation tools for §2§that§3§ language as your escape route off the mountain and down to something you can execute.",
+      "translation": "先为自己的语言编写前端。到了后端，不必费力把语义§0§降低§1§到某种原始的目标语言，而是生成另一门抽象层次与你的语言相近的语言的有效源代码。随后，使用§2§那门§3§语言现成的编译工具，作为下山的捷径，把程序转换成能够执行的形式。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "They used to call this a §0§source-to-source compiler§1§ or a §2§transcompiler§3§. After the rise of languages that compile to JavaScript in order to run in the browser, they’ve affected the hipster sobriquet §4§transpiler§5§.",
+      "translation": "过去，人们称它为§0§源到源编译器§1§或§2§转编译器§3§。随着那些为了在浏览器中运行而编译为 JavaScript 的语言兴起，它们也赶起了时髦，用上了§4§转译器§5§这个称呼。",
+      "placeholders": [
+        "<strong>",
+        "</strong>",
+        "<strong>",
+        "</strong>",
+        "<strong>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "The first transcompiler, XLT86, translated 8080 assembly into 8086 assembly. That might seem straightforward, but keep in mind the 8080 was an 8-bit chip and the 8086 a 16-bit chip that could use each register as a pair of 8-bit ones. XLT86 did data flow analysis to track register usage in the source program and then efficiently map it to the register set of the 8086.",
+      "translation": "第一个转编译器 XLT86 将 8080 汇编语言翻译为 8086 汇编语言。这看起来似乎很简单，但请记住，8080 是一个 8 位芯片，而 8086 是一个 16 位芯片，可以将每个寄存器用作一对 8 位寄存器。 XLT86 通过数据流分析来跟踪源程序中的寄存器使用情况，然后有效地将其映射到 8086 的寄存器组。",
+      "placeholders": []
+    },
+    {
+      "source": "It was written by Gary Kildall, a tragic hero of computer science if there ever was one. One of the first people to recognize the promise of microcomputers, he created PL/M and CP/M, the first high-level language and OS for them.",
+      "translation": "它由 Gary Kildall 编写；如果计算机科学领域有悲剧英雄，他一定算一个。他是最早认识到微型计算机潜力的人之一，为它们创造了第一个高级语言 PL/M 和第一个操作系统 CP/M。",
+      "placeholders": []
+    },
+    {
+      "source": "He was a sea captain, business owner, licensed pilot, and motorcyclist. A TV host with the Kris Kristofferson-esque look sported by dashing bearded dudes in the ’80s. He took on Bill Gates and, like many, lost, before meeting his end in a biker bar under mysterious circumstances. He died too young, but sure as hell lived before he did.",
+      "translation": "他当过船长，拥有企业，拿到了飞行执照，也骑摩托车。他还是一名电视主持人，有着 80 年代那些潇洒大胡子男人常见的 Kris Kristofferson 式外貌。他与 Bill Gates 交锋，和许多人一样败下阵来，后来在一家摩托车手酒吧中离奇身亡。他英年早逝，但生前确实活得精彩。",
+      "placeholders": []
+    },
+    {
+      "source": "While the first transcompiler translated one assembly language to another, today, most transpilers work on higher-level languages. After the viral spread of UNIX to machines various and sundry, there began a long tradition of compilers that produced C as their output language. C compilers were available everywhere UNIX was and produced efficient code, so targeting C was a good way to get your language running on a lot of architectures.",
+      "translation": "虽然第一个转编译器将一种汇编语言翻译成另一种汇编语言，但如今，大多数转译器都适用于更高级的语言。在 UNIX 病毒式传播到各种机器上之后，编译器就开始了一个悠久的传统，即生成 C 作为其输出语言。 C 编译器在 UNIX 所在的任何地方都可用，并生成高效的代码，因此以 C 为目标是让你的语言在许多架构上运行的好方法。",
+      "placeholders": []
+    },
+    {
+      "source": "Web browsers are the “machines” of today, and their “machine code” is JavaScript, so these days it seems §0§almost every language out there§1§ has a compiler that targets JS since that’s the §2§main§3§ way to get your code running in a browser.",
+      "translation": "Web 浏览器是当今的“机器”，它们的“机器代码”是 JavaScript，所以现在似乎§0§几乎所有语言§1§都有一个针对 JS 的编译器，因为这是让代码在浏览器中运行的§2§主要§3§方式。",
+      "placeholders": [
+        "<a href=\"https://github.com/jashkenas/coffeescript/wiki/list-of-languages-that-compile-to-js\">",
+        "</a>",
+        "<span name=\"js\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "JS used to be the §0§only§1§ way to execute code in a browser. Thanks to §2§WebAssembly§3§, compilers now have a second, lower-level language they can target that runs on the web.",
+      "translation": "JS 曾经是在浏览器中执行代码的§0§唯一§1§方式。感谢 §2§WebAssembly§3§，编译器现在拥有了第二种可以在网络上运行的低级语言。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<a href=\"https://github.com/webassembly/\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "The front end§0§—§1§scanner and parser§2§—§3§of a transpiler looks like other compilers. Then, if the source language is only a simple syntactic skin over the target language, it may skip analysis entirely and go straight to outputting the analogous syntax in the destination language.",
+      "translation": "转译器的前端§0§——§1§扫描器和语法分析器§2§——§3§与其他编译器类似。如果源语言只是在目标语言外面包了一层简单的语法外壳，它就可以完全跳过分析，直接输出目标语言中对应的语法。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "If the two languages are more semantically different, you’ll see more of the typical phases of a full compiler including analysis and possibly even optimization. Then, when it comes to code generation, instead of outputting some binary language like machine code, you produce a string of grammatically correct source (well, destination) code in the target language.",
+      "translation": "如果两种语言在语义上有更大的不同，你将看到完整编译器的更多典型阶段，包括分析，甚至可能是优化。然后，当涉及到代码生成时，你不是输出诸如机器代码之类的二进制语言，而是以目标语言生成一串语法正确的源（目标）代码。",
+      "placeholders": []
+    },
+    {
+      "source": "Either way, you then run that resulting code through the output language’s existing compilation pipeline, and you’re good to go.",
+      "translation": "无论哪种方式，你都可以通过输出语言的现有编译管道运行生成的代码，然后就可以开始了。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§Just-in-time compilation§2§",
+      "translation": "§0§§1§即时编译§2§",
+      "placeholders": [
+        "<a href=\"#just-in-time-compilation\" id=\"just-in-time-compilation\">",
+        "<small>2&#8202;.&#8202;2&#8202;.&#8202;4</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "This last one is less a shortcut and more a dangerous alpine scramble best reserved for experts. The fastest way to execute code is by compiling it to machine code, but you might not know what architecture your end user’s machine supports. What to do?",
+      "translation": "最后一项与其说是一条捷径，不如说是一次危险的高山攀爬，最好留给专家。执行代码的最快方法是将其编译为机器代码，但你可能不知道最终用户的计算机支持什么架构。该怎么办？",
+      "placeholders": []
+    },
+    {
+      "source": "You can do the same thing that the HotSpot Java Virtual Machine (JVM), Microsoft’s Common Language Runtime (CLR), and most JavaScript interpreters do. On the end user’s machine, when the program is loaded§0§—§1§either from source in the case of JS, or platform-independent bytecode for the JVM and CLR§2§—§3§you compile it to native code for the architecture their computer supports. Naturally enough, this is called §4§just-in-time compilation§5§. Most hackers just say “JIT”, pronounced like it rhymes with “fit”.",
+      "translation": "你可以采用 HotSpot Java 虚拟机（JVM）、Microsoft 通用语言运行时（CLR）和大多数 JavaScript 解释器的做法。在最终用户的机器上，加载程序时§0§——§1§JS 加载源代码，JVM 和 CLR 则加载平台无关的字节码§2§——§3§将它编译为用户计算机所支持架构的原生代码。这自然就称为§4§即时编译§5§。大多数程序员直接说“JIT”，读音与“fit”押韵。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>",
+        "<strong>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "The most sophisticated JITs insert profiling hooks into the generated code to see which regions are most performance critical and what kind of data is flowing through them. Then, over time, they will automatically recompile those §0§hot spots§1§ with more advanced optimizations.",
+      "translation": "最先进的 JIT 会在生成的代码中插入性能分析钩子，观察哪些区域最影响性能，以及流经这些区域的数据类型。随着时间推移，它们会采用更高级的优化，自动重新编译这些§0§热点§1§。",
+      "placeholders": [
+        "<span\nname=\"hot\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "This is, of course, exactly where the HotSpot JVM gets its name.",
+      "translation": "当然，这正是 HotSpot JVM 名称的由来。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§Compilers and Interpreters§2§",
+      "translation": "§0§§1§编译器与解释器§2§",
+      "placeholders": [
+        "<a href=\"#compilers-and-interpreters\" id=\"compilers-and-interpreters\">",
+        "<small>2&#8202;.&#8202;3</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Now that I’ve stuffed your head with a dictionary’s worth of programming language jargon, we can finally address a question that’s plagued coders since time immemorial: What’s the difference between a compiler and an interpreter?",
+      "translation": "现在，我已经给你塞满了一本字典里的编程语言术语，我们终于可以解决一个自古以来困扰程序员的问题了：编译器和解释器之间有什么区别？",
+      "placeholders": []
+    },
+    {
+      "source": "It turns out this is like asking the difference between a fruit and a vegetable. That seems like a binary either-or choice, but actually “fruit” is a §0§botanical§1§ term and “vegetable” is §2§culinary§3§. One does not strictly imply the negation of the other. There are fruits that aren’t vegetables (apples) and vegetables that aren’t fruits (carrots), but also edible plants that are both fruits §4§and§5§ vegetables, like tomatoes.",
+      "translation": "这就像问果实和蔬菜有什么区别。乍看之下，它们似乎是非此即彼的两类，但“果实”其实是§0§植物学§1§术语，“蔬菜”则属于§2§烹饪§3§概念。属于一类，并不严格意味着不属于另一类。有些果实不是蔬菜，例如苹果；有些蔬菜不是果实，例如胡萝卜；也有像番茄这样，§4§同时§5§属于果实和蔬菜的可食用植物。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Peanuts (which are not even nuts) and cereals like wheat are actually fruit, but I got this drawing wrong. What can I say, I’m a software engineer, not a botanist. I should probably erase the little peanut guy, but he’s so cute that I can’t bear to.",
+      "translation": "花生（甚至不属于坚果）以及小麦等谷物，实际上都是果实，但这幅图我画错了。还能怎么说呢？我是软件工程师，又不是植物学家。我大概应该擦掉那个小花生，但它太可爱了，我实在舍不得。",
+      "placeholders": []
+    },
+    {
+      "source": "Now §0§pine nuts§1§, on the other hand, are plant-based foods that are neither fruits nor vegetables. At least as far as I can tell.",
+      "translation": "另一方面，现在的 §0§ 松子 §1§ 是植物性食品，既不是水果也不是蔬菜。至少据我所知。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "So, back to languages:",
+      "translation": "那么，回到语言：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§Compiling§1§ is an §2§implementation technique§3§ that involves translating a source language to some other§4§—§5§usually lower-level§6§—§7§form. When you generate bytecode or machine code, you are compiling. When you transpile to another high-level language, you are compiling too.",
+      "translation": "§0§编译§1§是一种§2§实现技术§3§，涉及将源语言翻译成其他§4§——§5§通常是较低级别的§6§——§7§形式。当你生成字节码或机器代码时，你正在编译。当你转换为另一种高级语言时，你也在编译。",
+      "placeholders": [
+        "<strong>",
+        "</strong>",
+        "<em>",
+        "</em>",
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "When we say a language implementation “is a §0§compiler§1§”, we mean it translates source code to some other form but doesn’t execute it. The user has to take the resulting output and run it themselves.",
+      "translation": "当我们说语言实现“是一个§0§编译器§1§”时，我们的意思是它将源代码转换为其他形式但不执行它。用户必须获取结果输出并自行运行。",
+      "placeholders": [
+        "<strong>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "Conversely, when we say an implementation “is an §0§interpreter§1§”, we mean it takes in source code and executes it immediately. It runs programs “from source”.",
+      "translation": "相反，当我们说一个实现“是一个§0§解释器§1§”时，我们的意思是它接受源代码并立即执行。它“从源代码”运行程序。",
+      "placeholders": [
+        "<strong>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "Like apples and oranges, some implementations are clearly compilers and §0§not§1§ interpreters. GCC and Clang take your C code and compile it to machine code. An end user runs that executable directly and may never even know which tool was used to compile it. So those are §2§compilers§3§ for C.",
+      "translation": "就像苹果和橙子一样，某些实现显然是编译器而§0§不是§1§ 解释器。 GCC 和 Clang 获取你的 C 代码并将其编译为机器代码。最终用户直接运行该可执行文件，甚至可能永远不知道使用哪个工具来编译它。所以这些是 C 的 §2§编译器§3§。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "In older versions of Matz’s canonical implementation of Ruby, the user ran Ruby from source. The implementation parsed it and executed it directly by traversing the syntax tree. No other translation occurred, either internally or in any user-visible form. So this was definitely an §0§interpreter§1§ for Ruby.",
+      "translation": "在 Matz 的 Ruby 规范实现的旧版本中，用户从源代码运行 Ruby。实现通过遍历语法树来解析并直接执行它。没有发生其他翻译，无论是内部翻译还是以任何用户可见的形式。所以这绝对是 Ruby 的 §0§解释器§1§。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "But what of CPython? When you run your Python program using it, the code is parsed and converted to an internal bytecode format, which is then executed inside the VM. From the user’s perspective, this is clearly an interpreter§0§—§1§they run their program from source. But if you look under CPython’s scaly skin, you’ll see that there is definitely some compiling going on.",
+      "translation": "但是 CPython 呢？当你使用它运行 Python 程序时，代码将被解析并转换为内部字节码格式，然后在 VM 内部执行。从用户的角度来看，这显然是一个解释器§0§——§1§他们从源代码运行他们的程序。但如果你仔细观察 CPython 的鳞状皮肤，你会发现肯定有一些编译正在进行。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "The answer is that it is §0§both§1§. CPython §2§is§3§ an interpreter, and it §4§has§5§ a compiler. In practice, most scripting languages work this way, as you can see:",
+      "translation": "答案是§0§两者§1§。 CPython §2§是§3§一个解释器，并且它§4§有§5§一个编译器。实际上，大多数脚本语言都是这样工作的，如你所见：",
+      "placeholders": [
+        "<span name=\"go\">",
+        "</span>",
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The §0§Go tool§1§ is even more of a horticultural curiosity. If you run §2§, it compiles your Go source code to machine code and stops. If you type §3§, it does that, then immediately executes the generated executable.",
+      "translation": "§0§Go 工具§1§ 更是一种园艺好奇心。如果你运行 §2§，它会将你的 Go 源代码编译为机器代码并停止。如果你输入 §3§，它会执行此操作，然后立即执行生成的可执行文件。",
+      "placeholders": [
+        "<a href=\"https://golang.org/\">",
+        "</a>",
+        "<code>go build</code>",
+        "<code>go run</code>"
+      ]
+    },
+    {
+      "source": "So §0§ §1§is§2§ a compiler (you can use it as a tool to compile code without running it), §3§is§4§ an interpreter (you can invoke it to immediately run a program from source), and also §5§has§6§ a compiler (when you use it as an interpreter, it is still compiling internally).",
+      "translation": "因此，§0§ §1§是§2§编译器（可以把它作为工具，只编译代码而不运行），§3§是§4§解释器（可以调用它，立即从源代码运行程序），也§5§包含§6§编译器（用它解释执行时，内部仍然会进行编译）。",
+      "placeholders": [
+        "<code>go</code>",
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "That overlapping region in the center is where our second interpreter lives too, since it internally compiles to bytecode. So while this book is nominally about interpreters, we’ll cover some compilation too.",
+      "translation": "中心的重叠区域也是我们的第二个解释器所在的位置，因为它在内部编译为字节码。因此，虽然本书名义上是关于解释器的，但我们也会介绍一些编译内容。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§Our Journey§2§",
+      "translation": "§0§§1§我们的旅程§2§",
+      "placeholders": [
+        "<a href=\"#our-journey\" id=\"our-journey\">",
+        "<small>2&#8202;.&#8202;4</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "That’s a lot to take in all at once. Don’t worry. This isn’t the chapter where you’re expected to §0§understand§1§ all of these pieces and parts. I just want you to know that they are out there and roughly how they fit together.",
+      "translation": "一下子要考虑的东西太多了。不用担心。在这一章中，你不应该§0§理解§1§所有这些片段和部分。我只是想让你知道它们就在那里，以及它们大致如何组合在一起。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "This map should serve you well as you explore the territory beyond the guided path we take in this book. I want to leave you yearning to strike out on your own and wander all over that mountain.",
+      "translation": "当你探索本书所引导路径之外的领域时，这张地图应该会对你有所帮助。我想让你渴望独自闯荡那座山。",
+      "placeholders": []
+    },
+    {
+      "source": "But, for now, it’s time for our own journey to begin. Tighten your bootlaces, cinch up your pack, and come along. From §0§here§1§ on out, all you need to focus on is the path in front of you.",
+      "translation": "但是，现在是我们自己的旅程开始的时候了。系紧鞋带，收紧背包，然后走吧。从§0§这里§1§开始，你需要关注的就是你面前的道路。",
+      "placeholders": [
+        "<span name=\"here\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Henceforth, I promise to tone down the whole mountain metaphor thing.",
+      "translation": "从今以后，我保证淡化整个山隐喻的说法。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§Challenges§1§",
+      "translation": "§0§练习§1§",
+      "placeholders": [
+        "<a href=\"#challenges\" id=\"challenges\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Pick an open source implementation of a language you like. Download the source code and poke around in it. Try to find the code that implements the scanner and parser. Are they handwritten, or generated using tools like Lex and Yacc? (§0§ or §1§ files usually imply the latter.)",
+      "translation": "选择你喜欢的语言的开源实现。下载源代码并研究一下。尝试找到实现扫描器和语法分析器的代码。它们是手写的，还是使用 Lex 和 Yacc 等工具生成的？ （ §0§ 或 §1§ 文件通常意味着后者。）",
+      "placeholders": [
+        "<code>.l</code>",
+        "<code>.y</code>"
+      ]
+    },
+    {
+      "source": "Just-in-time compilation tends to be the fastest way to implement dynamically typed languages, but not all of them use it. What reasons are there to §0§not§1§ JIT?",
+      "translation": "即时编译往往是实现动态类型语言的最快方法，但并非所有语言都使用它。有哪些理由§0§不§1§ JIT？",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Most Lisp implementations that compile to C also contain an interpreter that lets them execute Lisp code on the fly as well. Why?",
+      "translation": "大多数编译为 C 的 Lisp 实现还包含解释器，让它们也可以动态执行 Lisp 代码。为什么？",
+      "placeholders": []
+    },
+    {
+      "source": "§0§   Next Chapter: “The Lox Language” → §1§ Handcrafted by Robert Nystrom — §2§© 2015 – 2021§3§",
+      "translation": "§0§   下一章： “Lox 语言” → §1§ 由 Robert Nystrom 精心编写 — §2§© 2015 – 2021§3§",
+      "placeholders": [
+        "<a href=\"the-lox-language.html\" class=\"next\">",
+        "</a>",
+        "<a href=\"https://github.com/munificent/craftinginterpreters/blob/master/LICENSE\" target=\"_blank\">",
+        "</a>"
+      ]
+    }
+  ],
+  "attributes": [
+    {
+      "tag": "img",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Introduction",
+      "translation": "引言"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Welcome",
+      "translation": "欢迎"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "The Lox Language",
+      "translation": "Lox 语言"
+    },
+    {
+      "tag": "img",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Introduction",
+      "translation": "引言"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "The Lox Language",
+      "translation": "Lox 语言"
+    },
+    {
+      "tag": "img",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Introduction",
+      "translation": "引言"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Welcome",
+      "translation": "欢迎"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "The Lox Language",
+      "translation": "Lox 语言"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "The branching paths a language may take over the mountain.",
+      "translation": "语言翻越山峰时可能选择的各条分支路径。"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "var average = (min + max) / 2;",
+      "translation": "var average = (min + max) / 2;"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "[var] [average] [=] [(] [min] [+] [max] [)] [/] [2] [;]",
+      "translation": "[var] [average] [=] [(] [min] [+] [max] [)] [/] [2] [;]"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "An abstract syntax tree.",
+      "translation": "一棵抽象语法树。"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "A Venn diagram of edible plants",
+      "translation": "食用植物的维恩图"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "A Venn diagram of compilers and interpreters",
+      "translation": "编译器与解释器的维恩图"
+    }
+  ],
+  "code_sha256": "689bd54109d96850e9d929d4efa7f40c0e93bae95db8a5d8eb9b462285971147"
+}

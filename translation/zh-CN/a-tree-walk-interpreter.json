@@ -1,0 +1,343 @@
+{
+  "version": 1,
+  "page": "a-tree-walk-interpreter.html",
+  "source_revision": "4a840f70f69c6ddd17cfef4f6964f8e1bcd8c3d4",
+  "units": [
+    {
+      "source": "A Tree-Walk Interpreter · Crafting Interpreters",
+      "translation": "树遍历解释器 · 手写解释器",
+      "placeholders": []
+    },
+    {
+      "source": "§0§A Tree-Walk Interpreter",
+      "translation": "§0§树遍历解释器",
+      "placeholders": [
+        "<small>II</small>"
+      ]
+    },
+    {
+      "source": "§0§§1§Scanning§2§",
+      "translation": "§0§§1§词法分析§2§",
+      "placeholders": [
+        "<a href=\"scanning.html\">",
+        "<small>4</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Representing Code§2§",
+      "translation": "§0§§1§表示代码§2§",
+      "placeholders": [
+        "<a href=\"representing-code.html\">",
+        "<small>5</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Parsing Expressions§2§",
+      "translation": "§0§§1§表达式的语法分析§2§",
+      "placeholders": [
+        "<a href=\"parsing-expressions.html\">",
+        "<small>6</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Evaluating Expressions§2§",
+      "translation": "§0§§1§表达式求值§2§",
+      "placeholders": [
+        "<a href=\"evaluating-expressions.html\">",
+        "<small>7</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Statements and State§2§",
+      "translation": "§0§§1§语句与状态§2§",
+      "placeholders": [
+        "<a href=\"statements-and-state.html\">",
+        "<small>8</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Control Flow§2§",
+      "translation": "§0§§1§控制流§2§",
+      "placeholders": [
+        "<a href=\"control-flow.html\">",
+        "<small>9</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Functions§2§",
+      "translation": "§0§§1§函数§2§",
+      "placeholders": [
+        "<a href=\"functions.html\">",
+        "<small>10</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Resolving and Binding§2§",
+      "translation": "§0§§1§解析与绑定§2§",
+      "placeholders": [
+        "<a href=\"resolving-and-binding.html\">",
+        "<small>11</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Classes§2§",
+      "translation": "§0§§1§类§2§",
+      "placeholders": [
+        "<a href=\"classes.html\">",
+        "<small>12</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Inheritance§2§",
+      "translation": "§0§§1§继承§2§",
+      "placeholders": [
+        "<a href=\"inheritance.html\">",
+        "<small>13</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§← Previous§1§     §2§↑ Up§3§     §4§Next →§5§",
+      "translation": "§0§← 上一页§1§ §2§↑ 目录§3§ §4§下一页 →§5§",
+      "placeholders": [
+        "<a href=\"the-lox-language.html\" title=\"The Lox Language\" class=\"left\">",
+        "</a>",
+        "<a href=\"contents.html\" title=\"Table of Contents\">",
+        "</a>",
+        "<a href=\"scanning.html\" title=\"Scanning\" class=\"right\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§A Tree-Walk Interpreter",
+      "translation": "§0§树遍历解释器",
+      "placeholders": [
+        "<small>II</small>"
+      ]
+    },
+    {
+      "source": "§0§§1§Scanning§2§",
+      "translation": "§0§§1§词法分析§2§",
+      "placeholders": [
+        "<a href=\"scanning.html\">",
+        "<small>4</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Representing Code§2§",
+      "translation": "§0§§1§表示代码§2§",
+      "placeholders": [
+        "<a href=\"representing-code.html\">",
+        "<small>5</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Parsing Expressions§2§",
+      "translation": "§0§§1§表达式的语法分析§2§",
+      "placeholders": [
+        "<a href=\"parsing-expressions.html\">",
+        "<small>6</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Evaluating Expressions§2§",
+      "translation": "§0§§1§表达式求值§2§",
+      "placeholders": [
+        "<a href=\"evaluating-expressions.html\">",
+        "<small>7</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Statements and State§2§",
+      "translation": "§0§§1§语句与状态§2§",
+      "placeholders": [
+        "<a href=\"statements-and-state.html\">",
+        "<small>8</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Control Flow§2§",
+      "translation": "§0§§1§控制流§2§",
+      "placeholders": [
+        "<a href=\"control-flow.html\">",
+        "<small>9</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Functions§2§",
+      "translation": "§0§§1§函数§2§",
+      "placeholders": [
+        "<a href=\"functions.html\">",
+        "<small>10</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Resolving and Binding§2§",
+      "translation": "§0§§1§解析与绑定§2§",
+      "placeholders": [
+        "<a href=\"resolving-and-binding.html\">",
+        "<small>11</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Classes§2§",
+      "translation": "§0§§1§类§2§",
+      "placeholders": [
+        "<a href=\"classes.html\">",
+        "<small>12</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Inheritance§2§",
+      "translation": "§0§§1§继承§2§",
+      "placeholders": [
+        "<a href=\"inheritance.html\">",
+        "<small>13</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§← Previous§1§     §2§↑ Up§3§     §4§Next →§5§",
+      "translation": "§0§← 上一页§1§ §2§↑ 目录§3§ §4§下一页 →§5§",
+      "placeholders": [
+        "<a href=\"the-lox-language.html\" title=\"The Lox Language\" class=\"left\">",
+        "</a>",
+        "<a href=\"contents.html\" title=\"Table of Contents\">",
+        "</a>",
+        "<a href=\"scanning.html\" title=\"Scanning\" class=\"right\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "II",
+      "translation": "II",
+      "placeholders": []
+    },
+    {
+      "source": "A Tree-Walk Interpreter",
+      "translation": "树遍历解释器",
+      "placeholders": []
+    },
+    {
+      "source": "With this part, we begin jlox, the first of our two interpreters. Programming languages are a huge topic with piles of concepts and terminology to cram into your brain all at once. Programming language theory requires a level of mental rigor that you probably haven’t had to summon since your last calculus final. (Fortunately there isn’t too much theory in this book.)",
+      "translation": "从这一部分开始，我们着手实现 jlox，也就是两个解释器中的第一个。编程语言是一个庞大的主题，大量概念和术语会一下子涌入你的脑海。研究编程语言理论需要严谨的思考；自从上次微积分期末考试以来，你可能还没有如此绷紧过思维。（幸好，本书并没有太多理论。）",
+      "placeholders": []
+    },
+    {
+      "source": "Implementing an interpreter uses a few architectural tricks and design patterns uncommon in other kinds of applications, so we’ll be getting used to the engineering side of things too. Given all of that, we’ll keep the code we have to write as simple and plain as possible.",
+      "translation": "实现解释器需要一些在其他应用程序中不常见的架构技巧和设计模式，因此我们也要熟悉工程实现这一面。考虑到这些，我们会尽可能把需要编写的代码写得简单明了。",
+      "placeholders": []
+    },
+    {
+      "source": "In less than two thousand lines of clean Java code, we’ll build a complete interpreter for Lox that implements every single feature of the language, exactly as we’ve specified. The first few chapters work front-to-back through the phases of the interpreter§0§—§1§§2§scanning§3§, §4§parsing§5§, and §6§evaluating code§7§. After that, we add language features one at a time, growing a simple calculator into a full-fledged scripting language.",
+      "translation": "我们将用不到两千行简洁的 Java 代码，构建一个完整的 Lox 解释器，严格按照语言规范实现它的每一项功能。前几章会依次介绍解释器的各个阶段§0§——§1§§2§词法分析§3§、§4§语法分析§5§和§6§代码求值§7§。之后，我们会逐项添加语言特性，把一个简单的计算器逐步扩展成一门完整的脚本语言。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<a href=\"scanning.html\">",
+        "</a>",
+        "<a href=\"parsing-expressions.html\">",
+        "</a>",
+        "<a href=\"evaluating-expressions.html\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§   Next Chapter: “Scanning” → §1§ Handcrafted by Robert Nystrom — §2§© 2015 – 2021§3§",
+      "translation": "§0§   下一章： “词法分析” → §1§ 由 Robert Nystrom 精心编写 — §2§© 2015 – 2021§3§",
+      "placeholders": [
+        "<a href=\"scanning.html\" class=\"next\">",
+        "</a>",
+        "<a href=\"https://github.com/munificent/craftinginterpreters/blob/master/LICENSE\" target=\"_blank\">",
+        "</a>"
+      ]
+    }
+  ],
+  "attributes": [
+    {
+      "tag": "img",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "The Lox Language",
+      "translation": "Lox 语言"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Table of Contents",
+      "translation": "目录"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Scanning",
+      "translation": "词法分析"
+    },
+    {
+      "tag": "img",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "The Lox Language",
+      "translation": "Lox 语言"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Scanning",
+      "translation": "词法分析"
+    },
+    {
+      "tag": "img",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "The Lox Language",
+      "translation": "Lox 语言"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Table of Contents",
+      "translation": "目录"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Scanning",
+      "translation": "词法分析"
+    }
+  ],
+  "code_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+}

@@ -109,6 +109,20 @@ changed, including Markdown files, interpreter source files, templates, and
 assets. Just let that keep running, edit files locally, and refresh your
 browser to see the changes.
 
+### 中英文切换
+
+网页版右下角的 `English` / `中文` 按钮可以切换语言，保留阅读位置，并记住语言选择。直接在浏览器中打开 `site/contents.html` 即可使用，也可以启动本地预览：
+
+```sh
+python -m http.server 8000 --bind 127.0.0.1 --directory site
+```
+
+中文翻译源保存在 `translation/zh-CN/`，术语表和维护方法见 [translation/README.md](translation/README.md)。修改译文源后，运行 `python tool/generate_language_data.py`，重新生成中文 HTML 和 `site/language-data/` 中的切换数据。原有 Dart 网站构建流程也会调用生成器。英文或代码示例发生变化时，生成器提示重新审校，避免旧译文覆盖新内容。
+
+运行 `python tool/check_translation.py` 检查译文源、生成结果、常见误译和代码保留情况；运行 `python tool/test_translation.py` 验证重新生成与原文变化检测。这些工具需要 Python 3.10 或更新版本。
+
+浏览器检查可以通过 `python tool/test_language_switch.py --browser-path <Chrome可执行文件路径>` 运行，需要 Python Playwright。
+
 ### Building the interpreters
 
 You can build each interpreter like so:

@@ -1,0 +1,1748 @@
+{
+  "version": 1,
+  "page": "local-variables.html",
+  "source_revision": "4a840f70f69c6ddd17cfef4f6964f8e1bcd8c3d4",
+  "units": [
+    {
+      "source": "Local Variables · Crafting Interpreters",
+      "translation": "局部变量 · 手写解释器",
+      "placeholders": []
+    },
+    {
+      "source": "§0§Local Variables§1§§2§",
+      "translation": "§0§局部变量§1§§2§",
+      "placeholders": [
+        "<a href=\"#top\">",
+        "<small>22</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Representing Local Variables§2§",
+      "translation": "§0§§1§表示局部变量§2§",
+      "placeholders": [
+        "<a href=\"#representing-local-variables\">",
+        "<small>22.1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Block Statements§2§",
+      "translation": "§0§§1§块语句§2§",
+      "placeholders": [
+        "<a href=\"#block-statements\">",
+        "<small>22.2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Declaring Local Variables§2§",
+      "translation": "§0§§1§声明局部变量§2§",
+      "placeholders": [
+        "<a href=\"#declaring-local-variables\">",
+        "<small>22.3</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Using Locals§2§",
+      "translation": "§0§§1§使用局部变量§2§",
+      "placeholders": [
+        "<a href=\"#using-locals\">",
+        "<small>22.4</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§Challenges§1§",
+      "translation": "§0§练习§1§",
+      "placeholders": [
+        "<a href=\"#challenges\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§← Previous§1§     §2§↑ Up§3§     §4§Next →§5§",
+      "translation": "§0§← 上一页§1§ §2§↑ 返回上级§3§ §4§下一页 →§5§",
+      "placeholders": [
+        "<a href=\"global-variables.html\" title=\"Global Variables\" class=\"left\">",
+        "</a>",
+        "<a href=\"a-bytecode-virtual-machine.html\" title=\"A Bytecode Virtual Machine\">",
+        "</a>",
+        "<a href=\"jumping-back-and-forth.html\" title=\"Jumping Back and Forth\" class=\"right\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§Local Variables§1§§2§",
+      "translation": "§0§局部变量§1§§2§",
+      "placeholders": [
+        "<a href=\"#top\">",
+        "<small>22</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Representing Local Variables§2§",
+      "translation": "§0§§1§表示局部变量§2§",
+      "placeholders": [
+        "<a href=\"#representing-local-variables\">",
+        "<small>22.1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Block Statements§2§",
+      "translation": "§0§§1§块语句§2§",
+      "placeholders": [
+        "<a href=\"#block-statements\">",
+        "<small>22.2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Declaring Local Variables§2§",
+      "translation": "§0§§1§声明局部变量§2§",
+      "placeholders": [
+        "<a href=\"#declaring-local-variables\">",
+        "<small>22.3</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Using Locals§2§",
+      "translation": "§0§§1§使用局部变量§2§",
+      "placeholders": [
+        "<a href=\"#using-locals\">",
+        "<small>22.4</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§Challenges§1§",
+      "translation": "§0§练习§1§",
+      "placeholders": [
+        "<a href=\"#challenges\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§← Previous§1§     §2§↑ Up§3§     §4§Next →§5§",
+      "translation": "§0§← 上一页§1§ §2§↑ 返回上级§3§ §4§下一页 →§5§",
+      "placeholders": [
+        "<a href=\"global-variables.html\" title=\"Global Variables\" class=\"left\">",
+        "</a>",
+        "<a href=\"a-bytecode-virtual-machine.html\" title=\"A Bytecode Virtual Machine\">",
+        "</a>",
+        "<a href=\"jumping-back-and-forth.html\" title=\"Jumping Back and Forth\" class=\"right\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Local Variables",
+      "translation": "局部变量",
+      "placeholders": []
+    },
+    {
+      "source": "And as imagination bodies forth§0§ The forms of things unknown, the poet’s pen§1§ Turns them to shapes and gives to airy nothing§2§ A local habitation and a name.",
+      "translation": "随着想象的出现§0§未知事物的形式，诗人的笔§1§将它们变成形状并赋予虚无§2§一个局部变量的居所和一个名字。",
+      "placeholders": [
+        "<br />",
+        "<br />",
+        "<br />"
+      ]
+    },
+    {
+      "source": "§0§William Shakespeare, §1§A Midsummer Night’s Dream§2§§3§",
+      "translation": "§0§威廉·莎士比亚，§1§仲夏夜之梦§2§§3§",
+      "placeholders": [
+        "<cite>",
+        "<em>",
+        "</em>",
+        "</cite>"
+      ]
+    },
+    {
+      "source": "The §0§last chapter§1§ introduced variables to clox, but only of the §2§global§3§ variety. In this chapter, we’ll extend that to support blocks, block scope, and local variables. In jlox, we managed to pack all of that and globals into one chapter. For clox, that’s two chapters worth of work partially because, frankly, everything takes more effort in C.",
+      "translation": "§0§上一章§1§为 clox 加入了变量，但支持的只有§2§全局§3§变量。这一章，我们将扩展它，使其支持块、块作用域和局部变量。在 jlox 中，我们把这些特性连同全局变量都放在了一章里实现。而 clox 需要两章，部分原因是，坦白说，用 C 做任何事情都更加费力。",
+      "placeholders": [
+        "<a href=\"global-variables.html\">",
+        "</a>",
+        "<span\nname=\"global\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "There’s probably some dumb “think globally, act locally” joke here, but I’m struggling to find it.",
+      "translation": "这里可能有一些愚蠢的“放眼全球，立足本地”的笑话，但我很难找到它。",
+      "placeholders": []
+    },
+    {
+      "source": "But an even more important reason is that our approach to local variables will be quite different from how we implemented globals. Global variables are late bound in Lox. “Late” in this context means “resolved after compile time”. That’s good for keeping the compiler simple, but not great for performance. Local variables are one of the most-used §0§parts§1§ of a language. If locals are slow, §2§everything§3§ is slow. So we want a strategy for local variables that’s as efficient as possible.",
+      "translation": "更重要的是，局部变量的实现方式将与全局变量很不相同。在 Lox 中，全局变量是后期绑定的，这里的“后期”指“在编译之后才解析”。这样有利于简化编译器，却不利于性能。局部变量是语言中使用最频繁的§0§部分§1§之一。如果局部变量很慢，§2§一切§3§都会变慢，因此我们希望采用尽可能高效的实现策略。",
+      "placeholders": [
+        "<span name=\"params\">",
+        "</span>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Function parameters are also heavily used. They work like local variables too, so we’ll use the same implementation technique for them.",
+      "translation": "函数形参也被大量使用。它们的工作方式也类似于局部变量，因此我们将为它们使用相同的实现技术。",
+      "placeholders": []
+    },
+    {
+      "source": "Fortunately, lexical scoping is here to help us. As the name implies, lexical scope means we can resolve a local variable just by looking at the text of the program§0§—§1§locals are §2§not§3§ late bound. Any processing work we do in the compiler is work we §4§don’t§5§ have to do at runtime, so our implementation of local variables will lean heavily on the compiler.",
+      "translation": "幸运的是，词法作用域来帮助我们。顾名思义，词法作用域意味着我们只需查看程序的文本就可以解析局部变量§0§——§1§局部变量 §2§不是§3§后期绑定。我们在编译器中执行的任何处理工作都§4§不§5§需要在运行时执行，因此我们局部变量的实现将严重依赖于编译器。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§§1§Representing Local Variables§2§",
+      "translation": "§0§§1§表示局部变量§2§",
+      "placeholders": [
+        "<a href=\"#representing-local-variables\" id=\"representing-local-variables\">",
+        "<small>22&#8202;.&#8202;1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "The nice thing about hacking on a programming language in modern times is there’s a long lineage of other languages to learn from. So how do C and Java manage their local variables? Why, on the stack, of course! They typically use the native stack mechanisms supported by the chip and OS. That’s a little too low level for us, but inside the virtual world of clox, we have our own stack we can use.",
+      "translation": "如今开发编程语言的一大好处，是有悠久的语言发展历史可供借鉴。C 和 Java 如何管理局部变量？当然是放在栈上！它们通常使用芯片和操作系统支持的原生栈机制。这对我们而言有点太底层，但在 clox 的虚拟世界里，也有自己的栈可用。",
+      "placeholders": []
+    },
+    {
+      "source": "Right now, we only use it for holding on to §0§temporaries§1§§2§—§3§short-lived blobs of data that we need to remember while computing an expression. As long as we don’t get in the way of those, we can stuff our local variables onto the stack too. This is great for performance. Allocating space for a new local requires only incrementing the §4§ pointer, and freeing is likewise a decrement. Accessing a variable from a known stack slot is an indexed array lookup.",
+      "translation": "目前，我们仅使用它来保存计算表达式时需要记住的§0§临时数据§1§§2§——§3§短暂的数据块。只要我们不妨碍这些，我们也可以将局部变量塞到栈上。这对于性能来说非常有用。为新的局部分配空间只需要增加 §4§ 指针，释放同样是减少。从已知的栈槽访问变量是索引数组查找。",
+      "placeholders": [
+        "<strong>",
+        "</strong>",
+        "<span class=\"em\">",
+        "</span>",
+        "<code>stackTop</code>"
+      ]
+    },
+    {
+      "source": "We do need to be careful, though. The VM expects the stack to behave like, well, a stack. We have to be OK with allocating new locals only on the top of the stack, and we have to accept that we can discard a local only when nothing is above it on the stack. Also, we need to make sure temporaries don’t interfere.",
+      "translation": "不过，还是要小心。虚拟机要求栈就像一个真正的栈：新的局部变量只能分配在栈顶；只有变量上方已经没有其他内容时，才可以丢弃它。此外，还必须保证临时值不会干扰局部变量。",
+      "placeholders": []
+    },
+    {
+      "source": "Conveniently, the design of Lox is in §0§harmony§1§ with these constraints. New locals are always created by declaration statements. Statements don’t nest inside expressions, so there are never any temporaries on the stack when a statement begins executing. Blocks are strictly nested. When a block ends, it always takes the innermost, most recently declared locals with it. Since those are also the locals that came into scope last, they should be on top of the stack where we need them.",
+      "translation": "恰好，Lox 的设计与这些约束§0§协调一致§1§。新的局部变量总是由声明语句创建。语句不会嵌套在表达式中，因此语句开始执行时，栈上不会有临时值。代码块严格嵌套，一个代码块结束时，会一并清除最内层、最近声明的局部变量。它们也是最后进入作用域的变量，因此恰好位于栈顶。",
+      "placeholders": [
+        "<span name=\"harmony\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "This alignment obviously isn’t coincidental. I designed Lox to be amenable to single-pass compilation to stack-based bytecode. But I didn’t have to tweak the language too much to fit in those restrictions. Most of its design should feel pretty natural.",
+      "translation": "这种排列显然不是巧合。我设计的 Lox 适合单遍编译到基于栈的字节码。但我不必对语言进行太多调整来适应这些限制。它的大部分设计应该感觉很自然。",
+      "placeholders": []
+    },
+    {
+      "source": "This is in large part because the history of languages is deeply tied to single-pass compilation and§0§—§1§to a lesser degree§2§—§3§stack-based architectures. Lox’s block scoping follows a tradition stretching back to BCPL. As programmers, our intuition of what’s “normal” in a language is informed even today by the hardware limitations of yesteryear.",
+      "translation": "这在很大程度上是因为语言的历史与单遍编译和§0§——§1§在较小程度上§2§——§3§基于栈的架构密切相关。 Lox 的块作用域遵循可以追溯到 BCPL 的传统。作为程序员，即使在今天，我们对语言中“正常”的直觉仍然受到过去硬件限制的影响。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Step through this example program and watch how the local variables come in and go out of scope:",
+      "translation": "单步执行此示例程序并观察局部变量如何进入和退出作用域：",
+      "placeholders": []
+    },
+    {
+      "source": "See how they fit a stack perfectly? It seems that the stack will work for storing locals at runtime. But we can go further than that. Not only do we know §0§that§1§ they will be on the stack, but we can even pin down precisely §2§where§3§ they will be on the stack. Since the compiler knows exactly which local variables are in scope at any point in time, it can effectively simulate the stack during compilation and note §4§where§5§ in the stack each variable lives.",
+      "translation": "看到它们如何恰好符合栈的规则了吗？看来，运行时可以用栈保存局部变量。但我们还能更进一步：不只知道它们§0§会§1§在栈上，甚至能精确确定它们在栈上的§2§位置§3§。编译器在任何时刻都知道哪些局部变量处于作用域中，因此可以在编译时模拟栈，记录每个变量在栈上的§4§位置§5§。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>",
+        "<span name=\"fn\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "We’ll take advantage of this by using these stack offsets as operands for the bytecode instructions that read and store local variables. This makes working with locals deliciously fast§0§—§1§as simple as indexing into an array.",
+      "translation": "我们将利用这一点，将这些栈偏移量用作读取和存储局部变量的字节码指令的操作数。这使得使用局部变量变得非常快§0§——§1§就像索引到数组一样简单。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "In this chapter, locals start at the bottom of the VM’s stack array and are indexed from there. When we add §0§functions§1§, that scheme gets a little more complex. Each function needs its own region of the stack for its parameters and local variables. But, as we’ll see, that doesn’t add as much complexity as you might expect.",
+      "translation": "在本章中，局部变量从 VM 的栈数组的底部开始，并从那里开始索引。当我们添加 §0§函数§1§ 时，该方案变得更加复杂。每个函数的形参和局部变量都需要自己的栈区域。但是，正如我们将看到的，这并没有像你预期的那样增加复杂性。",
+      "placeholders": [
+        "<a href=\"calls-and-functions.html\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "There’s a lot of state we need to track in the compiler to make this whole thing go, so let’s get started there. In jlox, we used a linked chain of “environment” HashMaps to track which local variables were currently in scope. That’s sort of the classic, schoolbook way of representing lexical scope. For clox, as usual, we’re going a little closer to the metal. All of the state lives in a new struct.",
+      "translation": "为了实现这些机制，编译器需要跟踪很多状态，先从这里开始。在 jlox 中，我们用链接起来的“环境”HashMap 跟踪当前作用域中的局部变量。这是表示词法作用域的经典教科书做法。clox 则像往常一样，更贴近底层。所有状态都存放在一个新结构体中。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ add after struct §3§ParseRule§4§",
+      "translation": "§0§compiler.c§1§ §2§ 在结构体 §3§ParseRule§4§ 之后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, add after struct §2§ParseRule§3§",
+      "translation": "§0§compiler.c§1§，添加在 struct §2§ParseRule§3§ 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "We have a simple, flat array of all locals that are in scope during each point in the compilation process. They are §0§ordered§1§ in the array in the order that their declarations appear in the code. Since the instruction operand we’ll use to encode a local is a single byte, our VM has a hard limit on the number of locals that can be in scope at once. That means we can also give the locals array a fixed size.",
+      "translation": "我们有一个简单、扁平的数组，其中包含编译过程中每个点中作用域中的所有局部变量。它们按照其声明在代码中出现的顺序在数组中§0§排序§1§。由于我们将用来编码局部变量的指令操作数是单个字节，因此我们的 VM 对作用域中可以同时存在的局部变量的数量有硬性限制。这意味着我们也可以给局部变量数组一个固定的大小。",
+      "placeholders": [
+        "<span name=\"order\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "We’re writing a single-pass compiler, so it’s not like we have §0§too§1§ many other options for how to order them in the array.",
+      "translation": "我们编写的是单遍编译器，因此，对于变量在数组中的排列顺序，也没有§0§太§1§多其他选择。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§common.h§1§",
+      "translation": "§0§common.h§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§common.h§1§",
+      "translation": "§0§common.h§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Back in the Compiler struct, the §0§ field tracks how many locals are in scope§1§—§2§how many of those array slots are in use. We also track the “scope depth”. This is the number of blocks surrounding the current bit of code we’re compiling.",
+      "translation": "回到 Compiler 结构体，§0§ 字段记录当前作用域内有多少局部变量§1§——§2§也就是数组中有多少槽位正在使用。我们还记录“作用域深度”，即正在编译的代码外面包围着多少层代码块。",
+      "placeholders": [
+        "<code>localCount</code>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Our Java interpreter used a chain of maps to keep each block’s variables separate from other blocks’. This time, we’ll simply number variables with the level of nesting where they appear. Zero is the global scope, one is the first top-level block, two is inside that, you get the idea. We use this to track which block each local belongs to so that we know which locals to discard when a block ends.",
+      "translation": "我们的 Java 解释器使用一系列映射来保持每个块的变量与其他块的变量分开。这次，我们将简单地根据变量出现的嵌套级别对变量进行编号。零是全局作用域，一个是第一个顶级块，两个在里面，你明白了。我们用它来跟踪每个局部变量属于哪个块，以便我们知道当块结束时要丢弃哪个局部变量。",
+      "placeholders": []
+    },
+    {
+      "source": "Each local in the array is one of these:",
+      "translation": "数组中的每个局部变量都是以下之一：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ add after struct §3§ParseRule§4§",
+      "translation": "§0§compiler.c§1§ §2§ 在结构体 §3§ParseRule§4§ 之后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, add after struct §2§ParseRule§3§",
+      "translation": "§0§compiler.c§1§，添加在 struct §2§ParseRule§3§ 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "We store the name of the variable. When we’re resolving an identifier, we compare the identifier’s lexeme with each local’s name to find a match. It’s pretty hard to resolve a variable if you don’t know its name. The §0§ field records the scope depth of the block where the local variable was declared. That’s all the state we need for now.",
+      "translation": "我们存储变量的名称。当我们解析标识符时，我们将标识符的词素与每个局部变量的名称进行比较以找到匹配项。如果你不知道变量的名称，则很难解析它。 §0§ 字段记录声明局部变量的块的作用域深度。这就是我们现在需要的全部状态。",
+      "placeholders": [
+        "<code>depth</code>"
+      ]
+    },
+    {
+      "source": "This is a very different representation from what we had in jlox, but it still lets us answer all of the same questions our compiler needs to ask of the lexical environment. The next step is figuring out how the compiler §0§gets§1§ at this state. If we were §2§principled§3§ engineers, we’d give each function in the front end a parameter that accepts a pointer to a Compiler. We’d create a Compiler at the beginning and carefully thread it through each function call§4§ . . . §5§but that would mean a lot of boring changes to the code we already wrote, so here’s a global variable instead:",
+      "translation": "这种表示与 jlox 很不同，但仍能回答编译器需要向词法环境提出的同样的问题。接下来，要弄清楚编译器怎样§0§访问§1§这些状态。如果我们是§2§讲原则的§3§工程师，就会给前端的每个函数增加一个形参，接收 Compiler 指针；先创建 Compiler，再通过每次函数调用，小心地把它一路传下去§4§……§5§但这会让已写好的代码多出许多枯燥修改，所以这里改用一个全局变量：",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<span name=\"thread\">",
+        "</span>",
+        "<span class=\"ellipse\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "In particular, if we ever want to use our compiler in a multi-threaded application, possibly with multiple compilers running in parallel, then using a global variable is a §0§bad§1§ idea.",
+      "translation": "特别是，如果我们想在多线程应用程序中使用编译器，并且可能有多个编译器并行运行，那么使用全局变量是一个§0§坏§1§主意。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ add after variable §3§parser§4§",
+      "translation": "§0§compiler.c§1§ §2§在变量§3§parser§4§后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, add after variable §2§parser§3§",
+      "translation": "§0§compiler.c§1§，在变量 §2§parser§3§ 之后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Here’s a little function to initialize the compiler:",
+      "translation": "这里有一些函数来初始化编译器：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ add after §3§emitConstant§4§()",
+      "translation": "§0§compiler.c§1§ §2§在§3§emitConstant§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, add after §2§emitConstant§3§()",
+      "translation": "§0§compiler.c§1§，添加在 §2§emitConstant§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "When we first start up the VM, we call it to get everything into a clean state.",
+      "translation": "当我们第一次启动 VM 时，我们调用它来让一切进入干净状态。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ in §3§compile§4§()",
+      "translation": "§0§compiler.c§1§ §2§ 在 §3§compile§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, in §2§compile§3§()",
+      "translation": "§0§compiler.c§1§，在 §2§compile§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Our compiler has the data it needs, but not the operations on that data. There’s no way to create and destroy scopes, or add and resolve variables. We’ll add those as we need them. First, let’s start building some language features.",
+      "translation": "我们的编译器有它需要的数据，但没有对该数据的操作。无法创建和销毁作用域，或添加和解析变量。我们将根据需要添加它们。首先，让我们开始构建一些语言功能。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§Block Statements§2§",
+      "translation": "§0§§1§块语句§2§",
+      "placeholders": [
+        "<a href=\"#block-statements\" id=\"block-statements\">",
+        "<small>22&#8202;.&#8202;2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Before we can have any local variables, we need some local scopes. These come from two things: function bodies and §0§blocks§1§. Functions are a big chunk of work that we’ll tackle in §2§a later chapter§3§, so for now we’re only going to do blocks. As usual, we start with the syntax. The new grammar we’ll introduce is:",
+      "translation": "引入局部变量之前，先要有局部作用域。它们来自函数体和§0§代码块§1§。函数是一大项工作，会在§2§后面的章节§3§处理，因此现在只实现代码块。照例先从语法开始，新文法如下：",
+      "placeholders": [
+        "<span name=\"block\">",
+        "</span>",
+        "<a href=\"calls-and-functions.html\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "When you think about it, “block” is a weird name. Used metaphorically, “block” usually means a small indivisible unit, but for some reason, the Algol 60 committee decided to use it to refer to a §0§compound§1§ structure§2§—§3§a series of statements. It could be worse, I suppose. Algol 58 called §4§ and §5§ “statement parentheses”.",
+      "translation": "当你仔细想想，“块”是一个奇怪的名字。隐喻地讲，“块”通常意味着一个不可分割的小单元，但出于某种原因，Algol 60 委员会决定用它来指代§0§复合§1§结构§2§——§3§一系列语句。我想情况可能会更糟。 Algol 58 称为 §4§ 和 §5§“语句括号”。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<span class=\"em\">",
+        "</span>",
+        "<code>begin</code>",
+        "<code>end</code>"
+      ]
+    },
+    {
+      "source": "Blocks are a kind of statement, so the rule for them goes in the §0§ production. The corresponding code to compile one looks like this:",
+      "translation": "块是一种语句，因此它们的规则适用于 §0§ 产生式。相应的编译代码如下所示：",
+      "placeholders": [
+        "<code>statement</code>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ in §3§statement§4§()",
+      "translation": "§0§compiler.c§1§ §2§ 在 §3§statement§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, in §2§statement§3§()",
+      "translation": "§0§compiler.c§1§，在 §2§statement§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "After §0§parsing§1§ the initial curly brace, we use this helper function to compile the rest of the block:",
+      "translation": "在 §0§语法分析§1§ 初始大括号之后，我们使用这个辅助函数来编译块的其余部分：",
+      "placeholders": [
+        "<span name=\"helper\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "This function will come in handy later for compiling function bodies.",
+      "translation": "这个函数稍后会在编译函数主体时派上用场。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ add after §3§expression§4§()",
+      "translation": "§0§compiler.c§1§ §2§在§3§expression§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, add after §2§expression§3§()",
+      "translation": "§0§compiler.c§1§，添加在 §2§expression§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "It keeps parsing declarations and statements until it hits the closing brace. As we do with any loop in the parser, we also check for the end of the token stream. This way, if there’s a malformed program with a missing closing curly, the compiler doesn’t get stuck in a loop.",
+      "translation": "它持续分析声明和语句，直到遇到右花括号。和语法分析器中的所有循环一样，也要检查是否已到词法单元流的末尾。这样，即使程序格式错误、缺少右花括号，编译器也不会陷入死循环。",
+      "placeholders": []
+    },
+    {
+      "source": "Executing a block simply means executing the statements it contains, one after the other, so there isn’t much to compiling them. The semantically interesting thing blocks do is create scopes. Before we compile the body of a block, we call this function to enter a new local scope:",
+      "translation": "执行代码块，就是依次执行其中的语句，因此编译并不复杂。代码块在语义上的重要作用是创建作用域。编译代码块主体之前，先调用下面这个函数，进入新的局部作用域：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ add after §3§endCompiler§4§()",
+      "translation": "§0§compiler.c§1§ §2§在§3§endCompiler§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, add after §2§endCompiler§3§()",
+      "translation": "§0§compiler.c§1§，添加在 §2§endCompiler§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "In order to “create” a scope, all we do is increment the current depth. This is certainly much faster than jlox, which allocated an entire new HashMap for each one. Given §0§, you can probably guess what §1§ does.",
+      "translation": "“创建”作用域时，只需递增当前深度。这显然比 jlox 快得多，后者会为每个作用域分配一整张新的 HashMap。看过 §0§ 后，你大概能猜到 §1§ 做什么。",
+      "placeholders": [
+        "<code>beginScope()</code>",
+        "<code>endScope()</code>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ add after §3§beginScope§4§()",
+      "translation": "§0§compiler.c§1§ §2§在§3§beginScope§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, add after §2§beginScope§3§()",
+      "translation": "§0§compiler.c§1§，添加在 §2§beginScope§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "That’s it for blocks and scopes§0§—§1§more or less§2§—§3§so we’re ready to stuff some variables into them.",
+      "translation": "这就是块和作用域§0§——§1§或多或少§2§——§3§所以我们准备好向其中填充一些变量。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "§0§§1§Declaring Local Variables§2§",
+      "translation": "§0§§1§声明局部变量§2§",
+      "placeholders": [
+        "<a href=\"#declaring-local-variables\" id=\"declaring-local-variables\">",
+        "<small>22&#8202;.&#8202;3</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Usually we start with parsing here, but our compiler already supports parsing and compiling variable declarations. We’ve got §0§ statements, identifier expressions and assignment in there now. It’s just that the compiler assumes all variables are global. So we don’t need any new parsing support, we just need to hook up the new scoping semantics to the existing code.",
+      "translation": "通常我们这里都是从语法分析开始，但是我们的编译器已经支持语法分析以及编译变量声明。我们现在有 §0§ 语句、标识符表达式和赋值。只是编译器假设所有变量都是全局。因此，我们不需要任何新的语法分析支持，只需将新的作用域语义连接到现有代码即可。",
+      "placeholders": [
+        "<code>var</code>"
+      ]
+    },
+    {
+      "source": "Variable declaration parsing begins in §0§ and relies on a couple of other functions. First, §1§ consumes the identifier token for the variable name, adds its lexeme to the chunk’s constant table as a string, and then returns the constant table index where it was added. Then, after §2§ compiles the initializer, it calls §3§ to emit the bytecode for storing the variable’s value in the global variable hash table.",
+      "translation": "变量声明语法分析从 §0§ 开始，并依赖于其他几个函数。首先，§1§ 使用标识符词法单元作为变量名，将其词素作为字符串添加到字节码块的常量表中，然后返回添加位置的常量表索引。然后，§2§ 编译初始化器后，它调用 §3§ 发出字节码，用于将变量的值存储在全局变量哈希表中。",
+      "placeholders": [
+        "<code>varDeclaration()</code>",
+        "<code>parseVariable()</code>",
+        "<code>varDeclaration()</code>",
+        "<code>defineVariable()</code>"
+      ]
+    },
+    {
+      "source": "Both of those helpers need a few changes to support local variables. In §0§, we add:",
+      "translation": "这两个助手都需要进行一些更改才能支持局部变量。在 §0§ 中，我们添加：",
+      "placeholders": [
+        "<code>parseVariable()</code>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ in §3§parseVariable§4§()",
+      "translation": "§0§compiler.c§1§ §2§ 在 §3§parseVariable§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, in §2§parseVariable§3§()",
+      "translation": "§0§compiler.c§1§，在 §2§parseVariable§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "First, we “declare” the variable. I’ll get to what that means in a second. After that, we exit the function if we’re in a local scope. At runtime, locals aren’t looked up by name. There’s no need to stuff the variable’s name into the constant table, so if the declaration is inside a local scope, we return a dummy table index instead.",
+      "translation": "首先，我们“声明”变量。我稍后会明白这意味着什么。之后，如果我们处于局部作用域中，则退出函数。在运行时，不会按名称查找局部变量。不需要将变量的名称填充到常量表中，因此如果声明位于局部作用域内，我们将返回一个虚拟表索引。",
+      "placeholders": []
+    },
+    {
+      "source": "Over in §0§, we need to emit the code to store a local variable if we’re in a local scope. It looks like this:",
+      "translation": "在 §0§ 中，如果我们位于局部作用域中，我们需要发出代码来存储局部变量。它看起来像这样：",
+      "placeholders": [
+        "<code>defineVariable()</code>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ in §3§defineVariable§4§()",
+      "translation": "§0§compiler.c§1§ §2§ 在 §3§defineVariable§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, in §2§defineVariable§3§()",
+      "translation": "§0§compiler.c§1§，在 §2§defineVariable§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Wait, what? Yup. That’s it. There is no code to create a local variable at runtime. Think about what state the VM is in. It has already executed the code for the variable’s initializer (or the implicit §0§ if the user omitted an initializer), and that value is sitting right on top of the stack as the only remaining temporary. We also know that new locals are allocated at the top of the stack§1§ . . . §2§right where that value already is. Thus, there’s nothing to do. The temporary simply §3§becomes§4§ the local variable. It doesn’t get much more efficient than that.",
+      "translation": "等等，什么？没错，就是这样。在运行时创建局部变量，不需要任何代码。想一想此时虚拟机的状态：它已经执行了变量初始化器的代码（如果用户省略了初始化器，则是隐式的 §0§），所得的值作为唯一剩下的临时值，就在栈顶。我们也知道，新的局部变量会分配在栈顶§1§……§2§恰好就是那个值已经所在的位置。因此，无须再做任何事情。这个临时值直接§3§成为§4§局部变量。几乎没有比这更高效的做法了。",
+      "placeholders": [
+        "<code>nil</code>",
+        "<span class=\"ellipse\">",
+        "</span>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The code on the left compiles to the sequence of instructions on the right.",
+      "translation": "左侧的代码编译为右侧的指令序列。",
+      "placeholders": []
+    },
+    {
+      "source": "OK, so what’s “declaring” about? Here’s what that does:",
+      "translation": "OK，那么“声明”是什么呢？这是它的作用：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ add after §3§identifierConstant§4§()",
+      "translation": "§0§compiler.c§1§ §2§在§3§identifierConstant§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, add after §2§identifierConstant§3§()",
+      "translation": "§0§compiler.c§1§，添加在 §2§identifierConstant§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "This is the point where the compiler records the existence of the variable. We only do this for locals, so if we’re in the top-level global scope, we just bail out. Because global variables are late bound, the compiler doesn’t keep track of which declarations for them it has seen.",
+      "translation": "这是编译器记录变量存在的点。我们只对局部变量这样做，所以如果我们处于顶级全局作用域中，我们就退出。因为全局变量是后期绑定的，所以编译器不会跟踪它已经看到的它们的声明。",
+      "placeholders": []
+    },
+    {
+      "source": "But for local variables, the compiler does need to remember that the variable exists. That’s what declaring it does§0§—§1§it adds it to the compiler’s list of variables in the current scope. We implement that using another new function.",
+      "translation": "但对于局部变量来说，编译器确实需要记住该变量存在。这就是声明它的作用§0§——§1§它将其添加到当前作用域中的编译器变量列表中。我们使用另一个新的函数来实现这一点。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ add after §3§identifierConstant§4§()",
+      "translation": "§0§compiler.c§1§ §2§在§3§identifierConstant§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, add after §2§identifierConstant§3§()",
+      "translation": "§0§compiler.c§1§，添加在 §2§identifierConstant§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "This initializes the next available Local in the compiler’s array of variables. It stores the variable’s §0§name§1§ and the depth of the scope that owns the variable.",
+      "translation": "这会初始化变量编译器的数组中的下一个可用的 Local。它存储变量的§0§名称§1§以及拥有该变量的作用域的深度。",
+      "placeholders": [
+        "<span name=\"lexeme\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Worried about the lifetime of the string for the variable’s name? The Local directly stores a copy of the Token struct for the identifier. Tokens store a pointer to the first character of their lexeme and the lexeme’s length. That pointer points into the original source string for the script or REPL entry being compiled.",
+      "translation": "担心变量名称字符串的生命周期吗？ 局部变量直接存储标识符的 Token 结构的副本。 词法单元将指针存储到其词素的第一个字符和词素的长度。该指针指向正在编译的脚本或 REPL 条目的原始源字符串。",
+      "placeholders": []
+    },
+    {
+      "source": "As long as that string stays around during the entire compilation process§0§—§1§which it must since, you know, we’re compiling it§2§—§3§then all of the tokens pointing into it are fine.",
+      "translation": "只要该字符串在整个编译过程中一直存在§0§——§1§它必须存在，因为我们正在编译它§2§——§3§那么所有指向它的词法单元都没有问题。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Our implementation is fine for a correct Lox program, but what about invalid code? Let’s aim to be robust. The first error to handle is not really the user’s fault, but more a limitation of the VM. The instructions to work with local variables refer to them by slot index. That index is stored in a single-byte operand, which means the VM only supports up to 256 local variables in scope at one time.",
+      "translation": "对于正确的 Lox 程序，这个实现没有问题；但无效代码怎么办？我们要尽量让它健壮。第一个错误并不真正是用户的错，而是虚拟机自身的限制。操作局部变量的指令使用栈槽索引引用变量，而索引存放在一个字节的操作数里。因此，虚拟机在同一时刻只能支持作用域中最多 256 个局部变量。",
+      "placeholders": []
+    },
+    {
+      "source": "If we try to go over that, not only could we not refer to them at runtime, but the compiler would overwrite its own locals array, too. Let’s prevent that.",
+      "translation": "如果试图超过这个上限，不仅运行时无法引用这些变量，编译器还会越界写入自己的 locals 数组。我们要防止这种情况发生。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ in §3§addLocal§4§()",
+      "translation": "§0§compiler.c§1§ §2§ 在 §3§addLocal§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, in §2§addLocal§3§()",
+      "translation": "§0§compiler.c§1§，在 §2§addLocal§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The next case is trickier. Consider:",
+      "translation": "下一个案例比较棘手。考虑：",
+      "placeholders": []
+    },
+    {
+      "source": "At the top level, Lox allows redeclaring a variable with the same name as a previous declaration because that’s useful for the REPL. But inside a local scope, that’s a pretty §0§weird§1§ thing to do. It’s likely to be a mistake, and many languages, including our own Lox, enshrine that assumption by making this an error.",
+      "translation": "在顶层，Lox 允许重新声明与先前声明同名的变量，因为这对于 REPL 很有用。但在局部作用域内部，这是一件非常§0§奇怪§1§的事情。这很可能是一个错误，许多语言，包括我们自己的 Lox，都通过将其设为错误来体现这一假设。",
+      "placeholders": [
+        "<span name=\"rust\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Interestingly, the Rust programming language §0§does§1§ allow this, and idiomatic code relies on it.",
+      "translation": "有趣的是，Rust 编程语言§0§确实§1§允许这样做，并且惯用代码依赖于它。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Note that the above program is different from this one:",
+      "translation": "请注意，上面的程序与这个程序不同：",
+      "placeholders": []
+    },
+    {
+      "source": "It’s OK to have two variables with the same name in §0§different§1§ scopes, even when the scopes overlap such that both are visible at the same time. That’s shadowing, and Lox does allow that. It’s only an error to have two variables with the same name in the §2§same§3§ local scope.",
+      "translation": "OK 在§0§不同§1§ 作用域中有两个同名变量，即使作用域重叠以致两者同时可见。这就是遮蔽，而 Lox 确实允许这样做。 §2§相同§3§ 局部作用域中存在两个同名变量只是一个错误。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "We detect that error like so:",
+      "translation": "我们像这样检测到该错误：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ in §3§declareVariable§4§()",
+      "translation": "§0§compiler.c§1§ §2§ 在 §3§declareVariable§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, in §2§declareVariable§3§()",
+      "translation": "§0§compiler.c§1§，在 §2§declareVariable§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Don’t worry about that odd §0§ part yet. We’ll get to what that’s about later.",
+      "translation": "暂时不用担心那个奇怪的 §0§ 部分。我们稍后会讨论它的内容。",
+      "placeholders": [
+        "<code>depth != -1</code>"
+      ]
+    },
+    {
+      "source": "Local variables are appended to the array when they’re declared, which means the current scope is always at the end of the array. When we declare a new variable, we start at the end and work backward, looking for an existing variable with the same name. If we find one in the current scope, we report the error. Otherwise, if we reach the beginning of the array or a variable owned by another scope, then we know we’ve checked all of the existing variables in the scope.",
+      "translation": "局部变量在声明时附加到数组后面，这意味着当前的作用域始终位于数组的末尾。当我们声明一个新变量时，我们从末尾开始向后工作，寻找具有相同名称的现有变量。如果我们在当前的作用域中找到一个，我们会报告错误。否则，如果我们到达数组的开头或另一个作用域拥有的变量，那么我们就知道我们已经检查了作用域中的所有现有变量。",
+      "placeholders": []
+    },
+    {
+      "source": "To see if two identifiers are the same, we use this:",
+      "translation": "要判断两个标识符是否相同，使用下面这个函数：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ add after §3§identifierConstant§4§()",
+      "translation": "§0§compiler.c§1§ §2§在§3§identifierConstant§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, add after §2§identifierConstant§3§()",
+      "translation": "§0§compiler.c§1§，添加在 §2§identifierConstant§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Since we know the lengths of both lexemes, we check that first. That will fail quickly for many non-equal strings. If the §0§lengths§1§ are the same, we check the characters using §2§. To get to §3§, we need an include.",
+      "translation": "由于我们知道词素的长度，因此我们首先检查它。对于许多不相等的字符串来说，这很快就会失败。如果§0§长度§1§相同，我们使用 §2§ 检查字符。要访问 §3§，我们需要包含。",
+      "placeholders": [
+        "<span name=\"hash\">",
+        "</span>",
+        "<code>memcmp()</code>",
+        "<code>memcmp()</code>"
+      ]
+    },
+    {
+      "source": "It would be a nice little optimization if we could check their hashes, but tokens aren’t full LoxStrings, so we haven’t calculated their hashes yet.",
+      "translation": "如果我们可以检查它们的哈希值，那将是一个很好的小优化，但是词法单元不是完整的 LoxStrings，所以我们还没有计算它们的哈希值。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§compiler.c§1§",
+      "translation": "§0§compiler.c§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§",
+      "translation": "§0§compiler.c§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "With this, we’re able to bring variables into being. But, like ghosts, they linger on beyond the scope where they are declared. When a block ends, we need to put them to rest.",
+      "translation": "有了这个，我们就能够产生变量。但是，就像幽灵一样，它们在声明它们的作用域之外徘徊。当一个区块结束时，我们需要让它们休息。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ in §3§endScope§4§()",
+      "translation": "§0§compiler.c§1§ §2§ 在 §3§endScope§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, in §2§endScope§3§()",
+      "translation": "§0§compiler.c§1§，在 §2§endScope§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "When we pop a scope, we walk backward through the local array looking for any variables declared at the scope depth we just left. We discard them by simply decrementing the length of the array.",
+      "translation": "当我们弹出作用域时，我们向后遍历局部数组，查找在我们刚刚离开的作用域深度声明的任何变量。我们通过简单地减少数组的长度来丢弃它们。",
+      "placeholders": []
+    },
+    {
+      "source": "There is a runtime component to this too. Local variables occupy slots on the stack. When a local variable goes out of scope, that slot is no longer needed and should be freed. So, for each variable that we discard, we also emit an §0§ §1§instruction§2§ to pop it from the stack.",
+      "translation": "这也有一个运行时组件。 局部变量占用栈上的插槽。当局部变量超出作用域时，不再需要该插槽，应将其释放。因此，对于我们丢弃的每个变量，我们还发出一条 §0§ §1§指令§2§，将其从栈中弹出。",
+      "placeholders": [
+        "<code>OP_POP</code>",
+        "<span name=\"pop\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "When multiple local variables go out of scope at once, you get a series of §0§ instructions that get interpreted one at a time. A simple optimization you could add to your Lox implementation is a specialized §1§ instruction that takes an operand for the number of slots to pop and pops them all at once.",
+      "translation": "多个局部变量同时离开作用域时，会产生一串 §0§ 指令，每次执行一条。一项简单的优化，是添加专用的 §1§ 指令，用操作数指定要弹出的槽位个数，一次性弹出全部槽位。",
+      "placeholders": [
+        "<code>OP_POP</code>",
+        "<code>OP_POPN</code>"
+      ]
+    },
+    {
+      "source": "§0§§1§Using Locals§2§",
+      "translation": "§0§§1§使用局部变量§2§",
+      "placeholders": [
+        "<a href=\"#using-locals\" id=\"using-locals\">",
+        "<small>22&#8202;.&#8202;4</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "We can now compile and execute local variable declarations. At runtime, their values are sitting where they should be on the stack. Let’s start using them. We’ll do both variable access and assignment at the same time since they touch the same functions in the compiler.",
+      "translation": "我们现在可以编译并执行局部变量声明。在运行时，它们的值位于栈上应有的位置。让我们开始使用它们。我们将同时进行变量访问和赋值，因为它们触及编译器中的相同函数。",
+      "placeholders": []
+    },
+    {
+      "source": "We already have code for getting and setting global variables, and§0§—§1§like good little software engineers§2§—§3§we want to reuse as much of that existing code as we can. Something like this:",
+      "translation": "我们已经有了用于获取和设置全局变量的代码，并且§0§——§1§就像优秀的小软件工程师§2§——§3§我们希望尽可能多地重用现有代码。像这样的东西：",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ in §3§namedVariable§4§()§5§ replace 1 line",
+      "translation": "§0§compiler.c§1§§2§中的§3§namedVariable§4§()§5§替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, in §2§namedVariable§3§(), replace 1 line",
+      "translation": "§0§compiler.c§1§，在§2§namedVariable§3§()中，替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Instead of hardcoding the bytecode instructions emitted for variable access and assignment, we use a couple of C variables. First, we try to find a local variable with the given name. If we find one, we use the instructions for working with locals. Otherwise, we assume it’s a global variable and use the existing bytecode instructions for globals.",
+      "translation": "我们用几个 C 变量来选择指令，不再把变量访问和赋值要生成的字节码指令写死。首先尝试查找具有给定名称的局部变量。找到后，就使用操作局部变量的指令；否则，假定它是全局变量，使用已有的全局变量字节码指令。",
+      "placeholders": []
+    },
+    {
+      "source": "A little further down, we use those variables to emit the right instructions. For assignment:",
+      "translation": "再往下看，我们使用这些变量来发出正确的指令。对于赋值：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ in §3§namedVariable§4§()§5§ replace 1 line",
+      "translation": "§0§compiler.c§1§§2§中的§3§namedVariable§4§()§5§替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, in §2§namedVariable§3§(), replace 1 line",
+      "translation": "§0§compiler.c§1§，在§2§namedVariable§3§()中，替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "And for access:",
+      "translation": "对于访问：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ in §3§namedVariable§4§()§5§ replace 1 line",
+      "translation": "§0§compiler.c§1§§2§中的§3§namedVariable§4§()§5§替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, in §2§namedVariable§3§(), replace 1 line",
+      "translation": "§0§compiler.c§1§，在§2§namedVariable§3§()中，替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The real heart of this chapter, the part where we resolve a local variable, is here:",
+      "translation": "本章的真正核心，即我们解析局部变量的部分，在这里：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ add after §3§identifiersEqual§4§()",
+      "translation": "§0§compiler.c§1§ §2§在§3§identifiersEqual§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, add after §2§identifiersEqual§3§()",
+      "translation": "§0§compiler.c§1§，添加在 §2§identifiersEqual§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "For all that, it’s straightforward. We walk the list of locals that are currently in scope. If one has the same name as the identifier token, the identifier must refer to that variable. We’ve found it! We walk the array backward so that we find the §0§last§1§ declared variable with the identifier. That ensures that inner local variables correctly shadow locals with the same name in surrounding scopes.",
+      "translation": "尽管如此，这很简单。我们遍历当前位于作用域中的局部变量列表。如果与标识符词法单元同名，则标识符必须引用该变量。我们找到了！我们向后遍历数组，以便找到使用标识符声明的§0§最后§1§变量。这确保内部局部变量正确地遮蔽周围作用域中具有相同名称的局部变量。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "At runtime, we load and store locals using the stack slot index, so that’s what the compiler needs to calculate after it resolves the variable. Whenever a variable is declared, we append it to the locals array in Compiler. That means the first local variable is at index zero, the next one is at index one, and so on. In other words, the locals array in the compiler has the §0§exact§1§ same layout as the VM’s stack will have at runtime. The variable’s index in the locals array is the same as its stack slot. How convenient!",
+      "translation": "运行时通过栈槽索引读写局部变量，所以编译器解析变量后，需要计算的就是这个索引。每声明一个变量，我们都会把它追加到 Compiler 的局部变量数组中。第一个变量的索引为零，第二个为一，依此类推。也就是说，编译器的局部变量数组，与虚拟机运行时的栈布局§0§完全§1§相同。变量在数组中的索引，也就是它的栈槽索引。真方便！",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "If we make it through the whole array without finding a variable with the given name, it must not be a local. In that case, we return §0§ to signal that it wasn’t found and should be assumed to be a global variable instead.",
+      "translation": "如果我们遍历整个数组而没有找到具有给定名称的变量，则它一定不是局部变量。在这种情况下，我们返回 §0§ 来表示它没有找到，并且应该假设为全局变量。",
+      "placeholders": [
+        "<code>-1</code>"
+      ]
+    },
+    {
+      "source": "§0§§1§Interpreting local variables§2§",
+      "translation": "§0§§1§解释执行局部变量§2§",
+      "placeholders": [
+        "<a href=\"#interpreting-local-variables\" id=\"interpreting-local-variables\">",
+        "<small>22&#8202;.&#8202;4&#8202;.&#8202;1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Our compiler is emitting two new instructions, so let’s get them working. First is loading a local variable:",
+      "translation": "我们的编译器正在发出两条新指令，所以让我们让它们工作吧。首先是加载局部变量：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§chunk.h§1§§2§ in enum §3§OpCode§4§",
+      "translation": "§0§chunk.h§1§ §2§ 枚举 §3§OpCode§4§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§chunk.h§1§, in enum §2§OpCode§3§",
+      "translation": "§0§chunk.h§1§，枚举 §2§OpCode§3§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "And its implementation:",
+      "translation": "及其实现：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§vm.c§1§§2§ in §3§run§4§()",
+      "translation": "§0§vm.c§1§ §2§ 在 §3§run§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§, in §2§run§3§()",
+      "translation": "§0§vm.c§1§，在 §2§run§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "It takes a single-byte operand for the stack slot where the local lives. It loads the value from that index and then pushes it on top of the stack where later instructions can find it.",
+      "translation": "它接收一个单字节操作数，表示局部变量所在的栈槽索引。从该索引加载值后，将其压入栈顶，供后续指令使用。",
+      "placeholders": []
+    },
+    {
+      "source": "It seems redundant to push the local’s value onto the stack since it’s already on the stack lower down somewhere. The problem is that the other bytecode instructions only look for data at the §0§top§1§ of the stack. This is the core aspect that makes our bytecode instruction set §2§stack§3§-based. §4§Register-based§5§ bytecode instruction sets avoid this stack juggling at the cost of having larger instructions with more operands.",
+      "translation": "局部变量的值已经保存在栈中较低的位置，再把它压入栈顶，似乎有些重复。但其他字节码指令只从栈§0§顶§1§读取数据，这正是我们的指令集基于§2§栈§3§的核心特点。§4§基于寄存器的§5§字节码指令集避免了这类栈操作，但代价是指令更大、操作数更多。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>",
+        "<a href=\"a-virtual-machine.html#design-note\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Next is assignment:",
+      "translation": "接下来是赋值：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§chunk.h§1§§2§ in enum §3§OpCode§4§",
+      "translation": "§0§chunk.h§1§ §2§ 枚举 §3§OpCode§4§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§chunk.h§1§, in enum §2§OpCode§3§",
+      "translation": "§0§chunk.h§1§，枚举 §2§OpCode§3§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "You can probably predict the implementation.",
+      "translation": "你大概已经能猜到实现方式。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§vm.c§1§§2§ in §3§run§4§()",
+      "translation": "§0§vm.c§1§ §2§ 在 §3§run§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§, in §2§run§3§()",
+      "translation": "§0§vm.c§1§，在 §2§run§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "It takes the assigned value from the top of the stack and stores it in the stack slot corresponding to the local variable. Note that it doesn’t pop the value from the stack. Remember, assignment is an expression, and every expression produces a value. The value of an assignment expression is the assigned value itself, so the VM just leaves the value on the stack.",
+      "translation": "它从栈的顶部取出赋值的值，并将其存储在与局部变量对应的栈槽中。请注意，它不会从栈中弹出值。请记住，赋值是一个表达式，每个表达式都会产生一个值。赋值表达式的值就是被赋值的值本身，因此 VM 只是将值留在栈上。",
+      "placeholders": []
+    },
+    {
+      "source": "Our disassembler is incomplete without support for these two new instructions.",
+      "translation": "如果不支持这两条新指令，我们的反汇编器是不完整的。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§debug.c§1§§2§ in §3§disassembleInstruction§4§()",
+      "translation": "§0§debug.c§1§ §2§ 在 §3§disassembleInstruction§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§debug.c§1§, in §2§disassembleInstruction§3§()",
+      "translation": "§0§debug.c§1§，在 §2§disassembleInstruction§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The compiler compiles local variables to direct slot access. The local variable’s name never leaves the compiler to make it into the chunk at all. That’s great for performance, but not so great for introspection. When we disassemble these instructions, we can’t show the variable’s name like we could with globals. Instead, we just show the slot number.",
+      "translation": "编译器将局部变量编译为直接插槽访问。 局部变量的名称永远不会离开编译器而进入字节码块。这对于性能来说非常好，但对于内省却不太好。当我们使用反汇编这些指令时，我们无法像使用全局变量那样显示变量的名称。相反，我们只显示插槽编号。",
+      "placeholders": []
+    },
+    {
+      "source": "Erasing local variable names in the compiler is a real issue if we ever want to implement a debugger for our VM. When users step through code, they expect to see the values of local variables organized by their names. To support that, we’d need to output some additional information that tracks the name of each local variable at each stack slot.",
+      "translation": "如果我们想为 VM 实现调试器，那么擦除编译器中的局部变量名称是一个真正的问题。当用户单步执行代码时，他们希望看到按其名称组织的局部变量的值。为了支持这一点，我们需要输出一些附加信息来跟踪每个栈槽中每个局部变量的名称。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§debug.c§1§§2§ add after §3§simpleInstruction§4§()",
+      "translation": "§0§debug.c§1§ §2§在§3§simpleInstruction§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§debug.c§1§, add after §2§simpleInstruction§3§()",
+      "translation": "§0§debug.c§1§，添加在 §2§simpleInstruction§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§§1§Another scope edge case§2§",
+      "translation": "§0§§1§另一个作用域边界情况§2§",
+      "placeholders": [
+        "<a href=\"#another-scope-edge-case\" id=\"another-scope-edge-case\">",
+        "<small>22&#8202;.&#8202;4&#8202;.&#8202;2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "We already sunk some time into handling a couple of weird edge cases around scopes. We made sure shadowing works correctly. We report an error if two variables in the same local scope have the same name. For reasons that aren’t entirely clear to me, variable scoping seems to have a lot of these wrinkles. I’ve never seen a language where it feels completely §0§elegant§1§.",
+      "translation": "我们已经花了一些时间处理作用域的特殊边界情况：确保遮蔽行为正确，并在同一局部作用域出现两个同名变量时报告错误。不知为什么，变量作用域似乎总有许多这样的麻烦。我还没见过一种语言在这方面能做到完全§0§优雅§1§。",
+      "placeholders": [
+        "<span\nname=\"elegant\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "No, not even Scheme.",
+      "translation": "不，甚至连 Scheme 也没有。",
+      "placeholders": []
+    },
+    {
+      "source": "We’ve got one more edge case to deal with before we end this chapter. Recall this strange beastie we first met in §0§jlox’s implementation of variable resolution§1§:",
+      "translation": "在结束本章之前，我们还有一个边缘情况需要处理。回想一下我们第一次在§0§jlox 的变量解析实现§1§中遇到的这个奇怪的动物：",
+      "placeholders": [
+        "<a href=\"resolving-and-binding.html#resolving-variable-declarations\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "We slayed it then by splitting a variable’s declaration into two phases, and we’ll do that again here:",
+      "translation": "然后我们通过将变量的声明分为两个阶段来解决它，我们将在这里再次这样做：",
+      "placeholders": []
+    },
+    {
+      "source": "As soon as the variable declaration begins§0§—§1§in other words, before its initializer§2§—§3§the name is declared in the current scope. The variable exists, but in a special “uninitialized” state. Then we compile the initializer. If at any point in that expression we resolve an identifier that points back to this variable, we’ll see that it is not initialized yet and report an error. After we finish compiling the initializer, we mark the variable as initialized and ready for use.",
+      "translation": "一旦变量声明开始§0§——§1§，换句话说，在其初始化器§2§之前——§3§，名称就在当前的作用域中声明。该变量存在，但处于特殊的“未初始化”状态。然后我们编译初始化器。如果在表达式中的任何一点我们解析了指向该变量的标识符，我们将看到它尚未初始化并报告错误。编译完初始化器后，我们将变量标记为已初始化并可供使用。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "To implement this, when we declare a local, we need to indicate the “uninitialized” state somehow. We could add a new field to Local, but let’s be a little more parsimonious with memory. Instead, we’ll set the variable’s scope depth to a special sentinel value, §0§.",
+      "translation": "实现这一点时，我们需要在声明局部变量时，以某种方式表示“未初始化”状态。可以给 Local 增加一个字段，但还是更节省内存一些吧。我们把变量的作用域深度设为一个特殊的哨兵值：§0§。",
+      "placeholders": [
+        "<code>-1</code>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ in §3§addLocal§4§()§5§ replace 1 line",
+      "translation": "§0§compiler.c§1§§2§中的§3§addLocal§4§()§5§替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, in §2§addLocal§3§(), replace 1 line",
+      "translation": "§0§compiler.c§1§，在§2§addLocal§3§()中，替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Later, once the variable’s initializer has been compiled, we mark it initialized.",
+      "translation": "稍后，一旦变量的初始化器被编译，我们将其标记为已初始化。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ in §3§defineVariable§4§()",
+      "translation": "§0§compiler.c§1§ §2§ 在 §3§defineVariable§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, in §2§defineVariable§3§()",
+      "translation": "§0§compiler.c§1§，在 §2§defineVariable§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "That is implemented like so:",
+      "translation": "其实现方式如下：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ add after §3§parseVariable§4§()",
+      "translation": "§0§compiler.c§1§ §2§在§3§parseVariable§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, add after §2§parseVariable§3§()",
+      "translation": "§0§compiler.c§1§，添加在 §2§parseVariable§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "So this is §0§really§1§ what “declaring” and “defining” a variable means in the compiler. “Declaring” is when the variable is added to the scope, and “defining” is when it becomes available for use.",
+      "translation": "所以这就是编译器中“声明”和“定义”变量的§0§真正§1§含义。 “声明”是指变量被添加到作用域中，“定义”是指变量可供使用。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "When we resolve a reference to a local variable, we check the scope depth to see if it’s fully defined.",
+      "translation": "当我们解析对局部变量的引用时，我们检查作用域深度以查看它是否已完全定义。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ in §3§resolveLocal§4§()",
+      "translation": "§0§compiler.c§1§ §2§ 在 §3§resolveLocal§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, in §2§resolveLocal§3§()",
+      "translation": "§0§compiler.c§1§，在 §2§resolveLocal§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "If the variable has the sentinel depth, it must be a reference to a variable in its own initializer, and we report that as an error.",
+      "translation": "如果变量具有哨兵深度，则它必须是对其自身初始化器中的变量的引用，我们将其报告为错误。",
+      "placeholders": []
+    },
+    {
+      "source": "That’s it for this chapter! We added blocks, local variables, and real, honest-to-God lexical scoping. Given that we introduced an entirely different runtime representation for variables, we didn’t have to write a lot of code. The implementation ended up being pretty clean and efficient.",
+      "translation": "本章就到这里！我们加入了代码块、局部变量和货真价实的词法作用域。虽然引入了完全不同的变量运行时表示，却没有编写很多代码，最终的实现相当简洁高效。",
+      "placeholders": []
+    },
+    {
+      "source": "You’ll notice that almost all of the code we wrote is in the compiler. Over in the runtime, it’s just two little instructions. You’ll see this as a continuing §0§trend§1§ in clox compared to jlox. One of the biggest hammers in the optimizer’s toolbox is pulling work forward into the compiler so that you don’t have to do it at runtime. In this chapter, that meant resolving exactly which stack slot every local variable occupies. That way, at runtime, no lookup or resolution needs to happen.",
+      "translation": "你会注意到我们编写的几乎所有代码都在编译器中。在运行时，只有两条小指令。与 jlox 相比，你将在 clox 中看到这是一个持续的§0§趋势§1§。优化器工具箱中最大的锤子之一是将工作推进到编译器中，这样你就不必在运行时完成它。在本章中，这意味着准确解决每个局部变量占用哪个栈槽。这样，在运行时，不需要进行查找或解析。",
+      "placeholders": [
+        "<span name=\"static\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "You can look at static types as an extreme example of this trend. A statically typed language takes all of the type analysis and type error handling and sorts it all out during compilation. Then the runtime doesn’t have to waste any time checking that values have the proper type for their operation. In fact, in some statically typed languages like C, you don’t even §0§know§1§ the type at runtime. The compiler completely erases any representation of a value’s type leaving just the bare bits.",
+      "translation": "静态类型是这种趋势的极端例子：静态类型语言把类型分析和类型错误处理全部放到编译阶段完成，运行时就不必再花时间检查值的类型是否适合相应操作。事实上，在 C 这样的某些静态类型语言中，运行时甚至不§0§知道§1§值的类型。编译器会彻底擦除值的类型表示，只留下原始比特。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§Challenges§1§",
+      "translation": "§0§练习§1§",
+      "placeholders": [
+        "<a href=\"#challenges\" id=\"challenges\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Our simple local array makes it easy to calculate the stack slot of each local variable. But it means that when the compiler resolves a reference to a variable, we have to do a linear scan through the array.",
+      "translation": "我们简单的局部数组可以很容易计算出每个局部变量的栈槽。但这意味着当编译器解析对变量的引用时，我们必须通过数组进行线性扫描。",
+      "placeholders": []
+    },
+    {
+      "source": "Come up with something more efficient. Do you think the additional complexity is worth it?",
+      "translation": "想出一些更有效的办法。你认为额外的复杂性值得吗？",
+      "placeholders": []
+    },
+    {
+      "source": "How do other languages handle code like this:",
+      "translation": "其他语言如何处理这样的代码：",
+      "placeholders": []
+    },
+    {
+      "source": "What would you do if it was your language? Why?",
+      "translation": "如果这是你的语言，你会怎么做？为什么？",
+      "placeholders": []
+    },
+    {
+      "source": "Many languages make a distinction between variables that can be reassigned and those that can’t. In Java, the §0§ modifier prevents you from assigning to a variable. In JavaScript, a variable declared with §1§ can be assigned, but one declared using §2§ can’t. Swift treats §3§ as single-assignment and uses §4§ for assignable variables. Scala and Kotlin use §5§ and §6§.",
+      "translation": "许多语言对可以重新赋值的变量和不能重新赋值的变量进行了区分。在 Java 中，§0§ 修饰符阻止你赋值给变量。在 JavaScript 中，用 §1§ 声明的变量可以赋值，但用 §2§ 声明的变量则不能赋值。 Swift 将 §3§ 视为单一赋值，并使用 §4§ 作为可赋值变量。 Scala 和 Kotlin 使用 §5§ 和 §6§。",
+      "placeholders": [
+        "<code>final</code>",
+        "<code>let</code>",
+        "<code>const</code>",
+        "<code>let</code>",
+        "<code>var</code>",
+        "<code>val</code>",
+        "<code>var</code>"
+      ]
+    },
+    {
+      "source": "Pick a keyword for a single-assignment variable form to add to Lox. Justify your choice, then implement it. An attempt to assign to a variable declared using your new keyword should cause a compile error.",
+      "translation": "选择关键字作为单赋值变量形式添加到 Lox。证明你的选择合理，然后实施它。尝试赋值给使用新的关键字声明的变量应该会导致编译错误。",
+      "placeholders": []
+    },
+    {
+      "source": "Extend clox to allow more than 256 local variables to be in scope at a time.",
+      "translation": "扩展 clox，允许作用域同时存在超过 256 个局部变量。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§   Next Chapter: “Jumping Back and Forth” → §1§ Handcrafted by Robert Nystrom — §2§© 2015 – 2021§3§",
+      "translation": "§0§   下一章： “来回跳转” → §1§ 由 Robert Nystrom 精心编写 — §2§© 2015 – 2021§3§",
+      "placeholders": [
+        "<a href=\"jumping-back-and-forth.html\" class=\"next\">",
+        "</a>",
+        "<a href=\"https://github.com/munificent/craftinginterpreters/blob/master/LICENSE\" target=\"_blank\">",
+        "</a>"
+      ]
+    }
+  ],
+  "attributes": [
+    {
+      "tag": "img",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Global Variables",
+      "translation": "全局变量"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "A Bytecode Virtual Machine",
+      "translation": "字节码虚拟机"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Jumping Back and Forth",
+      "translation": "来回跳转"
+    },
+    {
+      "tag": "img",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Global Variables",
+      "translation": "全局变量"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Jumping Back and Forth",
+      "translation": "来回跳转"
+    },
+    {
+      "tag": "img",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Global Variables",
+      "translation": "全局变量"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "A Bytecode Virtual Machine",
+      "translation": "字节码虚拟机"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Jumping Back and Forth",
+      "translation": "来回跳转"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "A series of local variables come into and out of scope in a stack-like fashion.",
+      "translation": "一系列局部变量以类似栈的方式进入和离开作用域。"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "A cinder block.",
+      "translation": "一块煤渣砖。"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "The code flow within varDeclaration().",
+      "translation": "varDeclaration() 内部的代码流程。"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "Walking through the bytecode execution showing that each initializer's result ends up in the local's slot.",
+      "translation": "跟踪字节码执行，显示每个初始化表达式的结果最终位于相应局部变量的栈槽中。"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "An example variable declaration marked 'declared uninitialized' before the variable name and 'ready for use' after the initializer.",
+      "translation": "变量声明示例，在变量名之前标着“已声明但未初始化”，在初始化表达式之后标着“可供使用”。"
+    }
+  ],
+  "code_sha256": "53e905863a47c4434ce44a60afbf38a91fec8de146b261215e5d0e48c526a4c7"
+}

@@ -1,0 +1,3409 @@
+{
+  "version": 1,
+  "page": "garbage-collection.html",
+  "source_revision": "4a840f70f69c6ddd17cfef4f6964f8e1bcd8c3d4",
+  "units": [
+    {
+      "source": "Garbage Collection · Crafting Interpreters",
+      "translation": "垃圾回收 · 手写解释器",
+      "placeholders": []
+    },
+    {
+      "source": "§0§Garbage Collection§1§§2§",
+      "translation": "§0§垃圾回收§1§§2§",
+      "placeholders": [
+        "<a href=\"#top\">",
+        "<small>26</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Reachability§2§",
+      "translation": "§0§§1§可达性§2§",
+      "placeholders": [
+        "<a href=\"#reachability\">",
+        "<small>26.1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Mark-Sweep Garbage Collection§2§",
+      "translation": "§0§§1§标记清除式垃圾回收§2§",
+      "placeholders": [
+        "<a href=\"#mark-sweep-garbage-collection\">",
+        "<small>26.2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Marking the Roots§2§",
+      "translation": "§0§§1§标记根§2§",
+      "placeholders": [
+        "<a href=\"#marking-the-roots\">",
+        "<small>26.3</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Tracing Object References§2§",
+      "translation": "§0§§1§跟踪对象引用§2§",
+      "placeholders": [
+        "<a href=\"#tracing-object-references\">",
+        "<small>26.4</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Sweeping Unused Objects§2§",
+      "translation": "§0§§1§清除不再使用的对象§2§",
+      "placeholders": [
+        "<a href=\"#sweeping-unused-objects\">",
+        "<small>26.5</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ When to Collect§2§",
+      "translation": "§0§§1§何时回收§2§",
+      "placeholders": [
+        "<a href=\"#when-to-collect\">",
+        "<small>26.6</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Garbage Collection Bugs§2§",
+      "translation": "§0§§1§垃圾回收中的错误§2§",
+      "placeholders": [
+        "<a href=\"#garbage-collection-bugs\">",
+        "<small>26.7</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§Challenges§1§",
+      "translation": "§0§练习§1§",
+      "placeholders": [
+        "<a href=\"#challenges\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§note§2§Generational Collectors§3§",
+      "translation": "§0§§1§札记§2§分代回收器§3§",
+      "placeholders": [
+        "<a href=\"#design-note\">",
+        "<small>",
+        "</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§← Previous§1§     §2§↑ Up§3§     §4§Next →§5§",
+      "translation": "§0§← 上一页§1§ §2§↑ 返回上级§3§ §4§下一页 →§5§",
+      "placeholders": [
+        "<a href=\"closures.html\" title=\"Closures\" class=\"left\">",
+        "</a>",
+        "<a href=\"a-bytecode-virtual-machine.html\" title=\"A Bytecode Virtual Machine\">",
+        "</a>",
+        "<a href=\"classes-and-instances.html\" title=\"Classes and Instances\" class=\"right\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§Garbage Collection§1§§2§",
+      "translation": "§0§垃圾回收§1§§2§",
+      "placeholders": [
+        "<a href=\"#top\">",
+        "<small>26</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Reachability§2§",
+      "translation": "§0§§1§可达性§2§",
+      "placeholders": [
+        "<a href=\"#reachability\">",
+        "<small>26.1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Mark-Sweep Garbage Collection§2§",
+      "translation": "§0§§1§标记清除式垃圾回收§2§",
+      "placeholders": [
+        "<a href=\"#mark-sweep-garbage-collection\">",
+        "<small>26.2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Marking the Roots§2§",
+      "translation": "§0§§1§标记根§2§",
+      "placeholders": [
+        "<a href=\"#marking-the-roots\">",
+        "<small>26.3</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Tracing Object References§2§",
+      "translation": "§0§§1§跟踪对象引用§2§",
+      "placeholders": [
+        "<a href=\"#tracing-object-references\">",
+        "<small>26.4</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Sweeping Unused Objects§2§",
+      "translation": "§0§§1§清除不再使用的对象§2§",
+      "placeholders": [
+        "<a href=\"#sweeping-unused-objects\">",
+        "<small>26.5</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ When to Collect§2§",
+      "translation": "§0§§1§何时回收§2§",
+      "placeholders": [
+        "<a href=\"#when-to-collect\">",
+        "<small>26.6</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Garbage Collection Bugs§2§",
+      "translation": "§0§§1§垃圾回收中的错误§2§",
+      "placeholders": [
+        "<a href=\"#garbage-collection-bugs\">",
+        "<small>26.7</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§Challenges§1§",
+      "translation": "§0§练习§1§",
+      "placeholders": [
+        "<a href=\"#challenges\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§note§2§Generational Collectors§3§",
+      "translation": "§0§§1§札记§2§分代回收器§3§",
+      "placeholders": [
+        "<a href=\"#design-note\">",
+        "<small>",
+        "</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§← Previous§1§     §2§↑ Up§3§     §4§Next →§5§",
+      "translation": "§0§← 上一页§1§ §2§↑ 返回上级§3§ §4§下一页 →§5§",
+      "placeholders": [
+        "<a href=\"closures.html\" title=\"Closures\" class=\"left\">",
+        "</a>",
+        "<a href=\"a-bytecode-virtual-machine.html\" title=\"A Bytecode Virtual Machine\">",
+        "</a>",
+        "<a href=\"classes-and-instances.html\" title=\"Classes and Instances\" class=\"right\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Garbage Collection",
+      "translation": "垃圾回收",
+      "placeholders": []
+    },
+    {
+      "source": "I wanna, I wanna,§0§ I wanna, I wanna,§1§ I wanna be trash.§2§",
+      "translation": "我想要，我想要，§0§我想要，我想要，§1§我想要成为垃圾。§2§",
+      "placeholders": [
+        "<br />",
+        "<br />",
+        "<br />"
+      ]
+    },
+    {
+      "source": "§0§The Whip, “Trash”§1§",
+      "translation": "§0§鞭子，“垃圾”§1§",
+      "placeholders": [
+        "<cite>",
+        "</cite>"
+      ]
+    },
+    {
+      "source": "We say Lox is a “high-level” language because it frees programmers from worrying about details irrelevant to the problem they’re solving. The user becomes an executive, giving the machine abstract goals and letting the lowly computer figure out how to get there.",
+      "translation": "我们称 Lox 为“高级”语言，是因为它让程序员无须操心那些与待解决的问题无关的细节。用户成为主管，向机器提出抽象的目标，再让地位低微的计算机自己想办法达成这些目标。",
+      "placeholders": []
+    },
+    {
+      "source": "Dynamic memory allocation is a perfect candidate for automation. It’s necessary for a working program, tedious to do by hand, and yet still error-prone. The inevitable mistakes can be catastrophic, leading to crashes, memory corruption, or security violations. It’s the kind of risky-yet-boring work that machines excel at over humans.",
+      "translation": "动态内存分配是自动化的完美选择。这对于一个工作程序来说是必要的，手工完成很乏味，但仍然容易出错。不可避免的错误可能是灾难性的，导致崩溃、内存损坏或安全违规。这是一种有风险但又无聊的工作，机器比人类更擅长。",
+      "placeholders": []
+    },
+    {
+      "source": "This is why Lox is a §0§managed language§1§, which means that the language implementation manages memory allocation and freeing on the user’s behalf. When a user performs an operation that requires some dynamic memory, the VM automatically allocates it. The programmer never worries about deallocating anything. The machine ensures any memory the program is using sticks around as long as needed.",
+      "translation": "这就是为什么 Lox 是一种§0§托管语言§1§，这意味着该语言实现代表用户管理内存分配并释放。当用户执行需要一些动态内存的操作时，VM 会自动分配它。程序员从不担心释放任何东西。机器确保程序使用的任何内存都可以根据需要保留下来。",
+      "placeholders": [
+        "<strong>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "Lox provides the illusion that the computer has an infinite amount of memory. Users can allocate and allocate and allocate and never once think about where all these bytes are coming from. Of course, computers do not yet §0§have§1§ infinite memory. So the way managed languages maintain this illusion is by going behind the programmer’s back and reclaiming memory that the program no longer needs. The component that does this is called a §2§garbage §3§collector§4§§5§.",
+      "translation": "Lox 提供了计算机§0§拥有§1§无限量内存的错觉。用户可以分配、分配、分配，而无需考虑所有这些字节从何而来。当然，计算机还没有无限的内存。因此，托管语言维持这种错觉的方式是在程序员背后回收程序不再需要的内存。执行此操作的组件称为 §2§垃圾 §3§回收器§4§§5§。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<strong>",
+        "<span\nname=\"recycle\">",
+        "</span>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "Recycling would really be a better metaphor for this. The GC doesn’t §0§throw away§1§ the memory, it reclaims it to be reused for new data. But managed languages are older than Earth Day, so the inventors went with the analogy they knew.",
+      "translation": "回收确实是一个更好的比喻。 GC 不会§0§丢弃§1§内存，而是回收内存以重新用于新数据。但托管语言的历史早于地球日，因此发明者采用了他们所知道的类比。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§§1§Reachability§2§",
+      "translation": "§0§§1§可达性§2§",
+      "placeholders": [
+        "<a href=\"#reachability\" id=\"reachability\">",
+        "<small>26&#8202;.&#8202;1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "This raises a surprisingly difficult question: how does a VM tell what memory is §0§not§1§ needed? Memory is only needed if it is read in the future, but short of having a time machine, how can an implementation tell what code the program §2§will§3§ execute and which data it §4§will§5§ use? Spoiler alert: VMs cannot travel into the future. Instead, the language makes a §6§conservative§7§ approximation: it considers a piece of memory to still be in use if it §8§could possibly§9§ be read in the future.",
+      "translation": "这就引出了一个出乎意料地困难的问题：虚拟机怎样知道哪些内存§0§不§1§需要？只有将来还会读取的内存才有必要保留，但如果没有时间机器，语言实现怎么知道程序§2§将§3§执行哪些代码、§4§将§5§使用哪些数据？先透露一下：虚拟机无法穿越到未来。因此，语言采用§6§保守的§7§近似判断：只要某块内存将来§8§有可能§9§被读取，就认为它仍在使用。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>",
+        "<span\nname=\"conservative\">",
+        "</span>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "I’m using “conservative” in the general sense. There is such a thing as a “conservative garbage collector” which means something more specific. All garbage collectors are “conservative” in that they keep memory alive if it §0§could§1§ be accessed, instead of having a Magic 8-Ball that lets them more precisely know what data §2§will§3§ be accessed.",
+      "translation": "这里的“保守”用的是一般含义。“保守式垃圾回收器”这个名称则有更具体的含义。从一般意义上说，所有垃圾回收器都是“保守”的：只要内存§0§可能§1§被访问，就让它保持存活，而不是借助神奇的 Magic 8-Ball，更准确地知道哪些数据§2§将会§3§被访问。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "A §0§conservative GC§1§ is a special kind of collector that considers any piece of memory to be a pointer if the value in there looks like it could be an address. This is in contrast to a §2§precise GC§3§§4§—§5§which is what we’ll implement§6§—§7§that knows exactly which words in memory are pointers and which store other kinds of values like numbers or strings.",
+      "translation": "§0§保守 GC§1§ 是一种特殊类型的回收器，如果其中的值看起来可能是地址，则认为任何内存块都是指针。这与§2§精确的 GC§3§§4§——§5§形成对比，后者是我们将要实现的§6§——§7§，它准确地知道内存中的哪些单词是指针以及存储其他类型的值，例如数字或字符串。",
+      "placeholders": [
+        "<strong>",
+        "</strong>",
+        "<strong>",
+        "</strong>",
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "That sounds §0§too§1§ conservative. Couldn’t §2§any§3§ bit of memory potentially be read? Actually, no, at least not in a memory-safe language like Lox. Here’s an example:",
+      "translation": "这听起来是不是§0§太§1§保守了？难道§2§任何§3§内存都有可能被读取吗？其实不是，至少在 Lox 这样的内存安全语言中并非如此。来看一个例子：",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Say we run the GC after the assignment has completed on the second line. The string “first value” is still sitting in memory, but there is no way for the user’s program to ever get to it. Once §0§ got reassigned, the program lost any reference to that string. We can safely free it. A value is §1§reachable§2§ if there is some way for a user program to reference it. Otherwise, like the string “first value” here, it is §3§unreachable§4§.",
+      "translation": "假设第二行赋值完成后运行 GC。字符串“first value”还在内存中，但用户程序已经无法访问它。§0§ 被重新赋值后，程序就失去了对该字符串的所有引用，因此可以安全释放它。如果用户程序能通过某种方式引用一个值，这个值就是§1§可达的§2§；否则，就像这里的“first value”，它就是§3§不可达的§4§。",
+      "placeholders": [
+        "<code>a</code>",
+        "<strong>",
+        "</strong>",
+        "<strong>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "Many values can be directly accessed by the VM. Take a look at:",
+      "translation": "许多值可以通过 VM 直接访问。看看：",
+      "placeholders": []
+    },
+    {
+      "source": "Pause the program right after the two strings have been concatenated but before the §0§ statement has executed. The VM can reach §1§ by looking through the global variable table and finding the entry for §2§. It can find §3§ by walking the value stack and hitting the slot for the local variable §4§. It can even find the concatenated string §5§ since that temporary value is also sitting on the VM’s stack at the point when we paused our program.",
+      "translation": "在两个字符串刚拼接完成、但 §0§ 语句尚未执行时暂停程序。虚拟机可以找到 §1§，只需查看全局变量表中的 §2§ 条目。也能找到 §3§，只需沿值栈查找局部变量 §4§ 所在的栈槽。甚至还能找到拼接后的字符串 §5§，因为暂停程序时，这个临时值也位于虚拟机的栈上。",
+      "placeholders": [
+        "<code>print</code>",
+        "<code>\"string\"</code>",
+        "<code>global</code>",
+        "<code>\"another\"</code>",
+        "<code>local</code>",
+        "<code>\"stringanother\"</code>"
+      ]
+    },
+    {
+      "source": "All of these values are called §0§roots§1§. A root is any object that the VM can reach directly without going through a reference in some other object. Most roots are global variables or on the stack, but as we’ll see, there are a couple of other places the VM stores references to objects that it can find.",
+      "translation": "这些值统称为§0§根§1§。根是 VM 不必经过其他对象的引用就能直接访问的对象。大多数根是全局变量或位于栈上的值，但稍后会看到，VM 还在其他少数位置保存着能够找到的对象引用。",
+      "placeholders": [
+        "<strong>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "Other values can be found by going through a reference inside another value. §0§Fields§1§ on instances of classes are the most obvious case, but we don’t have those yet. Even without those, our VM still has indirect references. Consider:",
+      "translation": "可以通过遍历另一个值内的引用来找到其他值。 实例类上的 §0§字段§1§ 是最明显的情况，但我们还没有这些。即使没有这些，我们的 VM 仍然有间接引用。考虑：",
+      "placeholders": [
+        "<span name=\"class\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "We’ll get there §0§soon§1§, though!",
+      "translation": "不过，我们§0§很快§1§就会到达那里！",
+      "placeholders": [
+        "<a href=\"classes-and-instances.html\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Say we pause the program on the marked line and run the garbage collector. When the collector is done and the program resumes, it will call the closure, which will in turn print §0§. So the collector needs to §1§not§2§ free that string. But here’s what the stack looks like when we pause the program:",
+      "translation": "假设我们将程序暂停在标记行上并运行垃圾回收器。当回收器完成并且程序恢复时，它将调用闭包，这将依次打印 §0§。因此，回收器需要§1§不§2§释放该字符串。但是，当我们暂停程序时，栈的样子如下：",
+      "placeholders": [
+        "<code>\"data\"</code>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The §0§ string is nowhere on it. It has already been hoisted off the stack and moved into the closed upvalue that the closure uses. The closure itself is on the stack. But to get to the string, we need to trace through the closure and its upvalue array. Since it §1§is§2§ possible for the user’s program to do that, all of these indirectly accessible objects are also considered reachable.",
+      "translation": "§0§ 字符串不在其中。它已经从栈上吊起，并移入闭包使用的封闭上值中。 闭包本身位于栈上。但要获取该字符串，我们需要追踪闭包及其上值数组。由于用户的程序有可能做到这一点，因此所有这些间接可访问的对象也被认为§1§是§2§可访问的。",
+      "placeholders": [
+        "<code>\"data\"</code>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "This gives us an inductive definition of reachability:",
+      "translation": "这给了我们可达性的归纳定义：",
+      "placeholders": []
+    },
+    {
+      "source": "All roots are reachable.",
+      "translation": "所有的根都是可达的。",
+      "placeholders": []
+    },
+    {
+      "source": "Any object referred to from a reachable object is itself reachable.",
+      "translation": "从可达对象引用的任何对象本身都是可达的。",
+      "placeholders": []
+    },
+    {
+      "source": "These are the values that are still “live” and need to stay in memory. Any value that §0§doesn’t§1§ meet this definition is fair game for the collector to reap. That recursive pair of rules hints at a recursive algorithm we can use to free up unneeded memory:",
+      "translation": "这些值仍然“存活”，需要保留在内存中。§0§不§1§符合这个定义的值，垃圾回收器就可以回收。这两个递归定义的规则，也暗示了一个释放不再需要的内存的递归算法：",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Starting with the roots, traverse through object references to find the full set of reachable objects.",
+      "translation": "从根开始，遍历对象引用以查找完整的可到达对象集。",
+      "placeholders": []
+    },
+    {
+      "source": "Free all objects §0§not§1§ in that set.",
+      "translation": "释放该集合中§0§不§1§的所有对象。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Many §0§different§1§ garbage collection algorithms are in use today, but they all roughly follow that same structure. Some may interleave the steps or mix them, but the two fundamental operations are there. They mostly differ in §2§how§3§ they perform each step.",
+      "translation": "如今有许多§0§不同的§1§垃圾回收算法，但大体都遵循相同的结构。有些会交错或混合这些步骤，但两个基本操作始终存在。主要的区别在于，每一步§2§如何§3§执行。",
+      "placeholders": [
+        "<span name=\"handbook\">",
+        "</span>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "If you want to explore other GC algorithms, §0§§1§The Garbage Collection Handbook§2§§3§ (Jones, et al.) is the canonical reference. For a large book on such a deep, narrow topic, it is quite enjoyable to read. Or perhaps I have a strange idea of fun.",
+      "translation": "如果你想探索其他 GC 算法，§0§§1§垃圾回收手册§2§§3§（Jones 等人）是规范参考。对于一本涉及如此深刻、狭窄主题的大书来说，读起来相当有趣。或者也许我对乐趣有一种奇怪的想法。",
+      "placeholders": [
+        "<a href=\"http://gchandbook.org/\">",
+        "<em>",
+        "</em>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§Mark-Sweep Garbage Collection§2§",
+      "translation": "§0§§1§标记清除式垃圾回收§2§",
+      "placeholders": [
+        "<a href=\"#mark-sweep-garbage-collection\" id=\"mark-sweep-garbage-collection\">",
+        "<small>26&#8202;.&#8202;2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "The first managed language was Lisp, the second “high-level” language to be invented, right after Fortran. John McCarthy considered using manual memory management or reference counting, but §0§eventually§1§ settled on (and coined) garbage collection§2§—§3§once the program was out of memory, it would go back and find unused storage it could reclaim.",
+      "translation": "第一种托管语言是 Lisp，也是紧随 Fortran 之后发明的第二种“高级”语言。John McCarthy 考虑过手动内存管理和引用计数，但§0§最终§1§决定采用垃圾回收，并创造了这个名称§2§——§3§一旦程序内存不足，就回头寻找可以回收的未使用存储空间。",
+      "placeholders": [
+        "<span\nname=\"procrastination\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "In John McCarthy’s “History of Lisp”, he notes: “Once we decided on garbage collection, its actual implementation could be postponed, because only toy examples were being done.” Our choice to procrastinate adding the GC to clox follows in the footsteps of giants.",
+      "translation": "John McCarthy 在《Lisp 的历史》中写道：“决定采用垃圾回收之后，它的实际实现可以推迟，因为当时只运行一些玩具示例。”我们推迟为 clox 添加垃圾回收器的选择，正是在追随巨人的脚步。",
+      "placeholders": []
+    },
+    {
+      "source": "He designed the very first, simplest garbage collection algorithm, called §0§mark-and-sweep§1§ or just §2§mark-sweep§3§. Its description fits in three short paragraphs in the initial paper on Lisp. Despite its age and simplicity, the same fundamental algorithm underlies many modern memory managers. Some corners of CS seem to be timeless.",
+      "translation": "他设计了第一个、最简单的垃圾回收算法，称为 §0§标记清除§1§ 或简称为§2§标记-清除§3§。它的描述适合 Lisp 最初论文中的三个简短段落。尽管它很古老而且很简单，但许多现代内存管理器的基础算法是相同的。 CS 的一些角落似乎是永恒的。",
+      "placeholders": [
+        "<strong>",
+        "</strong>",
+        "<strong>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "As the name implies, mark-sweep works in two phases:",
+      "translation": "顾名思义，标记-清除分为两个阶段：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§Marking:§1§ We start with the roots and traverse or §2§§3§trace§4§§5§ through all of the objects those roots refer to. This is a classic graph traversal of all of the reachable objects. Each time we visit an object, we §6§mark§7§ it in some way. (Implementations differ in how they record the mark.)",
+      "translation": "§0§标记§1§：我们从根开始，然后遍历或§2§§3§追踪§4§§5§这些根所引用的所有对象。这是所有可到达对象的经典图遍历。每次我们访问一个对象时，我们都会以某种方式§6§标记§7§它。 （实现的不同之处在于记录标记的方式。）",
+      "placeholders": [
+        "<strong>",
+        "</strong>",
+        "<span\nname=\"trace\">",
+        "<em>",
+        "</em>",
+        "</span>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§Sweeping:§1§ Once the mark phase completes, every reachable object in the heap has been marked. That means any unmarked object is unreachable and ripe for reclamation. We go through all the unmarked objects and free each one.",
+      "translation": "§0§清理：§1§标记阶段完成后，堆中的每个可到达对象都已被标记。这意味着任何未标记的对象都是无法访问的并且可以回收。我们检查所有未标记的物体并释放每一个。",
+      "placeholders": [
+        "<strong>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "It looks something like this:",
+      "translation": "它看起来像这样：",
+      "placeholders": []
+    },
+    {
+      "source": "A §0§tracing garbage collector§1§ is any algorithm that traces through the graph of object references. This is in contrast with reference counting, which has a different strategy for tracking the reachable objects.",
+      "translation": "§0§追踪式垃圾回收器§1§ 是任何通过对象引用图进行跟踪的算法。这与引用计数形成鲜明对比，引用计数具有不同的跟踪可到达对象的策略。",
+      "placeholders": [
+        "<strong>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "That’s what we’re gonna implement. Whenever we decide it’s time to reclaim some bytes, we’ll trace everything and mark all the reachable objects, free what didn’t get marked, and then resume the user’s program.",
+      "translation": "这就是我们要实现的。每当我们决定回收一些字节时，我们都会跟踪所有内容并标记所有可到达的对象，释放未标记的对象，然后恢复用户的程序。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§Collecting garbage§2§",
+      "translation": "§0§§1§回收垃圾§2§",
+      "placeholders": [
+        "<a href=\"#collecting-garbage\" id=\"collecting-garbage\">",
+        "<small>26&#8202;.&#8202;2&#8202;.&#8202;1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "This entire chapter is about implementing this one §0§function§1§:",
+      "translation": "整章都是关于实现这个§0§函数§1§：",
+      "placeholders": [
+        "<span\nname=\"one\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Of course, we’ll end up adding a bunch of helper functions too.",
+      "translation": "当然，我们最终也会添加一堆辅助函数。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§memory.h§1§§2§ add after §3§reallocate§4§()",
+      "translation": "§0§memory.h§1§ §2§在§3§reallocate§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§memory.h§1§, add after §2§reallocate§3§()",
+      "translation": "§0§memory.h§1§，添加在 §2§reallocate§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "We’ll work our way up to a full implementation starting with this empty shell:",
+      "translation": "我们将从这个空壳开始逐步实现完整的实现：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§memory.c§1§§2§ add after §3§freeObject§4§()",
+      "translation": "§0§memory.c§1§ §2§在§3§freeObject§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§memory.c§1§, add after §2§freeObject§3§()",
+      "translation": "§0§memory.c§1§，添加在 §2§freeObject§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The first question you might ask is, When does this function get called? It turns out that’s a subtle question that we’ll spend some time on later in the chapter. For now we’ll sidestep the issue and build ourselves a handy diagnostic tool in the process.",
+      "translation": "你可能会问的第一个问题是，这个函数什么时候被调用？事实证明，这是一个微妙的问题，我们将在本章后面花一些时间来讨论。现在，我们将回避这个问题，并在此过程中为自己构建一个方便的诊断工具。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§common.h§1§",
+      "translation": "§0§common.h§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§common.h§1§",
+      "translation": "§0§common.h§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "We’ll add an optional “stress test” mode for the garbage collector. When this flag is defined, the GC runs as often as it possibly can. This is, obviously, horrendous for performance. But it’s great for flushing out memory management bugs that occur only when a GC is triggered at just the right moment. If §0§every§1§ moment triggers a GC, you’re likely to find those bugs.",
+      "translation": "我们将为垃圾回收器添加可选的“压力测试”模式。定义此标志后，GC 会尽可能频繁地运行。显然，这对于性能来说是可怕的。但它对于清除仅在正确时刻触发 GC 时发生的内存管理错误非常有用。如果§0§每个§1§时刻都会触发 GC，那么你很可能会发现这些错误。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§memory.c§1§§2§ in §3§reallocate§4§()",
+      "translation": "§0§memory.c§1§ §2§ 在 §3§reallocate§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§memory.c§1§, in §2§reallocate§3§()",
+      "translation": "§0§memory.c§1§，在 §2§reallocate§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Whenever we call §0§ to acquire more memory, we force a collection to run. The if check is because §1§ is also called to free or shrink an allocation. We don’t want to trigger a GC for that§2§—§3§in particular because the GC itself will call §4§ to free memory.",
+      "translation": "每次调用 §0§ 获取更多内存时，都强制执行一次回收。if 检查是因为 §1§ 也用于释放或缩减已分配内存。我们不想在这些操作中触发 GC§2§——§3§尤其是 GC 本身也会调用 §4§ 来释放内存。",
+      "placeholders": [
+        "<code>reallocate()</code>",
+        "<code>reallocate()</code>",
+        "<span class=\"em\">",
+        "</span>",
+        "<code>reallocate()</code>"
+      ]
+    },
+    {
+      "source": "Collecting right before §0§allocation§1§ is the classic way to wire a GC into a VM. You’re already calling into the memory manager, so it’s an easy place to hook in the code. Also, allocation is the only time when you really §2§need§3§ some freed up memory so that you can reuse it. If you §4§don’t§5§ use allocation to trigger a GC, you have to make sure every possible place in code where you can loop and allocate memory also has a way to trigger the collector. Otherwise, the VM can get into a starved state where it needs more memory but never collects any.",
+      "translation": "在§0§分配§1§之前执行回收，是把 GC 接入 VM 的经典方式。这时已经在调用内存管理器，很容易插入回收代码。而且，分配时才真正§2§需要§3§腾出一些内存，以便重新使用。如果§4§不§5§用分配来触发 GC，就必须确保代码中所有可能循环并分配内存的位置，都有办法触发回收器。否则，VM 可能陷入内存饥饿状态：需要更多内存，却始终不回收任何内存。",
+      "placeholders": [
+        "<span name=\"demand\">",
+        "</span>",
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "More sophisticated collectors might run on a separate thread or be interleaved periodically during program execution§0§—§1§often at function call boundaries or when a backward jump occurs.",
+      "translation": "更复杂的回收器可能运行在独立线程上，或者在程序执行期间定期穿插运行§0§——§1§通常是在函数调用边界，或者发生向后跳转时。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "§0§§1§Debug logging§2§",
+      "translation": "§0§§1§调试日志§2§",
+      "placeholders": [
+        "<a href=\"#debug-logging\" id=\"debug-logging\">",
+        "<small>26&#8202;.&#8202;2&#8202;.&#8202;2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "While we’re on the subject of diagnostics, let’s put some more in. A real challenge I’ve found with garbage collectors is that they are opaque. We’ve been running lots of Lox programs just fine without any GC §0§at all§1§ so far. Once we add one, how do we tell if it’s doing anything useful? Can we tell only if we write programs that plow through acres of memory? How do we debug that?",
+      "translation": "既然在讨论诊断，我们再加入一些。垃圾回收器的一大难点，是它的工作过程不透明。到目前为止，§0§完全§1§没有 GC，我们也已经顺利运行了许多 Lox 程序。加入回收器后，该怎样判断它有没有发挥作用？难道只有写出消耗大量内存的程序才能判断吗？又该怎样调试？",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "An easy way to shine a light into the GC’s inner workings is with some logging.",
+      "translation": "了解 GC 内部工作原理的一个简单方法是进行一些日志记录。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§common.h§1§",
+      "translation": "§0§common.h§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§common.h§1§",
+      "translation": "§0§common.h§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "When this is enabled, clox prints information to the console when it does something with dynamic memory.",
+      "translation": "启用此功能后，clox 在使用动态内存执行某些操作时会将信息打印到控制台。",
+      "placeholders": []
+    },
+    {
+      "source": "We need a couple of includes.",
+      "translation": "我们需要一些包含内容。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§memory.c§1§",
+      "translation": "§0§memory.c§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§memory.c§1§",
+      "translation": "§0§memory.c§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "We don’t have a collector yet, but we can start putting in some of the logging now. We’ll want to know when a collection run starts.",
+      "translation": "还没有回收器，但现在可以先加入一些日志。我们需要知道一轮回收何时开始。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§memory.c§1§§2§ in §3§collectGarbage§4§()",
+      "translation": "§0§memory.c§1§ §2§ 在 §3§collectGarbage§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§memory.c§1§, in §2§collectGarbage§3§()",
+      "translation": "§0§memory.c§1§，在 §2§collectGarbage§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Eventually we will log some other operations during the collection, so we’ll also want to know when the show’s over.",
+      "translation": "稍后还会记录回收过程中的其他操作，因此也需要知道这场演出何时结束。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§memory.c§1§§2§ in §3§collectGarbage§4§()",
+      "translation": "§0§memory.c§1§ §2§ 在 §3§collectGarbage§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§memory.c§1§, in §2§collectGarbage§3§()",
+      "translation": "§0§memory.c§1§，在 §2§collectGarbage§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "We don’t have any code for the collector yet, but we do have functions for allocating and freeing, so we can instrument those now.",
+      "translation": "我们还没有回收器的任何代码，但我们确实有函数用于分配和释放，所以我们现在可以检测它们。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§object.c§1§§2§ in §3§allocateObject§4§()",
+      "translation": "§0§object.c§1§ §2§ 在 §3§allocateObject§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§object.c§1§, in §2§allocateObject§3§()",
+      "translation": "§0§object.c§1§，在 §2§allocateObject§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "And at the end of an object’s lifespan:",
+      "translation": "在对象生命周期结束时：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§memory.c§1§§2§ in §3§freeObject§4§()",
+      "translation": "§0§memory.c§1§ §2§ 在 §3§freeObject§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§memory.c§1§, in §2§freeObject§3§()",
+      "translation": "§0§memory.c§1§，在 §2§freeObject§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "With these two flags, we should be able to see that we’re making progress as we work through the rest of the chapter.",
+      "translation": "有了这两个标志，我们应该能够看到在完成本章其余部分时我们正在取得进展。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§Marking the Roots§2§",
+      "translation": "§0§§1§标记根§2§",
+      "placeholders": [
+        "<a href=\"#marking-the-roots\" id=\"marking-the-roots\">",
+        "<small>26&#8202;.&#8202;3</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Objects are scattered across the heap like stars in the inky night sky. A reference from one object to another forms a connection, and these constellations are the graph that the mark phase traverses. Marking begins at the roots.",
+      "translation": "物体散布在堆上，就像漆黑夜空中的星星一样。从一个对象到另一个对象的引用形成了一种连接，这些星座就是标记阶段遍历的图。标记从根部开始。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§memory.c§1§§2§ in §3§collectGarbage§4§()",
+      "translation": "§0§memory.c§1§ §2§ 在 §3§collectGarbage§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§memory.c§1§, in §2§collectGarbage§3§()",
+      "translation": "§0§memory.c§1§，在 §2§collectGarbage§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Most roots are local variables or temporaries sitting right in the VM’s stack, so we start by walking that.",
+      "translation": "大多数根是位于 VM 栈上的局部变量或临时值，因此先遍历这个栈。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§memory.c§1§§2§ add after §3§freeObject§4§()",
+      "translation": "§0§memory.c§1§ §2§在§3§freeObject§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§memory.c§1§, add after §2§freeObject§3§()",
+      "translation": "§0§memory.c§1§，添加在 §2§freeObject§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "To mark a Lox value, we use this new function:",
+      "translation": "为了标记 Lox 值，我们使用这个新的函数：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§memory.h§1§§2§ add after §3§reallocate§4§()",
+      "translation": "§0§memory.h§1§ §2§在§3§reallocate§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§memory.h§1§, add after §2§reallocate§3§()",
+      "translation": "§0§memory.h§1§，添加在 §2§reallocate§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Its implementation is here:",
+      "translation": "它的实现在这里：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§memory.c§1§§2§ add after §3§reallocate§4§()",
+      "translation": "§0§memory.c§1§ §2§在§3§reallocate§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§memory.c§1§, add after §2§reallocate§3§()",
+      "translation": "§0§memory.c§1§，添加在 §2§reallocate§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Some Lox values§0§—§1§numbers, Booleans, and §2§§3§—§4§are stored directly inline in Value and require no heap allocation. The garbage collector doesn’t need to worry about them at all, so the first thing we do is ensure that the value is an actual heap object. If so, the real work happens in this function:",
+      "translation": "一些 Lox 值§0§——§1§数字、布尔值和 §2§§3§——§4§直接内联存储在 Value 中，不需要堆分配。 垃圾回收器根本不需要担心它们，所以我们要做的第一件事就是确保该值是一个实际的堆对象。如果是这样，真正的工作发生在这个函数中：",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<code>nil</code>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "§0§memory.h§1§§2§ add after §3§reallocate§4§()",
+      "translation": "§0§memory.h§1§ §2§在§3§reallocate§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§memory.h§1§, add after §2§reallocate§3§()",
+      "translation": "§0§memory.h§1§，添加在 §2§reallocate§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Which is defined here:",
+      "translation": "其定义如下：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§memory.c§1§§2§ add after §3§reallocate§4§()",
+      "translation": "§0§memory.c§1§ §2§在§3§reallocate§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§memory.c§1§, add after §2§reallocate§3§()",
+      "translation": "§0§memory.c§1§，添加在 §2§reallocate§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The §0§ check is unnecessary when called from §1§. A Lox Value that is some kind of Obj type will always have a valid pointer. But later we will call this function directly from other code, and in some of those places, the object being pointed to is optional.",
+      "translation": "§0§ 检查在由 §1§ 调用时并不必要。某种 Obj 类型的 Lox Value 总会有一个有效指针。但以后，其他代码也会直接调用这个函数，有些地方所指向的对象是可选的。",
+      "placeholders": [
+        "<code>NULL</code>",
+        "<code>markValue()</code>"
+      ]
+    },
+    {
+      "source": "Assuming we do have a valid object, we mark it by setting a flag. That new field lives in the Obj header struct all objects share.",
+      "translation": "假设我们确实有一个有效的对象，我们通过设置一个标志来标记它。新的字段位于所有对象共享的 Obj 标头结构中。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§object.h§1§§2§ in struct §3§Obj§4§",
+      "translation": "§0§object.h§1§ §2§ 结构体 §3§Obj§4§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§object.h§1§, in struct §2§Obj§3§",
+      "translation": "§0§object.h§1§，结构体 §2§Obj§3§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Every new object begins life unmarked because we haven’t yet determined if it is reachable or not.",
+      "translation": "每个新对象在开始时都没有标记，因为我们还没有确定它是否可达。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§object.c§1§§2§ in §3§allocateObject§4§()",
+      "translation": "§0§object.c§1§ §2§ 在 §3§allocateObject§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§object.c§1§, in §2§allocateObject§3§()",
+      "translation": "§0§object.c§1§，在 §2§allocateObject§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Before we go any farther, let’s add some logging to §0§.",
+      "translation": "在继续之前，让我们向 §0§ 添加一些日志记录。",
+      "placeholders": [
+        "<code>markObject()</code>"
+      ]
+    },
+    {
+      "source": "§0§memory.c§1§§2§ in §3§markObject§4§()",
+      "translation": "§0§memory.c§1§ §2§ 在 §3§markObject§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§memory.c§1§, in §2§markObject§3§()",
+      "translation": "§0§memory.c§1§，在 §2§markObject§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "This way we can see what the mark phase is doing. Marking the stack takes care of local variables and temporaries. The other main source of roots are the global variables.",
+      "translation": "这样我们就可以看到标记阶段正在做什么。标记栈可以处理局部变量和临时变量。根的另一个主要来源是全局变量。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§memory.c§1§§2§ in §3§markRoots§4§()",
+      "translation": "§0§memory.c§1§ §2§ 在 §3§markRoots§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§memory.c§1§, in §2§markRoots§3§()",
+      "translation": "§0§memory.c§1§，在 §2§markRoots§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Those live in a hash table owned by the VM, so we’ll declare another helper function for marking all of the objects in a table.",
+      "translation": "这些对象位于 VM 拥有的哈希表中，因此我们将声明另一个辅助函数来标记表中的所有对象。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§table.h§1§§2§ add after §3§tableFindString§4§()",
+      "translation": "§0§table.h§1§ §2§在§3§tableFindString§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§table.h§1§, add after §2§tableFindString§3§()",
+      "translation": "§0§table.h§1§，添加在 §2§tableFindString§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "We implement that in the “table” module here:",
+      "translation": "我们在“table”模块中实现它：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§table.c§1§§2§ add after §3§tableFindString§4§()",
+      "translation": "§0§table.c§1§ §2§在§3§tableFindString§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§table.c§1§, add after §2§tableFindString§3§()",
+      "translation": "§0§table.c§1§，添加在 §2§tableFindString§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Pretty straightforward. We walk the entry array. For each one, we mark its value. We also mark the key strings for each entry since the GC manages those strings too.",
+      "translation": "非常简单。我们步行进入数组。对于每一个，我们都会标记它的值。我们还标记每个条目的关键字符串，因为 GC 也管理这些字符串。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§Less obvious roots§2§",
+      "translation": "§0§§1§不太显眼的根§2§",
+      "placeholders": [
+        "<a href=\"#less-obvious-roots\" id=\"less-obvious-roots\">",
+        "<small>26&#8202;.&#8202;3&#8202;.&#8202;1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Those cover the roots that we typically think of§0§—§1§the values that are obviously reachable because they’re stored in variables the user’s program can see. But the VM has a few of its own hidey-holes where it squirrels away references to values that it directly accesses.",
+      "translation": "这些涵盖了我们通常认为的根源§0§——§1§这些值显然是可以访问的，因为它们存储在用户程序可以看到的变量中。但 VM 有一些自己的隐藏漏洞，它会隐藏对其直接访问的值的引用。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Most function call state lives in the value stack, but the VM maintains a separate stack of CallFrames. Each CallFrame contains a pointer to the closure being called. The VM uses those pointers to access constants and upvalues, so those closures need to be kept around too.",
+      "translation": "大多数函数调用状态位于值栈中，但 VM 维护一个单独的栈 CallFrames。每个 CallFrame 都包含一个指针到被调用的闭包。 VM 使用这些指针来访问常量和上值，因此这些闭包也需要保留。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§memory.c§1§§2§ in §3§markRoots§4§()",
+      "translation": "§0§memory.c§1§ §2§ 在 §3§markRoots§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§memory.c§1§, in §2§markRoots§3§()",
+      "translation": "§0§memory.c§1§，在 §2§markRoots§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Speaking of upvalues, the open upvalue list is another set of values that the VM can directly reach.",
+      "translation": "说到上值，开放的上值列表是 VM 可以直接达到的另一组值。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§memory.c§1§§2§ in §3§markRoots§4§()",
+      "translation": "§0§memory.c§1§ §2§ 在 §3§markRoots§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§memory.c§1§, in §2§markRoots§3§()",
+      "translation": "§0§memory.c§1§，在 §2§markRoots§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Remember also that a collection can begin during §0§any§1§ allocation. Those allocations don’t just happen while the user’s program is running. The compiler itself periodically grabs memory from the heap for literals and the constant table. If the GC runs while we’re in the middle of compiling, then any values the compiler directly accesses need to be treated as roots too.",
+      "translation": "还要记住，§0§任何§1§内存分配都可能触发回收。分配不只发生在用户程序运行期间，编译器也会不时为字面量和常量表从堆中获取内存。如果 GC 在编译过程中运行，编译器直接访问的值也必须视为根。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "To keep the compiler module cleanly separated from the rest of the VM, we’ll do that in a separate function.",
+      "translation": "为了使编译器模块与 VM 的其余部分完全分离，我们将在单独的函数中进行此操作。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§memory.c§1§§2§ in §3§markRoots§4§()",
+      "translation": "§0§memory.c§1§ §2§ 在 §3§markRoots§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§memory.c§1§, in §2§markRoots§3§()",
+      "translation": "§0§memory.c§1§，在 §2§markRoots§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "It’s declared here:",
+      "translation": "在此声明：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§compiler.h§1§§2§ add after §3§compile§4§()",
+      "translation": "§0§compiler.h§1§ §2§在§3§compile§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§compiler.h§1§, add after §2§compile§3§()",
+      "translation": "§0§compiler.h§1§，添加在 §2§compile§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Which means the “memory” module needs an include.",
+      "translation": "这意味着“内存”模块需要包含在内。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§memory.c§1§",
+      "translation": "§0§memory.c§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§memory.c§1§",
+      "translation": "§0§memory.c§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "And the definition is over in the “compiler” module.",
+      "translation": "在“编译器”模块中定义完毕。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§compiler.c§1§§2§ add after §3§compile§4§()",
+      "translation": "§0§compiler.c§1§ §2§在§3§compile§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§, add after §2§compile§3§()",
+      "translation": "§0§compiler.c§1§，添加在 §2§compile§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Fortunately, the compiler doesn’t have too many values that it hangs on to. The only object it uses is the ObjFunction it is compiling into. Since function declarations can nest, the compiler has a linked list of those and we walk the whole list.",
+      "translation": "幸运的是，编译器没有太多的值。它使用的唯一对象是它正在编译的 ObjFunction。由于函数声明可以嵌套，因此编译器有一个链表，我们遍历整个列表。",
+      "placeholders": []
+    },
+    {
+      "source": "Since the “compiler” module is calling §0§, it also needs an include.",
+      "translation": "由于“编译器”模块正在调用 §0§，因此它也需要包含。",
+      "placeholders": [
+        "<code>markObject()</code>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§",
+      "translation": "§0§compiler.c§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§compiler.c§1§",
+      "translation": "§0§compiler.c§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Those are all the roots. After running this, every object that the VM§0§—§1§runtime and compiler§2§—§3§can get to §4§without§5§ going through some other object has its mark bit set.",
+      "translation": "这些都是根源。运行此命令后，VM§0§——§1§运行时和编译器§2§——§3§ §4§无需§5§经过其他对象即可到达的每个对象都会设置其标记位。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§§1§Tracing Object References§2§",
+      "translation": "§0§§1§跟踪对象引用§2§",
+      "placeholders": [
+        "<a href=\"#tracing-object-references\" id=\"tracing-object-references\">",
+        "<small>26&#8202;.&#8202;4</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "The next step in the marking process is tracing through the graph of references between objects to find the indirectly reachable values. We don’t have instances with fields yet, so there aren’t many objects that contain references, but we do have §0§some§1§. In particular, ObjClosure has the list of ObjUpvalues it closes over as well as a reference to the raw ObjFunction that it wraps. ObjFunction, in turn, has a constant table containing references to all of the literals created in the function’s body. This is enough to build a fairly complex web of objects for our collector to crawl through.",
+      "translation": "标记过程的下一步，是沿着对象之间的引用关系图进行追踪，找到间接可达的值。我们还没有带字段的实例，因此包含引用的对象不多，但还是有§0§一些§1§。尤其是 ObjClosure：它保存着所捕获的 ObjUpvalue 列表，还保存着对它所包装的原始 ObjFunction 的引用。而 ObjFunction 又包含一个常量表，表中存放着对函数体中创建的所有字面量的引用。这已经足以构成一张相当复杂的对象网络，让我们的回收器沿着它进行遍历。",
+      "placeholders": [
+        "<span name=\"some\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "I slotted this chapter into the book right here specifically §0§because§1§ we now have closures which give us interesting objects for the garbage collector to process.",
+      "translation": "我将这一章专门放入本书中§0§因为§1§我们现在有了闭包，它为我们提供了有趣的对象供垃圾回收器处理。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Now it’s time to implement that traversal. We can go breadth-first, depth-first, or in some other order. Since we just need to find the §0§set§1§ of all reachable objects, the order we visit them §2§mostly§3§ doesn’t matter.",
+      "translation": "现在是时候实现该遍历了。我们可以采用广度优先、深度优先或其他顺序。由于我们只需要找到所有可到达对象的§0§集合§1§，因此我们§2§大部分§3§访问它们的顺序并不重要。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<span name=\"dfs\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "I say “mostly” because some garbage collectors move objects in the order that they are visited, so traversal order determines which objects end up adjacent in memory. That impacts performance because the CPU uses locality to determine which memory to preload into the caches.",
+      "translation": "我说“大部分”是因为一些垃圾回收器按照访问的顺序移动对象，因此遍历顺序决定了哪些对象最终在内存中相邻。这会影响性能，因为 CPU 使用局部性来确定将哪些内存预加载到缓存中。",
+      "placeholders": []
+    },
+    {
+      "source": "Even when traversal order does matter, it’s not clear which order is §0§best§1§. It’s very difficult to determine which order objects will be used in in the future, so it’s hard for the GC to know which order will help performance.",
+      "translation": "即便遍历顺序会影响结果，也很难说哪种顺序§0§最好§1§。很难预测未来访问对象的顺序，因此垃圾回收器也很难知道，怎样的顺序有助于提高性能。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§§1§The tricolor abstraction§2§",
+      "translation": "§0§§1§三色抽象§2§",
+      "placeholders": [
+        "<a href=\"#the-tricolor-abstraction\" id=\"the-tricolor-abstraction\">",
+        "<small>26&#8202;.&#8202;4&#8202;.&#8202;1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "As the collector wanders through the graph of objects, we need to make sure it doesn’t lose track of where it is or get stuck going in circles. This is particularly a concern for advanced implementations like incremental GCs that interleave marking with running pieces of the user’s program. The collector needs to be able to pause and then pick up where it left off later.",
+      "translation": "当回收器在对象图中徘徊时，我们需要确保它不会迷失位置或陷入循环。对于像增量 GCs 这样将标记与用户程序的运行片段交错的高级实现来说，这尤其值得关注。 回收器需要能够暂停，然后从中断处继续。",
+      "placeholders": []
+    },
+    {
+      "source": "To help us soft-brained humans reason about this complex process, VM hackers came up with a metaphor called the §0§§1§tricolor abstraction§2§. Each object has a conceptual “color” that tracks what state the object is in, and what work is left to do.",
+      "translation": "为了帮助我们大脑软弱的人类推理这个复杂的过程，VM 黑客想出了一个名为 §0§§1§三色抽象§2§的隐喻。每个对象都有一个概念性的“颜色”，用于跟踪对象所处的状态以及还有哪些工作要做。",
+      "placeholders": [
+        "<span name=\"color\"></span>",
+        "<strong>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "Advanced garbage collection algorithms often add other colors to the abstraction. I’ve seen multiple shades of gray, and even purple in some designs. My puce-chartreuse-fuchsia-malachite collector paper was, alas, not accepted for publication.",
+      "translation": "高级垃圾回收算法通常会向抽象添加其他颜色。我在一些设计中见过多种灰色，甚至紫色。唉，我的深褐色-黄绿色-紫红色-孔雀石回收器论文没有被接受发表。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§ White:§2§ At the beginning of a garbage collection, every object is white. This color means we have not reached or processed the object at all.",
+      "translation": "§0§§1§ 白色：§2§在垃圾回收开始时，每个对象都是白色的。这种颜色意味着我们根本没有到达或处理该物体。",
+      "placeholders": [
+        "<strong>",
+        "<img src=\"image/garbage-collection/white.png\" alt=\"A white circle.\"\nclass=\"dot\" />",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Gray:§2§ During marking, when we first reach an object, we darken it gray. This color means we know the object itself is reachable and should not be collected. But we have not yet traced §3§through§4§ it to see what §5§other§6§ objects it references. In graph algorithm terms, this is the §7§worklist§8§§9§—§10§the set of objects we know about but haven’t processed yet.",
+      "translation": "§0§§1§灰色：§2§标记时，首次到达一个对象，就把它染成灰色。这表示我们知道对象本身可达，不应回收，但还没有§3§沿着它§4§追踪，查看它引用了哪些§5§其他§6§对象。用图算法的术语来说，这就是§7§工作列表§8§§9§——§10§已经发现、尚未处理的对象集合。",
+      "placeholders": [
+        "<strong>",
+        "<img src=\"image/garbage-collection/gray.png\" alt=\"A gray circle.\"\nclass=\"dot\" />",
+        "</strong>",
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Black:§2§ When we take a gray object and mark all of the objects it references, we then turn the gray object black. This color means the mark phase is done processing that object.",
+      "translation": "§0§§1§ 黑色：§2§当我们获取一个灰色对象并标记它引用的所有对象时，我们将灰色对象变成黑色。此颜色表示标记阶段已完成对该对象的处理。",
+      "placeholders": [
+        "<strong>",
+        "<img src=\"image/garbage-collection/black.png\" alt=\"A black circle.\"\nclass=\"dot\" />",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "In terms of that abstraction, the marking process now looks like this:",
+      "translation": "就该抽象而言，标记过程现在如下所示：",
+      "placeholders": []
+    },
+    {
+      "source": "Start off with all objects white.",
+      "translation": "从所有对象开始为白色。",
+      "placeholders": []
+    },
+    {
+      "source": "Find all the roots and mark them gray.",
+      "translation": "找到所有的根并将它们标记为灰色。",
+      "placeholders": []
+    },
+    {
+      "source": "Repeat as long as there are still gray objects:",
+      "translation": "只要仍然有灰色物体就重复：",
+      "placeholders": []
+    },
+    {
+      "source": "Pick a gray object. Turn any white objects that the object mentions to gray.",
+      "translation": "选择一个灰色对象，把它引用的所有白色对象涂成灰色。",
+      "placeholders": []
+    },
+    {
+      "source": "Mark the original gray object black.",
+      "translation": "将原来的灰色对象标记为黑色。",
+      "placeholders": []
+    },
+    {
+      "source": "I find it helps to visualize this. You have a web of objects with references between them. Initially, they are all little white dots. Off to the side are some incoming edges from the VM that point to the roots. Those roots turn gray. Then each gray object’s siblings turn gray while the object itself turns black. The full effect is a gray wavefront that passes through the graph, leaving a field of reachable black objects behind it. Unreachable objects are not touched by the wavefront and stay white.",
+      "translation": "把这个过程画出来会更容易理解。对象之间通过引用组成一张网，起初都是小白点。旁边还有来自 VM 的边，指向根。根变为灰色，随后每个灰色对象相邻的对象变为灰色，而该对象自身变为黑色。整体效果就像一道灰色波前穿过对象图，在身后留下一片可达的黑色对象。不可达对象没有被波前触及，保持白色。",
+      "placeholders": []
+    },
+    {
+      "source": "At the §0§end§1§, you’re left with a sea of reached, black objects sprinkled with islands of white objects that can be swept up and freed. Once the unreachable objects are freed, the remaining objects§2§—§3§all black§4§—§5§are reset to white for the next garbage collection cycle.",
+      "translation": "在§0§结束§1§时，你会看到一片黑色物体的海洋，上面散布着白色物体的岛屿，这些岛屿可以被清理和释放。一旦无法访问的对象被释放，剩余的对象§2§——§3§全黑§4§——§5§将在下一个垃圾回收循环中重置为白色。",
+      "placeholders": [
+        "<span name=\"invariant\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Note that at every step of this process no black node ever points to a white node. This property is called the §0§tricolor invariant§1§. The traversal process maintains this invariant to ensure that no reachable object is ever collected.",
+      "translation": "注意，在整个过程的每一步中，都没有黑色节点指向白色节点。这一性质称为§0§三色不变量§1§。遍历过程维持这一不变量，确保不会回收任何可达对象。",
+      "placeholders": [
+        "<strong>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "§0§§1§A worklist for gray objects§2§",
+      "translation": "§0§§1§灰色对象的工作列表§2§",
+      "placeholders": [
+        "<a href=\"#a-worklist-for-gray-objects\" id=\"a-worklist-for-gray-objects\">",
+        "<small>26&#8202;.&#8202;4&#8202;.&#8202;2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "In our implementation we have already marked the roots. They’re all gray. The next step is to start picking them and traversing their references. But we don’t have any easy way to find them. We set a field on the object, but that’s it. We don’t want to have to traverse the entire object list looking for objects with that field set.",
+      "translation": "我们的实现已经标记了根，它们都是灰色。接下来要逐个选取它们，遍历其引用，但目前还没有方便的方式找到它们。我们只在对象上设置了一个字段，并不想为寻找该字段已置位的对象，而遍历整个对象链表。",
+      "placeholders": []
+    },
+    {
+      "source": "Instead, we’ll create a separate worklist to keep track of all of the gray objects. When an object turns gray, in addition to setting the mark field we’ll also add it to the worklist.",
+      "translation": "相反，我们将创建一个单独的工作列表来跟踪所有灰色对象。当对象变成灰色时，除了设置标记字段外，我们还将其添加到工作列表中。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§memory.c§1§§2§ in §3§markObject§4§()",
+      "translation": "§0§memory.c§1§ §2§ 在 §3§markObject§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§memory.c§1§, in §2§markObject§3§()",
+      "translation": "§0§memory.c§1§，在 §2§markObject§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "We could use any kind of data structure that lets us put items in and take them out easily. I picked a stack because that’s the simplest to implement with a dynamic array in C. It works mostly like other dynamic arrays we’ve built in Lox, §0§except§1§, note that it calls the §2§system§3§ §4§ function and not our own §5§ wrapper. The memory for the gray stack itself is §6§not§7§ managed by the garbage collector. We don’t want growing the gray stack during a GC to cause the GC to recursively start a new GC. That could tear a hole in the space-time continuum.",
+      "translation": "我们可以使用任何类型的数据结构，让我们可以轻松地放入和取出物品。我选择了栈，因为这是在 C 中使用动态数组实现的最简单的方法。它的工作原理与我们在 Lox 中构建的其他动态数组基本相似，§0§除了§1§，请注意，它调用§2§系统§3§ §4§ 函数而不是我们自己的 §5§ 包装器。灰色栈本身的内存§6§不§7§由垃圾回收器管理。我们不希望在 GC 期间增长灰色栈导致 GC 递归地启动新的 GC。这可能会在时空连续体上撕开一个洞。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>",
+        "<code>realloc()</code>",
+        "<code>reallocate()</code>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "We’ll manage its memory ourselves, explicitly. The VM owns the gray stack.",
+      "translation": "我们将自己明确地管理它的内存。 VM 拥有灰色栈。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§vm.h§1§§2§ in struct §3§VM§4§",
+      "translation": "§0§vm.h§1§ §2§ 结构体 §3§VM§4§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§vm.h§1§, in struct §2§VM§3§",
+      "translation": "§0§vm.h§1§，结构体 §2§VM§3§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "It starts out empty.",
+      "translation": "一开始是空的。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§vm.c§1§§2§ in §3§initVM§4§()",
+      "translation": "§0§vm.c§1§ §2§ 在 §3§initVM§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§, in §2§initVM§3§()",
+      "translation": "§0§vm.c§1§，在 §2§initVM§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "And we need to free it when the VM shuts down.",
+      "translation": "当 VM 关闭时我们需要释放它。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§memory.c§1§§2§ in §3§freeObjects§4§()",
+      "translation": "§0§memory.c§1§ §2§ 在 §3§freeObjects§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§memory.c§1§, in §2§freeObjects§3§()",
+      "translation": "§0§memory.c§1§，在 §2§freeObjects§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§We§1§ take full responsibility for this array. That includes allocation failure. If we can’t create or grow the gray stack, then we can’t finish the garbage collection. This is bad news for the VM, but fortunately rare since the gray stack tends to be pretty small. It would be nice to do something more graceful, but to keep the code in this book simple, we just abort.",
+      "translation": "§0§我们§1§对此数组承担全部责任。这包括分配失败。如果我们无法创建或生长灰色栈，那么我们就无法完成垃圾回收。这对于 VM 来说是个坏消息，但幸运的是很少见，因为灰色栈往往很小。做一些更优雅的事情会很好，但为了保持本书中的代码简单，我们只是中止。",
+      "placeholders": [
+        "<span name=\"robust\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "To be more robust, we can allocate a “rainy day fund” block of memory when we start the VM. If the gray stack allocation fails, we free the rainy day block and try again. That may give us enough wiggle room on the heap to create the gray stack, finish the GC, and free up more memory.",
+      "translation": "要更稳健，可以在启动 VM 时分配一块“应急储备”内存。如果灰色栈分配失败，就释放这块储备内存，再试一次。这样可能腾出足够的堆空间来创建灰色栈、完成 GC，并释放更多内存。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§memory.c§1§§2§ in §3§markObject§4§()",
+      "translation": "§0§memory.c§1§ §2§ 在 §3§markObject§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§memory.c§1§, in §2§markObject§3§()",
+      "translation": "§0§memory.c§1§，在 §2§markObject§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§§1§Processing gray objects§2§",
+      "translation": "§0§§1§处理灰色对象§2§",
+      "placeholders": [
+        "<a href=\"#processing-gray-objects\" id=\"processing-gray-objects\">",
+        "<small>26&#8202;.&#8202;4&#8202;.&#8202;3</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "OK, now when we’re done marking the roots, we have both set a bunch of fields and filled our work list with objects to chew through. It’s time for the next phase.",
+      "translation": "好了，标记根结束后，不仅设置了一批字段，也把待处理的对象放入了工作列表。该进入下一阶段了。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§memory.c§1§§2§ in §3§collectGarbage§4§()",
+      "translation": "§0§memory.c§1§ §2§ 在 §3§collectGarbage§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§memory.c§1§, in §2§collectGarbage§3§()",
+      "translation": "§0§memory.c§1§，在 §2§collectGarbage§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Here’s the implementation:",
+      "translation": "这是实现：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§memory.c§1§§2§ add after §3§markRoots§4§()",
+      "translation": "§0§memory.c§1§ §2§在§3§markRoots§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§memory.c§1§, add after §2§markRoots§3§()",
+      "translation": "§0§memory.c§1§，添加在 §2§markRoots§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "It’s as close to that textual algorithm as you can get. Until the stack empties, we keep pulling out gray objects, traversing their references, and then marking them black. Traversing an object’s references may turn up new white objects that get marked gray and added to the stack. So this function swings back and forth between turning white objects gray and gray objects black, gradually advancing the entire wavefront forward.",
+      "translation": "它与文本算法非常接近。直到栈清空，我们不断地取出灰色对象，遍历它们的引用，然后将它们标记为黑色。遍历对象的引用可能会出现新的白色对象，这些对象被标记为灰色并添加到栈。所以这个函数在白色物体变灰和灰色物体变黑之间来回摆动，逐渐使整个波前向前推进。",
+      "placeholders": []
+    },
+    {
+      "source": "Here’s where we traverse a single object’s references:",
+      "translation": "这是我们遍历单个对象的引用的地方：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§memory.c§1§§2§ add after §3§markValue§4§()",
+      "translation": "§0§memory.c§1§ §2§在§3§markValue§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§memory.c§1§, add after §2§markValue§3§()",
+      "translation": "§0§memory.c§1§，添加在 §2§markValue§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Each object §0§kind§1§ has different fields that might reference other objects, so we need a specific blob of code for each type. We start with the easy ones§2§—§3§strings and native function objects contain no outgoing references so there is nothing to traverse.",
+      "translation": "每个对象§0§kind§1§都有不同的字段，它们可能引用其他对象，因此我们需要为每种类型提供特定的代码块。我们从简单的§2§开始——§3§字符串和原生函数对象不包含传出引用，因此没有任何可遍历的内容。",
+      "placeholders": [
+        "<span name=\"leaf\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "An easy optimization we could do in §0§ is to skip adding strings and native functions to the gray stack at all since we know they don’t need to be processed. Instead, they could darken from white straight to black.",
+      "translation": "我们在 §0§ 中可以做的一个简单优化是完全跳过将字符串和原生函数添加到灰色栈，因为我们知道它们不需要处理。相反，它们可以从白色直接变黑。",
+      "placeholders": [
+        "<code>markObject()</code>"
+      ]
+    },
+    {
+      "source": "Note that we don’t set any state in the traversed object itself. There is no direct encoding of “black” in the object’s state. A black object is any object whose §0§ field is §1§set§2§ and that is no longer in the gray stack.",
+      "translation": "请注意，我们不会在遍历的对象本身中设置任何状态。对象的状态中没有对“黑色”的直接编码。黑色对象是 §0§ 字段被§1§设置§2§并且不再处于灰色栈中的任何对象。",
+      "placeholders": [
+        "<code>isMarked</code>",
+        "<span name=\"field\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "You may rightly wonder why we have the §0§ field at all. All in good time, friend.",
+      "translation": "你可能想知道为什么我们有 §0§ 字段。一切都来得正是时候，朋友。",
+      "placeholders": [
+        "<code>isMarked</code>"
+      ]
+    },
+    {
+      "source": "Now let’s start adding in the other object types. The simplest is upvalues.",
+      "translation": "现在让我们开始添加其他对象类型。最简单的是上值。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§memory.c§1§§2§ in §3§blackenObject§4§()",
+      "translation": "§0§memory.c§1§ §2§ 在 §3§blackenObject§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§memory.c§1§, in §2§blackenObject§3§()",
+      "translation": "§0§memory.c§1§，在 §2§blackenObject§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "When an upvalue is closed, it contains a reference to the closed-over value. Since the value is no longer on the stack, we need to make sure we trace the reference to it from the upvalue.",
+      "translation": "关闭后的上值包含对被捕获值的引用。由于这个值已不在栈上，我们必须确保从上值出发追踪对它的引用。",
+      "placeholders": []
+    },
+    {
+      "source": "Next are functions.",
+      "translation": "接下来是函数。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§memory.c§1§§2§ in §3§blackenObject§4§()",
+      "translation": "§0§memory.c§1§ §2§ 在 §3§blackenObject§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§memory.c§1§, in §2§blackenObject§3§()",
+      "translation": "§0§memory.c§1§，在 §2§blackenObject§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Each function has a reference to an ObjString containing the function’s name. More importantly, the function has a constant table packed full of references to other objects. We trace all of those using this helper:",
+      "translation": "每个函数都引用一个保存其名称的 ObjString。更重要的是，函数还有一个常量表，里面装满对其他对象的引用。我们用下面这个辅助函数追踪所有这些引用：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§memory.c§1§§2§ add after §3§markValue§4§()",
+      "translation": "§0§memory.c§1§ §2§在§3§markValue§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§memory.c§1§, add after §2§markValue§3§()",
+      "translation": "§0§memory.c§1§，添加在 §2§markValue§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The last object type we have now§0§—§1§we’ll add more in later chapters§2§—§3§is closures.",
+      "translation": "我们现在拥有的最后一个对象类型§0§——§1§我们将在后面的章节中添加更多§2§——§3§是闭包。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "§0§memory.c§1§§2§ in §3§blackenObject§4§()",
+      "translation": "§0§memory.c§1§ §2§ 在 §3§blackenObject§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§memory.c§1§, in §2§blackenObject§3§()",
+      "translation": "§0§memory.c§1§，在 §2§blackenObject§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Each closure has a reference to the bare function it wraps, as well as an array of pointers to the upvalues it captures. We trace all of those.",
+      "translation": "每个闭包都引用它所包装的原始函数，并保存一个指针数组，指向所捕获的上值。我们会追踪所有这些引用。",
+      "placeholders": []
+    },
+    {
+      "source": "That’s the basic mechanism for processing a gray object, but there are two loose ends to tie up. First, some logging.",
+      "translation": "这是处理灰色对象的基本机制，但有两个未解决的问题需要解决。首先，进行一些日志记录。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§memory.c§1§§2§ in §3§blackenObject§4§()",
+      "translation": "§0§memory.c§1§ §2§ 在 §3§blackenObject§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§memory.c§1§, in §2§blackenObject§3§()",
+      "translation": "§0§memory.c§1§，在 §2§blackenObject§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "This way, we can watch the tracing percolate through the object graph. Speaking of which, note that I said §0§graph§1§. References between objects are directed, but that doesn’t mean they’re §2§acyclic!§3§ It’s entirely possible to have cycles of objects. When that happens, we need to ensure our collector doesn’t get stuck in an infinite loop as it continually re-adds the same series of objects to the gray stack.",
+      "translation": "这样，我们就能观察追踪过程如何沿对象图逐步展开。注意，我说的是§0§图§1§。对象之间的引用是有向的，但这不意味着它们§2§没有环！§3§对象完全可能形成环。因此，必须保证回收器不会反复把同一组对象加入灰色栈，陷入无限循环。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The fix is easy.",
+      "translation": "修复很容易。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§memory.c§1§§2§ in §3§markObject§4§()",
+      "translation": "§0§memory.c§1§ §2§ 在 §3§markObject§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§memory.c§1§, in §2§markObject§3§()",
+      "translation": "§0§memory.c§1§，在 §2§markObject§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "If the object is already marked, we don’t mark it again and thus don’t add it to the gray stack. This ensures that an already-gray object is not redundantly added and that a black object is not inadvertently turned back to gray. In other words, it keeps the wavefront moving forward through only the white objects.",
+      "translation": "如果该对象已经被标记，我们不会再次标记它，因此不会将其添加到灰色栈中。这确保了不会多余地添加已经灰色的对象，并且不会无意中将黑色对象变回灰色。换句话说，它使波前仅穿过白色物体向前移动。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§Sweeping Unused Objects§2§",
+      "translation": "§0§§1§清除不再使用的对象§2§",
+      "placeholders": [
+        "<a href=\"#sweeping-unused-objects\" id=\"sweeping-unused-objects\">",
+        "<small>26&#8202;.&#8202;5</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "When the loop in §0§ exits, we have processed all the objects we could get our hands on. The gray stack is empty, and every object in the heap is either black or white. The black objects are reachable, and we want to hang on to them. Anything still white never got touched by the trace and is thus garbage. All that’s left is to reclaim them.",
+      "translation": "§0§ 中的循环退出时，所有能访问到的对象都已处理。灰色栈为空，堆中每个对象不是黑色就是白色。黑色对象可达，需要保留；仍然为白色的对象没有被追踪过程触及，因此是垃圾，接下来只需回收它们。",
+      "placeholders": [
+        "<code>traceReferences()</code>"
+      ]
+    },
+    {
+      "source": "§0§memory.c§1§§2§ in §3§collectGarbage§4§()",
+      "translation": "§0§memory.c§1§ §2§ 在 §3§collectGarbage§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§memory.c§1§, in §2§collectGarbage§3§()",
+      "translation": "§0§memory.c§1§，在 §2§collectGarbage§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "All of the logic lives in one function.",
+      "translation": "所有逻辑都位于一个函数中。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§memory.c§1§§2§ add after §3§traceReferences§4§()",
+      "translation": "§0§memory.c§1§ §2§在§3§traceReferences§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§memory.c§1§, add after §2§traceReferences§3§()",
+      "translation": "§0§memory.c§1§，添加在 §2§traceReferences§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "I know that’s kind of a lot of code and pointer shenanigans, but there isn’t much to it once you work through it. The outer §0§ loop walks the linked list of every object in the heap, checking their mark bits. If an object is marked (black), we leave it alone and continue past it. If it is unmarked (white), we unlink it from the list and free it using the §1§ function we already wrote.",
+      "translation": "我知道这有很多代码和指针恶作剧，但是一旦你完成它，就没有什么了。外部 §0§ 循环遍历堆中每个对象的链表，检查它们的标记位。如果一个物体被标记（黑色），我们就不管它并继续经过它。如果它未标记（白色），我们将其从列表中取消链接，并使用我们已经编写的 §1§ 函数释放它。",
+      "placeholders": [
+        "<code>while</code>",
+        "<code>freeObject()</code>"
+      ]
+    },
+    {
+      "source": "Most of the other code in here deals with the fact that removing a node from a singly linked list is cumbersome. We have to continuously remember the previous node so we can unlink its next pointer, and we have to handle the edge case where we are freeing the first node. But, otherwise, it’s pretty simple§0§—§1§delete every node in a linked list that doesn’t have a bit set in it.",
+      "translation": "这里的其他代码主要处理从单向链表删除节点的麻烦：持续记录前一个节点，以便调整它的 next 指针，还要处理释放首节点的边界情况。除此之外，逻辑很简单§0§——§1§删除链表中标记位未置位的每个节点。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "There’s one little addition:",
+      "translation": "还有一点补充：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§memory.c§1§§2§ in §3§sweep§4§()",
+      "translation": "§0§memory.c§1§ §2§ 在 §3§sweep§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§memory.c§1§, in §2§sweep§3§()",
+      "translation": "§0§memory.c§1§，在 §2§sweep§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "After §0§ completes, the only remaining objects are the live black ones with their mark bits set. That’s correct, but when the §1§next§2§ collection cycle starts, we need every object to be white. So whenever we reach a black object, we go ahead and clear the bit now in anticipation of the next run.",
+      "translation": "§0§ 完成后，剩下的只有标记位已置位、仍然存活的黑色对象。这是正确的，但§1§下一轮§2§回收开始时，需要所有对象都是白色。因此，遍历到黑色对象时，现在就清除标记位，为下一轮做好准备。",
+      "placeholders": [
+        "<code>sweep()</code>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§§1§Weak references and the string pool§2§",
+      "translation": "§0§§1§弱引用与字符串池§2§",
+      "placeholders": [
+        "<a href=\"#weak-references-and-the-string-pool\" id=\"weak-references-and-the-string-pool\">",
+        "<small>26&#8202;.&#8202;5&#8202;.&#8202;1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "We are almost done collecting. There is one remaining corner of the VM that has some unusual requirements around memory. Recall that when we added strings to clox we made the VM intern them all. That means the VM has a hash table containing a pointer to every single string in the heap. The VM uses this to de-duplicate strings.",
+      "translation": "回收工作快完成了。不过，VM 中还有一处对内存有特殊要求。记得给 clox 添加字符串时，让 VM 驻留所有字符串了吗？因此，VM 有一张哈希表，保存指向堆中每个字符串的指针，用于去除重复字符串。",
+      "placeholders": []
+    },
+    {
+      "source": "During the mark phase, we deliberately did §0§not§1§ treat the VM’s string table as a source of roots. If we had, no §2§string§3§ would §4§ever§5§ be collected. The string table would grow and grow and never yield a single byte of memory back to the operating system. That would be bad.",
+      "translation": "在标记阶段，我们特意§0§没有§1§把虚拟机的字符串表当作根的来源。否则，§2§字符串§3§就§4§永远§5§不会被回收。字符串表会不断增长，却连一个字节也不会归还给操作系统。这可不妙。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<span name=\"intern\">",
+        "</span>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "This can be a real problem. Java does not intern §0§all§1§ strings, but it does intern string §2§literals§3§. It also provides an API to add strings to the string table. For many years, the capacity of that table was fixed, and strings added to it could never be removed. If users weren’t careful about their use of §4§, they could run out of memory and crash.",
+      "translation": "这可能是一个真正的问题。 Java 不会驻留§0§所有§1§ 字符串，但它会驻留§2§字面量§3§ 字符串。它还提供了一个 API 来将字符串添加到字符串表中。多年来，该表的容量是固定的，添加到其中的字符串永远无法删除。如果用户在使用 §4§ 时不小心，他们可能会耗尽内存并崩溃。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>",
+        "<code>String.intern()</code>"
+      ]
+    },
+    {
+      "source": "Ruby had a similar problem for years where symbols§0§—§1§interned string-like values§2§—§3§were not garbage collected. Both eventually enabled the GC to collect these strings.",
+      "translation": "Ruby 多年来也有类似的问题：符号§0§——§1§一种类似驻留字符串的值§2§——§3§不会被垃圾回收。两者最终都让垃圾回收器能够回收这些字符串。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "At the same time, if we §0§do§1§ let the GC free strings, then the VM’s string table will be left with dangling pointers to freed memory. That would be even worse.",
+      "translation": "同时，如果我们§0§确实§1§让 GC 释放字符串，那么 VM 的字符串表将保留悬空指针来释放内存。那就更糟了。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The string table is special and we need special support for it. In particular, it needs a special kind of reference. The table should be able to refer to a string, but that link should not be considered a root when determining reachability. That implies that the referenced object can be freed. When that happens, the dangling reference must be fixed too, sort of like a magic, self-clearing pointer. This particular set of semantics comes up frequently enough that it has a name: a §0§§1§weak reference§2§§3§.",
+      "translation": "字符串表比较特殊，我们需要对其进行特殊的支持。特别是，它需要一种特殊的参考。该表应该能够引用字符串，但在确定可达性时该链接不应被视为根。这意味着引用的对象可以被释放。当这种情况发生时，悬空引用也必须被修复，有点像一个神奇的、自清除的指针。这组特殊的语义出现的频率足够高，因此它有一个名称：§0§§1§弱引用§2§§3§。",
+      "placeholders": [
+        "<a href=\"https://en.wikipedia.org/wiki/Weak_reference\">",
+        "<strong>",
+        "</strong>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "We have already implicitly implemented half of the string table’s unique behavior by virtue of the fact that we §0§don’t§1§ traverse it during marking. That means it doesn’t force strings to be reachable. The remaining piece is clearing out any dangling pointers for strings that are freed.",
+      "translation": "由于标记时§0§不§1§遍历字符串表，我们已经隐式实现了它特殊行为的一半：它不会强制让字符串成为可达对象。剩下的一半，是清除那些已经释放的字符串留下的悬空指针。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "To remove references to unreachable strings, we need to know which strings §0§are§1§ unreachable. We don’t know that until after the mark phase has completed. But we can’t wait until after the sweep phase is done because by then the objects§2§—§3§and their mark bits§4§—§5§are no longer around to check. So the right time is exactly between the marking and sweeping phases.",
+      "translation": "要移除不可达字符串的引用，就得知道哪些字符串§0§确实§1§不可达。标记阶段完成之后，我们才知道这一点；但又不能等到清除阶段完成，因为那时对象§2§——§3§以及它们的标记位§4§——§5§已经不存在，无法再检查。因此，正确的时机恰好在标记与清除两个阶段之间。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "§0§memory.c§1§§2§ in §3§collectGarbage§4§()",
+      "translation": "§0§memory.c§1§ §2§ 在 §3§collectGarbage§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§memory.c§1§, in §2§collectGarbage§3§()",
+      "translation": "§0§memory.c§1§，在 §2§collectGarbage§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The logic for removing the about-to-be-deleted strings exists in a new function in the “table” module.",
+      "translation": "删除即将删除的字符串的逻辑存在于“table”模块中的一个新的函数中。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§table.h§1§§2§ add after §3§tableFindString§4§()",
+      "translation": "§0§table.h§1§ §2§在§3§tableFindString§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§table.h§1§, add after §2§tableFindString§3§()",
+      "translation": "§0§table.h§1§，添加在 §2§tableFindString§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The implementation is here:",
+      "translation": "实施在这里：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§table.c§1§§2§ add after §3§tableFindString§4§()",
+      "translation": "§0§table.c§1§ §2§在§3§tableFindString§4§ ()后添加",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§table.c§1§, add after §2§tableFindString§3§()",
+      "translation": "§0§table.c§1§，添加在 §2§tableFindString§3§ () 之后",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "We walk every entry in the table. The string intern table uses only the key of each entry§0§—§1§it’s basically a hash §2§set§3§ not a hash §4§map§5§. If the key string object’s mark bit is not set, then it is a white object that is moments from being swept away. We delete it from the hash table first and thus ensure we won’t see any dangling pointers.",
+      "translation": "我们遍历表中的每个条目。字符串驻留表仅使用每个条目的键§0§——§1§它基本上是一个哈希§2§集合§3§而不是哈希§4§映射§5§。如果未设置键字符串对象的标记位，则它是一个即将被扫走的白色对象。我们首先从哈希表中删除它，从而确保我们不会看到任何悬空指针。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§§1§When to Collect§2§",
+      "translation": "§0§§1§何时回收§2§",
+      "placeholders": [
+        "<a href=\"#when-to-collect\" id=\"when-to-collect\">",
+        "<small>26&#8202;.&#8202;6</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "We have a fully functioning mark-sweep garbage collector now. When the stress testing flag is enabled, it gets called all the time, and with the logging enabled too, we can watch it do its thing and see that it is indeed reclaiming memory. But, when the stress testing flag is off, it never runs at all. It’s time to decide when the collector should be invoked during normal program execution.",
+      "translation": "我们现在有一个功能齐全的标记-清除垃圾回收器。当启用压力测试标志时，它会一直被调用，并且也启用日志记录，我们可以观察它执行其操作并看到它确实在回收内存。但是，当压力测试标志关闭时，它根本不会运行。是时候决定在正常程序执行期间何时调用回收器了。",
+      "placeholders": []
+    },
+    {
+      "source": "As far as I can tell, this question is poorly answered by the literature. When garbage collectors were first invented, computers had a tiny, fixed amount of memory. Many of the early GC papers assumed that you set aside a few thousand words of memory§0§—§1§in other words, most of it§2§—§3§and invoked the collector whenever you ran out. Simple.",
+      "translation": "据我所知，文献对这个问题的回答很少。当垃圾回收器首次发明时，计算机的内存量很小且固定。许多早期的 GC 论文都假设你留出了几千个单词的内存§0§——§1§换句话说，大部分§2§——§3§，并在内存用完时调用回收器。简单的。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Modern machines have gigs of physical RAM, hidden behind the operating system’s even larger virtual memory abstraction, which is shared among a slew of other programs all fighting for their chunk of memory. The operating system will let your program request as much as it wants and then page in and out from the disc when physical memory gets full. You never really “run out” of memory, you just get slower and slower.",
+      "translation": "现代机器拥有大量物理 RAM，隐藏在操作系统更大的虚拟内存抽象后面，该虚拟内存抽象由许多其他程序共享，所有这些程序都在争夺块内存。操作系统将让你的程序请求尽可能多的数据，然后在物理内存已满时从光盘调入和调出。你永远不会真正“耗尽”内存，你只是变得越来越慢。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§Latency and throughput§2§",
+      "translation": "§0§§1§延迟与吞吐量§2§",
+      "placeholders": [
+        "<a href=\"#latency-and-throughput\" id=\"latency-and-throughput\">",
+        "<small>26&#8202;.&#8202;6&#8202;.&#8202;1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "It no longer makes sense to wait until you “have to”, to run the GC, so we need a more subtle timing strategy. To reason about this more precisely, it’s time to introduce two fundamental numbers used when measuring a memory manager’s performance: §0§throughput§1§ and §2§latency§3§.",
+      "translation": "等到“必须”才运行 GC 不再有意义，因此我们需要更微妙的计时策略。为了更准确地解释这一点，是时候介绍测量内存管理器性能时使用的两个基本数字：§0§吞吐量§1§和§2§延迟§3§。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Every managed language pays a performance price compared to explicit, user-authored deallocation. The time spent actually freeing memory is the same, but the GC spends cycles figuring out §0§which§1§ memory to free. That is time §2§not§3§ spent running the user’s code and doing useful work. In our implementation, that’s the entirety of the mark phase. The goal of a sophisticated garbage collector is to minimize that overhead.",
+      "translation": "与由用户显式编写释放代码相比，每门采用自动内存管理的语言都要付出性能代价。真正释放内存的时间相同，但垃圾回收器还得花时间判断§0§哪些§1§内存应该释放。在这段时间里，它§2§没有§3§运行用户代码，也没有完成有用的工作。在我们的实现中，这就是整个标记阶段的开销。复杂垃圾回收器的目标，就是尽量减少这部分开销。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "There are two key metrics we can use to understand that cost better:",
+      "translation": "我们可以使用两个关键指标来更好地了解成本：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§Throughput§1§ is the total fraction of time spent running user code versus doing garbage collection work. Say you run a clox program for ten seconds and it spends a second of that inside §2§. That means the throughput is 90%§3§—§4§it spent 90% of the time running the program and 10% on GC overhead.",
+      "translation": "§0§吞吐量§1§是运行用户代码与执行垃圾回收工作所花费的总时间比例。假设你运行 clox 程序十秒钟，其中的一秒钟在 §2§ 中运行。这意味着吞吐量为 90%§3§——§4§它花费了 90% 的时间来运行程序，10% 的时间用于 GC 开销。",
+      "placeholders": [
+        "<strong>",
+        "</strong>",
+        "<code>collectGarbage()</code>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Throughput is the most fundamental measure because it tracks the total cost of collection overhead. All else being equal, you want to maximize throughput. Up until this chapter, clox had no GC at all and thus §0§100%§1§ throughput. That’s pretty hard to beat. Of course, it came at the slight expense of potentially running out of memory and crashing if the user’s program ran long enough. You can look at the goal of a GC as fixing that “glitch” while sacrificing as little throughput as possible.",
+      "translation": "吞吐量是最基本的指标，因为它衡量垃圾回收开销的总成本。其他条件相同，自然希望吞吐量最大。本章之前，clox 根本没有 GC，因此吞吐量是 §0§100%§1§，很难超越。当然，代价是用户程序运行足够久，就可能耗尽内存并崩溃。可以把 GC 的目标看作：牺牲尽可能少的吞吐量，修复这个“小毛病”。",
+      "placeholders": [
+        "<span\nname=\"hundred\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Well, not §0§exactly§1§ 100%. It did still put the allocated objects into a linked list, so there was some tiny overhead for setting those pointers.",
+      "translation": "好吧，也不是§0§严格的§1§ 100%。它仍然会把分配的对象加入链表，因此设置这些指针会产生一点微小的开销。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§Latency§1§ is the longest §2§continuous§3§ chunk of time where the user’s program is completely paused while garbage collection happens. It’s a measure of how “chunky” the collector is. Latency is an entirely different metric than throughput.",
+      "translation": "§0§延迟§1§是垃圾回收期间，用户程序完全暂停的最长§2§连续§3§时间。它衡量回收器一次停顿的长度，与吞吐量是完全不同的指标。",
+      "placeholders": [
+        "<strong>",
+        "</strong>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Consider two runs of a clox program that both take ten seconds. In the first run, the GC kicks in once and spends a solid second in §0§ in one massive collection. In the second run, the GC gets invoked five times, each for a fifth of a second. The §1§total§2§ amount of time spent collecting is still a second, so the throughput is 90% in both cases. But in the second run, the latency is only 1/5th of a second, five times less than in the first.",
+      "translation": "考虑同一个 clox 程序的两次运行，都耗时十秒。第一次运行中，GC 启动一次，在 §0§ 中花费整整一秒，完成一次大规模回收。第二次运行中，GC 启动五次，每次花费五分之一秒。回收所花费的§1§总§2§时间仍然是一秒，因此两种情况下的吞吐量都是 90%。但第二次的延迟只有 1/5 秒，是第一次的五分之一。",
+      "placeholders": [
+        "<code>collectGarbage()</code>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The bar represents the execution of a program, divided into time spent running user code and time spent in the GC. The size of the largest single slice of time running the GC is the latency. The size of all of the user code slices added up is the throughput.",
+      "translation": "条形代表程序的执行，分为运行用户代码所花费的时间和在 GC 中所花费的时间。运行 GC 的最大单时间片的大小就是延迟。所有用户代码片加起来的大小就是吞吐量。",
+      "placeholders": []
+    },
+    {
+      "source": "If you like analogies, imagine your program is a bakery selling fresh-baked bread to customers. Throughput is the total number of warm, crusty baguettes you can serve to customers in a single day. Latency is how long the unluckiest customer has to wait in line before they get served.",
+      "translation": "如果你喜欢类比，可以想象你的程序是一家向顾客出售新鲜出炉的面包的面包店。吞吐量是指你一天内可以为顾客提供的热硬皮法棍面包的总数。延迟是指最不幸的顾客在获得服务之前必须排队等待的时间。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§Running§1§ the garbage collector is like shutting down the bakery temporarily to go through all of the dishes, sort out the dirty from the clean, and then wash the used ones. In our analogy, we don’t have dedicated dishwashers, so while this is going on, no baking is happening. The baker is washing up.",
+      "translation": "§0§运行§1§垃圾回收器就像暂时关闭面包店一样，检查所有的盘子，从干净的盘子中挑出脏的，然后清洗用过的盘子。在我们的类比中，我们没有专用的洗碗机，所以当这种情况发生时，不会发生烘烤。面包师正在洗碗。",
+      "placeholders": [
+        "<span name=\"dishwasher\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "If each person represents a thread, then an obvious optimization is to have separate threads running garbage collection, giving you a §0§concurrent garbage collector§1§. In other words, hire some dishwashers to clean while others bake. This is how very sophisticated GCs work because it does let the bakers§2§—§3§the worker threads§4§—§5§keep running user code with little interruption.",
+      "translation": "如果每个人代表一个线程，那么一个明显的优化是让单独的线程运行垃圾回收，从而为你提供§0§并发垃圾回收器§1§。换句话说，雇用一些洗碗机来清洁，而其他人则负责烘烤。这就是非常复杂的 GCs 的工作方式，因为它确实让面包师§2§——§3§工作线程§4§——§5§在几乎没有中断的情况下继续运行用户代码。",
+      "placeholders": [
+        "<strong>",
+        "</strong>",
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "However, coordination is required. You don’t want a dishwasher grabbing a bowl out of a baker’s hands! This coordination adds overhead and a lot of complexity. Concurrent collectors are fast, but challenging to implement correctly.",
+      "translation": "但是，需要协调。你不希望洗碗机从面包师手中抢走碗！这种协调增加了开销和复杂性。并发回收器速度很快，但正确实施具有挑战性。",
+      "placeholders": []
+    },
+    {
+      "source": "Selling fewer loaves of bread a day is bad, and making any particular customer sit and wait while you clean all the dishes is too. The goal is to maximize throughput and minimize latency, but there is no free lunch, even inside a bakery. Garbage collectors make different trade-offs between how much throughput they sacrifice and latency they tolerate.",
+      "translation": "每天少卖几个面包是不好的，而在你清洗所有盘子时让某个特定的顾客坐下来等待也是不好的。目标是最大化吞吐量并最小化延迟，但天下没有免费的午餐，即使在面包店内也是如此。 垃圾回收器在牺牲的吞吐量和容忍的延迟之间做出不同的权衡。",
+      "placeholders": []
+    },
+    {
+      "source": "Being able to make these trade-offs is useful because different user programs have different needs. An overnight batch job that is generating a report from a terabyte of data just needs to get as much work done as fast as possible. Throughput is queen. Meanwhile, an app running on a user’s smartphone needs to always respond immediately to user input so that dragging on the screen feels §0§buttery§1§ smooth. The app can’t freeze for a few seconds while the GC mucks around in the heap.",
+      "translation": "能够进行这些权衡是有用的，因为不同的用户程序有不同的需求。从 TB 数据生成报告的夜间批处理作业只需要尽快完成尽可能多的工作。吞吐量是女王。与此同时，用户智能手机上运行的应用程序需要始终立即响应用户输入，以便在屏幕上拖动时感觉§0§黄油§1§流畅。当 GC 在堆中闲逛时，应用程序无法冻结几秒钟。",
+      "placeholders": [
+        "<span name=\"butter\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Clearly the baking analogy is going to my head.",
+      "translation": "显然，我已经被这个烘焙比喻冲昏了头。",
+      "placeholders": []
+    },
+    {
+      "source": "As a garbage collector author, you control some of the trade-off between throughput and latency by your choice of collection algorithm. But even within a single algorithm, we have a lot of control over §0§how frequently§1§ the collector runs.",
+      "translation": "编写垃圾回收器时，选择不同的回收算法，可以在一定程度上控制吞吐量与延迟之间的取舍。但即便选定同一种算法，我们仍然可以大幅调整回收器运行的§0§频率§1§。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Our collector is a §0§§1§stop-the-world GC§2§§3§ which means the user’s program is paused until the entire garbage collection process has completed. If we wait a long time before we run the collector, then a large number of dead objects will accumulate. That leads to a very long pause while the collector runs, and thus high latency. So, clearly, we want to run the collector really frequently.",
+      "translation": "我们的回收器是§0§§1§暂停整个程序的垃圾回收器§2§§3§，这意味着用户程序会暂停，直到整个垃圾回收过程完成。如果隔很久才运行回收器，就会积累大量死亡对象，导致回收器运行时出现很长的暂停，从而产生高延迟。因此，显然应该让回收器频繁运行。",
+      "placeholders": [
+        "<span name=\"incremental\">",
+        "<strong>",
+        "</strong>",
+        "</span>"
+      ]
+    },
+    {
+      "source": "In contrast, an §0§incremental garbage collector§1§ can do a little collection, then run some user code, then collect a little more, and so on.",
+      "translation": "相比之下，§0§增量式垃圾回收器§1§可以先回收一点，再运行一些用户代码，接着又回收一点，如此交替进行。",
+      "placeholders": [
+        "<strong>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "But every time the collector runs, it spends some time visiting live objects. That doesn’t really §0§do§1§ anything useful (aside from ensuring that they don’t incorrectly get deleted). Time visiting live objects is time not freeing memory and also time not running user code. If you run the GC §2§really§3§ frequently, then the user’s program doesn’t have enough time to even generate new garbage for the VM to collect. The VM will spend all of its time obsessively revisiting the same set of live objects over and over, and throughput will suffer. So, clearly, we want to run the collector really §4§in§5§frequently.",
+      "translation": "不过，每次运行回收器，都要花时间访问存活对象。这并没有真正§0§完成§1§什么有用的工作，除了保证不会错误地删除它们。访问存活对象的时间，既没有用来释放内存，也没有用来运行用户代码。如果垃圾回收§2§非常§3§频繁，用户程序甚至没有足够时间产生新的垃圾。虚拟机会把所有时间都花在反复访问同一批存活对象上，吞吐量就会下降。因此，显然应该让回收器运行得§4§不那么§5§频繁。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "In fact, we want something in the middle, and the frequency of when the collector runs is one of our main knobs for tuning the trade-off between latency and throughput.",
+      "translation": "事实上，我们想要中间的东西，回收器运行时的频率是我们调整延迟和吞吐量之间权衡的主要旋钮之一。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§Self-adjusting heap§2§",
+      "translation": "§0§§1§自适应的堆§2§",
+      "placeholders": [
+        "<a href=\"#self-adjusting-heap\" id=\"self-adjusting-heap\">",
+        "<small>26&#8202;.&#8202;6&#8202;.&#8202;2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "We want our GC to run frequently enough to minimize latency but infrequently enough to maintain decent throughput. But how do we find the balance between these when we have no idea how much memory the user’s program needs and how often it allocates? We could pawn the problem onto the user and force them to pick by exposing GC tuning parameters. Many VMs do this. But if we, the GC authors, don’t know how to tune it well, odds are good most users won’t either. They deserve a reasonable default behavior.",
+      "translation": "我们希望 GC 运行得足够频繁，以降低延迟；同时又不能太频繁，以保持良好的吞吐量。但不知道用户程序需要多少内存、多久分配一次，如何找到平衡？可以把问题交给用户，通过公开 GC 调优参数，迫使他们自行选择。许多 VM 这样做。不过，连我们这些 GC 作者都不知道如何调好，大多数用户恐怕也不知道。他们应该得到合理的默认行为。",
+      "placeholders": []
+    },
+    {
+      "source": "I’ll be honest with you, this is not my area of expertise. I’ve talked to a number of professional GC hackers§0§—§1§this is something you can build an entire career on§2§—§3§and read a lot of the literature, and all of the answers I got were§4§ . . . §5§vague. The strategy I ended up picking is common, pretty simple, and (I hope!) good enough for most uses.",
+      "translation": "坦白说，这不是我擅长的领域。我请教过许多专业的垃圾回收开发者§0§——§1§这是一项足以投入整个职业生涯的工作§2§——§3§也阅读了大量文献，但得到的答案都§4§……§5§有些含糊。我最终选择了一种常见、相当简单，并且希望能满足大多数需求的策略。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"ellipse\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "The idea is that the collector frequency automatically adjusts based on the live size of the heap. We track the total number of bytes of managed memory that the VM has allocated. When it goes above some threshold, we trigger a GC. After that, we note how many bytes of memory remain§0§—§1§how many were §2§not§3§ freed. Then we adjust the threshold to some value larger than that.",
+      "translation": "这个想法是，回收器频率根据堆的实际大小自动调整。我们跟踪 VM 已分配的托管内存的总字节数。当它超过某个阈值时，我们会触发 GC。之后，我们记下还有多少内存字节§0§——§1§有多少字节§2§未§3§被释放。然后我们将阈值调整为大于该值的某个值。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The result is that as the amount of live memory increases, we collect less frequently in order to avoid sacrificing throughput by re-traversing the growing pile of live objects. As the amount of live memory goes down, we collect more frequently so that we don’t lose too much latency by waiting too long.",
+      "translation": "结果是：存活内存越多，回收越不频繁，以免反复遍历不断增大的存活对象集合，牺牲吞吐量；存活内存越少，回收越频繁，以免等待过久，导致延迟过大。",
+      "placeholders": []
+    },
+    {
+      "source": "The implementation requires two new bookkeeping fields in the VM.",
+      "translation": "该实现需要在 VM 中新建两个簿记字段。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§vm.h§1§§2§ in struct §3§VM§4§",
+      "translation": "§0§vm.h§1§ §2§ 结构体 §3§VM§4§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§vm.h§1§, in struct §2§VM§3§",
+      "translation": "§0§vm.h§1§，结构体 §2§VM§3§",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The first is a running total of the number of bytes of managed memory the VM has allocated. The second is the threshold that triggers the next collection. We initialize them when the VM starts up.",
+      "translation": "第一个字段是 VM 已分配的受管理内存的总字节数，第二个是触发下一轮回收的阈值。VM 启动时初始化它们。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§vm.c§1§§2§ in §3§initVM§4§()",
+      "translation": "§0§vm.c§1§ §2§ 在 §3§initVM§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§, in §2§initVM§3§()",
+      "translation": "§0§vm.c§1§，在 §2§initVM§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The starting threshold here is §0§arbitrary§1§. It’s similar to the initial capacity we picked for our various dynamic arrays. The goal is to not trigger the first few GCs §2§too§3§ quickly but also to not wait too long. If we had some real-world Lox programs, we could profile those to tune this. But since all we have are toy programs, I just picked a number.",
+      "translation": "这里的起始阈值是§0§任意§1§。它与我们为各种动态数组选择的初始容量类似。目标是不要太快触发前几个 GCs，但§2§也§3§不要等待太久。如果我们有一些现实世界的 Lox 程序，我们可以分析它们来调整它。但由于我们只有玩具程序，所以我只选择了一个数字。",
+      "placeholders": [
+        "<span name=\"lab\">",
+        "</span>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "A challenge with learning garbage collectors is that it’s §0§very§1§ hard to discover the best practices in an isolated lab environment. You don’t see how a collector actually performs unless you run it on the kind of large, messy real-world programs it is actually intended for. It’s like tuning a rally car§2§—§3§you need to take it out on the course.",
+      "translation": "学习垃圾回收器的一个挑战是，在孤立的实验室环境中§0§很§1§难发现最佳实践。除非你在大型、混乱的现实世界程序上运行它，否则你看不到回收器的实际执行情况。这就像调整一辆拉力赛车§2§——§3§你需要在赛道上驾驶它。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Every time we allocate or free some memory, we adjust the counter by that delta.",
+      "translation": "每次我们分配或释放一些内存时，我们都会按该增量调整计数器。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§memory.c§1§§2§ in §3§reallocate§4§()",
+      "translation": "§0§memory.c§1§ §2§ 在 §3§reallocate§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§memory.c§1§, in §2§reallocate§3§()",
+      "translation": "§0§memory.c§1§，在 §2§reallocate§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "When the total crosses the limit, we run the collector.",
+      "translation": "当总数超过限制时，我们运行回收器。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§memory.c§1§§2§ in §3§reallocate§4§()",
+      "translation": "§0§memory.c§1§ §2§ 在 §3§reallocate§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§memory.c§1§, in §2§reallocate§3§()",
+      "translation": "§0§memory.c§1§，在 §2§reallocate§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Now, finally, our garbage collector actually does something when the user runs a program without our hidden diagnostic flag enabled. The sweep phase frees objects by calling §0§, which lowers the value of §1§, so after the collection completes, we know how many live bytes remain. We adjust the threshold of the next GC based on that.",
+      "translation": "现在，用户不启用隐藏诊断标志运行程序时，垃圾回收器也终于会工作了。清除阶段调用 §0§ 释放对象，降低 §1§ 的值。因此，回收完成后，就知道还剩多少存活字节，再据此调整下一轮 GC 的阈值。",
+      "placeholders": [
+        "<code>reallocate()</code>",
+        "<code>bytesAllocated</code>"
+      ]
+    },
+    {
+      "source": "§0§memory.c§1§§2§ in §3§collectGarbage§4§()",
+      "translation": "§0§memory.c§1§ §2§ 在 §3§collectGarbage§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§memory.c§1§, in §2§collectGarbage§3§()",
+      "translation": "§0§memory.c§1§，在 §2§collectGarbage§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The threshold is a multiple of the heap size. This way, as the amount of memory the program uses grows, the threshold moves farther out to limit the total time spent re-traversing the larger live set. Like other numbers in this chapter, the scaling factor is basically arbitrary.",
+      "translation": "阈值设为堆大小的某个倍数。程序使用的内存越多，阈值越高，以限制反复遍历不断增大的存活对象集合所花费的总时间。和本章其他数字一样，这个比例因子基本上是任意选择的。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§memory.c§1§",
+      "translation": "§0§memory.c§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§memory.c§1§",
+      "translation": "§0§memory.c§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "You’d want to tune this in your implementation once you had some real programs to benchmark it on. Right now, we can at least log some of the statistics that we have. We capture the heap size before the collection.",
+      "translation": "有实际程序可用于基准测试后，就应该在自己的实现中调整这个值。现在，至少可以记录已有的一些统计信息。先记录回收前的堆大小。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§memory.c§1§§2§ in §3§collectGarbage§4§()",
+      "translation": "§0§memory.c§1§ §2§ 在 §3§collectGarbage§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§memory.c§1§, in §2§collectGarbage§3§()",
+      "translation": "§0§memory.c§1§，在 §2§collectGarbage§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "And then print the results at the end.",
+      "translation": "然后最后打印结果。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§memory.c§1§§2§ in §3§collectGarbage§4§()",
+      "translation": "§0§memory.c§1§ §2§ 在 §3§collectGarbage§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§memory.c§1§, in §2§collectGarbage§3§()",
+      "translation": "§0§memory.c§1§，在 §2§collectGarbage§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "This way we can see how much the garbage collector accomplished while it ran.",
+      "translation": "这样我们就可以看到垃圾回收器在运行时完成了多少工作。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§Garbage Collection Bugs§2§",
+      "translation": "§0§§1§垃圾回收中的错误§2§",
+      "placeholders": [
+        "<a href=\"#garbage-collection-bugs\" id=\"garbage-collection-bugs\">",
+        "<small>26&#8202;.&#8202;7</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "In theory, we are all done now. We have a GC. It kicks in periodically, collects what it can, and leaves the rest. If this were a typical textbook, we would wipe the dust from our hands and bask in the soft glow of the flawless marble edifice we have created.",
+      "translation": "理论上，现在已经完成了。我们有了一个 GC，它会定期启动，回收能够回收的对象，保留其余对象。如果这是一本典型的教科书，我们就会拍拍手上的灰尘，沐浴在自己建造的完美大理石大厦所散发的柔和光芒中。",
+      "placeholders": []
+    },
+    {
+      "source": "But I aim to teach you not just the theory of programming languages but the sometimes painful reality. I am going to roll over a rotten log and show you the nasty bugs that live under it, and garbage collector bugs really are some of the grossest invertebrates out there.",
+      "translation": "但我的目标不仅是教给你编程语言的理论，还包括有时令人痛苦的现实。我将翻开一根腐烂的木头，向你展示生活在其下面的令人讨厌的虫子，而垃圾回收器虫子确实是最恶心的无脊椎动物之一。",
+      "placeholders": []
+    },
+    {
+      "source": "The collector’s job is to free dead objects and preserve live ones. Mistakes are easy to make in both directions. If the VM fails to free objects that aren’t needed, it slowly leaks memory. If it frees an object that is in use, the user’s program can access invalid memory. These failures often don’t immediately cause a crash, which makes it hard for us to trace backward in time to find the bug.",
+      "translation": "回收器的任务是释放死亡对象、保留存活对象，两方面都容易出错。VM 如果不释放已不再需要的对象，就会逐渐泄漏内存；如果释放仍在使用的对象，用户程序就可能访问无效内存。这些问题往往不会立即引发崩溃，使我们难以回溯找到错误。",
+      "placeholders": []
+    },
+    {
+      "source": "This is made harder by the fact that we don’t know when the collector will run. Any call that eventually allocates some memory is a place in the VM where a collection could happen. It’s like musical chairs. At any point, the GC might stop the music. Every single heap-allocated object that we want to keep needs to find a chair quickly§0§—§1§get marked as a root or stored as a reference in some other object§2§—§3§before the sweep phase comes to kick it out of the game.",
+      "translation": "更麻烦的是，我们不知道回收器何时运行。任何最终会分配内存的调用，都可能触发回收。这就像抢椅子游戏：GC 随时可能让音乐停止。每个想保留的堆对象，都必须赶快找到椅子§0§——§1§被标记为根，或被其他对象引用§2§——§3§否则，清除阶段就会把它踢出游戏。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "How is it possible for the VM to use an object later§0§—§1§one that the GC itself doesn’t see? How can the VM find it? The most common answer is through a pointer stored in some local variable on the C stack. The GC walks the §2§VM’s§3§ value and CallFrame stacks, but the C stack is §4§hidden§5§ to it.",
+      "translation": "虚拟机怎么可能稍后还要使用一个对象§0§——§1§而垃圾回收器自己却看不到它？虚拟机又怎么找到它？最常见的答案是：指针保存在 C 栈上的某个局部变量中。垃圾回收器会遍历§2§虚拟机自己的§3§值栈和 CallFrame 栈，却§4§看不到§5§ C 栈。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<em>",
+        "</em>",
+        "<span name=\"c\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Our GC can’t find addresses in the C stack, but many can. Conservative garbage collectors look all through memory, including the native stack. The most well-known of this variety is the §0§§1§Boehm–Demers–Weiser garbage collector§2§§3§, usually just called the “Boehm collector”. (The shortest path to fame in CS is a last name that’s alphabetically early so that it shows up first in sorted lists of names.)",
+      "translation": "我们的 GC 无法找到 C 栈中的地址，但许多其他回收器可以。保守式垃圾回收器会检查所有内存，包括原生栈。这一类中最著名的是§0§§1§Boehm–Demers–Weiser 垃圾回收器§2§§3§，通常简称“Boehm 回收器”。（在计算机科学中，成名的捷径之一，是有一个按字母顺序排得靠前的姓氏，这样在排序后的姓名列表里就能排在最前面。）",
+      "placeholders": [
+        "<a href=\"https://en.wikipedia.org/wiki/Boehm_garbage_collector\">",
+        "<strong>",
+        "</strong>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Many precise GCs walk the C stack too. Even those have to be careful about pointers to live objects that exist only in §0§CPU registers§1§.",
+      "translation": "许多精确式垃圾回收器也会遍历 C 栈。即便如此，对于那些只存在于 §0§CPU 寄存器§1§中的存活对象指针，也仍然必须小心处理。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "In previous chapters, we wrote seemingly pointless code that pushed an object onto the VM’s value stack, did a little work, and then popped it right back off. Most times, I said this was for the GC’s benefit. Now you see why. The code between pushing and popping potentially allocates memory and thus can trigger a GC. We had to make sure the object was on the value stack so that the collector’s mark phase would find it and keep it alive.",
+      "translation": "前面几章中，我们写过一些看起来没有必要的代码：把对象压入 VM 的值栈，做一点工作，再把它弹出。多数时候，我说这是为了 GC。现在你知道原因了。压入和弹出之间的代码可能分配内存，从而触发 GC。必须确保对象在值栈上，这样回收器的标记阶段才能找到它，让它保持存活。",
+      "placeholders": []
+    },
+    {
+      "source": "I wrote the entire clox implementation before splitting it into chapters and writing the prose, so I had plenty of time to find all of these corners and flush out most of these bugs. The stress testing code we put in at the beginning of this chapter and a pretty good test suite were very helpful.",
+      "translation": "我先完成了整个 clox 实现，然后才把它拆成章节、撰写正文，因此有充足的时间找出这些隐蔽的角落，排查掉大多数错误。本章开头加入的压力测试代码，以及一套相当完善的测试用例，帮了很大的忙。",
+      "placeholders": []
+    },
+    {
+      "source": "But I fixed only §0§most§1§ of them. I left a couple in because I want to give you a hint of what it’s like to encounter these bugs in the wild. If you enable the stress test flag and run some toy Lox programs, you can probably stumble onto a few. Give it a try and §2§see if you can fix any yourself§3§.",
+      "translation": "不过，我只修复了其中的§0§大部分§1§，留下少数几个，让你体验一下在实际环境中碰上这些错误的感觉。启用压力测试标志，运行一些简单的 Lox 程序，也许就能遇到几个。试一试，§2§看看能否自己修复其中一些§3§。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§§1§Adding to the constant table§2§",
+      "translation": "§0§§1§添加到常量表§2§",
+      "placeholders": [
+        "<a href=\"#adding-to-the-constant-table\" id=\"adding-to-the-constant-table\">",
+        "<small>26&#8202;.&#8202;7&#8202;.&#8202;1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "You are very likely to hit the first bug. The constant table each chunk owns is a dynamic array. When the compiler adds a new constant to the current function’s table, that array may need to grow. The constant itself may also be some heap-allocated object like a string or a nested function.",
+      "translation": "你很可能会遇到第一个错误。每个字节码块拥有的常量表是一个动态数组。当编译器将新常量添加到当前函数的表中时，数组可能需要增长。常量本身也可能是一些堆分配的对象，例如字符串或嵌套的函数。",
+      "placeholders": []
+    },
+    {
+      "source": "The new object being added to the constant table is passed to §0§. At that moment, the object can be found only in the parameter to that function on the C stack. That function appends the object to the constant table. If the table doesn’t have enough capacity and needs to grow, it calls §1§. That in turn triggers a GC, which fails to mark the new constant object and thus sweeps it right before we have a chance to add it to the table. Crash.",
+      "translation": "添加到常量表的新对象被传递给 §0§。此时，只能在形参到 C 栈上的函数中找到该对象。 函数将对象追加到常量表中。如果表没有足够的容量并且需要增长，它会调用 §1§。这反过来会触发 GC，它无法标记新的常量对象，因此在我们有机会将其添加到表中之前将其清除。碰撞。",
+      "placeholders": [
+        "<code>addConstant()</code>",
+        "<code>reallocate()</code>"
+      ]
+    },
+    {
+      "source": "The fix, as you’ve seen in other places, is to push the constant onto the stack temporarily.",
+      "translation": "正如你在其他地方所看到的，修复方法是将常量暂时推送到栈上。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§chunk.c§1§§2§ in §3§addConstant§4§()",
+      "translation": "§0§chunk.c§1§ §2§ 在 §3§addConstant§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§chunk.c§1§, in §2§addConstant§3§()",
+      "translation": "§0§chunk.c§1§，在 §2§addConstant§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Once the constant table contains the object, we pop it off the stack.",
+      "translation": "一旦常量表包含该对象，我们就将其从栈中弹出。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§chunk.c§1§§2§ in §3§addConstant§4§()",
+      "translation": "§0§chunk.c§1§ §2§ 在 §3§addConstant§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§chunk.c§1§, in §2§addConstant§3§()",
+      "translation": "§0§chunk.c§1§，在 §2§addConstant§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "When the GC is marking roots, it walks the chain of compilers and marks each of their functions, so the new constant is reachable now. We do need an include to call into the VM from the “chunk” module.",
+      "translation": "当 GC 标记根时，它会遍历编译器的链并标记每个函数，因此现在可以到达新常数。我们确实需要包含从“字节码块”模字节码块调用 VM。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§chunk.c§1§",
+      "translation": "§0§chunk.c§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§chunk.c§1§",
+      "translation": "§0§chunk.c§1§",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§§1§Interning strings§2§",
+      "translation": "§0§§1§驻留字符串§2§",
+      "placeholders": [
+        "<a href=\"#interning-strings\" id=\"interning-strings\">",
+        "<small>26&#8202;.&#8202;7&#8202;.&#8202;2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Here’s another similar one. All strings are interned in clox, so whenever we create a new string, we also add it to the intern table. You can see where this is going. Since the string is brand new, it isn’t reachable anywhere. And resizing the string pool can trigger a collection. Again, we go ahead and stash the string on the stack first.",
+      "translation": "这里还有一个类似问题。clox 会驻留所有字符串，因此每次创建新字符串，也会将其加入驻留表。你应该能看出问题了：字符串刚刚创建，还没有任何地方能访问它，而字符串池扩容可能触发回收。因此，同样先把字符串暂存在栈上。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§object.c§1§§2§ in §3§allocateString§4§()",
+      "translation": "§0§object.c§1§ §2§ 在 §3§allocateString§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§object.c§1§, in §2§allocateString§3§()",
+      "translation": "§0§object.c§1§，在 §2§allocateString§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "And then pop it back off once it’s safely nestled in the table.",
+      "translation": "然后将其安全地放在表上后将其弹出。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§object.c§1§§2§ in §3§allocateString§4§()",
+      "translation": "§0§object.c§1§ §2§ 在 §3§allocateString§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§object.c§1§, in §2§allocateString§3§()",
+      "translation": "§0§object.c§1§，在 §2§allocateString§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "This ensures the string is safe while the table is being resized. Once it survives that, §0§ will return it to some caller which can then take responsibility for ensuring the string is still reachable before the next heap allocation occurs.",
+      "translation": "这可以确保在调整表大小时字符串是安全的。一旦它幸存下来，§0§ 会将其返回给某个调用者，然后该调用者可以负责确保在下一个堆分配发生之前该字符串仍然可访问。",
+      "placeholders": [
+        "<code>allocateString()</code>"
+      ]
+    },
+    {
+      "source": "§0§§1§Concatenating strings§2§",
+      "translation": "§0§§1§拼接字符串§2§",
+      "placeholders": [
+        "<a href=\"#concatenating-strings\" id=\"concatenating-strings\">",
+        "<small>26&#8202;.&#8202;7&#8202;.&#8202;3</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "One last example: Over in the interpreter, the §0§ instruction can be used to concatenate two strings. As it does with numbers, it pops the two operands from the stack, computes the result, and pushes that new value back onto the stack. For numbers that’s perfectly safe.",
+      "translation": "最后一个示例：在解释器中，§0§ 指令可用于连接两个字符串。与处理数字一样，它从栈中弹出两个操作数，计算结果，然后将新值推回栈。对于绝对安全的数字。",
+      "placeholders": [
+        "<code>OP_ADD</code>"
+      ]
+    },
+    {
+      "source": "But concatenating two strings requires allocating a new character array on the heap, which can in turn trigger a GC. Since we’ve already popped the operand strings by that point, they can potentially be missed by the mark phase and get swept away. Instead of popping them off the stack eagerly, we peek them.",
+      "translation": "但连接两个字符串需要在堆上分配一个新字符数组，这又会触发 GC。由于此时我们已经弹出了操作数字符串，因此它们可能会被标记阶段错过并被清除。我们没有急切地将它们从栈上弹出，而是偷看它们。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§vm.c§1§§2§ in §3§concatenate§4§()§5§ replace 2 lines",
+      "translation": "§0§vm.c§1§ §2§中的§3§concatenate§4§()§5§替换 2 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§, in §2§concatenate§3§(), replace 2 lines",
+      "translation": "§0§vm.c§1§，在§2§concatenate§3§()中，替换 2 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "That way, they are still hanging out on the stack when we create the result string. Once that’s done, we can safely pop them off and replace them with the result.",
+      "translation": "这样，当我们创建结果字符串时，它们仍然挂在栈上。一旦完成，我们就可以安全地将它们弹出并用结果替换它们。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§vm.c§1§§2§ in §3§concatenate§4§()",
+      "translation": "§0§vm.c§1§ §2§ 在 §3§concatenate§4§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§vm.c§1§, in §2§concatenate§3§()",
+      "translation": "§0§vm.c§1§，在 §2§concatenate§3§ ()",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Those were all pretty easy, especially because I §0§showed§1§ you where the fix was. In practice, §2§finding§3§ them is the hard part. All you see is an object that §4§should§5§ be there but isn’t. It’s not like other bugs where you’re looking for the code that §6§causes§7§ some problem. You’re looking for the §8§absence§9§ of code which fails to §10§prevent§11§ a problem, and that’s a much harder search.",
+      "translation": "这些问题都比较容易解决，尤其是因为我已经§0§告诉§1§你修复的位置。实际工作中，难的是§2§找到§3§它们。你只会看到一个§4§本该§5§存在、却已经消失的对象。这与其他错误不同：你不是寻找§6§造成§7§问题的代码，而是在寻找代码的§8§缺失§9§：缺少那些本应§10§防止§11§问题的代码。后者难得多。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "But, for now at least, you can rest easy. As far as I know, we’ve found all of the collection bugs in clox, and now we have a working, robust, self-tuning, mark-sweep garbage collector.",
+      "translation": "不过，至少现在可以放心了。据我所知，clox 中的垃圾回收错误已经找全；我们有了一个能正常工作、健壮、自动调节的标记清除垃圾回收器。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§Challenges§1§",
+      "translation": "§0§练习§1§",
+      "placeholders": [
+        "<a href=\"#challenges\" id=\"challenges\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "The Obj header struct at the top of each object now has three fields: §0§, §1§, and §2§. How much memory do those take up (on your machine)? Can you come up with something more compact? Is there a runtime cost to doing so?",
+      "translation": "每个对象顶部的 Obj 标头结构现在具有三个字段：§0§、§1§ 和 §2§。这些占用了多少内存（在你的机器上）？你能想出更紧凑的东西吗？这样做会产生运行时成本吗？",
+      "placeholders": [
+        "<code>type</code>",
+        "<code>isMarked</code>",
+        "<code>next</code>"
+      ]
+    },
+    {
+      "source": "When the sweep phase traverses a live object, it clears the §0§ field to prepare it for the next collection cycle. Can you come up with a more efficient approach?",
+      "translation": "清除阶段遍历存活对象时，会清除 §0§ 字段，为下一轮回收做好准备。你能想出更高效的方法吗？",
+      "placeholders": [
+        "<code>isMarked</code>"
+      ]
+    },
+    {
+      "source": "Mark-sweep is only one of a variety of garbage collection algorithms out there. Explore those by replacing or augmenting the current collector with another one. Good candidates to consider are reference counting, Cheney’s algorithm, or the Lisp 2 mark-compact algorithm.",
+      "translation": "标记-清除只是多种垃圾回收算法中的一种。通过用另一个替换或增强当前的回收器来探索这些内容。值得考虑的好候选者是引用计数、切尼算法或 Lisp 2 标记紧凑算法。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§Design Note: Generational Collectors§1§",
+      "translation": "§0§设计札记：分代回收器§1§",
+      "placeholders": [
+        "<a href=\"#design-note\" id=\"design-note\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "A collector loses throughput if it spends a long time re-visiting objects that are still alive. But it can increase latency if it avoids collecting and accumulates a large pile of garbage to wade through. If only there were some way to tell which objects were likely to be long-lived and which weren’t. Then the GC could avoid revisiting the long-lived ones as often and clean up the ephemeral ones more frequently.",
+      "translation": "回收器如果花很长时间反复访问存活对象，吞吐量就会下降；但如果推迟回收，积累大量垃圾，再逐一处理，又会增加延迟。要是能判断哪些对象可能长期存活、哪些不会，就好了。这样，GC 就能减少对长期存活对象的重复访问，更频繁地清理短命对象。",
+      "placeholders": []
+    },
+    {
+      "source": "It turns out there kind of is. Many years ago, GC researchers gathered metrics on the lifetime of objects in real-world running programs. They tracked every object when it was allocated, and eventually when it was no longer needed, and then graphed out how long objects tended to live.",
+      "translation": "事实证明确实有这样的情况。许多年前，GC 研究人员收集了有关现实世界运行程序中对象生命周期的指标。他们跟踪每个对象的分配时间以及最终不再需要的时间，然后绘制出对象的生存时间。",
+      "placeholders": []
+    },
+    {
+      "source": "They discovered something they called the §0§generational hypothesis§1§, or the much less tactful term §2§infant mortality§3§. Their observation was that most objects are very short-lived but once they survive beyond a certain age, they tend to stick around quite a long time. The longer an object §4§has§5§ lived, the longer it likely will §6§continue§7§ to live. This observation is powerful because it gave them a handle on how to partition objects into groups that benefit from frequent collections and those that don’t.",
+      "translation": "他们发现了一种现象，称为§0§分代假说§1§，或者用不那么委婉的说法，叫§2§婴儿死亡率§3§。大多数对象的生命非常短暂，但一旦活过某个年龄，往往就会存活很长时间。对象§4§已经§5§存活得越久，未来§6§继续§7§存活的时间也可能越长。这个观察很有价值，因为它提供了划分对象的依据：哪些适合频繁回收，哪些不适合。",
+      "placeholders": [
+        "<strong>",
+        "</strong>",
+        "<strong>",
+        "</strong>",
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "They designed a technique called §0§generational garbage collection§1§. It works like this: Every time a new object is allocated, it goes into a special, relatively small region of the heap called the “nursery”. Since objects tend to die young, the garbage collector is invoked §2§frequently§3§ over the objects just in this region.",
+      "translation": "他们设计了一种名为§0§世代垃圾回收§1§ 的技术。它的工作原理如下：每次分配一个新对象时，它都会进入堆中一个特殊的、相对较小的区域，称为“托儿所”。由于对象往往会在年轻时死亡，因此会在该区域中的对象上§2§频繁§3§调用垃圾回收器。",
+      "placeholders": [
+        "<strong>",
+        "</strong>",
+        "<span\nname=\"nursery\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Nurseries are also usually managed using a copying collector which is faster at allocating and freeing objects than a mark-sweep collector.",
+      "translation": "Nurseries 通常也使用复制回收器进行管理，它在分配和释放对象方面比标记清除回收器更快。",
+      "placeholders": []
+    },
+    {
+      "source": "Each time the GC runs over the nursery is called a “generation”. Any objects that are no longer needed get freed. Those that survive are now considered one generation older, and the GC tracks this for each object. If an object survives a certain number of generations§0§—§1§often just a single collection§2§—§3§it gets §4§tenured§5§. At this point, it is copied out of the nursery into a much larger heap region for long-lived objects. The garbage collector runs over that region too, but much less frequently since odds are good that most of those objects will still be alive.",
+      "translation": "GC 每次处理新生代区，就算一“代”。不再需要的对象会被释放，幸存对象则又老了一代，GC 会为每个对象记录这些信息。对象存活一定代数§0§——§1§往往只需一次回收§2§——§3§后，就会§4§晋升到老年代§5§。这时，它从新生代区复制到一个大得多、用于存放长寿命对象的堆区域。回收器也处理这个区域，但频率低得多，因为其中多数对象很可能仍然存活。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Generational collectors are a beautiful marriage of empirical data§0§—§1§the observation that object lifetimes are §2§not§3§ evenly distributed§4§—§5§and clever algorithm design that takes advantage of that fact. They’re also conceptually quite simple. You can think of one as just two separately tuned GCs and a pretty simple policy for moving objects from one to the other.",
+      "translation": "分代回收器把经验数据§0§——§1§对象寿命§2§并非§3§均匀分布这一观察§4§——§5§与利用该事实的巧妙算法设计结合得十分漂亮。它们的概念也很简单：可以把它理解为两个独立调优的垃圾回收器，再加上一套相当简单的对象转移规则。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<em>",
+        "</em>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "§0§   Next Chapter: “Classes and Instances” → §1§ Handcrafted by Robert Nystrom — §2§© 2015 – 2021§3§",
+      "translation": "§0§   下一章： “类与实例” → §1§ 由 Robert Nystrom 精心编写 — §2§© 2015 – 2021§3§",
+      "placeholders": [
+        "<a href=\"classes-and-instances.html\" class=\"next\">",
+        "</a>",
+        "<a href=\"https://github.com/munificent/craftinginterpreters/blob/master/LICENSE\" target=\"_blank\">",
+        "</a>"
+      ]
+    }
+  ],
+  "attributes": [
+    {
+      "tag": "img",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Closures",
+      "translation": "闭包"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "A Bytecode Virtual Machine",
+      "translation": "字节码虚拟机"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Classes and Instances",
+      "translation": "类与实例"
+    },
+    {
+      "tag": "img",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Closures",
+      "translation": "闭包"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Classes and Instances",
+      "translation": "类与实例"
+    },
+    {
+      "tag": "img",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Closures",
+      "translation": "闭包"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "A Bytecode Virtual Machine",
+      "translation": "字节码虚拟机"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Classes and Instances",
+      "translation": "类与实例"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "A recycle bin full of bits.",
+      "translation": "装满比特的回收箱。"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "The stack, containing only the script and closure.",
+      "translation": "只包含脚本和闭包的栈。"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "All of the referenced objects from the closure, and the path to the 'data' string from the stack.",
+      "translation": "闭包所引用的全部对象，以及从栈到“data”字符串的路径。"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "Starting from a graph of objects, first the reachable ones are marked, the remaining are swept, and then only the reachable remain.",
+      "translation": "从对象图开始，先标记可达对象，再清除其余对象，最终只留下可达对象。"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "A white circle.",
+      "translation": "一个白色圆圈。"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "A gray circle.",
+      "translation": "一个灰色圆圈。"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "A black circle.",
+      "translation": "一个黑色圆圈。"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "A gray wavefront working through a graph of nodes.",
+      "translation": "灰色波前沿着节点图推进。"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "A recycle bin full of bits.",
+      "translation": "装满比特的回收箱。"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "A bar representing execution time with slices for running user code and running the GC. The largest GC slice is latency. The size of all of the user code slices is throughput.",
+      "translation": "表示执行时间的条形图，分段展示运行用户代码和 GC 所花的时间。最长的 GC 分段表示延迟。所有用户代码分段的总长度表示吞吐量。"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "Un baguette.",
+      "translation": "一根法棍面包。"
+    }
+  ],
+  "code_sha256": "00fc95d16407c39175896074ba48c08990498ea1937ada55787481e5b01d54d4"
+}

@@ -1,0 +1,972 @@
+{
+  "version": 1,
+  "page": "introduction.html",
+  "source_revision": "4a840f70f69c6ddd17cfef4f6964f8e1bcd8c3d4",
+  "units": [
+    {
+      "source": "Introduction · Crafting Interpreters",
+      "translation": "引言 · 手写解释器",
+      "placeholders": []
+    },
+    {
+      "source": "§0§Introduction§1§§2§",
+      "translation": "§0§引言§1§§2§",
+      "placeholders": [
+        "<a href=\"#top\">",
+        "<small>1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Why Learn This Stuff?§2§",
+      "translation": "§0§§1§为什么学习这些？§2§",
+      "placeholders": [
+        "<a href=\"#why-learn-this-stuff\">",
+        "<small>1.1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ How the Book Is Organized§2§",
+      "translation": "§0§§1§本书的结构§2§",
+      "placeholders": [
+        "<a href=\"#how-the-book-is-organized\">",
+        "<small>1.2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ The First Interpreter§2§",
+      "translation": "§0§§1§第一个解释器§2§",
+      "placeholders": [
+        "<a href=\"#the-first-interpreter\">",
+        "<small>1.3</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ The Second Interpreter§2§",
+      "translation": "§0§§1§第二个解释器§2§",
+      "placeholders": [
+        "<a href=\"#the-second-interpreter\">",
+        "<small>1.4</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§Challenges§1§",
+      "translation": "§0§练习§1§",
+      "placeholders": [
+        "<a href=\"#challenges\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§note§2§What's in a Name?§3§",
+      "translation": "§0§§1§札记§2§名字里有什么？§3§",
+      "placeholders": [
+        "<a href=\"#design-note\">",
+        "<small>",
+        "</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§← Previous§1§     §2§↑ Up§3§     §4§Next →§5§",
+      "translation": "§0§← 上一页§1§ §2§↑ 返回上级§3§ §4§下一页 →§5§",
+      "placeholders": [
+        "<a href=\"welcome.html\" title=\"Welcome\" class=\"left\">",
+        "</a>",
+        "<a href=\"welcome.html\" title=\"Welcome\">",
+        "</a>",
+        "<a href=\"a-map-of-the-territory.html\" title=\"A Map of the Territory\" class=\"right\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§Introduction§1§§2§",
+      "translation": "§0§引言§1§§2§",
+      "placeholders": [
+        "<a href=\"#top\">",
+        "<small>1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ Why Learn This Stuff?§2§",
+      "translation": "§0§§1§为什么学习这些？§2§",
+      "placeholders": [
+        "<a href=\"#why-learn-this-stuff\">",
+        "<small>1.1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ How the Book Is Organized§2§",
+      "translation": "§0§§1§本书的结构§2§",
+      "placeholders": [
+        "<a href=\"#how-the-book-is-organized\">",
+        "<small>1.2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ The First Interpreter§2§",
+      "translation": "§0§§1§第一个解释器§2§",
+      "placeholders": [
+        "<a href=\"#the-first-interpreter\">",
+        "<small>1.3</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§ The Second Interpreter§2§",
+      "translation": "§0§§1§第二个解释器§2§",
+      "placeholders": [
+        "<a href=\"#the-second-interpreter\">",
+        "<small>1.4</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§Challenges§1§",
+      "translation": "§0§练习§1§",
+      "placeholders": [
+        "<a href=\"#challenges\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§§1§note§2§What's in a Name?§3§",
+      "translation": "§0§§1§札记§2§名字里有什么？§3§",
+      "placeholders": [
+        "<a href=\"#design-note\">",
+        "<small>",
+        "</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§← Previous§1§     §2§↑ Up§3§     §4§Next →§5§",
+      "translation": "§0§← 上一页§1§ §2§↑ 返回上级§3§ §4§下一页 →§5§",
+      "placeholders": [
+        "<a href=\"welcome.html\" title=\"Welcome\" class=\"left\">",
+        "</a>",
+        "<a href=\"welcome.html\" title=\"Welcome\">",
+        "</a>",
+        "<a href=\"a-map-of-the-territory.html\" title=\"A Map of the Territory\" class=\"right\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Introduction",
+      "translation": "引言",
+      "placeholders": []
+    },
+    {
+      "source": "Fairy tales are more than true: not because they tell us that dragons exist, but because they tell us that dragons can be beaten.",
+      "translation": "童话不只是真实的：不是因为它们告诉我们龙存在，而是因为它们告诉我们龙能够被打败。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§G.K. Chesterton by way of Neil Gaiman, §1§Coraline§2§§3§",
+      "translation": "§0§G.K. Chesterton，经 Neil Gaiman 转引，§1§Coraline§2§§3§",
+      "placeholders": [
+        "<cite>",
+        "<em>",
+        "</em>",
+        "</cite>"
+      ]
+    },
+    {
+      "source": "I’m really excited we’re going on this journey together. This is a book on implementing interpreters for programming languages. It’s also a book on how to design a language worth implementing. It’s the book I wish I’d had when I first started getting into languages, and it’s the book I’ve been writing in my §0§head§1§ for nearly a decade.",
+      "translation": "能和你一起踏上这段旅程，我非常兴奋。这本书讲述如何为编程语言实现解释器，也讲述如何设计一门值得实现的语言。刚开始接触编程语言时，我就希望能有这样一本书；而在过去近十年里，我一直在§0§脑海§1§中写着它。",
+      "placeholders": [
+        "<span\nname=\"head\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "To my friends and family, sorry I’ve been so absentminded!",
+      "translation": "亲爱的朋友和家人，抱歉我总是这样心不在焉！",
+      "placeholders": []
+    },
+    {
+      "source": "In these pages, we will walk step-by-step through two complete interpreters for a full-featured language. I assume this is your first foray into languages, so I’ll cover each concept and line of code you need to build a complete, usable, fast language implementation.",
+      "translation": "在本书中，我们会一步步为一门功能完备的语言实现两个完整的解释器。我假定你是第一次探索编程语言，因此会讲解构建一个完整、实用且快速的语言实现所需的每个概念和每行代码。",
+      "placeholders": []
+    },
+    {
+      "source": "In order to cram two full implementations inside one book without it turning into a doorstop, this text is lighter on theory than others. As we build each piece of the system, I will introduce the history and concepts behind it. I’ll try to get you familiar with the lingo so that if you ever find yourself at a §0§cocktail party§1§ full of PL (programming language) researchers, you’ll fit in.",
+      "translation": "为了在一本书里容纳两个完整实现，又不把它写成厚得能挡门的巨著，本书的理论内容比其他书少一些。在构建系统的各个部分时，我会介绍背后的历史和概念，也会帮助你熟悉这个领域的术语。这样，即便有一天你参加了一场满是 PL（编程语言）研究者的§0§鸡尾酒会§1§，也能融入其中。",
+      "placeholders": [
+        "<span name=\"party\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Strangely enough, a situation I have found myself in multiple times. You wouldn’t believe how much some of them can drink.",
+      "translation": "说来奇怪，我还真的遇到过好几次这种场面。有些人的酒量大得让你难以想象。",
+      "placeholders": []
+    },
+    {
+      "source": "But we’re mostly going to spend our brain juice getting the language up and running. This is not to say theory isn’t important. Being able to reason precisely and §0§formally§1§ about syntax and semantics is a vital skill when working on a language. But, personally, I learn best by doing. It’s hard for me to wade through paragraphs full of abstract concepts and really absorb them. But if I’ve coded something, run it, and debugged it, then I §2§get§3§ it.",
+      "translation": "不过，我们主要还是会把脑力花在让语言真正运行起来上。这并不是说理论不重要。从事语言实现工作时，能够对语法和语义进行精确且§0§形式化§1§的推理，是一项必不可少的能力。但对我而言，动手实践才是最有效的学习方式。我很难读懂并真正吸收那些满是抽象概念的段落；可一旦亲自写过代码、运行过程序、调试过问题，我就§2§理解§3§了。",
+      "placeholders": [
+        "<span name=\"formal\">",
+        "</span>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Static type systems in particular require rigorous formal reasoning. Hacking on a type system has the same feel as proving a theorem in mathematics.",
+      "translation": "静态类型系统尤其需要严谨的形式化推理。研究类型系统的感觉，与证明一个数学定理非常相似。",
+      "placeholders": []
+    },
+    {
+      "source": "It turns out this is no coincidence. In the early half of last century, Haskell Curry and William Alvin Howard showed that they are two sides of the same coin: §0§the Curry-Howard isomorphism§1§.",
+      "translation": "这并非巧合。上个世纪的前半叶，Haskell Curry 和 William Alvin Howard 表明，两者其实是同一事物的两面：这就是§0§柯里–霍华德同构§1§。",
+      "placeholders": [
+        "<a href=\"https://en.wikipedia.org/wiki/Curry%E2%80%93Howard_correspondence\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "That’s my goal for you. I want you to come away with a solid intuition of how a real language lives and breathes. My hope is that when you read other, more theoretical books later, the concepts there will firmly stick in your mind, adhered to this tangible substrate.",
+      "translation": "这就是我希望你获得的东西。我希望读完本书后，你能对一门真正的语言如何运转建立扎实的直觉。这样，等你日后阅读其他更偏重理论的书籍时，那些概念就能依附于这份具体的实践经验，牢牢地留在脑海里。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§Why Learn This Stuff?§2§",
+      "translation": "§0§§1§为什么学习这些？§2§",
+      "placeholders": [
+        "<a href=\"#why-learn-this-stuff\" id=\"why-learn-this-stuff\">",
+        "<small>1&#8202;.&#8202;1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Every introduction to every compiler book seems to have this section. I don’t know what it is about programming languages that causes such existential doubt. I don’t think ornithology books worry about justifying their existence. They assume the reader loves birds and start teaching.",
+      "translation": "几乎每本编译器教材的引言中都有这一节。我不明白编程语言究竟有什么特别之处，总让人怀疑学习它的意义。我想，鸟类学的书籍大概不会担心如何证明自身的价值；它们默认读者喜欢鸟，便开始讲课了。",
+      "placeholders": []
+    },
+    {
+      "source": "But programming languages are a little different. I suppose it is true that the odds of any of us creating a broadly successful, general-purpose programming language are slim. The designers of the world’s widely used languages could fit in a Volkswagen bus, even without putting the pop-top camper up. If joining that elite group was the §0§only§1§ reason to learn languages, it would be hard to justify. Fortunately, it isn’t.",
+      "translation": "但编程语言略有不同。我们当中任何一个人想创造一门广获成功的通用编程语言，机会确实都很渺茫。世界上那些被广泛使用的语言的设计者，坐进一辆大众小巴就够了，甚至不必把露营车的升降顶打开。如果加入这个精英群体是学习编程语言的§0§唯一§1§理由，那确实很难说服自己。幸好，理由不止这一个。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§§1§Little languages are everywhere§2§",
+      "translation": "§0§§1§小语言无处不在§2§",
+      "placeholders": [
+        "<a href=\"#little-languages-are-everywhere\" id=\"little-languages-are-everywhere\">",
+        "<small>1&#8202;.&#8202;1&#8202;.&#8202;1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "For every successful general-purpose language, there are a thousand successful niche ones. We used to call them “little languages”, but inflation in the jargon economy led to the name “domain-specific languages”. These are pidgins tailor-built to a specific task. Think application scripting languages, template engines, markup formats, and configuration files.",
+      "translation": "每有一门成功的通用语言，就有一千门成功的小众语言。过去，我们称它们为“小语言”；后来，随着术语的膨胀，它们又被冠以“领域专用语言”的名称。这些语言就像专为某项任务定制的混合语，例如应用程序脚本语言、模板引擎、标记格式和配置文件。",
+      "placeholders": []
+    },
+    {
+      "source": "A random selection of some little languages you might run into.",
+      "translation": "这里随意选取了一些你可能遇到的小语言。",
+      "placeholders": []
+    },
+    {
+      "source": "Almost every large software project needs a handful of these. When you can, it’s good to reuse an existing one instead of rolling your own. Once you factor in documentation, debuggers, editor support, syntax highlighting, and all of the other trappings, doing it yourself becomes a tall order.",
+      "translation": "几乎每个大型软件项目都会需要几种这样的语言。如果条件允许，复用现有语言通常比自行设计更好。一旦把文档、调试器、编辑器支持、语法高亮等配套设施都考虑进去，自己实现就成了一项艰巨的任务。",
+      "placeholders": []
+    },
+    {
+      "source": "But there’s still a good chance you’ll find yourself needing to whip up a parser or other tool when there isn’t an existing library that fits your needs. Even when you are reusing some existing implementation, you’ll inevitably end up needing to debug and maintain it and poke around in its guts.",
+      "translation": "不过，遇到没有现成库能满足需求的情况时，你仍很可能需要自己编写语法分析器或其他工具。即便复用已有实现，你也免不了要调试、维护它，深入了解它的内部机制。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§Languages are great exercise§2§",
+      "translation": "§0§§1§语言是很好的练习§2§",
+      "placeholders": [
+        "<a href=\"#languages-are-great-exercise\" id=\"languages-are-great-exercise\">",
+        "<small>1&#8202;.&#8202;1&#8202;.&#8202;2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Long distance runners sometimes train with weights strapped to their ankles or at high altitudes where the atmosphere is thin. When they later unburden themselves, the new relative ease of light limbs and oxygen-rich air enables them to run farther and faster.",
+      "translation": "长跑运动员有时会在脚踝上绑着负重训练，或者到空气稀薄的高海拔地区训练。等他们摆脱这些负担，轻盈的四肢和富氧的空气所带来的相对轻松感，就能让他们跑得更远、更快。",
+      "placeholders": []
+    },
+    {
+      "source": "Implementing a language is a real test of programming skill. The code is complex and performance critical. You must master recursion, dynamic arrays, trees, graphs, and hash tables. You probably use hash tables at least in your day-to-day programming, but do you §0§really§1§ understand them? Well, after we’ve crafted our own from scratch, I guarantee you will.",
+      "translation": "实现一门语言，是对编程能力的真正考验。代码复杂，而且性能至关重要。你必须掌握递归、动态数组、树、图和哈希表。日常编程中，你大概至少使用过哈希表，但你§0§真的§1§理解它吗？等我们从零实现自己的哈希表后，我保证你会理解。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "While I intend to show you that an interpreter isn’t as daunting as you might believe, implementing one well is still a challenge. Rise to it, and you’ll come away a stronger programmer, and smarter about how you use data structures and algorithms in your day job.",
+      "translation": "虽然我想让你看到，解释器并没有想象中那么可怕，但要把它实现好，仍然是一项挑战。迎接这个挑战，你会成为更出色的程序员，也会更懂得如何在日常工作中运用数据结构和算法。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§One more reason§2§",
+      "translation": "§0§§1§再一个理由§2§",
+      "placeholders": [
+        "<a href=\"#one-more-reason\" id=\"one-more-reason\">",
+        "<small>1&#8202;.&#8202;1&#8202;.&#8202;3</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "This last reason is hard for me to admit, because it’s so close to my heart. Ever since I learned to program as a kid, I felt there was something magical about languages. When I first tapped out BASIC programs one key at a time I couldn’t conceive how BASIC §0§itself§1§ was made.",
+      "translation": "最后这个理由很难说出口，因为它触及了我内心深处的感受。从小时候学会编程起，我就觉得编程语言带着某种魔力。最初逐字敲出 BASIC 程序时，我完全想象不出 BASIC §0§本身§1§是如何被创造出来的。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Later, the mixture of awe and terror on my college friends’ faces when talking about their compilers class was enough to convince me language hackers were a different breed of human§0§—§1§some sort of wizards granted privileged access to arcane arts.",
+      "translation": "后来，每当大学里的朋友谈起编译器课程，他们脸上那种敬畏与恐惧交织的神情，都让我相信，研究编程语言的人属于另一类人§0§——§1§就像获得了神秘法术特许使用权的巫师。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "It’s a charming §0§image§1§, but it has a darker side. §2§I§3§ didn’t feel like a wizard, so I was left thinking I lacked some inborn quality necessary to join the cabal. Though I’ve been fascinated by languages ever since I doodled made-up keywords in my school notebook, it took me decades to muster the courage to try to really learn them. That “magical” quality, that sense of exclusivity, excluded §4§me§5§.",
+      "translation": "这是个迷人的§0§形象§1§，但也有阴暗的一面。§2§我§3§并不觉得自己像巫师，于是便以为，自己缺少加入这个神秘团体所必需的某种天赋。从在学校的笔记本上乱写自创的关键字时起，我就着迷于编程语言；但直到几十年后，我才鼓起勇气，尝试真正学习它。那种“神奇”的特质，那种只有少数人才能涉足的感觉，把§4§我§5§挡在了门外。",
+      "placeholders": [
+        "<span name=\"image\">",
+        "</span>",
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "And its practitioners don’t hesitate to play up this image. Two of the seminal texts on programming languages feature a §0§dragon§1§ and a §2§wizard§3§ on their covers.",
+      "translation": "这个领域的人也毫不犹豫地强化着这种形象。两本有奠基意义的编程语言著作，封面上分别画着一条§0§龙§1§和一位§2§巫师§3§。",
+      "placeholders": [
+        "<a href=\"https://en.wikipedia.org/wiki/Compilers:_Principles,_Techniques,_and_Tools\">",
+        "</a>",
+        "<a href=\"https://mitpress.mit.edu/sites/default/files/sicp/index.html\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "When I did finally start cobbling together my own little interpreters, I quickly learned that, of course, there is no magic at all. It’s just code, and the people who hack on languages are just people.",
+      "translation": "终于开始拼凑自己的小解释器时，我很快就明白了：当然，这里根本没有魔法。它只是代码；研究编程语言的人，也只是普通人。",
+      "placeholders": []
+    },
+    {
+      "source": "There §0§are§1§ a few techniques you don’t often encounter outside of languages, and some parts are a little difficult. But not more difficult than other obstacles you’ve overcome. My hope is that if you’ve felt intimidated by languages and this book helps you overcome that fear, maybe I’ll leave you just a tiny bit braver than you were before.",
+      "translation": "编程语言中§0§确实有§1§一些在其他领域不常见的技巧，也有一些稍微困难的部分。但它们并不比你已经克服的其他困难更难。如果你曾对编程语言望而生畏，而这本书帮助你克服了恐惧，那么我希望，读完后你能比之前多一点勇气。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "And, who knows, maybe you §0§will§1§ make the next great language. Someone has to.",
+      "translation": "而且，谁知道呢，也许你§0§真的会§1§创造出下一门出色的语言。总得有人去做。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§§1§How the Book Is Organized§2§",
+      "translation": "§0§§1§本书的结构§2§",
+      "placeholders": [
+        "<a href=\"#how-the-book-is-organized\" id=\"how-the-book-is-organized\">",
+        "<small>1&#8202;.&#8202;2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "This book is broken into three parts. You’re reading the first one now. It’s a couple of chapters to get you oriented, teach you some of the lingo that language hackers use, and introduce you to Lox, the language we’ll be implementing.",
+      "translation": "本书分为三个部分。你正在阅读第一部分，其中的几章会帮助你确定方向，了解语言开发者使用的一些术语，并认识我们将要实现的语言 Lox。",
+      "placeholders": []
+    },
+    {
+      "source": "Each of the other two parts builds one complete Lox interpreter. Within those parts, each chapter is structured the same way. The chapter takes a single language feature, teaches you the concepts behind it, and walks you through an implementation.",
+      "translation": "另外两个部分各实现一个完整的 Lox 解释器。这两个部分的各章采用相同的结构：每章选取一项语言特性，讲解其背后的概念，再带你一步步实现它。",
+      "placeholders": []
+    },
+    {
+      "source": "It took a good bit of trial and error on my part, but I managed to carve up the two interpreters into chapter-sized chunks that build on the previous chapters but require nothing from later ones. From the very first chapter, you’ll have a working program you can run and play with. With each passing chapter, it grows increasingly full-featured until you eventually have a complete language.",
+      "translation": "经过不少尝试和调整，我终于把两个解释器拆分成适合逐章讲解的部分：每章依托前面的章节，却不需要后面的内容。从第一章开始，你就能得到一个可以运行和尝试的程序。随着章节推进，它的功能越来越丰富，最终成为一门完整的语言。",
+      "placeholders": []
+    },
+    {
+      "source": "Aside from copious, scintillating English prose, chapters have a few other delightful facets:",
+      "translation": "除了大量妙趣横生的英文叙述，各章还有一些有意思的内容：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§The code§2§",
+      "translation": "§0§§1§代码§2§",
+      "placeholders": [
+        "<a href=\"#the-code\" id=\"the-code\">",
+        "<small>1&#8202;.&#8202;2&#8202;.&#8202;1</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "We’re about §0§crafting§1§ interpreters, so this book contains real code. Every single line of code needed is included, and each snippet tells you where to insert it in your ever-growing implementation.",
+      "translation": "本书讲的是§0§亲手构建§1§解释器，因此包含真正的代码。实现所需的每一行代码都会给出，每个代码片段也会说明应该插入不断扩展的实现中的哪个位置。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Many other language books and language implementations use tools like §0§Lex§1§ and §2§§3§Yacc§4§§5§, so-called §6§compiler-compilers§7§, that automatically generate some of the source files for an implementation from some higher-level description. There are pros and cons to tools like those, and strong opinions§8§—§9§some might say religious convictions§10§—§11§on both sides.",
+      "translation": "许多其他编程语言书籍和语言实现会使用 §0§Lex§1§、§2§§3§Yacc§4§§5§ 这样的工具，也就是所谓的§6§编译器生成器§7§：它们根据较高层次的描述，自动生成实现中的部分源文件。这类工具各有利弊，支持和反对它们的人也都持有强烈的观点§8§——§9§有些人甚至会说，那是宗教信仰§10§——§11§。",
+      "placeholders": [
+        "<a href=\"https://en.wikipedia.org/wiki/Lex_(software)\">",
+        "</a>",
+        "<span name=\"yacc\">",
+        "<a href=\"https://en.wikipedia.org/wiki/Yacc\">",
+        "</a>",
+        "</span>",
+        "<strong>",
+        "</strong>",
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Yacc is a tool that takes in a grammar file and produces a source file for a compiler, so it’s sort of like a “compiler” that outputs a compiler, which is where we get the term “compiler-compiler”.",
+      "translation": "Yacc 接收文法文件，并生成编译器的源文件，因此它有点像一个输出编译器的“编译器”。“compiler-compiler”这个名称就是由此而来的。",
+      "placeholders": []
+    },
+    {
+      "source": "Yacc wasn’t the first of its ilk, which is why it’s named “Yacc”§0§—§1§§2§Yet Another§3§ Compiler-Compiler. A later similar tool is §4§Bison§5§, named as a pun on the pronunciation of Yacc like “yak”.",
+      "translation": "Yacc 并不是同类工具中的第一个，所以才叫作“Yacc”§0§——§1§§2§Yet Another§3§ Compiler-Compiler。后来出现的类似工具 §4§Bison§5§，名称则借用了 Yacc 的发音与“yak”相同这一双关。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<em>",
+        "</em>",
+        "<a href=\"https://en.wikipedia.org/wiki/GNU_bison\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "If you find all of these little self-references and puns charming and fun, you’ll fit right in here. If not, well, maybe the language nerd sense of humor is an acquired taste.",
+      "translation": "如果你觉得这些小小的自我指涉和双关既迷人又有趣，那你会很适应这里。否则，也许编程语言爱好者的幽默感需要慢慢品味。",
+      "placeholders": []
+    },
+    {
+      "source": "We will abstain from using them here. I want to ensure there are no dark corners where magic and confusion can hide, so we’ll write everything by hand. As you’ll see, it’s not as bad as it sounds, and it means you really will understand each line of code and how both interpreters work.",
+      "translation": "本书不会使用这些工具。我希望没有任何供魔法和困惑藏身的暗角，所以我们会亲手写出所有内容。你会发现，这没有听起来那么困难，而且这意味着，你确实能理解每一行代码，以及两个解释器如何工作。",
+      "placeholders": []
+    },
+    {
+      "source": "A book has different constraints from the “real world” and so the coding style here might not always reflect the best way to write maintainable production software. If I seem a little cavalier about, say, omitting §0§ or declaring a global variable, understand I do so to keep the code easier on your eyes. The pages here aren’t as wide as your IDE and every character counts.",
+      "translation": "书籍受到的限制与“现实世界”不同，因此这里的代码风格并不总是代表编写可维护的生产软件的最佳方式。如果我在省略 §0§ 或声明全局变量之类的事情上显得有些随意，请理解，这是为了让代码更容易阅读。本书的页面没有你的 IDE 那么宽，每个字符都得精打细算。",
+      "placeholders": [
+        "<code>private</code>"
+      ]
+    },
+    {
+      "source": "Also, the code doesn’t have many comments. That’s because each handful of lines is surrounded by several paragraphs of honest-to-God prose explaining it. When you write a book to accompany your program, you are welcome to omit comments too. Otherwise, you should probably use §0§ a little more than I do.",
+      "translation": "代码中的注释也不多，因为每几行代码周围，都有好几段实实在在的文字解释它们。如果你也为程序写了一本配套的书，当然也可以省略注释。否则，你大概应该比我多用一些 §0§。",
+      "placeholders": [
+        "<code>//</code>"
+      ]
+    },
+    {
+      "source": "While the book contains every line of code and teaches what each means, it does not describe the machinery needed to compile and run the interpreter. I assume you can slap together a makefile or a project in your IDE of choice in order to get the code to run. Those kinds of instructions get out of date quickly, and I want this book to age like XO brandy, not backyard hooch.",
+      "translation": "虽然本书包含每一行代码，并解释每一行的含义，却不会介绍编译和运行解释器所需的工具配置。我假定你能够写一个 makefile，或在自己选用的 IDE 中创建一个项目，把代码运行起来。这类说明很快就会过时；我希望本书像 XO 白兰地一样经得起岁月，而不是像后院自酿的劣酒。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§Snippets§2§",
+      "translation": "§0§§1§代码片段§2§",
+      "placeholders": [
+        "<a href=\"#snippets\" id=\"snippets\">",
+        "<small>1&#8202;.&#8202;2&#8202;.&#8202;2</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Since the book contains literally every line of code needed for the implementations, the snippets are quite precise. Also, because I try to keep the program in a runnable state even when major features are missing, sometimes we add temporary code that gets replaced in later snippets.",
+      "translation": "由于本书确实包含实现所需的每一行代码，代码片段的说明会十分精确。另外，我会尽量让程序在主要功能尚未实现时也保持可运行，因此有时会加入临时代码，再在后续片段中替换它们。",
+      "placeholders": []
+    },
+    {
+      "source": "A snippet with all the bells and whistles looks like this:",
+      "translation": "一个包含所有提示信息的代码片段如下所示：",
+      "placeholders": []
+    },
+    {
+      "source": "§0§lox/Scanner.java§1§§2§ in §3§scanToken§4§()§5§ replace 1 line",
+      "translation": "§0§lox/Scanner.java§1§§2§中的§3§scanToken§4§()§5§替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<br>",
+        "<em>",
+        "</em>",
+        "<br>"
+      ]
+    },
+    {
+      "source": "§0§lox/Scanner.java§1§, in §2§scanToken§3§(), replace 1 line",
+      "translation": "§0§lox/Scanner.java§1§，在§2§scanToken§3§()中，替换 1 行",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "In the center, you have the new code to add. It may have a few faded out lines above or below to show where it goes in the existing surrounding code. There is also a little blurb telling you in which file and where to place the snippet. If that blurb says “replace _ lines”, there is some existing code between the faded lines that you need to remove and replace with the new snippet.",
+      "translation": "中间是需要添加的新代码。上方或下方可能有几行淡色代码，帮助你找到它在现有代码中的位置。旁边还有简短说明，指出代码片段应放入哪个文件、哪个位置。如果说明写着“替换 _ 行”，就表示淡色代码之间有一些现有代码，需要删去并用新片段替换。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§Asides§2§",
+      "translation": "§0§§1§旁注§2§",
+      "placeholders": [
+        "<a href=\"#asides\" id=\"asides\">",
+        "<small>1&#8202;.&#8202;2&#8202;.&#8202;3</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§Asides§1§ contain biographical sketches, historical background, references to related topics, and suggestions of other areas to explore. There’s nothing that you §2§need§3§ to know in them to understand later parts of the book, so you can skip them if you want. I won’t judge you, but I might be a little sad.",
+      "translation": "§0§旁注§1§包含人物小传、历史背景、相关主题的参考资料，以及可以进一步探索的方向。这些内容都不是理解后续章节所§2§必需§3§的，所以你可以跳过。我不会责怪你，不过可能会有一点难过。",
+      "placeholders": [
+        "<span name=\"joke\">",
+        "</span>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Well, some asides do, at least. Most of them are just dumb jokes and amateurish drawings.",
+      "translation": "好吧，至少有些旁注是这样的。大多数其实只是傻笑话和业余水平的插图。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§Challenges§2§",
+      "translation": "§0§§1§练习§2§",
+      "placeholders": [
+        "<a href=\"#challenges_\" id=\"challenges_\">",
+        "<small>1&#8202;.&#8202;2&#8202;.&#8202;4</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Each chapter ends with a few exercises. Unlike textbook problem sets, which tend to review material you already covered, these are to help you learn §0§more§1§ than what’s in the chapter. They force you to step off the guided path and explore on your own. They will make you research other languages, figure out how to implement features, or otherwise get you out of your comfort zone.",
+      "translation": "每章结尾都有几道练习。教科书的习题通常用来复习已经学过的内容，而这里的练习会帮助你学习比本章§0§更多§1§的东西。它们要求你走出导览路线，自己探索，研究其他语言，思考如何实现某些特性，或以其他方式走出舒适区。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§Vanquish§1§ the challenges and you’ll come away with a broader understanding and possibly a few bumps and scrapes. Or skip them if you want to stay inside the comfy confines of the tour bus. It’s your book.",
+      "translation": "§0§攻克§1§这些练习，你会获得更广阔的认识，也可能碰些壁、受些挫折。如果你想安稳地待在观光车里，也可以跳过。书是你的。",
+      "placeholders": [
+        "<span name=\"warning\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "A word of warning: the challenges often ask you to make changes to the interpreter you’re building. You’ll want to implement those in a copy of your code. The later chapters assume your interpreter is in a pristine (“unchallenged”?) state.",
+      "translation": "提醒一下：练习经常要求你修改正在构建的解释器。最好在代码副本中完成这些修改。后续章节默认解释器仍处于原本的状态，也就是尚未接受过这些“挑战”的状态。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§§1§Design notes§2§",
+      "translation": "§0§§1§设计札记§2§",
+      "placeholders": [
+        "<a href=\"#design-notes\" id=\"design-notes\">",
+        "<small>1&#8202;.&#8202;2&#8202;.&#8202;5</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Most “programming language” books are strictly programming language §0§implementation§1§ books. They rarely discuss how one might happen to §2§design§3§ the language being implemented. Implementation is fun because it is so §4§precisely defined§5§. We programmers seem to have an affinity for things that are black and white, ones and zeroes.",
+      "translation": "大多数“编程语言”书籍，严格说来都是编程语言§0§实现§1§的书籍，很少讨论如何§2§设计§3§要实现的语言。实现之所以有趣，是因为它的要求§4§定义得十分精确§5§。我们程序员似乎总是偏爱非黑即白、非一即零的事情。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>",
+        "<span\nname=\"benchmark\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "I know a lot of language hackers whose careers are based on this. You slide a language spec under their door, wait a few months, and code and benchmark results come out.",
+      "translation": "我认识不少语言开发者，整个职业生涯都围绕着这件事。把一份语言规范从他们门缝里塞进去，等几个月，代码和基准测试结果就出来了。",
+      "placeholders": []
+    },
+    {
+      "source": "Personally, I think the world needs only so many implementations of §0§FORTRAN 77§1§. At some point, you find yourself designing a §2§new§3§ language. Once you start playing §4§that§5§ game, then the softer, human side of the equation becomes paramount. Things like which features are easy to learn, how to balance innovation and familiarity, what syntax is more readable and to whom.",
+      "translation": "我个人觉得，世界并不需要那么多 §0§FORTRAN 77§1§ 的实现。总有一天，你会开始设计一门§2§新§3§语言。一旦开始玩§4§这个§5§游戏，较为柔软、与人有关的一面就变得至关重要：哪些特性容易学习，怎样平衡创新与熟悉感，什么语法更容易阅读，又是对哪些读者而言。",
+      "placeholders": [
+        "<span\nname=\"fortran\">",
+        "</span>",
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "Hopefully your new language doesn’t hardcode assumptions about the width of a punched card into its grammar.",
+      "translation": "希望你的新语言不会把穿孔卡片的宽度硬编码进文法。",
+      "placeholders": []
+    },
+    {
+      "source": "All of that stuff profoundly affects the success of your new language. I want your language to succeed, so in some chapters I end with a “design note”, a little essay on some corner of the human aspect of programming languages. I’m no expert on this§0§—§1§I don’t know if anyone really is§2§—§3§so take these with a large pinch of salt. That should make them tastier food for thought, which is my main aim.",
+      "translation": "这些因素都会深刻影响新语言能否成功。我希望你的语言获得成功，因此在一些章节的末尾加入了“设计札记”，用一篇小文章讨论编程语言与人有关的某个侧面。我并不是这方面的专家§0§——§1§也不知道是否真有人是§2§——§3§所以，请对这些观点持保留态度，就像给食物多撒一撮盐。这样，它们也许更适合作为供你思考的食粮，而这正是我的主要目的。",
+      "placeholders": [
+        "<span class=\"em\">",
+        "</span>",
+        "<span class=\"em\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "§0§§1§The First Interpreter§2§",
+      "translation": "§0§§1§第一个解释器§2§",
+      "placeholders": [
+        "<a href=\"#the-first-interpreter\" id=\"the-first-interpreter\">",
+        "<small>1&#8202;.&#8202;3</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "We’ll write our first interpreter, jlox, in §0§Java§1§. The focus is on §2§concepts§3§. We’ll write the simplest, cleanest code we can to correctly implement the semantics of the language. This will get us comfortable with the basic techniques and also hone our understanding of exactly how the language is supposed to behave.",
+      "translation": "我们会用 §0§Java§1§ 编写第一个解释器 jlox，重点放在§2§概念§3§上。我们会尽可能写出简单、清晰的代码，正确实现语言的语义。这能帮助我们熟悉基本技术，也加深对语言应当如何运作的理解。",
+      "placeholders": [
+        "<span name=\"lang\">",
+        "</span>",
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "The book uses Java and C, but readers have ported the code to §0§many other languages§1§. If the languages I picked aren’t your bag, take a look at those.",
+      "translation": "本书使用 Java 和 C，但读者已经把代码移植到了§0§许多其他语言§1§。如果我选择的语言不合你的口味，不妨看看这些实现。",
+      "placeholders": [
+        "<a href=\"https://github.com/munificent/craftinginterpreters/wiki/Lox-implementations\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Java is a great language for this. It’s high level enough that we don’t get overwhelmed by fiddly implementation details, but it’s still pretty explicit. Unlike in scripting languages, there tends to be less complex machinery hiding under the hood, and you’ve got static types to see what data structures you’re working with.",
+      "translation": "Java 很适合这项工作。它的抽象层次足够高，不至于让我们淹没在琐碎的实现细节中，同时又足够明确。与脚本语言相比，它在底层隐藏的复杂机制通常更少；静态类型也能让你看清正在使用的数据结构。",
+      "placeholders": []
+    },
+    {
+      "source": "I also chose Java specifically because it is an object-oriented language. That paradigm swept the programming world in the ’90s and is now the dominant way of thinking for millions of programmers. Odds are good you’re already used to organizing code into classes and methods, so we’ll keep you in that comfort zone.",
+      "translation": "我选择 Java，还有一个特别的原因：它是一门面向对象的语言。这种范式在九十年代席卷了编程世界，如今已成为数百万程序员的主要思考方式。你很可能已经习惯把代码组织成类和方法，因此我们会继续留在这片熟悉的领域里。",
+      "placeholders": []
+    },
+    {
+      "source": "While academic language folks sometimes look down on object-oriented languages, the reality is that they are widely used even for language work. GCC and LLVM are written in C++, as are most JavaScript virtual machines. Object-oriented languages are ubiquitous, and the tools and compilers §0§for§1§ a language are often written §2§in§3§ the §4§same language§5§.",
+      "translation": "虽然学术界研究语言的人有时看不上面向对象语言，但实际上，就连语言实现工作也广泛使用它们。GCC 和 LLVM 用 C++ 编写，大多数 JavaScript 虚拟机也是如此。面向对象语言无处不在，而§0§针对§1§某门语言的工具和编译器，也常常§2§使用§3§§4§这门语言本身§5§编写。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<em>",
+        "</em>",
+        "<span name=\"host\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "A compiler reads files in one language, translates them, and outputs files in another language. You can implement a compiler in any language, including the same language it compiles, a process called §0§self-hosting§1§.",
+      "translation": "编译器读取一种语言的文件，对其进行转换，再输出另一种语言的文件。你可以用任何语言实现编译器，包括它所编译的那门语言；这称为§0§自托管§1§。",
+      "placeholders": [
+        "<strong>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "You can’t compile your compiler using itself yet, but if you have another compiler for your language written in some other language, you use §0§that§1§ one to compile your compiler once. Now you can use the compiled version of your own compiler to compile future versions of itself, and you can discard the original one compiled from the other compiler. This is called §2§bootstrapping§3§, from the image of pulling yourself up by your own bootstraps.",
+      "translation": "起初，你还不能用这个编译器编译它自身。不过，如果已有一个用其他语言写成的、针对你的语言的编译器，就可以先用§0§那个§1§编译器把自己的编译器编译一次。之后，就能用这个已编译的版本编译它未来的版本，并丢弃最初由其他编译器编译出来的版本。这称为§2§自举§3§，取自拉着自己的靴带把自己提起来这一比喻。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<strong>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "And, finally, Java is hugely popular. That means there’s a good chance you already know it, so there’s less for you to learn to get going in the book. If you aren’t that familiar with Java, don’t freak out. I try to stick to a fairly minimal subset of it. I use the diamond operator from Java 7 to make things a little more terse, but that’s about it as far as “advanced” features go. If you know another object-oriented language, like C# or C++, you can muddle through.",
+      "translation": "最后，Java 非常流行。你很可能已经了解它，因此开始阅读本书时，需要额外学习的东西会少一些。如果你不太熟悉 Java，也不必慌张。我会尽量只使用它一个很小的子集，用 Java 7 的菱形运算符让代码简洁一些，但所谓的“高级”特性也基本仅此而已。如果你懂另一门面向对象语言，例如 C# 或 C++，就能够跟上。",
+      "placeholders": []
+    },
+    {
+      "source": "By the end of part II, we’ll have a simple, readable implementation. It’s not very fast, but it’s correct. However, we are only able to accomplish that by building on the Java virtual machine’s own runtime facilities. We want to learn how Java §0§itself§1§ implements those things.",
+      "translation": "到第二部分结束时，我们会得到一个简单、易读的实现。它不算快，但行为是正确的。不过，我们能做到这一点，是因为借用了 Java 虚拟机本身的运行时设施。我们还想知道，Java §0§本身§1§是怎样实现这些设施的。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§§1§The Second Interpreter§2§",
+      "translation": "§0§§1§第二个解释器§2§",
+      "placeholders": [
+        "<a href=\"#the-second-interpreter\" id=\"the-second-interpreter\">",
+        "<small>1&#8202;.&#8202;4</small>",
+        "</a>"
+      ]
+    },
+    {
+      "source": "So in the next part, we start all over again, but this time in C. C is the perfect language for understanding how an implementation §0§really§1§ works, all the way down to the bytes in memory and the code flowing through the CPU.",
+      "translation": "所以，下一部分会从头再来一次，只是这次使用 C。要弄清一种实现§0§究竟§1§如何工作，一直深入到内存中的字节和 CPU 执行的代码，C 是非常合适的语言。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "A big reason that we’re using C is so I can show you things C is particularly good at, but that §0§does§1§ mean you’ll need to be pretty comfortable with it. You don’t have to be the reincarnation of Dennis Ritchie, but you shouldn’t be spooked by pointers either.",
+      "translation": "使用 C 的一个主要原因，是让我能够展示 C 特别擅长的事情，但这§0§确实§1§意味着你需要相当熟悉它。不必成为 Dennis Ritchie 的转世，但也不能一看到指针就害怕。",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "If you aren’t there yet, pick up an introductory book on C and chew through it, then come back here when you’re done. In return, you’ll come away from this book an even stronger C programmer. That’s useful given how many language implementations are written in C: Lua, CPython, and Ruby’s MRI, to name a few.",
+      "translation": "如果你还没有达到这个程度，就找一本 C 语言入门书，认真读完，再回来继续。作为回报，读完本书后，你的 C 编程能力也会进一步提高。考虑到许多语言实现都用 C 编写，例如 Lua、CPython 和 Ruby 的 MRI，这很有用。",
+      "placeholders": []
+    },
+    {
+      "source": "In our C interpreter, §0§clox§1§, we are forced to implement for ourselves all the things Java gave us for free. We’ll write our own dynamic array and hash table. We’ll decide how objects are represented in memory, and build a garbage collector to reclaim them.",
+      "translation": "在 C 解释器 §0§clox§1§ 中，Java 原本替我们提供的那些东西，都得自己实现。我们会编写自己的动态数组和哈希表，决定对象在内存中的表示方式，再构建垃圾回收器来回收它们。",
+      "placeholders": [
+        "<span name=\"clox\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "I pronounce the name like “sea-locks”, but you can say it “clocks” or even “cloch”, where you pronounce the “x” like the Greeks do if it makes you happy.",
+      "translation": "我把这个名字读作“sea-locks”，不过你也可以读成“clocks”，甚至“cloch”，把“x”按希腊语的方式发音，只要你喜欢。",
+      "placeholders": []
+    },
+    {
+      "source": "Our Java implementation was focused on being correct. Now that we have that down, we’ll turn to also being §0§fast§1§. Our C interpreter will contain a §2§compiler§3§ that translates Lox to an efficient bytecode representation (don’t worry, I’ll get into what that means soon), which it then executes. This is the same technique used by implementations of Lua, Python, Ruby, PHP, and many other successful languages.",
+      "translation": "Java 实现注重行为正确。现在这一点已经做到，我们还要让它§0§运行得快§1§。C 解释器中会包含一个§2§编译器§3§，把 Lox 转换成高效的字节码表示，再执行这些字节码。（别担心，我很快就会解释这是什么意思。）Lua、Python、Ruby、PHP 和许多其他成功语言的实现，都使用了同样的技术。",
+      "placeholders": [
+        "<em>",
+        "</em>",
+        "<span\nname=\"compiler\">",
+        "</span>"
+      ]
+    },
+    {
+      "source": "Did you think this was just an interpreter book? It’s a compiler book as well. Two for the price of one!",
+      "translation": "你以为这只是一本解释器的书吗？它同样是一本编译器的书。一份价钱，双份收获！",
+      "placeholders": []
+    },
+    {
+      "source": "We’ll even try our hand at benchmarking and optimization. By the end, we’ll have a robust, accurate, fast interpreter for our language, able to keep up with other professional caliber implementations out there. Not bad for one book and a few thousand lines of code.",
+      "translation": "我们还会尝试基准测试和优化。最后，我们将得到一个健壮、准确、快速的解释器，能够与其他专业水准的语言实现相媲美。一本书，加上几千行代码，能做到这些已经很不错了。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§Challenges§1§",
+      "translation": "§0§练习§1§",
+      "placeholders": [
+        "<a href=\"#challenges\" id=\"challenges\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "There are at least six domain-specific languages used in the §0§little system I cobbled together§1§ to write and publish this book. What are they?",
+      "translation": "我用来编写和发布本书的§0§这个拼凑起来的小系统§1§，至少使用了六种领域专用语言。它们分别是什么？",
+      "placeholders": [
+        "<a href=\"https://github.com/munificent/craftinginterpreters\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "Get a “Hello, world!” program written and running in Java. Set up whatever makefiles or IDE projects you need to get it working. If you have a debugger, get comfortable with it and step through your program as it runs.",
+      "translation": "用 Java 编写并运行一个“Hello, world!”程序。配置所需的 makefile 或 IDE 项目，让它正常运行。如果有调试器，熟悉它，并在程序运行时进行单步调试。",
+      "placeholders": []
+    },
+    {
+      "source": "Do the same thing for C. To get some practice with pointers, define a §0§doubly linked list§1§ of heap-allocated strings. Write functions to insert, find, and delete items from it. Test them.",
+      "translation": "用 C 完成同样的工作。为了练习指针，定义一个§0§双向链表§1§，存储在堆上分配的字符串。编写插入、查找和删除链表项的函数，并测试它们。",
+      "placeholders": [
+        "<a href=\"https://en.wikipedia.org/wiki/Doubly_linked_list\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "§0§Design Note: What’s in a Name?§1§",
+      "translation": "§0§设计札记：名字里有什么？§1§",
+      "placeholders": [
+        "<a href=\"#design-note\" id=\"design-note\">",
+        "</a>"
+      ]
+    },
+    {
+      "source": "One of the hardest challenges in writing this book was coming up with a name for the language it implements. I went through §0§pages§1§ of candidates before I found one that worked. As you’ll discover on the first day you start building your own language, naming is deviously hard. A good name satisfies a few criteria:",
+      "translation": "写这本书时，最困难的事情之一，就是为书中实现的语言起一个名字。我列了§0§好几页§1§候选名字，才找到合适的。等你开始构建自己的语言，第一天就会发现：起名字出奇地难。一个好名字应当满足几项要求：",
+      "placeholders": [
+        "<em>",
+        "</em>"
+      ]
+    },
+    {
+      "source": "§0§It isn’t in use.§1§ You can run into all sorts of trouble, legal and social, if you inadvertently step on someone else’s name.",
+      "translation": "§0§尚未被使用。§1§如果无意中用了别人的名字，你可能会遇到各种法律上和社交上的麻烦。",
+      "placeholders": [
+        "<strong>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "§0§It’s easy to pronounce.§1§ If things go well, hordes of people will be saying and writing your language’s name. Anything longer than a couple of syllables or a handful of letters will annoy them to no end.",
+      "translation": "§0§容易发音。§1§如果一切顺利，会有大量的人说出、写出你的语言的名字。超过几个音节或几个字母的名字，会让他们烦不胜烦。",
+      "placeholders": [
+        "<strong>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "§0§It’s distinct enough to search for.§1§ People will Google your language’s name to learn about it, so you want a word that’s rare enough that most results point to your docs. Though, with the amount of AI search engines are packing today, that’s less of an issue. Still, you won’t be doing your users any favors if you name your language “for”.",
+      "translation": "§0§足够独特，便于搜索。§1§人们会用 Google 搜索语言的名字，了解这门语言，因此你希望这个词足够少见，让大多数搜索结果都指向你的文档。当然，如今搜索引擎运用了大量人工智能，这个问题已没有那么突出。但如果你把语言命名为“for”，仍然是在给用户添麻烦。",
+      "placeholders": [
+        "<strong>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "§0§It doesn’t have negative connotations across a number of cultures.§1§ This is hard to be on guard for, but it’s worth considering. The designer of Nimrod ended up renaming his language to “Nim” because too many people remember that Bugs Bunny used “Nimrod” as an insult. (Bugs was using it ironically.)",
+      "translation": "§0§在多种文化中没有负面含义。§1§这很难全面防范，但值得考虑。Nimrod 的设计者最终把语言改名为“Nim”，因为太多人记得兔八哥曾用“Nimrod”骂人。（兔八哥当时是在反讽。）",
+      "placeholders": [
+        "<strong>",
+        "</strong>"
+      ]
+    },
+    {
+      "source": "If your potential name makes it through that gauntlet, keep it. Don’t get hung up on trying to find an appellation that captures the quintessence of your language. If the names of the world’s other successful languages teach us anything, it’s that the name doesn’t matter much. All you need is a reasonably unique token.",
+      "translation": "如果候选名字通过了这些考验，就留下它。不必执着于找一个能概括语言全部精髓的名称。世界上其他成功语言的名字告诉我们，名字本身并没有那么重要。你需要的，只是一个比较独特的标识。",
+      "placeholders": []
+    },
+    {
+      "source": "§0§   Next Chapter: “A Map of the Territory” → §1§ Handcrafted by Robert Nystrom — §2§© 2015 – 2021§3§",
+      "translation": "§0§   下一章： “全景图” → §1§ 由 Robert Nystrom 精心编写 — §2§© 2015 – 2021§3§",
+      "placeholders": [
+        "<a href=\"a-map-of-the-territory.html\" class=\"next\">",
+        "</a>",
+        "<a href=\"https://github.com/munificent/craftinginterpreters/blob/master/LICENSE\" target=\"_blank\">",
+        "</a>"
+      ]
+    }
+  ],
+  "attributes": [
+    {
+      "tag": "img",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Welcome",
+      "translation": "欢迎"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Welcome",
+      "translation": "欢迎"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "A Map of the Territory",
+      "translation": "全景图"
+    },
+    {
+      "tag": "img",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Welcome",
+      "translation": "欢迎"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "A Map of the Territory",
+      "translation": "全景图"
+    },
+    {
+      "tag": "img",
+      "attribute": "title",
+      "source": "Crafting Interpreters",
+      "translation": "手写解释器"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Welcome",
+      "translation": "欢迎"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "Welcome",
+      "translation": "欢迎"
+    },
+    {
+      "tag": "a",
+      "attribute": "title",
+      "source": "A Map of the Territory",
+      "translation": "全景图"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "A random selection of little languages.",
+      "translation": "随意挑选的一些小语言。"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "A yak.",
+      "translation": "一头牦牛。"
+    },
+    {
+      "tag": "img",
+      "attribute": "alt",
+      "source": "Fact: This is the primary mode of transportation of the American cowboy.",
+      "translation": "事实：这是美国牛仔的主要交通方式。"
+    }
+  ],
+  "code_sha256": "edf00cfdfd1c5b3dcda16e9fb9078c20425f6cb4bc79616801e8d2ed907ff74c"
+}
